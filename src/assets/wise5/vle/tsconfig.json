@@ -5,12 +5,16 @@
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "target": "es2023",
-    "typeRoots": [
-      "node_modules/@types"
+    "types": [
+      "vitest/globals",
+      "jquery",
+      "node",
+      "dom-mediacapture-record"
     ],
     "lib": [
       "es2023",
