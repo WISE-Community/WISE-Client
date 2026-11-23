@@ -124,7 +124,7 @@ describe('NodeProgressViewComponent', () => {
   });
 
   it('should open the rubric dialog', () => {
-    const dialogOpenSpy = spyOn(TestBed.inject(MatDialog), 'open');
+    const dialogOpenSpy = vi.spyOn(TestBed.inject(MatDialog), 'open');
     component.showRubric();
     expect(dialogOpenSpy).toHaveBeenCalledWith(DialogWithOpenInNewWindowComponent, {
       data: {

@@ -18,30 +18,30 @@ describe('DrawStudentComponent', () => {
       imports: [StudentTeacherCommonServicesModule, DrawStudent],
       providers: [provideHttpClient()]
     });
-    jasmine.clock().install();
+    vi.useFakeTimers();
     fixture = TestBed.createComponent(DrawStudent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
     component = fixture.componentInstance;
     component.componentContent = TestBed.inject(DrawService).createComponent();
     component.componentContent.id = 'component1';
     component.componentContent.prompt = 'Draw some shapes.';
     component.component = new Component(component.componentContent, 'node1');
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'subscribeToNotebookItemChosen').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToNotebookItemChosen').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
     // Run tick() so that the setTimeout() in ngAfterViewInit() in draw-student.component.ts has
     // time to run initializeDrawingTool().
-    jasmine.clock().tick(1);
+    vi.advanceTimersByTime(1);
   });
 
   afterEach(() => {
-    jasmine.clock().uninstall();
+    vi.useRealTimers();
   });
 
   initializeStudentData();
@@ -86,10 +86,10 @@ function initializeStudentData() {
     component.componentContent.connectedComponents = [
       { nodeId: 'node', componentId: 'component1', type: 'showWork' }
     ];
-    spyOn(
+    vi.spyOn(
       TestBed.inject(StudentDataService),
       'getLatestComponentStateByNodeIdAndComponentId'
-    ).and.returnValue(createComponentState([createCanvasObject('rect')]));
+    ).mockReturnValue(createComponentState([createCanvasObject('rect')]));
     expectNoDrawObject(component.getDrawData());
     component.initializeStudentData();
     expectRectangleDrawObject(component.getDrawData());
@@ -131,7 +131,7 @@ function setDrawData() {
     component.drawingTool = {
       load: {}
     };
-    spyOn(component.drawingTool, 'load').and.callFake(() => {});
+    vi.spyOn(component.drawingTool, 'load').mockImplementation(() => {});
     const componentState = {
       studentData: {
         drawData: starterDrawData,
@@ -161,7 +161,7 @@ function checkCanvasEmpty(getObjectsReturnValue: any[], expectedIsEmptyValue: bo
       getObjects: {}
     }
   };
-  spyOn(component.drawingTool.canvas, 'getObjects').and.callFake(() => {
+  vi.spyOn(component.drawingTool.canvas, 'getObjects').mockImplementation(() => {
     return getObjectsReturnValue;
   });
   const isEmpty = component.isCanvasEmpty();
@@ -173,7 +173,7 @@ function resetDrawing() {
   it('should reset the drawing', () => {
     expect(getDrawObjects().length).toEqual(0);
     component.componentContent.starterDrawData = starterDrawData;
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     component.resetDrawing();
     expectRectangleDrawObject(component.getDrawData());
   });

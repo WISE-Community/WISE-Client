@@ -11,9 +11,15 @@ let teacherProjectService: TeacherProjectService;
 describe('SpaceService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [CopyNodesService, SpaceService, TeacherProjectService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [
+        CopyNodesService,
+        SpaceService,
+        TeacherProjectService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     teacherProjectService = TestBed.inject(TeacherProjectService);
     service = TestBed.inject(SpaceService);
   });
@@ -47,7 +53,7 @@ function addSpace() {
       const name = 'Public';
       const isPublic = true;
       const isShowInNotebook = true;
-      spyOn(teacherProjectService, 'addSpace');
+      vi.spyOn(teacherProjectService, 'addSpace');
       service.addSpace(id, name, isPublic, isShowInNotebook);
       expect(teacherProjectService.addSpace).toHaveBeenCalledWith({
         id: id,
@@ -62,7 +68,7 @@ function addSpace() {
 function removeSpace() {
   describe('removeSpace()', () => {
     it('should remove a space', () => {
-      spyOn(teacherProjectService, 'removeSpace');
+      vi.spyOn(teacherProjectService, 'removeSpace');
       service.removeSpace('public');
       expect(teacherProjectService.removeSpace).toHaveBeenCalledWith('public');
     });

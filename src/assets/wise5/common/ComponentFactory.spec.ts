@@ -40,7 +40,7 @@ function getComponent() {
           { type: componentType.type } as ComponentContent,
           'node1'
         );
-        expect(component instanceof componentType.instance).toBeTrue();
+        expect(component instanceof componentType.instance).toBe(true);
       });
     }
   });

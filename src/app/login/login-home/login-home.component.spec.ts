@@ -41,9 +41,9 @@ describe('LoginHomeComponent!', () => {
     recaptchaV3Service = TestBed.inject(ReCaptchaV3Service);
     router = TestBed.inject(Router);
     userService = TestBed.inject(UserService);
-    spyOn(userService, 'getRedirectUrl').and.returnValue(redirectUrl);
-    spyOn(configService, 'getRecaptchaPublicKey').and.returnValue('the-public-key');
-    spyOn(configService, 'getContextPath').and.returnValue(contextPath);
+    vi.spyOn(userService, 'getRedirectUrl').mockReturnValue(redirectUrl);
+    vi.spyOn(configService, 'getRecaptchaPublicKey').mockReturnValue('the-public-key');
+    vi.spyOn(configService, 'getContextPath').mockReturnValue(contextPath);
     fixture = TestBed.createComponent(LoginHomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -83,8 +83,8 @@ function loginWithRecaptchaDisabled() {
 function incorrectPassword() {
   describe('user enters incorrect password', () => {
     it('should show error message', fakeAsync(() => {
-      spyOn(http, 'post').and.returnValue(of({}));
-      spyOn(http, 'get').and.returnValue(of(null));
+      vi.spyOn(http, 'post').mockReturnValue(of({}));
+      vi.spyOn(http, 'get').mockReturnValue(of(null));
       component.login();
       tickAndDetectChanges();
       const errorMessageElement = fixture.debugElement
@@ -103,9 +103,9 @@ function incorrectPassword() {
 function correctPassword() {
   describe('user enters correct password', () => {
     it('should navigate to home page', fakeAsync(() => {
-      spyOn(http, 'post').and.returnValue(of({}));
-      spyOn(http, 'get').and.returnValue(of({ id: 1 }));
-      const routerNavigateSpy = spyOn(router, 'navigateByUrl');
+      vi.spyOn(http, 'post').mockReturnValue(of({}));
+      vi.spyOn(http, 'get').mockReturnValue(of({ id: 1 }));
+      const routerNavigateSpy = vi.spyOn(router, 'navigateByUrl');
       component.login();
       tickAndDetectChanges();
       expect(routerNavigateSpy).toHaveBeenCalledWith(redirectUrl);
@@ -114,16 +114,16 @@ function correctPassword() {
 }
 
 function loginWithRecaptchaEnabled() {
-  xdescribe('recaptcha is enabled', () => {
+  describe.skip('recaptcha is enabled', () => {
     beforeEach(() => {
       component.isRecaptchaEnabled = true;
-      spyOn(recaptchaV3Service, 'execute').and.returnValue(of('token'));
+      vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of('token'));
     });
 
     describe('recaptcha verification fails', () => {
       it('should show the recaptcha error message', fakeAsync(() => {
-        spyOn(http, 'post').and.returnValue(of({ isRecaptchaVerificationFailed: true }));
-        spyOn(http, 'get').and.returnValue(of(null));
+        vi.spyOn(http, 'post').mockReturnValue(of({ isRecaptchaVerificationFailed: true }));
+        vi.spyOn(http, 'get').mockReturnValue(of(null));
         component.login();
         tickAndDetectChanges();
         expect(getErrorMessage(fixture)).toEqual(

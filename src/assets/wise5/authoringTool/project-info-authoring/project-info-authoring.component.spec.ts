@@ -31,14 +31,14 @@ describe('ProjectInfoAuthoringComponent', () => {
     }).compileComponents();
 
     teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getProjectMetadata').and.returnValue({
+    vi.spyOn(teacherProjectService, 'getProjectMetadata').mockReturnValue({
       authors: [],
       resources: []
     });
-    spyOn(teacherProjectService, 'getThemeSettings').and.returnValue(new ThemeSettings());
-    spyOn(teacherProjectService, 'saveProject').and.stub();
-    spyOn(TestBed.inject(ConfigService), 'getConfigParam').and.returnValue('{ "fields": [] }');
-    spyOn(TestBed.inject(UserService), 'getUserId').and.returnValue(1);
+    vi.spyOn(teacherProjectService, 'getThemeSettings').mockReturnValue(new ThemeSettings());
+    vi.spyOn(teacherProjectService, 'saveProject').mockImplementation(() => {});
+    vi.spyOn(TestBed.inject(ConfigService), 'getConfigParam').mockReturnValue('{ "fields": [] }');
+    vi.spyOn(TestBed.inject(UserService), 'getUserId').mockReturnValue(1);
 
     fixture = TestBed.createComponent(ProjectInfoAuthoringComponent);
     component = fixture.componentInstance;
@@ -51,8 +51,8 @@ describe('ProjectInfoAuthoringComponent', () => {
 
   it('should initialize themeSettings on init', () => {
     expect(component['themeSettings']).toBeDefined();
-    expect(component['themeSettings'].showComponentTitles).toBeTrue();
-    expect(component['themeSettings'].showComponentTypeIcons).toBeTrue();
+    expect(component['themeSettings'].showComponentTitles).toBe(true);
+    expect(component['themeSettings'].showComponentTypeIcons).toBe(true);
   });
 
   it('should save project when save is called', () => {

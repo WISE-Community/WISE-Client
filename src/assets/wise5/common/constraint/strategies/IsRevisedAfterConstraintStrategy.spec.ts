@@ -11,9 +11,9 @@ let strategy: IsRevisedAfterConstraintStrategy;
 describe('IsRevisedAfterConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new IsRevisedAfterConstraintStrategy();
     strategy.dataService = dataService;
@@ -50,7 +50,7 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, componentState: any, expected: boolean): void {
-  spyOn(dataService, 'getLatestComponentStateByNodeIdAndComponentId').and.returnValue(
+  vi.spyOn(dataService, 'getLatestComponentStateByNodeIdAndComponentId').mockReturnValue(
     componentState
   );
   expect(strategy.evaluate(criteria)).toEqual(expected);

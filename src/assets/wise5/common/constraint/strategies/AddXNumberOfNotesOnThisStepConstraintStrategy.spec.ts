@@ -14,9 +14,9 @@ let strategy: AddXNumberOfNotesOnThisStepConstraintStrategy;
 describe('AddXNumberOfNotesOnThisStepConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     notebookService = TestBed.inject(NotebookService);
     strategy = new AddXNumberOfNotesOnThisStepConstraintStrategy();
@@ -53,6 +53,6 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, notebook: any, expectedValue: boolean): void {
-  spyOn(notebookService, 'getNotebookByWorkgroup').and.returnValue(notebook);
+  vi.spyOn(notebookService, 'getNotebookByWorkgroup').mockReturnValue(notebook);
   expect(strategy.evaluate(criteria)).toEqual(expectedValue);
 }

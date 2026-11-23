@@ -9,8 +9,8 @@ describe('dom utilities', () => {
 
       const item1 = document.createElement('div');
       const item2 = document.createElement('div');
-      spyOn(item1, 'getBoundingClientRect').and.returnValue({ height: 118 } as DOMRect);
-      spyOn(item2, 'getBoundingClientRect').and.returnValue({ height: 248 } as DOMRect);
+      vi.spyOn(item1, 'getBoundingClientRect').mockReturnValue({ height: 118 } as DOMRect);
+      vi.spyOn(item2, 'getBoundingClientRect').mockReturnValue({ height: 248 } as DOMRect);
       grid.appendChild(item1);
       grid.appendChild(item2);
       document.body.appendChild(grid);

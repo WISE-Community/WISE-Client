@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { Point } from 'highcharts';
 import { ProjectService } from '../../../services/projectService';
@@ -15,7 +16,7 @@ const sampleData = [
   [0, 0],
   [10, 20]
 ];
-let studentDataChangedSpy: jasmine.Spy;
+let studentDataChangedSpy: Mock;
 describe('GraphStudentComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -23,22 +24,22 @@ describe('GraphStudentComponent', () => {
       providers: [provideHttpClient()]
     });
     fixture = TestBed.createComponent(GraphStudent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
     component = fixture.componentInstance;
     const componentContent = createComponentContent();
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
-    spyOn(component, 'createChartCallback').and.callFake(() => {
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'registerNotebookItemChosenListener').mockImplementation(() => {});
+    vi.spyOn(component, 'createChartCallback').mockImplementation(() => {
       return () => {};
     });
-    studentDataChangedSpy = spyOn(component, 'studentDataChanged');
-    studentDataChangedSpy.and.callFake(() => {});
+    studentDataChangedSpy = vi.spyOn(component, 'studentDataChanged');
+    studentDataChangedSpy.mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -584,7 +585,9 @@ function expectMinMaxValues(
 function handleDeleteKeyPressed() {
   describe('handleDeleteKeyPressed', () => {
     it('should handle delete key pressed', () => {
-      spyOn(component, 'getSelectedPoints').and.returnValue([{ index: 1, x: 10, y: 20 } as Point]);
+      vi.spyOn(component, 'getSelectedPoints').mockReturnValue([
+        { index: 1, x: 10, y: 20 } as Point
+      ]);
       component.activeSeries = {
         canEdit: true,
         data: [
@@ -1443,7 +1446,7 @@ function handleTrialIdsToShowChanged() {
     component.activeSeries = trial1.series[0];
     component.previousTrialIdsToShow = ['aaaaaaaaaa', 'bbbbbbbbbb'];
     component.trialIdsToShow = ['aaaaaaaaaa', 'bbbbbbbbbb', 'cccccccccc'];
-    studentDataChangedSpy.and.callFake(() => {});
+    studentDataChangedSpy.mockImplementation(() => {});
     component.trialIdsToShowChanged();
     expect(component.activeTrial).toEqual(trial2);
     expect(component.activeSeries).toEqual(trial2.series[0]);

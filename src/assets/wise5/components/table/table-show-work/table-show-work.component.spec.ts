@@ -26,9 +26,9 @@ describe('TableShowWorkComponent', () => {
       type: 'table'
     } as ComponentContent;
     const projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue(componentContent);
-    spyOn(projectService, 'injectAssetPaths').and.callFake((arg) => arg);
-    spyOn(TestBed.inject(TabulatorDataService), 'convertTableDataToTabulator').and.returnValue(
+    vi.spyOn(projectService, 'getComponent').mockReturnValue(componentContent);
+    vi.spyOn(projectService, 'injectAssetPaths').mockImplementation((arg) => arg);
+    vi.spyOn(TestBed.inject(TabulatorDataService), 'convertTableDataToTabulator').mockReturnValue(
       {} as TabulatorData
     );
     component = fixture.componentInstance;

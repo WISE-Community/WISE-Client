@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -14,8 +15,8 @@ const TAG1: string = 'tag1';
 const REFERENCE_COMPONENT_NODE_ID1 = 'node1';
 const REFERENCE_COMPONENT_COMPONENT_ID1 = 'component1';
 let component: CreateNewPeerGroupingDialogComponent;
-let createNewPeerGroupingSpy: jasmine.Spy;
-let dialogCloseSpy: jasmine.Spy;
+let createNewPeerGroupingSpy: Mock;
+let dialogCloseSpy: Mock;
 let fixture: ComponentFixture<CreateNewPeerGroupingDialogComponent>;
 let snackBar: MatSnackBar;
 describe('CreateNewPeerGroupingDialogComponent', () => {
@@ -36,9 +37,9 @@ describe('CreateNewPeerGroupingDialogComponent', () => {
       ]
     }).compileComponents();
     const peerGroupingAuthoringService = TestBed.inject(PeerGroupingAuthoringService);
-    createNewPeerGroupingSpy = spyOn(peerGroupingAuthoringService, 'createNewPeerGrouping');
-    dialogCloseSpy = spyOn(TestBed.inject(MatDialogRef), 'close');
-    spyOn(peerGroupingAuthoringService, 'getUniqueTag').and.returnValue(TAG1);
+    createNewPeerGroupingSpy = vi.spyOn(peerGroupingAuthoringService, 'createNewPeerGrouping');
+    dialogCloseSpy = vi.spyOn(TestBed.inject(MatDialogRef), 'close');
+    vi.spyOn(peerGroupingAuthoringService, 'getUniqueTag').mockReturnValue(TAG1);
   });
   beforeEach(() => {
     fixture = TestBed.createComponent(CreateNewPeerGroupingDialogComponent);
@@ -65,7 +66,7 @@ function create_RandomLogic_ShouldCreatePeerGroup() {
       maxMembershipCount: 2,
       tag: TAG1
     });
-    createNewPeerGroupingSpy.and.returnValue(of(newPeerGrouping));
+    createNewPeerGroupingSpy.mockReturnValue(of(newPeerGrouping));
     component.logicType = 'random';
     component.create();
     expect(createNewPeerGroupingSpy).toHaveBeenCalledWith(newPeerGrouping);
@@ -102,7 +103,7 @@ function expectLogicCreateNewPeerGrouping(logicType: string, mode: string) {
     maxMembershipCount: 2,
     tag: TAG1
   });
-  createNewPeerGroupingSpy.and.returnValue(of(newPeerGrouping));
+  createNewPeerGroupingSpy.mockReturnValue(of(newPeerGrouping));
   component.logicType = logicType;
   component.referenceComponent = new ReferenceComponent(
     REFERENCE_COMPONENT_NODE_ID1,
@@ -138,8 +139,8 @@ function create_NotAuthorizedErrorOccurs_ShowsError(): void {
 }
 
 function returnErrorExpectErrorMessage(messageCode: string, errorMessage: string): void {
-  const snackBarSpy = spyOn(snackBar, 'open');
-  createNewPeerGroupingSpy.and.returnValue(
+  const snackBarSpy = vi.spyOn(snackBar, 'open');
+  createNewPeerGroupingSpy.mockReturnValue(
     throwError(() => {
       return {
         error: {

@@ -45,7 +45,7 @@ describe('NotificationsMenuComponent', () => {
       notification1,
       notification3
     ]);
-    dismissNotificationSpy = spyOn(TestBed.inject(NotificationService), 'dismissNotification');
+    dismissNotificationSpy = vi.spyOn(TestBed.inject(NotificationService), 'dismissNotification');
     fixture.detectChanges();
   });
 
@@ -74,9 +74,9 @@ describe('NotificationsMenuComponent', () => {
   }
 
   it('should dismiss notification aggregate and visit node', () => {
-    const setCurrentNodeSpy = spyOn(TestBed.inject(NodeService), 'setCurrentNode').and.callFake(
-      () => {}
-    );
+    const setCurrentNodeSpy = vi
+      .spyOn(TestBed.inject(NodeService), 'setCurrentNode')
+      .mockImplementation(() => {});
     component.dismissNotificationAggregateAndVisitNode(notificationAggregate1);
     expect(dismissNotificationSpy).toHaveBeenCalledTimes(2);
     expect(setCurrentNodeSpy).toHaveBeenCalledWith(nodeId1);
@@ -88,7 +88,7 @@ describe('NotificationsMenuComponent', () => {
   });
 
   it('should dismiss notification aggregate that does require dismiss code', () => {
-    const broadcastViewCurrentAmbientNotificationSpy = spyOn(
+    const broadcastViewCurrentAmbientNotificationSpy = vi.spyOn(
       TestBed.inject(NotificationService),
       'broadcastViewCurrentAmbientNotification'
     );
@@ -99,8 +99,8 @@ describe('NotificationsMenuComponent', () => {
 
   it('should dismiss all notifications', () => {
     component.newNotifications = [notificationAggregate1, notificationAggregate2];
-    const dismissNotificationAggregateSpy = spyOn(component, 'dismissNotificationAggregate');
-    spyOn(window, 'confirm').and.callFake(function () {
+    const dismissNotificationAggregateSpy = vi.spyOn(component, 'dismissNotificationAggregate');
+    vi.spyOn(window, 'confirm').mockImplementation(function () {
       return true;
     });
     component.dismissAll();

@@ -62,7 +62,7 @@ describe('ChooseImportComponentComponent', () => {
 
   beforeEach(() => {
     projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'retrieveProjectById').and.resolveTo(project);
+    vi.spyOn(projectService, 'retrieveProjectById').mockResolvedValue(project);
     window.history.pushState({ importType: 'component' }, '', '');
     fixture = TestBed.createComponent(ChooseImportComponentComponent);
     component = fixture.componentInstance;

@@ -21,7 +21,7 @@ describe('AudioOscillatorStudent', () => {
       providers: [provideHttpClient()]
     });
     fixture = TestBed.createComponent(AudioOscillatorStudent);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
     component = fixture.componentInstance;
     const componentContent = {
       id: componentId,
@@ -37,9 +37,9 @@ describe('AudioOscillatorStudent', () => {
       canStudentViewFrequencyInput: true
     };
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
     existingStudentData = {};
@@ -91,7 +91,7 @@ function setStudentWork() {
   const submitCounter = 0;
   describe('setStudentWork', () => {
     beforeEach(() => {
-      spyOn(component, 'processLatestStudentWork').and.callFake(() => {});
+      vi.spyOn(component, 'processLatestStudentWork').mockImplementation(() => {});
     });
     it('should set student work when there is no amplitude data', () => {
       const audioOscillatorStudentData = {
@@ -233,7 +233,7 @@ function setTheParametersFromTheComponentContent() {
 
 function callPlayWhenTheTogglePlayIsCalled() {
   it('should call play when the toggle play is called', () => {
-    const playSpy = spyOn(component, 'play');
+    const playSpy = vi.spyOn(component, 'play');
     component.togglePlay();
     expect(playSpy).toHaveBeenCalled();
   });

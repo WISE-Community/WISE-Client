@@ -34,10 +34,10 @@ describe('EditComponentAdvancedComponent', () => {
       nodeId: 'node1',
       content: { type: 'ShowMyWork' }
     } as Component;
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue({
       type: 'ShowMyWork'
     } as ComponentContent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
 
     fixture.detectChanges();
   });

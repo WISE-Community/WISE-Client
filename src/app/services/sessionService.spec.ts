@@ -10,9 +10,14 @@ let configService: ConfigService;
 describe('SessionService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [ConfigService, SessionService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        ConfigService,
+        SessionService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     configService = TestBed.inject(ConfigService);
     service = TestBed.inject(SessionService);
   });
@@ -53,8 +58,8 @@ function calculateIntervals() {
 function initializeSession() {
   describe('initializeSession()', () => {
     it('should start check mouse event if not in preview mode', () => {
-      spyOn(configService, 'isPreview').and.returnValue(false);
-      const startCheckMouseEventSpy = spyOn(service, 'startCheckMouseEvent');
+      vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+      const startCheckMouseEventSpy = vi.spyOn(service, 'startCheckMouseEvent');
       service.initializeSession();
       expect(startCheckMouseEventSpy).toHaveBeenCalled();
     });
@@ -65,7 +70,7 @@ function userIsActive() {
   describe('userIsActive()', () => {
     it('should set last activity timestamp when the user interacts', () => {
       service.userIsActive();
-      const renewSessionSpy = spyOn(service, 'renewSession');
+      const renewSessionSpy = vi.spyOn(service, 'renewSession');
       service.checkMouseEvent();
       expect(renewSessionSpy).toHaveBeenCalled();
     });
@@ -75,15 +80,15 @@ function userIsActive() {
 function checkMouseevent() {
   describe('checkMouseEvent()', () => {
     it('should renew session if user has been active within last minute', () => {
-      spyOn(service, 'isActiveWithinLastMinute').and.returnValue(true);
-      const renewSessionSpy = spyOn(service, 'renewSession');
+      vi.spyOn(service, 'isActiveWithinLastMinute').mockReturnValue(true);
+      const renewSessionSpy = vi.spyOn(service, 'renewSession');
       service.checkMouseEvent();
       expect(renewSessionSpy).toHaveBeenCalled();
     });
 
     it('should check for logout if user has not been active within last minute', () => {
-      spyOn(service, 'isActiveWithinLastMinute').and.returnValue(false);
-      const checkForLogoutSpy = spyOn(service, 'checkForLogout');
+      vi.spyOn(service, 'isActiveWithinLastMinute').mockReturnValue(false);
+      const checkForLogoutSpy = vi.spyOn(service, 'checkForLogout');
       service.checkMouseEvent();
       expect(checkForLogoutSpy).toHaveBeenCalled();
     });
@@ -93,26 +98,26 @@ function checkMouseevent() {
 function checkForLogout() {
   describe('checkForLogout()', () => {
     it('should force logout when user is inactive for long enough', () => {
-      spyOn(service, 'isInactiveLongEnoughToForceLogout').and.returnValue(true);
-      spyOn(service, 'checkIfSessionIsActive').and.returnValue(of(false));
-      const forceLogOutSpy = spyOn(service, 'forceLogOut');
+      vi.spyOn(service, 'isInactiveLongEnoughToForceLogout').mockReturnValue(true);
+      vi.spyOn(service, 'checkIfSessionIsActive').mockReturnValue(of(false));
+      const forceLogOutSpy = vi.spyOn(service, 'forceLogOut');
       service.checkForLogout();
       expect(forceLogOutSpy).toHaveBeenCalled();
     });
 
     it('should not force logout when user is inactive for long enough but session is active', () => {
-      spyOn(service, 'isInactiveLongEnoughToForceLogout').and.returnValue(true);
-      spyOn(service, 'checkIfSessionIsActive').and.returnValue(of(true));
-      const forceLogOutSpy = spyOn(service, 'forceLogOut');
+      vi.spyOn(service, 'isInactiveLongEnoughToForceLogout').mockReturnValue(true);
+      vi.spyOn(service, 'checkIfSessionIsActive').mockReturnValue(of(true));
+      const forceLogOutSpy = vi.spyOn(service, 'forceLogOut');
       service.checkForLogout();
       expect(forceLogOutSpy).not.toHaveBeenCalled();
     });
 
     it('should show warning when user is inactive for long enough to warn and warning is not showing', () => {
-      spyOn(service, 'isInactiveLongEnoughToForceLogout').and.returnValue(false);
-      spyOn(service, 'isInactiveLongEnoughToWarn').and.returnValue(true);
-      spyOn(service, 'isShowingWarning').and.returnValue(false);
-      const showWarningSpy = spyOn(service, 'showWarning');
+      vi.spyOn(service, 'isInactiveLongEnoughToForceLogout').mockReturnValue(false);
+      vi.spyOn(service, 'isInactiveLongEnoughToWarn').mockReturnValue(true);
+      vi.spyOn(service, 'isShowingWarning').mockReturnValue(false);
+      const showWarningSpy = vi.spyOn(service, 'showWarning');
       service.checkForLogout();
       expect(showWarningSpy).toHaveBeenCalled();
     });
@@ -122,16 +127,16 @@ function checkForLogout() {
 function renewSession() {
   describe('renewSession()', () => {
     it('should renew the session', fakeAsync(() => {
-      spyOn(service, 'checkIfSessionIsActive').and.returnValue(of(true));
-      const logOutSpy = spyOn(service, 'logOut');
+      vi.spyOn(service, 'checkIfSessionIsActive').mockReturnValue(of(true));
+      const logOutSpy = vi.spyOn(service, 'logOut');
       service.renewSession();
       tick();
       expect(logOutSpy).not.toHaveBeenCalled();
     }));
 
     it('should log the user out when renew session fails', fakeAsync(() => {
-      spyOn(service, 'checkIfSessionIsActive').and.returnValue(of(false));
-      const logOutSpy = spyOn(service, 'logOut');
+      vi.spyOn(service, 'checkIfSessionIsActive').mockReturnValue(of(false));
+      const logOutSpy = vi.spyOn(service, 'logOut');
       service.renewSession();
       tick();
       expect(logOutSpy).toHaveBeenCalled();

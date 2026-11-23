@@ -30,7 +30,7 @@ function afterComponentIdChanged() {
     it('should remove the showDataAtMouseX field if the connected component is not Graph', () => {
       const connectedComponent = createConnectedComponentObject(nodeId1, componentId1);
       connectedComponent.showDataAtMouseX = true;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('Table');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('Table');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.showDataAtMouseX).toBeUndefined();
     });

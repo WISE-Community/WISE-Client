@@ -55,23 +55,23 @@ describe('PeerChatAuthoringComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US' })
     );
     fixture = TestBed.createComponent(PeerChatAuthoringComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue([
-      'node1',
-      'node2',
-      'node3'
-    ]);
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue(copy(componentContent));
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
+      ['node1', 'node2', 'node3']
+    );
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(
       copy(componentContent)
     );
-    spyOn(TestBed.inject(TeacherProjectService), 'getPeerGroupings').and.returnValue([]);
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
+      copy(componentContent)
+    );
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getPeerGroupings').mockReturnValue([]);
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     component.componentContent = copy(componentContent);
     fixture.detectChanges();
   });

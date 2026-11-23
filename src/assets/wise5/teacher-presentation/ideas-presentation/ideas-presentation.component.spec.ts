@@ -32,22 +32,24 @@ describe('IdeasPresentationComponent', () => {
   const bob = message(2, 3000, 'CO2 enters through the leaves');
 
   beforeEach(async () => {
-    const configServiceSpy = jasmine.createSpyObj('ConfigService', [
-      'getRunId',
-      'getClassmateUserInfos'
-    ]);
-    configServiceSpy.getRunId.and.returnValue(1);
-    configServiceSpy.getClassmateUserInfos.and.returnValue([
+    const configServiceSpy = {
+      getRunId: vi.fn().mockName('ConfigService.getRunId'),
+      getClassmateUserInfos: vi.fn().mockName('ConfigService.getClassmateUserInfos')
+    };
+    configServiceSpy.getRunId.mockReturnValue(1);
+    configServiceSpy.getClassmateUserInfos.mockReturnValue([
       { workgroupId: 1, displayNames: 'Alice' },
       { workgroupId: 2, displayNames: 'Bob' }
     ]);
-    const cRaterServiceSpy = jasmine.createSpyObj('CRaterService', ['getCRaterRubric']);
-    cRaterServiceSpy.getCRaterRubric.and.returnValue(mockRubric);
-    const presentationConfigServiceSpy = jasmine.createSpyObj('TeacherPresentationConfigService', [
-      'getConfig',
-      'saveConfig'
-    ]);
-    presentationConfigServiceSpy.getConfig.and.returnValue(of(null));
+    const cRaterServiceSpy = {
+      getCRaterRubric: vi.fn().mockName('CRaterService.getCRaterRubric')
+    };
+    cRaterServiceSpy.getCRaterRubric.mockReturnValue(mockRubric);
+    const presentationConfigServiceSpy = {
+      getConfig: vi.fn().mockName('TeacherPresentationConfigService.getConfig'),
+      saveConfig: vi.fn().mockName('TeacherPresentationConfigService.saveConfig')
+    };
+    presentationConfigServiceSpy.getConfig.mockReturnValue(of(null));
 
     await TestBed.configureTestingModule({
       imports: [IdeasPresentationComponent],

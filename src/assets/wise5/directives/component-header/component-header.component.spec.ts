@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Component } from '../../common/Component';
@@ -23,7 +24,9 @@ describe('ComponentHeaderComponent', () => {
         MockProvider(ProjectService)
       ]
     });
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue(new ThemeSettings());
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue(
+      new ThemeSettings()
+    );
   });
 
   it('should show prompt', () => {
@@ -41,7 +44,7 @@ describe('ComponentHeaderComponent', () => {
   });
 
   it('should show title and icon when showComponentTitles and showComponentTypeIcons are true', () => {
-    (TestBed.inject(ProjectService).getThemeSettings as jasmine.Spy).and.returnValue(
+    (TestBed.inject(ProjectService).getThemeSettings as Mock).mockReturnValue(
       new ThemeSettings({ showComponentTitles: true, showComponentTypeIcons: true })
     );
     fixture = TestBed.createComponent(ComponentHeaderComponent);
@@ -61,7 +64,7 @@ describe('ComponentHeaderComponent', () => {
   });
 
   it('should show title without icon when showComponentTitles is true and showComponentTypeIcons is false', () => {
-    (TestBed.inject(ProjectService).getThemeSettings as jasmine.Spy).and.returnValue(
+    (TestBed.inject(ProjectService).getThemeSettings as Mock).mockReturnValue(
       new ThemeSettings({ showComponentTitles: true, showComponentTypeIcons: false })
     );
     fixture = TestBed.createComponent(ComponentHeaderComponent);
@@ -81,7 +84,7 @@ describe('ComponentHeaderComponent', () => {
   });
 
   it('should not show title or icon when showComponentTitles is false', () => {
-    (TestBed.inject(ProjectService).getThemeSettings as jasmine.Spy).and.returnValue(
+    (TestBed.inject(ProjectService).getThemeSettings as Mock).mockReturnValue(
       new ThemeSettings({ showComponentTitles: false, showComponentTypeIcons: true })
     );
     fixture = TestBed.createComponent(ComponentHeaderComponent);

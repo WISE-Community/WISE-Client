@@ -49,7 +49,7 @@ function createLegendAndRender(
   graphDiv: HTMLElement,
   transform: string
 ): HTMLElement {
-  spyOnProperty(window.navigator, 'userAgent').and.returnValue(browserName);
+  vi.spyOn(window.navigator, 'userAgent').mockReturnValue(browserName);
   const legendDiv: HTMLElement =
     browserName === 'Firefox'
       ? createFirefoxLegendDiv(transform)

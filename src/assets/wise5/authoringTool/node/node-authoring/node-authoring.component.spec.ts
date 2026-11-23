@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { By } from '@angular/platform-browser';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NodeAuthoringComponent } from './node-authoring.component';
@@ -26,13 +27,13 @@ let component: NodeAuthoringComponent;
 let component1: any;
 let component2: any;
 let component3: any;
-let confirmSpy: jasmine.Spy;
+let confirmSpy: Mock;
 let fixture: ComponentFixture<NodeAuthoringComponent>;
 let node1Components = [];
 const nodeId1 = 'node1';
 let teacherDataService: TeacherDataService;
 let teacherProjectService: TeacherProjectService;
-let saveProjectSpy: jasmine.Spy;
+let saveProjectSpy: Mock;
 
 describe('NodeAuthoringComponent', () => {
   beforeEach(async () => {
@@ -73,8 +74,8 @@ describe('NodeAuthoringComponent', () => {
       '',
       ''
     );
-    spyOn(document, 'getElementById').and.returnValue(document.createElement('div'));
-    confirmSpy = spyOn(window, 'confirm');
+    vi.spyOn(document, 'getElementById').mockReturnValue(document.createElement('div'));
+    confirmSpy = vi.spyOn(window, 'confirm');
     component1 = { id: 'component1', type: 'OpenResponse', showSubmitButton: true };
     component2 = { id: 'component2', type: 'MultipleChoice', showSubmitButton: true, choices: [] };
     component3 = { id: 'component3', type: 'HTML', showSubmitButton: true, html: '' };
@@ -87,20 +88,22 @@ describe('NodeAuthoringComponent', () => {
       inactiveNodes: [],
       metadata: { locale: { default: 'en_US', supported: ['es'] } }
     };
-    spyOn(teacherProjectService, 'getNodeById').and.returnValue(node1);
+    vi.spyOn(teacherProjectService, 'getNodeById').mockReturnValue(node1);
     teacherDataService = TestBed.inject(TeacherDataService);
-    spyOn(teacherDataService, 'saveEvent').and.callFake(() => {
+    vi.spyOn(teacherDataService, 'saveEvent').mockImplementation(() => {
       return Promise.resolve();
     });
-    spyOn(teacherProjectService, 'getLocale').and.returnValue(
+    vi.spyOn(teacherProjectService, 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US', supported: ['es'] })
     );
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
     const vleProjectService = TestBed.inject(VLEProjectService);
     vleProjectService.project = teacherProjectService.project;
-    spyOn(TestBed.inject(VLEProjectService), 'getSpeechToTextSettings').and.returnValue(null);
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(false);
-    saveProjectSpy = spyOn(teacherProjectService, 'saveProject').and.returnValue(Promise.resolve());
+    vi.spyOn(TestBed.inject(VLEProjectService), 'getSpeechToTextSettings').mockReturnValue(null);
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(false);
+    saveProjectSpy = vi
+      .spyOn(teacherProjectService, 'saveProject')
+      .mockReturnValue(Promise.resolve());
     fixture = TestBed.createComponent(NodeAuthoringComponent);
     component = fixture.componentInstance;
     component.nodeId = nodeId1;
@@ -135,7 +138,7 @@ function deleteComponent() {
       clickComponent(component2.id);
       fixture.detectChanges();
       expect(teacherProjectService.idToNode[nodeId1].components).toEqual(node1Components);
-      confirmSpy.and.returnValue(true);
+      confirmSpy.mockReturnValue(true);
       clickComponentDeleteButton(component2.id);
       expect(confirmSpy).toHaveBeenCalledWith(
         `Are you sure you want to delete this activity?\n\n2. MultipleChoice`

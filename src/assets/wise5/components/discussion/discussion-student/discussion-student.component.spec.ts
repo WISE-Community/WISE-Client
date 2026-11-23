@@ -33,28 +33,27 @@ describe('DiscussionStudentComponent', () => {
       providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
     });
     fixture = TestBed.createComponent(DiscussionStudent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
-    spyOn(TestBed.inject(ConfigService), 'getUserIdsStringByWorkgroupId').and.returnValue('1');
-    saveNotificationToServerSpy = spyOn(
-      TestBed.inject(NotificationService),
-      'saveNotificationToServer'
-    ).and.callFake((notification: any): Promise<any> => {
-      return Promise.resolve({});
-    });
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
+    vi.spyOn(TestBed.inject(ConfigService), 'getUserIdsStringByWorkgroupId').mockReturnValue('1');
+    saveNotificationToServerSpy = vi
+      .spyOn(TestBed.inject(NotificationService), 'saveNotificationToServer')
+      .mockImplementation((notification: any): Promise<any> => {
+        return Promise.resolve({});
+      });
     component = fixture.componentInstance;
     const componentContent = {
       id: componentId,
       prompt: 'Post your favorite ice cream flavor.'
     } as ComponentContent;
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'registerNotebookItemChosenListener').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
     componentState1 = createComponentStateObject(1, 10, 'Hello');
     componentState2 = createComponentStateObject(2, 11, 'World', true, 1);
@@ -170,8 +169,8 @@ function sendPostToStudentsInThread() {
     it('should send post to students in thread', () => {
       component.setClassResponses([componentState1, componentState2]);
       const componentState3 = createComponentStateObject(3, 12, 'OK', true, 1);
-      const sendPostToThreadCreatorSpy = spyOn(component, 'sendPostToThreadCreator');
-      const sendPostToThreadRepliersSpy = spyOn(component, 'sendPostToThreadRepliers');
+      const sendPostToThreadCreatorSpy = vi.spyOn(component, 'sendPostToThreadCreator');
+      const sendPostToThreadRepliersSpy = vi.spyOn(component, 'sendPostToThreadRepliers');
       component.sendPostToStudentsInThread(componentState3);
       expect(sendPostToThreadCreatorSpy).toHaveBeenCalledTimes(1);
       expect(sendPostToThreadRepliersSpy).toHaveBeenCalledTimes(1);
@@ -249,13 +248,15 @@ function disableComponentIfNecessary() {
 function getClassmateResponses() {
   describe('getClassmateResponses', () => {
     it('should get classmate responses', waitForAsync(() => {
-      spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').and.callFake(() => {
-        return of({
-          studentWork: [componentState1, componentState2],
-          annotations: []
-        });
-      });
-      const setClassResponsesSpy = spyOn(component, 'setClassResponses').and.callThrough();
+      vi.spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').mockImplementation(
+        () => {
+          return of({
+            studentWork: [componentState1, componentState2],
+            annotations: []
+          });
+        }
+      );
+      const setClassResponsesSpy = vi.spyOn(component, 'setClassResponses');
       component.getClassmateResponses();
       fixture.whenStable().then(() => {
         expect(setClassResponsesSpy).toHaveBeenCalledWith([componentState1, componentState2], []);

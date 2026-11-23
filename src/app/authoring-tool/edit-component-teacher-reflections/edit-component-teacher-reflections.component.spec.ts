@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { EditComponentTeacherReflectionsComponent } from './edit-component-teacher-reflections.component';
 import { TeacherProjectService } from '../../../assets/wise5/services/teacherProjectService';
@@ -6,10 +7,12 @@ import { ComponentContent } from '../../../assets/wise5/common/ComponentContent'
 describe('EditComponentTeacherReflectionsComponent', () => {
   let component: EditComponentTeacherReflectionsComponent;
   let fixture: ComponentFixture<EditComponentTeacherReflectionsComponent>;
-  let mockProjectService: jasmine.SpyObj<TeacherProjectService>;
+  let mockProjectService: MockedObject<TeacherProjectService>;
 
   beforeEach(async () => {
-    mockProjectService = jasmine.createSpyObj('TeacherProjectService', ['nodeChanged']);
+    mockProjectService = {
+      nodeChanged: vi.fn().mockName('TeacherProjectService.nodeChanged')
+    };
 
     await TestBed.configureTestingModule({
       imports: [EditComponentTeacherReflectionsComponent],
@@ -53,7 +56,7 @@ describe('EditComponentTeacherReflectionsComponent', () => {
       }
     } as ComponentContent);
     fixture.detectChanges();
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     component.deleteQuestion(0);
 
     expect(component.componentContent().teacher.reflectionQuestions.length).toBe(1);
@@ -93,6 +96,6 @@ describe('EditComponentTeacherReflectionsComponent', () => {
 
     component.addQuestion();
 
-    expect(emitted).toBeTrue();
+    expect(emitted).toBe(true);
   });
 });

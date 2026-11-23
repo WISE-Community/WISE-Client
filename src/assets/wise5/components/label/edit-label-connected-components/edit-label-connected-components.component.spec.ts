@@ -35,14 +35,14 @@ function afterComponentIdChanged() {
       connectedComponent.charactersPerLine = 100;
       connectedComponent.spaceInbetweenLines = 40;
       connectedComponent.fontSize = 16;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('Label');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('Label');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.charactersPerLine).toBeUndefined();
       expect(connectedComponent.spaceInbetweenLines).toBeUndefined();
       expect(connectedComponent.fontSize).toBeUndefined();
     });
     it('should add Open Response connected component fields', () => {
-      spyOn(component, 'getConnectedComponentType').and.returnValue('OpenResponse');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('OpenResponse');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.charactersPerLine).toEqual(100);
       expect(connectedComponent.spaceInbetweenLines).toEqual(40);

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ContactFormComponent } from './contact-form.component';
 import { ConfigService } from '../../services/config.service';
@@ -23,7 +24,7 @@ let component: ContactFormComponent;
 let configService: ConfigService;
 let fixture: ComponentFixture<ContactFormComponent>;
 let http: HttpClient;
-let isRecaptchaEnabledSpy: jasmine.Spy;
+let isRecaptchaEnabledSpy: Mock;
 const recaptchaPrivateKey = '123';
 let recaptchaV3Service: ReCaptchaV3Service;
 let userService: UserService;
@@ -39,7 +40,7 @@ describe('ContactFormComponent', () => {
         {
           provide: ReCaptchaV3Service,
           useValue: {
-            execute: jasmine.createSpy('execute').and.returnValue(of('mock-token'))
+            execute: vi.fn().mockReturnValue(of('mock-token'))
           }
         },
         { provide: StudentService, useClass: MockStudentService },
@@ -62,8 +63,8 @@ describe('ContactFormComponent', () => {
     userService = TestBed.inject(UserService);
     fixture = TestBed.createComponent(ContactFormComponent);
     http = TestBed.inject(HttpClient);
-    isRecaptchaEnabledSpy = spyOn(configService, 'isRecaptchaEnabled');
-    isRecaptchaEnabledSpy.and.returnValue(false);
+    isRecaptchaEnabledSpy = vi.spyOn(configService, 'isRecaptchaEnabled');
+    isRecaptchaEnabledSpy.mockReturnValue(false);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -108,9 +109,9 @@ describe('ContactFormComponent', () => {
   });
 
   it('should auto populate the name field if the user is signed in', () => {
-    spyOn(userService, 'isSignedIn').and.returnValue(true);
-    spyOn(userService, 'isStudent').and.returnValue(false);
-    spyOn(userService, 'getUser').and.returnValue(
+    vi.spyOn(userService, 'isSignedIn').mockReturnValue(true);
+    vi.spyOn(userService, 'isStudent').mockReturnValue(false);
+    vi.spyOn(userService, 'getUser').mockReturnValue(
       new BehaviorSubject(new User({ firstName: 'Demo', lastName: 'User', username: 'DemoUser' }))
     );
     component.ngOnInit();
@@ -159,7 +160,7 @@ function submit_showErrorMessage(): void {
 
 function submit_showRecaptchaErrorMessage(): void {
   it('should show recaptcha error message', async () => {
-    isRecaptchaEnabledSpy.and.returnValue(true);
+    isRecaptchaEnabledSpy.mockReturnValue(true);
     component.ngOnInit();
     const httpPostSpy = httpPostSpyAndReturn('error');
     await submitAndDetectChanges();
@@ -186,6 +187,6 @@ async function submitAndDetectChanges(): Promise<void> {
   fixture.detectChanges();
 }
 
-function httpPostSpyAndReturn(status: string): jasmine.Spy {
-  return spyOn(http, 'post').and.returnValue(of({ status: status }));
+function httpPostSpyAndReturn(status: string): Mock {
+  return vi.spyOn(http, 'post').mockReturnValue(of({ status: status }));
 }

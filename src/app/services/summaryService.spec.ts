@@ -51,8 +51,8 @@ describe('SummaryService', () => {
     });
     service = TestBed.inject(SummaryService);
     http = TestBed.inject(HttpTestingController);
-    spyOn(TestBed.inject(ConfigService), 'getRunId').and.returnValue(runId);
-    spyOn(TestBed.inject(ConfigService), 'getPeriodId').and.returnValue(periodId);
+    vi.spyOn(TestBed.inject(ConfigService), 'getRunId').mockReturnValue(runId);
+    vi.spyOn(TestBed.inject(ConfigService), 'getPeriodId').mockReturnValue(periodId);
   });
   createComponent();
   isComponentTypeAllowed();

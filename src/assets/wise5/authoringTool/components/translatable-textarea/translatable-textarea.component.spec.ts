@@ -22,10 +22,10 @@ describe('TranslatableTextareaComponent', () => {
       ],
       providers: [ConfigService, TeacherProjectTranslationService, TeacherProjectService]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US' })
     );
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
     fixture = TestBed.createComponent(TranslatableTextareaComponent);
     component = fixture.componentInstance;
     component.content = {};

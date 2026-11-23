@@ -14,10 +14,10 @@ describe('HasKIScoreTermEvaluator', () => {
         new CRaterScore('ki', 2, 2, 1, 5),
         new CRaterScore('dci', 1, 1, 1, 5)
       ];
-      expect(evaluator_KI_2.evaluate(singleScoreResponse_KI_2)).toBeTrue();
-      expect(evaluator_KI_5.evaluate(singleScoreResponse_KI_2)).toBeFalse();
-      expect(evaluator_KI_2.evaluate(multipleScoreResponse_KI_2)).toBeTrue();
-      expect(evaluator_KI_5.evaluate(multipleScoreResponse_KI_2)).toBeFalse();
+      expect(evaluator_KI_2.evaluate(singleScoreResponse_KI_2)).toBe(true);
+      expect(evaluator_KI_5.evaluate(singleScoreResponse_KI_2)).toBe(false);
+      expect(evaluator_KI_2.evaluate(multipleScoreResponse_KI_2)).toBe(true);
+      expect(evaluator_KI_5.evaluate(multipleScoreResponse_KI_2)).toBe(false);
     });
   });
 });

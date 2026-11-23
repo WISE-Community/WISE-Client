@@ -51,17 +51,17 @@ function ngOnChanges() {
       const workgroups = new Map<number, any>();
       workgroups.set(1, {});
       workgroups.set(2, {});
-      spyOn(workgroupService, 'getWorkgroupsInPeriod').and.returnValue(workgroups);
-      spyOn(componentServiceLookupService, 'getService').and.returnValue(
+      vi.spyOn(workgroupService, 'getWorkgroupsInPeriod').mockReturnValue(workgroups);
+      vi.spyOn(componentServiceLookupService, 'getService').mockReturnValue(
         TestBed.inject(MultipleChoiceService)
       );
-      spyOn(classroomStatusService, 'hasStudentStatus').and.returnValue(true);
+      vi.spyOn(classroomStatusService, 'hasStudentStatus').mockReturnValue(true);
     });
     describe('no student completed this work', () => {
       beforeEach(() =>
-        spyOn(teacherDataService, 'getComponentStatesByWorkgroupIdAndComponentId').and.returnValue(
-          []
-        )
+        vi
+          .spyOn(teacherDataService, 'getComponentStatesByWorkgroupIdAndComponentId')
+          .mockReturnValue([])
       );
       it('shows "Responses: 0"', () => {
         component.ngOnChanges();
@@ -71,10 +71,10 @@ function ngOnChanges() {
     });
     describe('one of the students completed this work', () => {
       beforeEach(() =>
-        spyOn(teacherDataService, 'getComponentStatesByWorkgroupIdAndComponentId').and.returnValues(
-          [],
-          [{ studentData: { studentChoices: [{ id: 'choice1' }] } }]
-        )
+        vi
+          .spyOn(teacherDataService, 'getComponentStatesByWorkgroupIdAndComponentId')
+          .mockReturnValueOnce([])
+          .mockReturnValueOnce([{ studentData: { studentChoices: [{ id: 'choice1' }] } }])
       );
       it('shows "Responses: 1"', () => {
         component.ngOnChanges();

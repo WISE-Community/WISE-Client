@@ -21,9 +21,9 @@ const stateForComponent1 = {
 describe('CompletionService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     projectService = TestBed.inject(ProjectService);
     service = TestBed.inject(CompletionService);
@@ -42,8 +42,8 @@ function isCompleted() {
 function isCompleted_Component() {
   describe('Component', () => {
     beforeEach(() => {
-      spyOn(projectService, 'getComponent').and.returnValue(component1);
-      spyOn(projectService, 'getNodeById').and.returnValue(node1);
+      vi.spyOn(projectService, 'getComponent').mockReturnValue(component1);
+      vi.spyOn(projectService, 'getNodeById').mockReturnValue(node1);
     });
     it('should return false when there is no component state', () => {
       dataService.studentData.componentStates = [];
@@ -59,8 +59,8 @@ function isCompleted_Component() {
 function isCompleted_Step() {
   describe('Step', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isGroupNode').and.returnValue(false);
-      spyOn(projectService, 'getNodeById').and.returnValue(node1);
+      vi.spyOn(projectService, 'isGroupNode').mockReturnValue(false);
+      vi.spyOn(projectService, 'getNodeById').mockReturnValue(node1);
     });
     it('should return true when isCompleted is set to true in NodeStatuses', () => {
       dataService.nodeStatuses = { node1: { isCompleted: true } };
@@ -77,9 +77,9 @@ function isCompleted_Step() {
 function isCompleted_Group() {
   describe('Group', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isGroupNode').and.returnValue(true);
-      spyOn(projectService, 'getNodeById').and.returnValue(node1);
-      spyOn(projectService, 'getChildNodeIdsById').and.returnValue(['node1', 'node2']);
+      vi.spyOn(projectService, 'isGroupNode').mockReturnValue(true);
+      vi.spyOn(projectService, 'getNodeById').mockReturnValue(node1);
+      vi.spyOn(projectService, 'getChildNodeIdsById').mockReturnValue(['node1', 'node2']);
     });
     it('should return false when not all nodes in the group are completed', () => {
       dataService.nodeStatuses = {

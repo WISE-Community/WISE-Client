@@ -16,11 +16,11 @@ describe('AddLessonConfigureComponent', () => {
     }).compileComponents();
     window.history.pushState({ target: 'group1' }, '', '');
     projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'createGroup').and.returnValue({ id: 'group2' });
-    spyOn(projectService, 'checkPotentialStartNodeIdChangeThenSaveProject').and.returnValue(
+    vi.spyOn(projectService, 'createGroup').mockReturnValue({ id: 'group2' });
+    vi.spyOn(projectService, 'checkPotentialStartNodeIdChangeThenSaveProject').mockReturnValue(
       new Promise(() => {})
     );
-    spyOn(HTMLElement.prototype, 'focus');
+    vi.spyOn(HTMLElement.prototype, 'focus');
     fixture = TestBed.createComponent(AddLessonConfigureComponent);
     fixture.detectChanges();
     titleInput = fixture.nativeElement.querySelector('#title');

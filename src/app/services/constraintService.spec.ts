@@ -55,9 +55,13 @@ let service: ConstraintService;
 describe('ConstraintService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [{ provide: ProjectService, useClass: MockProjectService }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [
+        { provide: ProjectService, useClass: MockProjectService },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     completionService = TestBed.inject(CompletionService);
     configService = TestBed.inject(ConfigService);
     projectService = TestBed.inject(ProjectService);
@@ -97,7 +101,7 @@ function evaluateConstraint() {
 
 function evaluateConstraintWithOneRemovalCriteria() {
   it('should evaluate node constraint with one removal criteria', () => {
-    spyOn(completionService, 'isCompleted').and.returnValue(true);
+    vi.spyOn(completionService, 'isCompleted').mockReturnValue(true);
     const constraint = {
       id: 'node1Constraint1',
       action: '',
@@ -110,11 +114,11 @@ function evaluateConstraintWithOneRemovalCriteria() {
 }
 
 function isCompletedSpy(): void {
-  spyOn(completionService, 'isCompleted')
+  vi.spyOn(completionService, 'isCompleted')
     .withArgs(nodeId1, undefined)
-    .and.returnValue(true)
+    .mockReturnValue(true)
     .withArgs(nodeId2, undefined)
-    .and.returnValue(false);
+    .mockReturnValue(false);
 }
 
 function evaluateConstraintWithTwoRemovalCriteria() {
@@ -145,7 +149,7 @@ function evaluateCriterias() {
 }
 
 function expectEvaluateCriterias(isCompleted: boolean, expectedResult: boolean) {
-  spyOn(completionService, 'isCompleted').and.returnValue(isCompleted);
+  vi.spyOn(completionService, 'isCompleted').mockReturnValue(isCompleted);
   expect(service.evaluateCriterias([criteria1])).toEqual(expectedResult);
 }
 
@@ -167,7 +171,7 @@ function getConstraintsThatAffectNode() {
   });
   describe('getConstraintsThatAffectNode()', () => {
     beforeEach(() => {
-      spyOn(configService, 'getConfigParam').and.returnValue(true);
+      vi.spyOn(configService, 'getConfigParam').mockReturnValue(true);
       service.activeConstraints = [constraint1, constraint2, constraint3];
     });
     it(`should return empty array when there are no constraints that affect the node`, () => {
@@ -198,7 +202,7 @@ function getConstraintsThatAffectNodeAndExpect(nodeId: string, expectedConstrain
 function orderConstraints() {
   describe('orderConstraints()', () => {
     it('should order constraints in the order that they are in the unit', () => {
-      spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([
+      vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([
         nodeId1,
         nodeId2,
         nodeId3

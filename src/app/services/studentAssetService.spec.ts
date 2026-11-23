@@ -15,9 +15,14 @@ let asset1, asset2;
 describe('StudentAssetService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [StudentAssetService, ConfigService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        StudentAssetService,
+        ConfigService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     http = TestBed.inject(HttpTestingController);
     service = TestBed.inject(StudentAssetService);
     configService = TestBed.inject(ConfigService);
@@ -35,12 +40,12 @@ function initialize() {
 function retrieveAssets() {
   describe('retrieveAssets', () => {
     beforeEach(() => {
-      spyOn(configService, 'getWorkgroupId').and.returnValue(workgroupId);
-      spyOn(configService, 'getConfigParam')
+      vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId);
+      vi.spyOn(configService, 'getConfigParam')
         .withArgs('mode')
-        .and.returnValue('studentRun')
+        .mockReturnValue('studentRun')
         .withArgs('studentAssetsURL')
-        .and.returnValue(studentAssetURL);
+        .mockReturnValue(studentAssetURL);
     });
     retrieveAssets_StudentMode_FetchAssetsAndSetAttributes();
   });
@@ -49,13 +54,13 @@ function retrieveAssets() {
 function deleteAsset() {
   describe('deleteAsset', () => {
     beforeEach(() => {
-      spyOn(configService, 'getWorkgroupId').and.returnValue(workgroupId);
-      spyOn(configService, 'getPeriodId').and.returnValue(periodId);
-      spyOn(configService, 'getConfigParam')
+      vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId);
+      vi.spyOn(configService, 'getPeriodId').mockReturnValue(periodId);
+      vi.spyOn(configService, 'getConfigParam')
         .withArgs('mode')
-        .and.returnValue('studentRun')
+        .mockReturnValue('studentRun')
         .withArgs('studentAssetsURL')
-        .and.returnValue(studentAssetURL);
+        .mockReturnValue(studentAssetURL);
     });
     deleteAsset_StudentMode_DeleteAsset();
   });

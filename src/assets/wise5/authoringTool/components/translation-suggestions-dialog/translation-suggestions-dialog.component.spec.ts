@@ -19,10 +19,10 @@ describe('TranslationSuggestionsDialogComponent', () => {
       ]
     }).compileComponents();
 
-    spyOn(
+    vi.spyOn(
       TestBed.inject(TeacherProjectTranslationService),
       'getTranslationSuggestion'
-    ).and.returnValue(of('Example translated text'));
+    ).mockReturnValue(of('Example translated text'));
 
     fixture = TestBed.createComponent(TranslationSuggestionsDialogComponent);
     component = fixture.componentInstance;

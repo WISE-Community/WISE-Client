@@ -16,8 +16,8 @@ let completionCriteriaService: OpenResponseCompletionCriteriaService;
 describe('OpenResponseService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [
+      imports: [],
+      providers: [
         AnnotationService,
         ConfigService,
         OpenResponseCompletionCriteriaService,
@@ -28,8 +28,8 @@ describe('OpenResponseService', () => {
         TagService,
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
-    ]
-});
+      ]
+    });
     service = TestBed.inject(OpenResponseService);
     completionCriteriaService = TestBed.inject(OpenResponseCompletionCriteriaService);
   });
@@ -124,14 +124,14 @@ function isCompleted() {
   it(`should check if a component is completed when it has a completion criteria it has not
       satisfied`, () => {
     component.completionCriteria = {};
-    spyOn(completionCriteriaService, 'isSatisfied').and.returnValue(false);
+    vi.spyOn(completionCriteriaService, 'isSatisfied').mockReturnValue(false);
     studentData.componentStates.push(createComponentState('Hello World', false));
     expectIsCompleted(component, studentData, node, false);
   });
   it(`should check if a component is completed when it has a completion criteria it has
       satisfied`, () => {
     component.completionCriteria = {};
-    spyOn(completionCriteriaService, 'isSatisfied').and.returnValue(true);
+    vi.spyOn(completionCriteriaService, 'isSatisfied').mockReturnValue(true);
     studentData.componentStates.push(createComponentState('Hello World', false));
     expectIsCompleted(component, studentData, node, true);
   });

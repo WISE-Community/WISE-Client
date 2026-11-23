@@ -11,9 +11,14 @@ let service: ProjectLibraryService;
 describe('ProjectLibraryService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [ProjectLibraryService, ConfigService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        ProjectLibraryService,
+        ConfigService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     http = TestBed.inject(HttpTestingController);
     service = TestBed.inject(ProjectLibraryService);
     configService = TestBed.inject(ConfigService);
@@ -36,7 +41,7 @@ function getLibraryProjects() {
       }
     ];
     beforeEach(() => {
-      spyOn(configService, 'getConfigParam').and.callFake(() => {
+      vi.spyOn(configService, 'getConfigParam').mockImplementation(() => {
         return getLibraryProjectsURL;
       });
     });

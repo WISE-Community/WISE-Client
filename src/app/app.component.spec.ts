@@ -94,7 +94,7 @@ describe('AppComponent', () => {
     expect(component.googleAnalyticsId).toEqual('UA-XXXXXX-1');
   });
 
-  xit(`should set Google Tag manager tracking script`, () => {
+  it.skip(`should set Google Tag manager tracking script`, () => {
     const scriptElement = document.querySelector(
       'head > script[src="https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXXX"]'
     );

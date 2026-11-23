@@ -43,7 +43,7 @@ describe('SelectPeerGroupingDialogComponent', () => {
     component = fixture.componentInstance;
     peerGrouping1 = new PeerGrouping({ tag: tag1 });
     peerGrouping2 = new PeerGrouping({ tag: tag2 });
-    spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGroupings').and.returnValue([]);
+    vi.spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGroupings').mockReturnValue([]);
     fixture.detectChanges();
   });
   deletePeerGrouping();
@@ -52,7 +52,7 @@ describe('SelectPeerGroupingDialogComponent', () => {
 function deletePeerGrouping() {
   it('should delete peer grouping', () => {
     component.peerGroupings = [peerGrouping1, peerGrouping2];
-    const deletePeerGroupingSpy = spyOn(
+    const deletePeerGroupingSpy = vi.spyOn(
       TestBed.inject(PeerGroupingAuthoringService),
       'deletePeerGrouping'
     );

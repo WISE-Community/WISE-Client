@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProjectAuthoringComponent } from './project-authoring.component';
 import { CopyNodesService } from '../../services/copyNodesService';
@@ -33,7 +34,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 
 let configService: ConfigService;
 let component: ProjectAuthoringComponent;
-let getConfigParamSpy: jasmine.Spy;
+let getConfigParamSpy: Mock;
 let fixture: ComponentFixture<ProjectAuthoringComponent>;
 let harness: ProjectAuthoringHarness;
 let http: HttpClient;
@@ -81,18 +82,18 @@ describe('ProjectAuthoringComponent', () => {
     route = TestBed.inject(ActivatedRoute);
     router = TestBed.inject(Router);
     window.history.pushState({}, '', '');
-    getConfigParamSpy = spyOn(configService, 'getConfigParam');
-    getConfigParamSpy.withArgs('canEditProject').and.returnValue(true);
-    getConfigParamSpy.withArgs('mode').and.returnValue('author');
-    getConfigParamSpy.withArgs('saveProjectURL').and.returnValue('/api/author/project/save/1');
-    spyOn(configService, 'getMyUserInfo').and.returnValue({
+    getConfigParamSpy = vi.spyOn(configService, 'getConfigParam');
+    getConfigParamSpy.withArgs('canEditProject').mockReturnValue(true);
+    getConfigParamSpy.withArgs('mode').mockReturnValue('author');
+    getConfigParamSpy.withArgs('saveProjectURL').mockReturnValue('/api/author/project/save/1');
+    vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({
       userId: 4,
       firstName: 'Spongebob',
       lastName: 'Squarepants',
       username: 'spongebobsquarepants'
     });
-    spyOn(http, 'post').and.returnValue(of({ status: 'success' }) as any);
-    spyOn(TestBed.inject(ProjectService), 'getNode').and.returnValue(new Node());
+    vi.spyOn(http, 'post').mockReturnValue(of({ status: 'success' }) as any);
+    vi.spyOn(TestBed.inject(ProjectService), 'getNode').mockReturnValue(new Node());
     fixture = TestBed.createComponent(ProjectAuthoringComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -177,7 +178,7 @@ function deleteSpecificStep() {
   describe('delete step button on a specific step is clicked', () => {
     it('deletes the step', async () => {
       const stepCount = (await harness.getSteps()).length;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       const step = await harness.getStep('1.1: HTML Step');
       await (await step.getDeleteButton()).click();
       expect((await harness.getSteps()).length).toEqual(stepCount - 1);
@@ -188,7 +189,7 @@ function deleteSpecificStep() {
 function moveSpecificStep() {
   describe('move step button on a specific step is clicked', () => {
     it('navigates to choose location view', async () => {
-      const navigateSpy = spyOn(router, 'navigate');
+      const navigateSpy = vi.spyOn(router, 'navigate');
       const step = await harness.getStep('1.1: HTML Step');
       await (await step.getMoveButton()).click();
       expect(navigateSpy).toHaveBeenCalledWith(['choose-move-location'], {
@@ -205,7 +206,7 @@ function deleteSpecificLesson() {
   describe('delete lesson button on a specific lesson is clicked', () => {
     it('deletes the lesson', async () => {
       const lessonCount = (await harness.getLessons()).length;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       const lesson = await harness.getLesson('1: Example Steps');
       await (await lesson.getDeleteButton()).click();
       expect((await harness.getLessons()).length).toEqual(lessonCount - 1);
@@ -216,7 +217,7 @@ function deleteSpecificLesson() {
 function moveSpecificLesson() {
   describe('move lesson button on a specific lesson is clicked', () => {
     it('navigates to choose location view', async () => {
-      const navigateSpy = spyOn(router, 'navigate');
+      const navigateSpy = vi.spyOn(router, 'navigate');
       const lesson = await harness.getLesson('1: Example Steps');
       await (await lesson.getMoveButton()).click();
       expect(navigateSpy).toHaveBeenCalledWith(['choose-move-location'], {

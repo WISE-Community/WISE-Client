@@ -144,11 +144,11 @@ function testExpandSummaryLogging() {
   describe('expandSummary event logging', () => {
     it('should log LargeSummaryViewOpened and LargeSummaryViewClosed events', () => {
       const teacherDataService = TestBed.inject(TeacherDataService);
-      const saveEventSpy = spyOn(teacherDataService, 'saveEvent').and.callFake(() =>
-        Promise.resolve([])
-      );
+      const saveEventSpy = vi
+        .spyOn(teacherDataService, 'saveEvent')
+        .mockImplementation(() => Promise.resolve([]));
       const matDialog = TestBed.inject(MatDialog);
-      spyOn(matDialog, 'open').and.returnValue({
+      vi.spyOn(matDialog, 'open').mockReturnValue({
         afterClosed: () => of(undefined)
       } as any);
 
@@ -175,7 +175,7 @@ function testExpandSummaryLogging() {
         'OpenResponse',
         'TeacherSummary',
         'LargeSummaryViewClosed',
-        jasmine.objectContaining({ type: 'ideas', durationMs: jasmine.any(Number) })
+        expect.objectContaining({ type: 'ideas', durationMs: expect.any(Number) })
       );
     });
   });

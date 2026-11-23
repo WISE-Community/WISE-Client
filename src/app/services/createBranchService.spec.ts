@@ -55,13 +55,13 @@ describe('CreateBranchService', () => {
     service = TestBed.inject(CreateBranchService);
     configService.setConfig({ canEditProject: true });
     projectService.setProject(demoProjectJSON);
-    spyOn(configService, 'getMyUserInfo').and.returnValue({
+    vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({
       userId: 4,
       firstName: 'Spongebob',
       lastName: 'Squarepants',
       username: 'spongebobsquarepants'
     });
-    spyOn(http, 'post').and.returnValue(of({}));
+    vi.spyOn(http, 'post').mockReturnValue(of({}));
   });
   createBranch();
 });

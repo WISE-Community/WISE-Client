@@ -31,8 +31,8 @@ describe('TopBarComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TopBarComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getMyUserInfo').and.returnValue({});
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(ConfigService), 'getMyUserInfo').mockReturnValue({});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en_US', supported: [] })
     );
     fixture.detectChanges();

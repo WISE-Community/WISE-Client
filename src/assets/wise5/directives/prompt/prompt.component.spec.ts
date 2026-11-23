@@ -48,10 +48,10 @@ describe('PromptComponent', () => {
       }
     });
     const projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       type: 'OpenResponse'
     } as ComponentContent);
-    spyOn(projectService, 'getReferenceComponent').and.returnValue({
+    vi.spyOn(projectService, 'getReferenceComponent').mockReturnValue({
       content: { type: 'OpenResponse' }
     } as Component);
     fixture.detectChanges();

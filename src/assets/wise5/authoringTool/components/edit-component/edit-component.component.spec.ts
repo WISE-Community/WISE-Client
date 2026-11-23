@@ -53,18 +53,17 @@ describe('EditComponentComponent', () => {
 
   it('should destroy the component reference on destroy', () => {
     component.ngAfterViewInit();
-    const destroySpy = spyOn((component as any).componentRef, 'destroy');
+    const destroySpy = vi.spyOn((component as any).componentRef, 'destroy');
     component.ngOnDestroy();
     expect(destroySpy).toHaveBeenCalled();
   });
 
-  it('should focus the host element after timeout', (done) => {
+  it('should focus the host element after timeout', async () => {
     component.ngAfterViewInit();
     fixture.detectChanges();
     setTimeout(() => {
       const hostElement = fixture.nativeElement.querySelector('div');
       expect(document.activeElement).toBe(hostElement);
-      done();
     }, 0);
   });
 });

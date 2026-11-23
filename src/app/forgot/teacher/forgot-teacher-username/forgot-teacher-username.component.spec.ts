@@ -23,7 +23,7 @@ describe('ForgotTeacherUsernameComponent', () => {
   const submitAndReceiveResponse = (teacherServiceFunctionName, status, messageCode) => {
     const teacherService = TestBed.inject(TeacherService);
     const observableResponse = createObservableResponse(status, messageCode);
-    spyOn(teacherService, teacherServiceFunctionName).and.returnValue(observableResponse);
+    vi.spyOn(teacherService, teacherServiceFunctionName).mockReturnValue(observableResponse);
     component.submit();
     fixture.detectChanges();
   };
@@ -81,9 +81,9 @@ describe('ForgotTeacherUsernameComponent', () => {
       observer.next(response);
       observer.complete();
     });
-    spyOn(teacherService, 'sendForgotUsernameEmail').and.returnValue(observableResponse);
+    vi.spyOn(teacherService, 'sendForgotUsernameEmail').mockReturnValue(observableResponse);
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.setControlFieldValue('email', 'spongebob@bikinibottom.com');
     component.submit();
     fixture.detectChanges();

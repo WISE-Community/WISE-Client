@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
@@ -10,20 +11,23 @@ import { NotificationService } from '../services/notificationService';
 describe('TeacherReflectionComponent', () => {
   let component: TeacherReflectionComponent;
   let fixture: ComponentFixture<TeacherReflectionComponent>;
-  let mockReflectionService: jasmine.SpyObj<TeacherReflectionService>;
-  let mockConfigService: jasmine.SpyObj<ConfigService>;
+  let mockReflectionService: MockedObject<TeacherReflectionService>;
+  let mockConfigService: MockedObject<ConfigService>;
 
   beforeEach(async () => {
-    mockReflectionService = jasmine.createSpyObj('TeacherReflectionService', [
-      'getQuestions',
-      'saveAnswer'
-    ]);
-    mockReflectionService.getQuestions.and.returnValue(of([]));
-    mockReflectionService.saveAnswer.and.returnValue(of({} as any));
+    mockReflectionService = {
+      getQuestions: vi.fn().mockName('TeacherReflectionService.getQuestions'),
+      saveAnswer: vi.fn().mockName('TeacherReflectionService.saveAnswer')
+    };
+    mockReflectionService.getQuestions.mockReturnValue(of([]));
+    mockReflectionService.saveAnswer.mockReturnValue(of({} as any));
 
-    mockConfigService = jasmine.createSpyObj('ConfigService', ['getRunId', 'getWorkgroupId']);
-    mockConfigService.getRunId.and.returnValue(100);
-    mockConfigService.getWorkgroupId.and.returnValue(50);
+    mockConfigService = {
+      getRunId: vi.fn().mockName('ConfigService.getRunId'),
+      getWorkgroupId: vi.fn().mockName('ConfigService.getWorkgroupId')
+    };
+    mockConfigService.getRunId.mockReturnValue(100);
+    mockConfigService.getWorkgroupId.mockReturnValue(50);
 
     await TestBed.configureTestingModule({
       imports: [TeacherReflectionComponent],
@@ -48,7 +52,7 @@ describe('TeacherReflectionComponent', () => {
   });
 
   it('should create and load answers on init', () => {
-    mockReflectionService.getQuestions.and.returnValue(
+    mockReflectionService.getQuestions.mockReturnValue(
       of([
         {
           runId: 100,

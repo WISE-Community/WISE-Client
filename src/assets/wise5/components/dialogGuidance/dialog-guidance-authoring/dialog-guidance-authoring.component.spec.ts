@@ -42,9 +42,9 @@ describe('DialogGuidanceAuthoringComponent', () => {
     fixture = TestBed.createComponent(DialogGuidanceAuthoringComponent);
     component = fixture.componentInstance;
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getComponent').and.returnValue(copy(componentContent));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getComponent').mockReturnValue(copy(componentContent));
     component.componentContent = copy(componentContent);
     fixture.detectChanges();
   });

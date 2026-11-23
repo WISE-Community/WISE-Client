@@ -36,14 +36,14 @@ describe('ConceptMapStudent', () => {
     componentContent.id = componentId;
     componentContent.prompt = 'Create nodes and links.';
     component.component = new Component(componentContent, nodeId);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'subscribeToNotebookItemChosen').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToNotebookItemChosen').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     nodeInstance1 = createNodeInstance(nodeInstanceId1);
     nodeInstance2 = createNodeInstance(nodeInstanceId2);
     linkInstance1 = createLinkInstance(linkInstanceId1, linkId1, nodeInstanceId1, nodeInstanceId2);
@@ -255,7 +255,7 @@ function checkIfShouldPerformSubmit() {
     it('should check if should perform submit when there are no more submit chances', () => {
       component.componentContent.maxSubmitCount = 1;
       component.submitCounter = 1;
-      spyOn(window, 'alert');
+      vi.spyOn(window, 'alert');
       expect(component.checkIfShouldPerformSubmit()).toEqual(false);
       expect(window.alert).toHaveBeenCalledWith(
         'You have no more chances to receive feedback on your answer.'
@@ -264,7 +264,7 @@ function checkIfShouldPerformSubmit() {
     it('should check if should perform submit when there is one more submit chance', () => {
       component.componentContent.maxSubmitCount = 2;
       component.submitCounter = 1;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.checkIfShouldPerformSubmit()).toEqual(true);
       expect(window.confirm).toHaveBeenCalledWith(
         'You have 1 chance to receive feedback on your answer so this should be your best work.' +
@@ -275,7 +275,7 @@ function checkIfShouldPerformSubmit() {
         left`, () => {
       component.componentContent.maxSubmitCount = 3;
       component.submitCounter = 1;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.checkIfShouldPerformSubmit()).toEqual(true);
       expect(window.confirm).toHaveBeenCalledWith(
         'You have 2 chances to receive feedback on your answer so this this ' +
@@ -605,10 +605,10 @@ function populateTheStudentWork() {
       nodeId: 'node1',
       componentId: 'ut00qpig10'
     };
-    const setNodeMouseEventsSpy = spyOn(component, 'setNodeMouseEvents');
-    const setLinkMouseEventsSpy = spyOn(component, 'setLinkMouseEvents');
-    const moveLinkTextToFrontSpy = spyOn(component, 'moveLinkTextToFront');
-    const moveNodesToFrontSpy = spyOn(component, 'moveNodesToFront');
+    const setNodeMouseEventsSpy = vi.spyOn(component, 'setNodeMouseEvents');
+    const setLinkMouseEventsSpy = vi.spyOn(component, 'setLinkMouseEvents');
+    const moveLinkTextToFrontSpy = vi.spyOn(component, 'moveLinkTextToFront');
+    const moveNodesToFrontSpy = vi.spyOn(component, 'moveNodesToFront');
     component.setStudentWork(componentState);
     expect(setNodeMouseEventsSpy).toHaveBeenCalled();
     expect(setLinkMouseEventsSpy).toHaveBeenCalled();

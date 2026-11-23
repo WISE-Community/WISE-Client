@@ -42,7 +42,7 @@ function deleteRule() {
   describe('deleteRule()', () => {
     it('should delete rule at specified index', () => {
       component.feedbackRules = [new FeedbackRule()];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteRule(0);
       expect(component.feedbackRules.length).toEqual(0);
     });

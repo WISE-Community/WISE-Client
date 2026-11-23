@@ -84,7 +84,7 @@ describe('TeacherProjectService', () => {
 });
 
 function createNormalSpy() {
-  spyOn(configService, 'getConfigParam').and.callFake((param) => {
+  vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
     if (param === 'projectBaseURL') {
       return projectBaseURL;
     } else if (param === 'projectURL') {
@@ -356,29 +356,29 @@ function isFirstNodeInBranchPath() {
     it('should return true iff node is first node in branch path in active/inactive lesson', () => {
       service.setProject(branchInActiveAndInactiveLessonProjectJSON);
       // test steps in active lesson
-      expect(service.isFirstNodeInBranchPath('node1')).toBeFalse();
-      expect(service.isFirstNodeInBranchPath('node10')).toBeTrue();
-      expect(service.isFirstNodeInBranchPath('node12')).toBeTrue();
-      expect(service.isFirstNodeInBranchPath('node14')).toBeFalse();
+      expect(service.isFirstNodeInBranchPath('node1')).toBe(false);
+      expect(service.isFirstNodeInBranchPath('node10')).toBe(true);
+      expect(service.isFirstNodeInBranchPath('node12')).toBe(true);
+      expect(service.isFirstNodeInBranchPath('node14')).toBe(false);
 
       // test steps in inactive lesson
-      expect(service.isFirstNodeInBranchPath('node2')).toBeFalse();
-      expect(service.isFirstNodeInBranchPath('node3')).toBeTrue();
-      expect(service.isFirstNodeInBranchPath('node5')).toBeTrue();
-      expect(service.isFirstNodeInBranchPath('node7')).toBeFalse();
+      expect(service.isFirstNodeInBranchPath('node2')).toBe(false);
+      expect(service.isFirstNodeInBranchPath('node3')).toBe(true);
+      expect(service.isFirstNodeInBranchPath('node5')).toBe(true);
+      expect(service.isFirstNodeInBranchPath('node7')).toBe(false);
     });
   });
 }
 
 function addCurrentUserToAuthors_CM_shouldAddUserInfo() {
   it('should add current user to authors in CM mode', () => {
-    spyOn(configService, 'getMyUserInfo').and.returnValue({
+    vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({
       userIds: [1],
       firstName: 'wise',
       lastName: 'panda',
       username: 'wisepanda'
     });
-    spyOn(configService, 'isClassroomMonitor').and.returnValue(true);
+    vi.spyOn(configService, 'isClassroomMonitor').mockReturnValue(true);
     const authors = service.addCurrentUserToAuthors([]);
     expect(authors.length).toEqual(1);
     expect(authors[0].id).toEqual(1);
@@ -472,7 +472,7 @@ function shouldHandleSaveProjectResponseHelper(
     status: status,
     messageCode: messageCode
   };
-  spyOn(service, functionName).and.callFake(() => {});
+  vi.spyOn(service, functionName).mockImplementation(() => {});
   service.handleSaveProjectResponse(response);
   expect(service[functionName]).toHaveBeenCalled();
 }
@@ -480,24 +480,24 @@ function shouldHandleSaveProjectResponseHelper(
 function shouldNotSaveProjectWhenTheUserDoesNotHavePermissionToEditTheProject() {
   it('should not save project when the user does not have permission to edit the project', () => {
     service.setProject(scootersProjectJSON);
-    spyOn(configService, 'getConfigParam').withArgs('canEditProject').and.returnValue(false);
+    vi.spyOn(configService, 'getConfigParam').withArgs('canEditProject').mockReturnValue(false);
     expect(service.saveProject()).toEqual(null);
   });
 }
 
 function shouldSaveProject() {
   it('should save project', () => {
-    spyOn(configService, 'getConfigParam')
+    vi.spyOn(configService, 'getConfigParam')
       .withArgs('canEditProject')
-      .and.returnValue(true)
+      .mockReturnValue(true)
       .withArgs('saveProjectURL')
-      .and.returnValue(saveProjectURL)
+      .mockReturnValue(saveProjectURL)
       .withArgs('mode')
-      .and.returnValue('authoring')
+      .mockReturnValue('authoring')
       .withArgs('userInfo')
-      .and.returnValue({});
-    spyOn(configService, 'getProjectId').and.returnValue(projectIdDefault);
-    spyOn(configService, 'getMyUserInfo').and.returnValue({ id: 1 });
+      .mockReturnValue({});
+    vi.spyOn(configService, 'getProjectId').mockReturnValue(projectIdDefault);
+    vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({ id: 1 });
     service.setProject(scootersProjectJSON);
     service.saveProject();
     expect(configService.getConfigParam).toHaveBeenCalledWith('saveProjectURL');
@@ -519,10 +519,10 @@ function getStepNodesDetailsInOrder() {
         node2: '3. Step 3',
         node3: '1. Step 1'
       };
-      spyOn(service, 'isApplicationNode').and.callFake((nodeId: string): boolean => {
+      vi.spyOn(service, 'isApplicationNode').mockImplementation((nodeId: string): boolean => {
         return nodeId.startsWith('node');
       });
-      spyOn(service, 'getNodePositionAndTitle').and.callFake((nodeId: string): string => {
+      vi.spyOn(service, 'getNodePositionAndTitle').mockImplementation((nodeId: string): string => {
         return nodeIdToPositionAndTitle[nodeId];
       });
       const stepNodesDetailsInOrder = service.getStepNodesDetailsInOrder();

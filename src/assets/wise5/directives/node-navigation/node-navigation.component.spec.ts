@@ -31,8 +31,8 @@ describe('NodeNavigationComponent', () => {
     fixture = TestBed.createComponent(NodeNavigationComponent);
     component = fixture.componentInstance;
     nodeService = TestBed.inject(NodeService);
-    nextNodeIdSpy = spyOn(nodeService, 'getNextNodeId');
-    prevNodeIdSpy = spyOn(nodeService, 'getPrevNodeId');
+    nextNodeIdSpy = vi.spyOn(nodeService, 'getNextNodeId');
+    prevNodeIdSpy = vi.spyOn(nodeService, 'getPrevNodeId');
   });
   ngOnInit();
 });
@@ -65,8 +65,8 @@ function expectHasPrevNextNodeValues(
   expectedHasPrevNode: boolean,
   expectedHasNextNode: boolean
 ) {
-  prevNodeIdSpy.and.returnValue(prevNodeId);
-  nextNodeIdSpy.and.returnValue(Promise.resolve(nextNodeId));
+  prevNodeIdSpy.mockReturnValue(prevNodeId);
+  nextNodeIdSpy.mockReturnValue(Promise.resolve(nextNodeId));
   fixture.detectChanges();
   tick(); // ensures component.hasNextNode to be set
   fixture.detectChanges();

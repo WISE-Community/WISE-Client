@@ -49,11 +49,11 @@ function askIfWantToCopyChoices() {
         ],
         choiceType: 'radio'
       } as MultipleChoiceContent;
-      spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue(componentContent);
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(componentContent);
       connectedComponent = createConnectedComponentObject(nodeId1, componentId1, 'importWork');
     });
     it('should copy choices from connected component', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.componentContent.choiceType).toEqual('checkbox');
       expect(component.componentContent.choices.length).toEqual(0);
       component.askIfWantToCopyChoices(connectedComponent);
@@ -61,7 +61,7 @@ function askIfWantToCopyChoices() {
       expect(component.componentContent.choices.length).toEqual(2);
     });
     it('should not copy choices from connected component', () => {
-      spyOn(window, 'confirm').and.returnValue(false);
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
       expect(component.componentContent.choiceType).toEqual('checkbox');
       expect(component.componentContent.choices.length).toEqual(0);
       component.askIfWantToCopyChoices(connectedComponent);

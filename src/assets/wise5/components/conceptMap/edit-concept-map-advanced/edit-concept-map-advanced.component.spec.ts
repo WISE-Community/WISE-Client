@@ -23,16 +23,16 @@ describe('EditConceptMapAdvancedComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue({
       rules: []
     } as ConceptMapContent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(true);
     fixture = TestBed.createComponent(EditConceptMapAdvancedComponent);
     component = fixture.componentInstance;
     rule1 = createRuleObject([], 'exactly', 'energy', 'A energy B', 'A', false, 1, 'B', 'link');
-    spyOn(component, 'setShowSubmitButtonValue').and.callFake(() => {});
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'setShowSubmitButtonValue').mockImplementation(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -93,7 +93,7 @@ function ruleDeleteButtonClicked() {
   describe('ruleDeleteButtonClicked', () => {
     it('should delete a rule', () => {
       component.componentContent.rules = [rule1];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.ruleDeleteButtonClicked(0);
       expect(component.componentContent.rules.length).toEqual(0);
     });
@@ -114,7 +114,7 @@ function deleteCategoryFromRule() {
   describe('deleteCategoryFromRule', () => {
     it('should delete a category from a rule', () => {
       rule1.categories = ['Computer'];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteCategoryFromRule(rule1, 0);
       expect(rule1.categories.length).toEqual(0);
     });

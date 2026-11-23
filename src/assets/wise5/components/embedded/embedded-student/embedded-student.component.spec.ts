@@ -32,19 +32,19 @@ describe('EmbeddedStudentComponent', () => {
       providers: [provideHttpClient()]
     });
     fixture = TestBed.createComponent(EmbeddedStudent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
     component = fixture.componentInstance;
     const componentContent = TestBed.inject(EmbeddedService).createComponent();
     componentContent.id = componentId;
     componentContent.prompt = 'Play with the simulation.';
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'subscribeToNotebookItemChosen').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToNotebookItemChosen').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -112,7 +112,7 @@ function expectMessageTypeFunctionHandlerToHaveBeenCalled(
   messageType: string,
   functionName: keyof EmbeddedStudent
 ): void {
-  const functionSpy = spyOn(component, functionName);
+  const functionSpy = vi.spyOn(component, functionName);
   component.messageEventListener(createMessageEvent(messageType));
   expect(functionSpy).toHaveBeenCalled();
 }
@@ -144,7 +144,7 @@ function createComponentStateObject() {
 function handleStudentWorkMessage() {
   describe('handleStudentWorkMessage', () => {
     it('should handle student work message', () => {
-      const broadcastComponentSaveTriggeredSpy = spyOn(
+      const broadcastComponentSaveTriggeredSpy = vi.spyOn(
         TestBed.inject(StudentDataService),
         'broadcastComponentSaveTriggered'
       );
@@ -164,7 +164,7 @@ function sendLatestWorkToApplication() {
     it('should send latest work to application', () => {
       const componentState = createComponentStateWithNameAndAge(spongebobName, spongebobAge);
       component.componentState = componentState;
-      const sendMessageToApplicationSpy = spyOn(
+      const sendMessageToApplicationSpy = vi.spyOn(
         TestBed.inject(EmbeddedService),
         'sendMessageToApplication'
       );
@@ -184,10 +184,10 @@ function sendLatestWorkToApplication() {
 function getLatestStudentWorkFromOtherComponents() {
   describe('getLatestStudentWorkFromOtherComponents', () => {
     it('should get latest student work from other components', () => {
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getLatestComponentStateByNodeIdAndComponentId'
-      ).and.callFake(fakeGetLatestComponentStateByNodeIdAndComponentId);
+      ).mockImplementation(fakeGetLatestComponentStateByNodeIdAndComponentId);
       const componentStates = component.getLatestStudentWorkFromOtherComponents(otherComponents);
       expectComponentStateIdsToMatch(componentStates, [2, 3]);
     });
@@ -208,10 +208,10 @@ function fakeGetLatestComponentStateByNodeIdAndComponentId(
 function getAllStudentWorkFromOtherComponents() {
   describe('getAllStudentWorkFromOtherComponents', () => {
     it('should get all student work from other components', () => {
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getComponentStatesByNodeIdAndComponentId'
-      ).and.callFake(fakeGetComponentStatesByNodeIdAndComponentId);
+      ).mockImplementation(fakeGetComponentStatesByNodeIdAndComponentId);
       const componentStates = component.getAllStudentWorkFromOtherComponents(otherComponents);
       expectComponentStateIdsToMatch(componentStates, [2, 20, 3, 30]);
     });
@@ -248,7 +248,7 @@ function handleConnectedComponents() {
         }
       ];
       const studentData = createStudentDataWithNameAndAge(spongebobName, spongebobAge);
-      spyOn(component, 'handleImportWorkConnectedComponent').and.returnValue(
+      vi.spyOn(component, 'handleImportWorkConnectedComponent').mockReturnValue(
         createComponentStateWithStudentData(studentData)
       );
       component.handleConnectedComponents();
@@ -310,7 +310,7 @@ function createStudentDataWithNameAndAge(name: string, age: number): any {
 function sendMessageToApplication() {
   describe('sendMessageToApplication', () => {
     it('should send message to application', () => {
-      const sendMessageToApplicationSpy = spyOn(
+      const sendMessageToApplicationSpy = vi.spyOn(
         TestBed.inject(EmbeddedService),
         'sendMessageToApplication'
       );

@@ -124,7 +124,7 @@ function archiveMultipleProjects() {
     describe('select multiple projects and click archive button', () => {
       it('archives multiple projects', async () => {
         await harness.selectProjects([projectId4, projectId3]);
-        spyOn(http, 'put').and.returnValue(
+        vi.spyOn(http, 'put').mockReturnValue(
           of([
             new ArchiveProjectResponse(4, true, archivedTag),
             new ArchiveProjectResponse(3, true, archivedTag)
@@ -143,7 +143,7 @@ function restoreMultipleProjects() {
       it('restores multiple projects', async () => {
         await harness.showArchivedView();
         await harness.selectProjects([projectId2, projectId1]);
-        spyOn(http, 'delete').and.returnValue(
+        vi.spyOn(http, 'delete').mockReturnValue(
           of([
             new ArchiveProjectResponse(2, false, archivedTag),
             new ArchiveProjectResponse(1, false, archivedTag)

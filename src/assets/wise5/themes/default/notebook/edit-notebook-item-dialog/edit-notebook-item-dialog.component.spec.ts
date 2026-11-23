@@ -44,7 +44,7 @@ describe('EditNotebookItemDialogComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EditNotebookItemDialogComponent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -56,14 +56,13 @@ describe('EditNotebookItemDialogComponent', () => {
     expect(component.saveEnabled).toBeTruthy(true);
   });
 
-  it('should close dialog after save', (done) => {
-    const dialogRefCloseSpy = spyOn(TestBed.inject(MatDialogRef), 'close');
+  it('should close dialog after save', async () => {
+    const dialogRefCloseSpy = vi.spyOn(TestBed.inject(MatDialogRef), 'close');
     component.data.saveNotebookItem = () => {
       return Promise.resolve({});
     };
-    component.save().then(() => {
+    await component.save().then(() => {
       expect(dialogRefCloseSpy).toHaveBeenCalled();
-      done();
     });
   });
 });

@@ -218,15 +218,15 @@ function hiddenParentReply() {
 function hidePost() {
   describe('hidePost', () => {
     it('emits hidePostEvent after confirmation', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
-      const spy = spyOn(component.hidePostEvent, 'emit');
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
+      const spy = vi.spyOn(component.hidePostEvent, 'emit');
       component['hidePost'](component.response);
       expect(spy).toHaveBeenCalledWith(component.response);
     });
 
     it('does not emit hidePostEvent when confirmation is cancelled', () => {
-      spyOn(window, 'confirm').and.returnValue(false);
-      const spy = spyOn(component.hidePostEvent, 'emit');
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
+      const spy = vi.spyOn(component.hidePostEvent, 'emit');
       component['hidePost'](component.response);
       expect(spy).not.toHaveBeenCalled();
     });
@@ -236,15 +236,15 @@ function hidePost() {
 function showPost() {
   describe('showPost', () => {
     it('emits showPostEvent after confirmation', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
-      const spy = spyOn(component.showPostEvent, 'emit');
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
+      const spy = vi.spyOn(component.showPostEvent, 'emit');
       component['showPost'](component.response);
       expect(spy).toHaveBeenCalledWith(component.response);
     });
 
     it('does not emit showPostEvent when confirmation is cancelled', () => {
-      spyOn(window, 'confirm').and.returnValue(false);
-      const spy = spyOn(component.showPostEvent, 'emit');
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
+      const spy = vi.spyOn(component.showPostEvent, 'emit');
       component['showPost'](component.response);
       expect(spy).not.toHaveBeenCalled();
     });
@@ -279,38 +279,38 @@ function teacherPresentationSelection() {
 
     it('checking parent selects only parent', () => {
       component['onParentCheckboxChange']();
-      expect(mockStore.isSelected(200)).toBeTrue();
-      expect(mockStore.isSelected(201)).toBeFalse();
-      expect(mockStore.isSelected(202)).toBeFalse();
-      expect(component['isParentCheckboxDisabled']()).toBeFalse();
+      expect(mockStore.isSelected(200)).toBe(true);
+      expect(mockStore.isSelected(201)).toBe(false);
+      expect(mockStore.isSelected(202)).toBe(false);
+      expect(component['isParentCheckboxDisabled']()).toBe(false);
     });
 
     it('unchecking parent deselects parent and comments', () => {
       mockStore.select(200);
       mockStore.select(201);
       component['onParentCheckboxChange']();
-      expect(mockStore.isSelected(200)).toBeFalse();
-      expect(mockStore.isSelected(201)).toBeFalse();
-      expect(mockStore.isSelected(202)).toBeFalse();
+      expect(mockStore.isSelected(200)).toBe(false);
+      expect(mockStore.isSelected(201)).toBe(false);
+      expect(mockStore.isSelected(202)).toBe(false);
     });
 
     it('checking comment selects comment and parent, and locks parent checkbox', () => {
       const reply = component.response.replies[0];
       component['onReplyCheckboxChange'](reply);
-      expect(mockStore.isSelected(201)).toBeTrue();
-      expect(mockStore.isSelected(200)).toBeTrue();
-      expect(component['isParentCheckboxDisabled']()).toBeTrue();
+      expect(mockStore.isSelected(201)).toBe(true);
+      expect(mockStore.isSelected(200)).toBe(true);
+      expect(component['isParentCheckboxDisabled']()).toBe(true);
     });
 
     it('unchecking comment deselects comment and unlocks parent if no other comments selected', () => {
       const reply = component.response.replies[0];
       component['onReplyCheckboxChange'](reply);
-      expect(component['isParentCheckboxDisabled']()).toBeTrue();
+      expect(component['isParentCheckboxDisabled']()).toBe(true);
 
       component['onReplyCheckboxChange'](reply);
-      expect(mockStore.isSelected(201)).toBeFalse();
-      expect(mockStore.isSelected(200)).toBeTrue(); // parent remains selected
-      expect(component['isParentCheckboxDisabled']()).toBeFalse();
+      expect(mockStore.isSelected(201)).toBe(false);
+      expect(mockStore.isSelected(200)).toBe(true); // parent remains selected
+      expect(component['isParentCheckboxDisabled']()).toBe(false);
     });
   });
 }

@@ -118,7 +118,7 @@ describe('CreateRunDialogComponent', () => {
     component = fixture.componentInstance;
     component.project = project;
     component.dialog = TestBed.inject(MatDialog);
-    spyOn(component.dialog, 'closeAll').and.callThrough();
+    vi.spyOn(component.dialog, 'closeAll');
     fixture.detectChanges();
   });
 
@@ -144,8 +144,8 @@ describe('CreateRunDialogComponent', () => {
       (element: HTMLElement) => element.innerText
     );
     expect(h3ElementsText.length).toEqual(4);
-    expect(h3ElementsText.includes('2. Choose Periods')).toBeTrue();
-    expect(h3ElementsText.includes('3. Choose Students Per Team')).toBeTrue();
+    expect(h3ElementsText.includes('2. Choose Periods')).toBe(true);
+    expect(h3ElementsText.includes('3. Choose Students Per Team')).toBe(true);
 
     component.form.controls['runType'].setValue('survey');
     fixture.detectChanges();
@@ -154,8 +154,8 @@ describe('CreateRunDialogComponent', () => {
       (element: HTMLElement) => element.innerText
     );
     expect(h3ElementsText.length).toEqual(2);
-    expect(h3ElementsText.includes('2. Choose Periods')).toBeFalse();
-    expect(h3ElementsText.includes('3. Choose Students Per Team')).toBeFalse();
+    expect(h3ElementsText.includes('2. Choose Periods')).toBe(false);
+    expect(h3ElementsText.includes('3. Choose Students Per Team')).toBe(false);
   });
 
   it('should disable submit button and invalidate form on initial state (when no period is selected)', () => {
@@ -199,15 +199,15 @@ describe('CreateRunDialogComponent', () => {
     component.form.controls['startDate'].setValue(startDate);
     component.form.controls['endDate'].setValue(endDate);
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'createRun').and.returnValue(of({} as Run));
+    vi.spyOn(teacherService, 'createRun').mockReturnValue(of({} as Run));
     component.create();
     expect(teacherService.createRun).toHaveBeenCalledWith(
       1,
       '1,',
       false,
       3,
-      jasmine.any(Number),
-      jasmine.any(Number),
+      expect.any(Number),
+      expect.any(Number),
       false
     );
   });
@@ -220,15 +220,15 @@ describe('CreateRunDialogComponent', () => {
     component.form.controls['startDate'].setValue(startDate);
     component.form.controls['endDate'].setValue(endDate);
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'createRun').and.returnValue(of({} as Run));
+    vi.spyOn(teacherService, 'createRun').mockReturnValue(of({} as Run));
     component.create();
     expect(teacherService.createRun).toHaveBeenCalledWith(
       1,
       '1,',
       false,
       3,
-      jasmine.any(Number),
-      jasmine.any(Number),
+      expect.any(Number),
+      expect.any(Number),
       true
     );
   });

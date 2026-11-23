@@ -54,7 +54,7 @@ function deleteConnectedComponent() {
     it('should delete a connected component', () => {
       component.addConnectedComponent();
       expect(component.connectedComponents.length).toEqual(1);
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteConnectedComponent(0);
       expect(component.connectedComponents.length).toEqual(0);
     });

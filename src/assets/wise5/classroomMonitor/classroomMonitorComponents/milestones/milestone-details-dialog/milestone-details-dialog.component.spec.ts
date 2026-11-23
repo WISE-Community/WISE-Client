@@ -29,13 +29,15 @@ describe('MilestoneDetailsDialogComponent', () => {
 
     fixture = TestBed.createComponent(MilestoneDetailsDialogComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(TeacherProjectService), 'getStartNodeId').and.returnValue('node1');
-    spyOn(TestBed.inject(TeacherProjectService), 'getRootNode').and.returnValue({ id: 'group0' });
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getStartNodeId').mockReturnValue('node1');
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getRootNode').mockReturnValue({
+      id: 'group0'
+    });
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
       periodId: 1
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getPeriods').and.returnValue([{ periodId: 1 }]);
-    spyOn(TestBed.inject(WorkgroupService), 'getWorkgroupsInPeriod').and.returnValue(new Map());
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getPeriods').mockReturnValue([{ periodId: 1 }]);
+    vi.spyOn(TestBed.inject(WorkgroupService), 'getWorkgroupsInPeriod').mockReturnValue(new Map());
     fixture.detectChanges();
   });
 
