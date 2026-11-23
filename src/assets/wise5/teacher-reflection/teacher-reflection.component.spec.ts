@@ -11,8 +11,11 @@ import { NotificationService } from '../services/notificationService';
 describe('TeacherReflectionComponent', () => {
   let component: TeacherReflectionComponent;
   let fixture: ComponentFixture<TeacherReflectionComponent>;
-  let mockReflectionService: MockedObject<TeacherReflectionService>;
-  let mockConfigService: MockedObject<ConfigService>;
+  let mockReflectionService: Pick<
+    MockedObject<TeacherReflectionService>,
+    'getQuestions' | 'saveAnswer'
+  >;
+  let mockConfigService: Pick<MockedObject<ConfigService>, 'getRunId' | 'getWorkgroupId'>;
 
   beforeEach(async () => {
     mockReflectionService = {

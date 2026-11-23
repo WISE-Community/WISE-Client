@@ -12,7 +12,10 @@ import {
 
 describe('TeacherPresentationSelectionStore', () => {
   let store: TeacherPresentationSelectionStore;
-  let configServiceSpy: MockedObject<TeacherPresentationConfigService>;
+  let configServiceSpy: Pick<
+    MockedObject<TeacherPresentationConfigService>,
+    'getConfig' | 'saveConfig'
+  >;
 
   beforeEach(() => {
     configServiceSpy = {

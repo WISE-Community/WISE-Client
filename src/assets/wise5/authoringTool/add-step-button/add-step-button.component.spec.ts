@@ -14,8 +14,16 @@ describe('AddStepButtonComponent', () => {
   let component: AddStepButtonComponent;
   let fixture: ComponentFixture<AddStepButtonComponent>;
   let loader: HarnessLoader;
-  let projectServiceSpy: MockedObject<TeacherProjectService>;
-  let routerSpy: MockedObject<Router>;
+  let projectServiceSpy: Pick<
+    MockedObject<TeacherProjectService>,
+    | 'isFirstStepInLesson'
+    | 'isBranchPoint'
+    | 'isNodeInAnyBranchPath'
+    | 'getParentGroupId'
+    | 'getNodesByToNodeId'
+    | 'isFirstNodeInBranchPath'
+  >;
+  let routerSpy: Pick<MockedObject<Router>, 'navigate'>;
   let route: ActivatedRoute;
 
   beforeEach(async () => {

@@ -7,7 +7,7 @@ import { ComponentContent } from '../../../assets/wise5/common/ComponentContent'
 describe('EditComponentTeacherReflectionsComponent', () => {
   let component: EditComponentTeacherReflectionsComponent;
   let fixture: ComponentFixture<EditComponentTeacherReflectionsComponent>;
-  let mockProjectService: MockedObject<TeacherProjectService>;
+  let mockProjectService: Pick<MockedObject<TeacherProjectService>, 'nodeChanged'>;
 
   beforeEach(async () => {
     mockProjectService = {

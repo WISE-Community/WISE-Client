@@ -7,7 +7,7 @@ import { ComponentContent } from '../../../common/ComponentContent';
 describe('ToggleComponentTagComponent', () => {
   let component: ToggleComponentTagComponent;
   let fixture: ComponentFixture<ToggleComponentTagComponent>;
-  let mockProjectService: MockedObject<TeacherProjectService>;
+  let mockProjectService: Pick<MockedObject<TeacherProjectService>, 'saveProject'>;
 
   beforeEach(async () => {
     mockProjectService = {
