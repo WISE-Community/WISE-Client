@@ -498,9 +498,10 @@ function shouldGetLatestComponentStateByNodeId() {
 function shouldGetStudentWorkById() {
   it('should get student work by id', () => {
     vi.spyOn(configService, 'getRunId').mockReturnValue(1);
-    vi.spyOn(configService, 'getConfigParam')
-      .withArgs('studentDataURL')
-      .mockReturnValue('/student');
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'studentDataURL') return '/student';
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     service.getStudentWorkById(1000);
     http
       .expectOne(

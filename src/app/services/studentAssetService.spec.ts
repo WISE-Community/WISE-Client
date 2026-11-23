@@ -41,11 +41,11 @@ function retrieveAssets() {
   describe('retrieveAssets', () => {
     beforeEach(() => {
       vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId);
-      vi.spyOn(configService, 'getConfigParam')
-        .withArgs('mode')
-        .mockReturnValue('studentRun')
-        .withArgs('studentAssetsURL')
-        .mockReturnValue(studentAssetURL);
+      vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+        if (param === 'mode') return 'studentRun';
+        if (param === 'studentAssetsURL') return studentAssetURL;
+        throw new Error(`Unexpected config param: ${param}`);
+      });
     });
     retrieveAssets_StudentMode_FetchAssetsAndSetAttributes();
   });
@@ -56,11 +56,11 @@ function deleteAsset() {
     beforeEach(() => {
       vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId);
       vi.spyOn(configService, 'getPeriodId').mockReturnValue(periodId);
-      vi.spyOn(configService, 'getConfigParam')
-        .withArgs('mode')
-        .mockReturnValue('studentRun')
-        .withArgs('studentAssetsURL')
-        .mockReturnValue(studentAssetURL);
+      vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+        if (param === 'mode') return 'studentRun';
+        if (param === 'studentAssetsURL') return studentAssetURL;
+        throw new Error(`Unexpected config param: ${param}`);
+      });
     });
     deleteAsset_StudentMode_DeleteAsset();
   });

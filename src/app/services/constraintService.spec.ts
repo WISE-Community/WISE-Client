@@ -114,11 +114,11 @@ function evaluateConstraintWithOneRemovalCriteria() {
 }
 
 function isCompletedSpy(): void {
-  vi.spyOn(completionService, 'isCompleted')
-    .withArgs(nodeId1, undefined)
-    .mockReturnValue(true)
-    .withArgs(nodeId2, undefined)
-    .mockReturnValue(false);
+  vi.spyOn(completionService, 'isCompleted').mockImplementation((nodeId, componentId) => {
+    if (nodeId === nodeId1 && componentId === undefined) return true;
+    if (nodeId === nodeId2 && componentId === undefined) return false;
+    throw new Error('Unexpected arguments for isCompleted spy');
+  });
 }
 
 function evaluateConstraintWithTwoRemovalCriteria() {

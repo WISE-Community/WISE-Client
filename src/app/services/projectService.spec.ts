@@ -203,7 +203,10 @@ function injectAssetPaths() {
 
 function shouldRetrieveProjectWhenConfigProjectURLIsValid() {
   it('should retrieve project when Config.projectURL is valid', () => {
-    vi.spyOn(configService, 'getConfigParam').withArgs('projectURL').mockReturnValue(projectURL);
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'projectURL') return projectURL;
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     service.retrieveProject().subscribe((response) => {
       expect(response).toEqual(scootersProjectJSON);
     });

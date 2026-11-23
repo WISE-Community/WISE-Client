@@ -480,22 +480,23 @@ function shouldHandleSaveProjectResponseHelper(
 function shouldNotSaveProjectWhenTheUserDoesNotHavePermissionToEditTheProject() {
   it('should not save project when the user does not have permission to edit the project', () => {
     service.setProject(scootersProjectJSON);
-    vi.spyOn(configService, 'getConfigParam').withArgs('canEditProject').mockReturnValue(false);
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'canEditProject') return false;
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     expect(service.saveProject()).toEqual(null);
   });
 }
 
 function shouldSaveProject() {
   it('should save project', () => {
-    vi.spyOn(configService, 'getConfigParam')
-      .withArgs('canEditProject')
-      .mockReturnValue(true)
-      .withArgs('saveProjectURL')
-      .mockReturnValue(saveProjectURL)
-      .withArgs('mode')
-      .mockReturnValue('authoring')
-      .withArgs('userInfo')
-      .mockReturnValue({});
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'canEditProject') return true;
+      if (param === 'saveProjectURL') return saveProjectURL;
+      if (param === 'mode') return 'authoring';
+      if (param === 'userInfo') return {};
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     vi.spyOn(configService, 'getProjectId').mockReturnValue(projectIdDefault);
     vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({ id: 1 });
     service.setProject(scootersProjectJSON);

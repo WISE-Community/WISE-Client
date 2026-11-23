@@ -82,10 +82,12 @@ describe('ProjectAuthoringComponent', () => {
     route = TestBed.inject(ActivatedRoute);
     router = TestBed.inject(Router);
     window.history.pushState({}, '', '');
-    getConfigParamSpy = vi.spyOn(configService, 'getConfigParam');
-    getConfigParamSpy.withArgs('canEditProject').mockReturnValue(true);
-    getConfigParamSpy.withArgs('mode').mockReturnValue('author');
-    getConfigParamSpy.withArgs('saveProjectURL').mockReturnValue('/api/author/project/save/1');
+    getConfigParamSpy = vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'canEditProject') return true;
+      if (param === 'mode') return 'author';
+      if (param === 'saveProjectURL') return '/api/author/project/save/1';
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({
       userId: 4,
       firstName: 'Spongebob',
