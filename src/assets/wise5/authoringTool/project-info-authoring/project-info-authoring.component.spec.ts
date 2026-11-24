@@ -36,7 +36,7 @@ describe('ProjectInfoAuthoringComponent', () => {
       resources: []
     });
     vi.spyOn(teacherProjectService, 'getThemeSettings').mockReturnValue(new ThemeSettings());
-    vi.spyOn(teacherProjectService, 'saveProject').mockImplementation(() => {});
+    vi.spyOn(teacherProjectService, 'saveProject').mockResolvedValue(undefined);
     vi.spyOn(TestBed.inject(ConfigService), 'getConfigParam').mockReturnValue('{ "fields": [] }');
     vi.spyOn(TestBed.inject(UserService), 'getUserId').mockReturnValue(1);
 

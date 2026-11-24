@@ -17,6 +17,7 @@ function render() {
     });
 
     afterEach(() => {
+      vi.restoreAllMocks();
       $(graphDiv).remove();
     });
 
@@ -49,7 +50,7 @@ function createLegendAndRender(
   graphDiv: HTMLElement,
   transform: string
 ): HTMLElement {
-  vi.spyOn(window.navigator, 'userAgent').mockReturnValue(browserName);
+  vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(browserName);
   const legendDiv: HTMLElement =
     browserName === 'Firefox'
       ? createFirefoxLegendDiv(transform)

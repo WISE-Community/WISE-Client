@@ -12,7 +12,8 @@ const nodeId1 = 'node1';
 
 @Component({
   selector: 'constraints-authoring-component',
-  imports: [StudentTeacherCommonServicesModule]
+  imports: [StudentTeacherCommonServicesModule],
+  template: ''
 })
 class ConstraintsAuthoringComponentImpl extends ConstraintsAuthoringComponent {}
 

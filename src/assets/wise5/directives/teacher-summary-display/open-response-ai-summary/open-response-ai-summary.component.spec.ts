@@ -206,10 +206,11 @@ describe('OpenResponseAiSummaryComponent', () => {
       const afterTime = new Date().getTime();
       const timestampCall = vi
         .mocked(setItemSpy)
-        .mock.calls.find((call) => call.args[0].includes('time'));
+        .mock.calls.find((call) => call[0].includes('time'));
       expect(timestampCall).toBeDefined();
-      expect(timestampCall.args[1]).toBeGreaterThanOrEqual(beforeTime);
-      expect(timestampCall.args[1]).toBeLessThanOrEqual(afterTime);
+      if (!timestampCall) throw new Error('Timestamp was not saved');
+      expect(timestampCall[1]).toBeGreaterThanOrEqual(beforeTime);
+      expect(timestampCall[1]).toBeLessThanOrEqual(afterTime);
     });
 
     it('should set generatingSummary to false after completion', async () => {
@@ -284,11 +285,11 @@ describe('OpenResponseAiSummaryComponent', () => {
         getComponentStates()
       );
       const oldTimestamp = 1000;
-      vi.spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .mockReturnValue('Old summary')
-        .withArgs('component-summary-time-1-node1-component1')
-        .mockReturnValue(oldTimestamp);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return 'Old summary';
+        if (key === 'component-summary-time-1-node1-component1') return oldTimestamp;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('New responses since last summary');
@@ -310,11 +311,11 @@ describe('OpenResponseAiSummaryComponent', () => {
         getComponentStates()
       );
       const savedSummary = 'This is a saved summary';
-      vi.spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .mockReturnValue(savedSummary)
-        .withArgs('component-summary-time-1-node1-component1')
-        .mockReturnValue(Date.now() + 100000);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return savedSummary;
+        if (key === 'component-summary-time-1-node1-component1') return Date.now() + 100000;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       const markdown = fixture.nativeElement.querySelector('markdown');
@@ -326,11 +327,11 @@ describe('OpenResponseAiSummaryComponent', () => {
         getComponentStates()
       );
       const savedSummary = 'This is a saved summary';
-      vi.spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .mockReturnValue(savedSummary)
-        .withArgs('component-summary-time-1-node1-component1')
-        .mockReturnValue(Date.now() + 100000);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return savedSummary;
+        if (key === 'component-summary-time-1-node1-component1') return Date.now() + 100000;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('3 responses');

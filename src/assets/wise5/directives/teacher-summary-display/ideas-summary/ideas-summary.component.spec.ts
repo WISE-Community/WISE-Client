@@ -1224,7 +1224,7 @@ function ngInit_OR_FilterByPeriod() {
 
     it('includes all latest annotations for workgroups when period is "All Periods" (-1)', () => {
       component.periodId = -1;
-      vi.spyOn<any>(component, 'groupIdeas');
+      vi.spyOn<any, 'groupIdeas'>(component, 'groupIdeas');
       component.ngOnInit();
       const summaryData = vi.mocked((component as any).groupIdeas).mock.lastCall[0];
       expect(summaryData.dataPoints.length).toEqual(2);
@@ -1232,7 +1232,7 @@ function ngInit_OR_FilterByPeriod() {
 
     it('includes only annotations for the selected period', () => {
       component.periodId = 1;
-      vi.spyOn<any>(component, 'groupIdeas');
+      vi.spyOn<any, 'groupIdeas'>(component, 'groupIdeas');
       component.ngOnInit();
       const summaryData = vi.mocked((component as any).groupIdeas).mock.lastCall[0];
       expect(summaryData.dataPoints.length).toEqual(1);

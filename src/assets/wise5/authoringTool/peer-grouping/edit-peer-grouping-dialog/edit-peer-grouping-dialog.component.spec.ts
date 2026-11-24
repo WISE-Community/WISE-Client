@@ -20,8 +20,8 @@ const modeAny: string = 'any';
 const nodeId1 = 'node1';
 const modeMaximize: string = 'maximize';
 let snackBar: MatSnackBar;
-let peerGroupingAuthoringService;
-let updatePeerGroupingSpy: Mock;
+let peerGroupingAuthoringService: PeerGroupingAuthoringService;
+let updatePeerGroupingSpy: Mock<PeerGroupingAuthoringService['updatePeerGrouping']>;
 
 describe('EditPeerGroupingDialogComponent', () => {
   beforeEach(async () => {

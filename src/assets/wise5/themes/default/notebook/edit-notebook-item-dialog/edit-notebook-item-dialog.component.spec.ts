@@ -50,10 +50,10 @@ describe('EditNotebookItemDialogComponent', () => {
   });
 
   it('should update', () => {
-    expect(component.saveEnabled).toBeFalsy(false);
+    expect(component.saveEnabled).toBeFalsy();
     component.item.content.text = 'Hello World';
     component.update();
-    expect(component.saveEnabled).toBeTruthy(true);
+    expect(component.saveEnabled).toBeTruthy();
   });
 
   it('should close dialog after save', async () => {

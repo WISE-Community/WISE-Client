@@ -14,7 +14,7 @@
     "polyfills.ts"
   ],
   "include": [
-    "test.ts",
+    "setup-vitest.ts",
     "**/*.spec.ts",
     "**/*.d.ts"
   ]

@@ -12,9 +12,15 @@ describe('TeacherPresentationDialogComponent', () => {
   let component: TeacherPresentationDialogComponent;
   let fixture: ComponentFixture<TeacherPresentationDialogComponent>;
   let store: TeacherPresentationSelectionStore;
-  let dialogRefSpy: MockedObject<MatDialogRef<TeacherPresentationDialogComponent>>;
-  let configServiceSpy: MockedObject<ConfigService>;
-  let presentationConfigServiceSpy: MockedObject<TeacherPresentationConfigService>;
+  let dialogRefSpy: Pick<MockedObject<MatDialogRef<TeacherPresentationDialogComponent>>, 'close'>;
+  let configServiceSpy: Pick<
+    MockedObject<ConfigService>,
+    'getRunId' | 'getPeriods' | 'getClassmateUserInfos'
+  >;
+  let presentationConfigServiceSpy: Pick<
+    MockedObject<TeacherPresentationConfigService>,
+    'getConfig' | 'saveConfig'
+  >;
 
   beforeEach(async () => {
     dialogRefSpy = {

@@ -28,9 +28,9 @@ describe('TeamsOnNodeComponent', () => {
   beforeEach(async () => {
     studentStatusReceivedSubject = new Subject<void>();
     const classroomStatusServiceSpy = {
-      getWorkgroupsOnNode: vi.fn().mockName('ClassroomStatusService.getWorkgroupsOnNode')
+      getWorkgroupsOnNode: vi.fn().mockName('ClassroomStatusService.getWorkgroupsOnNode'),
+      studentStatusReceived$: studentStatusReceivedSubject.asObservable()
     };
-    classroomStatusServiceSpy.studentStatusReceived$ = studentStatusReceivedSubject.asObservable();
     const configServiceSpy = {
       getPermissions: vi.fn().mockName('ConfigService.getPermissions'),
       getDisplayUsernamesByWorkgroupId: vi

@@ -13,7 +13,8 @@ let fixture: ComponentFixture<ComponentStudentImpl>;
 let performSubmitSpy: Mock;
 
 @Component({
-  imports: [StudentTeacherCommonServicesModule]
+  imports: [StudentTeacherCommonServicesModule],
+  template: ''
 })
 class ComponentStudentImpl extends ComponentStudent {}
 

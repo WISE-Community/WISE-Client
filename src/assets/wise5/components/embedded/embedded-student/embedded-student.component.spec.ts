@@ -83,34 +83,28 @@ function initializeMessageEventListener() {
   describe('initializeMessageEventListener', () => {
     it('should handle event message types', () => {
       const eventTypes = [
-        'applicationInitialized',
-        'componentDirty',
-        'componentSubmitDirty',
-        'event',
-        'getLatestStudentWork',
-        'getLatestAnnotations',
-        'getParameters',
-        'getProjectPath',
-        'getStudentWork',
-        'studentDataChanged',
-        'studentWork'
-      ];
-      eventTypes.forEach((eventType) => {
-        const functionName: any = getHandlerFunctionName(eventType);
+        ['applicationInitialized', 'handleApplicationInitializedMessage'],
+        ['componentDirty', 'handleComponentDirtyMessage'],
+        ['componentSubmitDirty', 'handleComponentSubmitDirtyMessage'],
+        ['event', 'handleEventMessage'],
+        ['getLatestStudentWork', 'handleGetLatestStudentWorkMessage'],
+        ['getLatestAnnotations', 'handleGetLatestAnnotationsMessage'],
+        ['getParameters', 'handleGetParametersMessage'],
+        ['getProjectPath', 'handleGetProjectPathMessage'],
+        ['getStudentWork', 'handleGetStudentWorkMessage'],
+        ['studentDataChanged', 'handleStudentDataChangedMessage'],
+        ['studentWork', 'handleStudentWorkMessage']
+      ] as const;
+      eventTypes.forEach(([eventType, functionName]) => {
         expectMessageTypeFunctionHandlerToHaveBeenCalled(eventType, functionName);
       });
     });
   });
 }
 
-function getHandlerFunctionName(messageType: string): string {
-  const messageTypeCapitalized = messageType.charAt(0).toUpperCase() + messageType.slice(1);
-  return `handle${messageTypeCapitalized}Message`;
-}
-
 function expectMessageTypeFunctionHandlerToHaveBeenCalled(
   messageType: string,
-  functionName: keyof EmbeddedStudent
+  functionName: Extract<keyof EmbeddedStudent, `handle${string}Message`>
 ): void {
   const functionSpy = vi.spyOn(component, functionName);
   component.messageEventListener(createMessageEvent(messageType));

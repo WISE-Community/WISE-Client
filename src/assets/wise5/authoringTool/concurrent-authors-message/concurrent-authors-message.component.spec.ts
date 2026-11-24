@@ -57,7 +57,9 @@ function ngOnInit() {
 }
 
 function expectMessage(authors: string, message: string) {
-  const spy = vi.spyOn<any>(component['rxStomp'], 'watch').mockReturnValue(of({ body: authors }));
+  const spy = vi
+    .spyOn<any, 'watch'>(component['rxStomp'], 'watch')
+    .mockReturnValue(of({ body: authors }));
   component.ngOnInit();
   fixture.detectChanges();
   expect(fixture.debugElement.query(By.css('b')).nativeElement.innerHTML).toEqual(message);
