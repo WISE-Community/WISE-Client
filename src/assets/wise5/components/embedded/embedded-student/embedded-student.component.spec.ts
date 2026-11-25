@@ -106,7 +106,7 @@ function expectMessageTypeFunctionHandlerToHaveBeenCalled(
   messageType: string,
   functionName: Extract<keyof EmbeddedStudent, `handle${string}Message`>
 ): void {
-  const functionSpy = vi.spyOn(component, functionName);
+  const functionSpy = vi.spyOn(component, functionName).mockImplementation(() => {});
   component.messageEventListener(createMessageEvent(messageType));
   expect(functionSpy).toHaveBeenCalled();
 }

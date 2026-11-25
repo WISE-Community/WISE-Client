@@ -53,7 +53,7 @@ function addSpace() {
       const name = 'Public';
       const isPublic = true;
       const isShowInNotebook = true;
-      vi.spyOn(teacherProjectService, 'addSpace');
+      vi.spyOn(teacherProjectService, 'addSpace').mockImplementation(() => {});
       service.addSpace(id, name, isPublic, isShowInNotebook);
       expect(teacherProjectService.addSpace).toHaveBeenCalledWith({
         id: id,
@@ -68,7 +68,7 @@ function addSpace() {
 function removeSpace() {
   describe('removeSpace()', () => {
     it('should remove a space', () => {
-      vi.spyOn(teacherProjectService, 'removeSpace');
+      vi.spyOn(teacherProjectService, 'removeSpace').mockImplementation(() => {});
       service.removeSpace('public');
       expect(teacherProjectService.removeSpace).toHaveBeenCalledWith('public');
     });

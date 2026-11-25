@@ -129,9 +129,8 @@ function getCanvas() {
 function setDrawData() {
   it('should set the draw data', () => {
     component.drawingTool = {
-      load: {}
+      load: vi.fn()
     };
-    vi.spyOn(component.drawingTool, 'load').mockImplementation(() => {});
     const componentState = {
       studentData: {
         drawData: starterDrawData,
@@ -158,12 +157,9 @@ function isCanvasEmpty() {
 function checkCanvasEmpty(getObjectsReturnValue: any[], expectedIsEmptyValue: boolean): void {
   component.drawingTool = {
     canvas: {
-      getObjects: {}
+      getObjects: vi.fn().mockReturnValue(getObjectsReturnValue)
     }
   };
-  vi.spyOn(component.drawingTool.canvas, 'getObjects').mockImplementation(() => {
-    return getObjectsReturnValue;
-  });
   const isEmpty = component.isCanvasEmpty();
   expect(component.drawingTool.canvas.getObjects).toHaveBeenCalled();
   expect(isEmpty).toEqual(expectedIsEmptyValue);

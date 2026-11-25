@@ -233,7 +233,7 @@ function setTheParametersFromTheComponentContent() {
 
 function callPlayWhenTheTogglePlayIsCalled() {
   it('should call play when the toggle play is called', () => {
-    const playSpy = vi.spyOn(component, 'play');
+    const playSpy = vi.spyOn(component, 'play').mockImplementation(() => {});
     component.togglePlay();
     expect(playSpy).toHaveBeenCalled();
   });

@@ -20,7 +20,7 @@ describe('AddLessonConfigureComponent', () => {
     vi.spyOn(projectService, 'checkPotentialStartNodeIdChangeThenSaveProject').mockReturnValue(
       new Promise(() => {})
     );
-    vi.spyOn(HTMLElement.prototype, 'focus');
+    vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(() => {});
     fixture = TestBed.createComponent(AddLessonConfigureComponent);
     fixture.detectChanges();
     titleInput = fixture.nativeElement.querySelector('#title');

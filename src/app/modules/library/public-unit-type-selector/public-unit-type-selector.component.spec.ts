@@ -39,7 +39,7 @@ describe('PublicUnitTypeSelectorComponent', () => {
   });
 
   it('should show details when info is clicked', () => {
-    const spy = vi.spyOn(TestBed.inject(MatDialog), 'open');
+    const spy = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue(null);
     fixture.debugElement.nativeElement.querySelector('a').click();
     fixture.detectChanges();
     expect(spy).toHaveBeenCalled();

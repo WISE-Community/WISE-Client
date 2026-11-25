@@ -206,6 +206,9 @@
             "buildTarget": "wise:build:development,test",
             "tsConfig": "src/tsconfig.spec.json",
             "runnerConfig": "vitest.conf.js",
+            "browsers": [
+              "ChromiumHeadless"
+            ],
             "setupFiles": [
               "src/setup-vitest.ts"
             ],

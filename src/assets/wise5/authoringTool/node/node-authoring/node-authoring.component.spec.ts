@@ -40,10 +40,9 @@ describe('NodeAuthoringComponent', () => {
     await TestBed.configureTestingModule({
       imports: [NodeAuthoringComponent, StudentTeacherCommonServicesModule],
       providers: [
-        MockProviders(ComponentTypeService, DeleteTranslationsService),
+        MockProviders(ComponentTypeService, CopyTranslationsService, DeleteTranslationsService),
         ClassroomStatusService,
         CreateComponentService,
-        CopyTranslationsService,
         TeacherProjectTranslationService,
         ProjectAssetService,
         TeacherDataService,

@@ -61,9 +61,8 @@ describe('EditComponentComponent', () => {
   it('should focus the host element after timeout', async () => {
     component.ngAfterViewInit();
     fixture.detectChanges();
-    setTimeout(() => {
-      const hostElement = fixture.nativeElement.querySelector('div');
-      expect(document.activeElement).toBe(hostElement);
-    }, 0);
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    const hostElement = fixture.nativeElement.querySelector('div');
+    expect(document.activeElement).toBe(hostElement);
   });
 });
