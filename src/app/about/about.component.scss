@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use 'style/abstracts/variables';
 @use 'style/abstracts/functions';
+@reference 'tailwindcss';
 
 @mixin about-styles() {
   width: 100%;
@@ -104,4 +105,12 @@
       width: 100%;
     }
   }
+}
+
+ul.ki-list {
+  @apply ms-0 ps-0;
+}
+
+.ki-item {
+  @apply flex items-center gap-2 my-2;
 }
