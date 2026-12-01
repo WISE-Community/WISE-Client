@@ -606,7 +606,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">12,16</context>
+          <context context-type="linenumber">17,21</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/teacher-presentation/teacher-presentation-dialog/teacher-presentation-dialog.component.html</context>
@@ -5577,7 +5577,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">263,265</context>
         </context-group>
-        <target state="needs-translation">How do students see my comments and scores for their work?</target>
+        <target state="translated">学生は私のコメントやスコアをどうやって見れますか？</target>
       </trans-unit>
       <trans-unit id="3724375309636759227" datatype="html">
         <source>The student must sign into WISE with their student account.</source>
@@ -6047,7 +6047,7 @@
           <context context-type="sourcefile">src/app/login/login-home/login-home.component.html</context>
           <context context-type="linenumber">12,15</context>
         </context-group>
-        <target state="needs-translation"> Signing in is disabled right now. Please try again later. </target>
+        <target state="translated"> 現在サインインはできません。後でもう一度お試しください。 </target>
       </trans-unit>
       <trans-unit id="3520364270607157736" datatype="html">
         <source> There was an error saving data. Please log in again. You may need to re-do your recent work. We apologize for the inconvenience. </source>
@@ -6603,7 +6603,7 @@
           <context context-type="sourcefile">src/app/modules/library/library-filters/library-filters.component.html</context>
           <context context-type="linenumber">104,106</context>
         </context-group>
-        <target state="translated">指定された標準</target>
+        <target state="translated">標準</target>
       </trans-unit>
       <trans-unit id="4022066031214545422" datatype="html">
         <source>Locations</source>
@@ -6689,7 +6689,7 @@
           <context context-type="sourcefile">src/assets/wise5/authoringTool/edit-unit-type/edit-unit-type.component.html</context>
           <context context-type="linenumber">1,2</context>
         </context-group>
-        <target state="needs-translation">Unit Type</target>
+        <target state="translated">ユニットタイプ</target>
       </trans-unit>
       <trans-unit id="2247270192251966992" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ standardsName }}"/>: </source>
@@ -6705,7 +6705,7 @@
           <context context-type="sourcefile">src/app/modules/library/library-project-details/library-project-details.component.html</context>
           <context context-type="linenumber">28,31</context>
         </context-group>
-        <target state="needs-translation">Grade level:</target>
+        <target state="translated">学年レベル:</target>
       </trans-unit>
       <trans-unit id="5226613065122074953" datatype="html">
         <source>Duration: <x id="INTERPOLATION" equiv-text="{{ project.metadata.totalTime }}"/></source>
@@ -6785,7 +6785,7 @@
           <context context-type="sourcefile">src/app/modules/library/library-project-details/library-project-details.component.html</context>
           <context context-type="linenumber">121,123</context>
         </context-group>
-        <target state="translated">指定された標準:</target>
+        <target state="translated">標準:</target>
       </trans-unit>
       <trans-unit id="6644602411705618484" datatype="html">
         <source>Locations:</source>
@@ -7649,7 +7649,7 @@
           <context context-type="sourcefile">src/app/notebook/notebook-item/notebook-item.component.ts</context>
           <context context-type="linenumber">89</context>
         </context-group>
-        <target state="needs-translation">Delete <x id="singular term for note in unit" equiv-text="this.label.singular"/></target>
+        <target state="translated"><x id="singular term for note in unit" equiv-text="this.label.singular"/>を削除</target>
       </trans-unit>
       <trans-unit id="5523476455115843494" datatype="html">
         <source>Are you sure you want to revive this <x id="singular term for note in unit" equiv-text="this.label.singular"/>?</source>
@@ -8153,7 +8153,7 @@
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">120,122</context>
         </context-group>
-        <target state="needs-translation">Google Analytics</target>
+        <target state="translated">Google Analytics</target>
       </trans-unit>
       <trans-unit id="5294591098028824888" datatype="html">
         <source> WISE uses Google Analytics to help us understand our site usage. We use data like which pages you visit and clicks you make to help us improve the site. Information collected and processed by Google Analytics is anonymized and does not contain IP addresses or similar personally identifiable information. Some browsers allow you to opt-out of the Google Analytics tracking by installing add-ons for your browser. </source>
@@ -8177,7 +8177,7 @@
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">129,131</context>
         </context-group>
-        <target state="needs-translation">We will not sell your information to anyone under any circumstances.</target>
+        <target state="translated">いかなる状況においても、あなたの情報を販売することはありません。</target>
       </trans-unit>
       <trans-unit id="5763027262683669000" datatype="html">
         <source> The WISE team uses de-identified user data to perform research. Researchers in the School of Education at the University of California, Berkeley and partner institutions may use de-identified data to perform data analyses and explore research topics. This data includes both user-generated and auto-generated content (see &apos;Information We Collect&apos; section). Results of our research may be shared with educators and other researchers through conferences, journals, and other publications. </source>
@@ -8281,7 +8281,7 @@
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">200,202</context>
         </context-group>
-        <target state="needs-translation">5. Information Security</target>
+        <target state="translated">5. 情報セキュリティ</target>
       </trans-unit>
       <trans-unit id="2352222534820943700" datatype="html">
         <source> The security of your information is important to us and we try to maintain a high standard for security by using technical safeguards. We will try our best to keep your data safe. However, no system can ever be 100% secure so we can not guarantee your personal information will be 100% safe from unauthorized access, either while stored on our site or our databases or while being transmitted to WISE over the internet. </source>
@@ -8353,7 +8353,7 @@
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">254,256</context>
         </context-group>
-        <target state="needs-translation">Family Educational Rights and Privacy Act (FERPA)</target>
+        <target state="translated">家族教育の権利とプライバシー法(FERPA)</target>
       </trans-unit>
       <trans-unit id="6318223855834822156" datatype="html">
         <source> We take care to be familiar with FERPA legislation and we take all possible measures to ensure compliance with FERPA&apos;s requirements when you use WISE. We are confident that the protection of data outlined in this document satisfies its requirements. </source>
@@ -8925,7 +8925,7 @@
           <context context-type="sourcefile">src/app/services/archive-project.service.ts</context>
           <context context-type="linenumber">67</context>
         </context-group>
-        <target state="needs-translation">Error archiving unit.</target>
+        <target state="translated">ユニットのアーカイブ中にエラーが発生しました。</target>
       </trans-unit>
       <trans-unit id="3781019523543102447" datatype="html">
         <source>Error restoring unit.</source>
@@ -8933,7 +8933,7 @@
           <context context-type="sourcefile">src/app/services/archive-project.service.ts</context>
           <context context-type="linenumber">67</context>
         </context-group>
-        <target state="needs-translation">Error restoring unit.</target>
+        <target state="translated">ユニットの復元中にエラーが発生しました。</target>
       </trans-unit>
       <trans-unit id="4446500764298446942" datatype="html">
         <source>Successfully archived <x id="PH" equiv-text="count"/> unit(s).</source>
@@ -8957,7 +8957,7 @@
           <context context-type="sourcefile">src/app/services/archive-project.service.ts</context>
           <context context-type="linenumber">150</context>
         </context-group>
-        <target state="needs-translation">Error archiving unit(s).</target>
+        <target state="translated">ユニットのアーカイブ中にエラーが発生しました。</target>
       </trans-unit>
       <trans-unit id="3419148337120710852" datatype="html">
         <source>Error restoring unit(s).</source>
@@ -8965,7 +8965,7 @@
           <context context-type="sourcefile">src/app/services/archive-project.service.ts</context>
           <context context-type="linenumber">150</context>
         </context-group>
-        <target state="needs-translation">Error restoring unit(s).</target>
+        <target state="translated">ユニットの復元中にエラーが発生しました。</target>
       </trans-unit>
       <trans-unit id="1665835046022082106" datatype="html">
         <source>User Name required</source>
@@ -8977,7 +8977,7 @@
           <context context-type="sourcefile">src/app/teacher/account/edit-profile/edit-profile.component.html</context>
           <context context-type="linenumber">26,31</context>
         </context-group>
-        <target state="needs-translation">User Name required</target>
+        <target state="translated">ユーザー名は必須です</target>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
@@ -9001,7 +9001,7 @@
           <context context-type="sourcefile">src/app/student/account/edit-profile/edit-profile.component.html</context>
           <context context-type="linenumber">41,47</context>
         </context-group>
-        <target state="needs-translation">Language required</target>
+        <target state="translated">言語が必要です</target>
       </trans-unit>
       <trans-unit id="4319441956121197474" datatype="html">
         <source>Save Changes</source>
@@ -9025,7 +9025,7 @@
           <context context-type="sourcefile">src/app/teacher/account/edit-profile/edit-profile.component.html</context>
           <context context-type="linenumber">149,151</context>
         </context-group>
-        <target state="needs-translation">This profile is linked to a Google account.</target>
+        <target state="translated">このプロフィールはGoogleアカウントにリンクされています。</target>
       </trans-unit>
       <trans-unit id="1332214193580122293" datatype="html">
         <source>Account Info</source>
@@ -16367,7 +16367,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-grading/student-grading.component.html</context>
           <context context-type="linenumber">69,72</context>
         </context-group>
-        <target state="needs-translation">Sort by completion</target>
+        <target state="translated">完了度でソート</target>
       </trans-unit>
       <trans-unit id="5611592591303869712" datatype="html">
         <source>Status</source>
@@ -16547,7 +16547,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/milestones/milestone-details/milestone-details.component.html</context>
           <context context-type="linenumber">94,96</context>
         </context-group>
-        <target state="needs-translation"> Student Completion </target>
+        <target state="translated"> 生徒の完了度 </target>
       </trans-unit>
       <trans-unit id="7460018954969135567" datatype="html">
         <source>Not Completed</source>
@@ -23735,7 +23735,7 @@ Warning: This will delete all existing choices and buckets in this activity.</ta
         <source>Item Text required</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">7,11</context>
+          <context context-type="linenumber">12,16</context>
         </context-group>
         <target state="needs-translation">Item Text required</target>
       </trans-unit>
@@ -23743,7 +23743,7 @@ Warning: This will delete all existing choices and buckets in this activity.</ta
         <source> OK </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">20,24</context>
+          <context context-type="linenumber">25,29</context>
         </context-group>
         <target state="needs-translation"> OK </target>
       </trans-unit>
@@ -26876,7 +26876,7 @@ If this problem continues, let your teacher know and move on to the next activit
           <context context-type="sourcefile">src/assets/wise5/themes/default/themeComponents/stepSelect/step-select.component.html</context>
           <context context-type="linenumber">20,23</context>
         </context-group>
-        <target state="needs-translation">Completion:</target>
+        <target state="translated">完了度:</target>
       </trans-unit>
       <trans-unit id="3869393913986306957" datatype="html">
         <source>Item is locked</source>
