@@ -19,9 +19,10 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { CreateComponentService } from '../../../services/createComponentService';
 import { VLEProjectService } from '../../../vle/vleProjectService';
 import { NotebookService } from '../../../services/notebookService';
-import { MockProviders } from 'ng-mocks';
+import { MockComponent, MockProviders } from 'ng-mocks';
 import { ComponentTypeService } from '../../../services/componentTypeService';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
+import { ComponentAuthoringComponent } from '../../components/component-authoring.component';
 
 let component: NodeAuthoringComponent;
 let component1: any;
@@ -65,7 +66,12 @@ describe('NodeAuthoringComponent', () => {
         },
         provideHttpClient(withInterceptorsFromDi())
       ]
-    }).compileComponents();
+    })
+      .overrideComponent(NodeAuthoringComponent, {
+        remove: { imports: [ComponentAuthoringComponent] },
+        add: { imports: [MockComponent(ComponentAuthoringComponent)] }
+      })
+      .compileComponents();
     window.history.pushState(
       {
         newComponents: []
@@ -175,7 +181,7 @@ function queryByCssAndClickDelete(css: string): void {
 function queryByCssAndInnerText(css: string, innerText: string): DebugElement {
   return fixture.debugElement
     .queryAll(By.css(css))
-    .find((element) => element.nativeElement.innerText === innerText);
+    .find((element) => element.nativeElement.textContent.trim() === innerText);
 }
 
 function clickNativeElement(element: DebugElement): void {

@@ -54,9 +54,12 @@ export class MockUtilService {
 describe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
+  let existingScripts: Set<HTMLScriptElement>;
   environment.production = true;
 
   beforeEach(() => {
+    existingScripts = new Set(Array.from(document.querySelectorAll('script')));
+    document.head.appendChild(document.createElement('script'));
     TestBed.configureTestingModule({
       imports: [AppComponent, MockComponents(HeaderComponent, MobileMenuComponent)],
       providers: [
@@ -70,6 +73,14 @@ describe('AppComponent', () => {
     fixture = TestBed.createComponent(AppComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    document.querySelectorAll('script').forEach((script) => {
+      if (!existingScripts.has(script)) {
+        script.remove();
+      }
+    });
   });
 
   it('should create the app', () => {

@@ -5,6 +5,7 @@ import { ConceptMapService } from '../conceptMapService';
 import { ConceptMapStudent } from './concept-map-student.component';
 import { provideHttpClient } from '@angular/common/http';
 import { ProjectService } from '../../../services/projectService';
+import { DOMMatrix } from 'canvas';
 
 let background1 = 'background1.png';
 let background2 = 'background2.png';
@@ -24,8 +25,36 @@ let nodeInstance1;
 let nodeInstance2;
 let nodeInstanceId1 = 'studentNode1';
 let nodeInstanceId2 = 'studentNode2';
-describe('ConceptMapStudent', () => {
+describe.only('ConceptMapStudent', () => {
+  // Tests only check component data (not SVG geometry), so SVG methods are stubbed
+  const svgStubs = [
+    { prototype: SVGElement.prototype, name: 'getBBox', value: () => new DOMRect() },
+    { prototype: SVGElement.prototype, name: 'getTotalLength', value: () => 0 },
+    { prototype: SVGElement.prototype, name: 'getPointAtLength', value: () => ({ x: 0, y: 0 }) },
+    { prototype: SVGSVGElement.prototype, name: 'createSVGMatrix', value: () => new DOMMatrix() }
+  ];
+  const addedStubs: typeof svgStubs = [];
+
+  beforeAll(() => {
+    for (const stub of svgStubs) {
+      if (!Object.getOwnPropertyDescriptor(stub.prototype, stub.name)) {
+        Object.defineProperty(stub.prototype, stub.name, {
+          configurable: true,
+          value: stub.value
+        });
+        addedStubs.push(stub);
+      }
+    }
+  });
+
+  afterAll(() => {
+    for (const stub of addedStubs) {
+      Reflect.deleteProperty(stub.prototype, stub.name);
+    }
+  });
+
   beforeEach(() => {
+    vi.useFakeTimers();
     TestBed.configureTestingModule({
       imports: [StudentTeacherCommonServicesModule, ConceptMapStudent],
       providers: [provideHttpClient()]
@@ -54,6 +83,11 @@ describe('ConceptMapStudent', () => {
       links: [linkInstance1]
     };
     component.populateConceptMapData(conceptMapData);
+  });
+
+  afterEach(() => {
+    vi.clearAllTimers();
+    vi.useRealTimers();
   });
 
   addCommentAnnotation();

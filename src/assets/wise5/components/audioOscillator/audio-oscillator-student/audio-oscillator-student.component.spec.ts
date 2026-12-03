@@ -39,6 +39,9 @@ describe('AudioOscillatorStudent', () => {
     component.component = new Component(componentContent, nodeId);
     vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
     vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'initializeAudioContext').mockImplementation(() => {
+      component.audioContext = { close: vi.fn() };
+    });
     vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });

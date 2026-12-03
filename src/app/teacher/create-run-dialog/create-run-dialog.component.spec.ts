@@ -141,7 +141,7 @@ describe('CreateRunDialogComponent', () => {
 
   it('should not show period or max workgroup size options if survey is checked', () => {
     let h3ElementsText = Array.from(fixture.nativeElement.querySelectorAll('h3')).map(
-      (element: HTMLElement) => element.innerText
+      (element: HTMLElement) => element.textContent.trim()
     );
     expect(h3ElementsText.length).toEqual(4);
     expect(h3ElementsText.includes('2. Choose Periods')).toBe(true);
@@ -151,7 +151,7 @@ describe('CreateRunDialogComponent', () => {
     fixture.detectChanges();
 
     h3ElementsText = Array.from(fixture.nativeElement.querySelectorAll('h3')).map(
-      (element: HTMLElement) => element.innerText
+      (element: HTMLElement) => element.textContent.trim()
     );
     expect(h3ElementsText.length).toEqual(2);
     expect(h3ElementsText.includes('2. Choose Periods')).toBe(false);

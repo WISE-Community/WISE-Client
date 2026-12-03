@@ -1842,8 +1842,10 @@ function mouseDownEventOccurred() {
   describe('mouseDownEventOccurred()', () => {
     it('should draw an x plot line', () => {
       const chart = component.getChartById(component.chartId);
+      const toValue = vi.spyOn(chart.xAxis[0], 'toValue').mockReturnValue(100);
       expect(chart.xAxis[0].userOptions.plotLines).toEqual([]);
       component.mouseDownEventOccurred({ offsetX: 1000 });
+      expect(toValue).toHaveBeenCalledWith(1000, false);
       expect(chart.xAxis[0].userOptions.plotLines).toEqual([new XPlotLine(100, '') as any]);
     });
   });
