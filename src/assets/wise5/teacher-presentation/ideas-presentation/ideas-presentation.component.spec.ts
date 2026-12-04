@@ -162,7 +162,7 @@ describe('IdeasPresentationComponent', () => {
 
   it('should assign period-scoped anonymous names consistently and cache them lazily', () => {
     const anonymizerService = TestBed.inject(AnonymizerService);
-    const getNameSpy = spyOn(anonymizerService, 'getAnonymousWorkgroupName').and.callThrough();
+    const getNameSpy = vi.spyOn(anonymizerService, 'getAnonymousWorkgroupName');
     const unknownWorkgroup = message(42, 4000, 'Plants need water');
     store.standaloneResponses.set(
       new Map([
