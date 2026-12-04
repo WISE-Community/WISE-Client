@@ -5,15 +5,15 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { serverSaveTimeComparator } from '../../common/object/object';
-import { Anonymizer } from './Anonymizer';
+import { AnonymizerService } from '../../services/anonymizerService';
 
 @Injectable()
 export class DiscussionService extends ComponentService {
   protected type: string = 'Discussion';
 
+  protected anonymizerService = inject(AnonymizerService);
   protected configService = inject(ConfigService);
   protected http = inject(HttpClient);
-  private anonymousWorkgroupIdOrders: Map<string, number[]> = new Map<string, number[]>();
 
   createComponent() {
     const component: any = super.createComponent();
@@ -271,26 +271,10 @@ export class DiscussionService extends ComponentService {
 
   private setAnonymousUsername(componentState: any): void {
     const { workgroupId, periodId } = componentState;
-    const workgroupIds = this.getAnonymousWorkgroupIdOrder(periodId, workgroupId);
-    componentState.usernames = new Anonymizer(workgroupId, workgroupIds).getName();
-  }
-
-  private getAnonymousWorkgroupIdOrder(periodId: number, workgroupId: number): number[] {
-    const key = `${this.configService.getRunId()}-${periodId}`;
-    if (!this.anonymousWorkgroupIdOrders.has(key)) {
-      this.anonymousWorkgroupIdOrders.set(
-        key,
-        this.configService
-          .getClassmateUserInfos()
-          .filter((userInfo) => userInfo.periodId === periodId)
-          .map((userInfo) => userInfo.workgroupId)
-      );
-    }
-    const workgroupIds = this.anonymousWorkgroupIdOrders.get(key);
-    if (!workgroupIds.includes(workgroupId)) {
-      workgroupIds.push(workgroupId);
-    }
-    return workgroupIds;
+    componentState.usernames = this.anonymizerService.getAnonymousWorkgroupName(
+      periodId,
+      workgroupId
+    );
   }
 
   getResponsesMap(componentStates: any[]): any {

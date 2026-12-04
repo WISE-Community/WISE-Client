@@ -5,6 +5,7 @@ import { TeacherPresentationSelectionStore } from '../state/teacher-presentation
 import { IdeasPresentationResponse, StudentNamesDisplayMode } from '../models/teacher-presentation-config';
 import { CRaterService } from '../../services/cRaterService';
 import { ConfigService } from '../../services/configService';
+import { AnonymizerService } from '../../services/anonymizerService';
 import { CRaterRubric } from '../../components/common/cRater/CRaterRubric';
 import { branchPathBackgroundColors } from '../../common/color/color';
 import { getAvatarColorForWorkgroupId } from '../../common/workgroup/workgroup';
@@ -32,6 +33,7 @@ export class IdeasPresentationComponent implements OnInit, OnChanges {
   protected rubric: CRaterRubric;
   protected workgroups: any[] = [];
 
+  private anonymizerService = inject(AnonymizerService);
   private configService = inject(ConfigService);
   private cRaterService = inject(CRaterService);
 
@@ -101,7 +103,7 @@ export class IdeasPresentationComponent implements OnInit, OnChanges {
 
   protected getDisplayName(response: StudentResponseItem): string {
     if (this.studentNamesDisplayMode === 'anonymize') {
-      return $localize`Student ${response.workgroupId}`;
+      return this.anonymizerService.getAnonymousWorkgroupName(this.periodId, response.workgroupId);
     }
     return response.usernames;
   }

@@ -5,6 +5,7 @@ import { TeacherPresentationSelectionStore } from '../state/teacher-presentation
 import { TeacherPresentationConfigService } from '../services/teacher-presentation-config.service';
 import { IdeasPresentationResponse } from '../models/teacher-presentation-config';
 import { ConfigService } from '../../services/configService';
+import { AnonymizerService } from '../../services/anonymizerService';
 import { CRaterService } from '../../services/cRaterService';
 import { CRaterRubric } from '../../components/common/cRater/CRaterRubric';
 import { CRaterIdea } from '../../components/common/cRater/CRaterIdea';
@@ -38,8 +39,9 @@ describe('IdeasPresentationComponent', () => {
     ]);
     configServiceSpy.getRunId.and.returnValue(1);
     configServiceSpy.getClassmateUserInfos.and.returnValue([
-      { workgroupId: 1, displayNames: 'Alice' },
-      { workgroupId: 2, displayNames: 'Bob' }
+      { workgroupId: 99, periodId: 20, displayNames: 'Other Period' },
+      { workgroupId: 1, periodId: 10, displayNames: 'Alice' },
+      { workgroupId: 2, periodId: 10, displayNames: 'Bob' }
     ]);
     const cRaterServiceSpy = jasmine.createSpyObj('CRaterService', ['getCRaterRubric']);
     cRaterServiceSpy.getCRaterRubric.and.returnValue(mockRubric);
@@ -52,6 +54,7 @@ describe('IdeasPresentationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [IdeasPresentationComponent],
       providers: [
+        AnonymizerService,
         TeacherPresentationSelectionStore,
         { provide: TeacherPresentationConfigService, useValue: presentationConfigServiceSpy },
         { provide: ConfigService, useValue: configServiceSpy },
@@ -139,13 +142,13 @@ describe('IdeasPresentationComponent', () => {
     fixture.detectChanges();
     let card = fixture.nativeElement.querySelector('.response-card');
     expect(card.textContent).not.toContain('Alice');
-    expect(card.textContent).not.toContain('Student');
+    expect(card.textContent).not.toContain('Anonymous');
     expect(card.querySelector('mat-icon')).toBeNull();
 
     component.studentNamesDisplayMode = 'anonymize';
     fixture.detectChanges();
     card = fixture.nativeElement.querySelector('.response-card');
-    expect(card.textContent).toContain('Student 1');
+    expect(card.textContent).toContain('Anonymous Tiger');
     expect(card.textContent).not.toContain('Alice');
     expect(card.querySelector('mat-icon')?.textContent.trim()).toBe('account_circle');
 
@@ -154,6 +157,25 @@ describe('IdeasPresentationComponent', () => {
     card = fixture.nativeElement.querySelector('.response-card');
     expect(card.textContent).toContain('Alice');
     expect(card.querySelector('mat-icon')?.textContent.trim()).toBe('account_circle');
+  });
+
+  it('should assign period-scoped anonymous names consistently', () => {
+    const unknownStudent = message(42, 4000, 'Plants need water');
+    store.standaloneResponses.set(
+      new Map([
+        ['1:1000', aliceFirst],
+        ['2:3000', bob],
+        ['42:4000', unknownStudent]
+      ])
+    );
+    component.studentNamesDisplayMode = 'anonymize';
+    fixture.detectChanges();
+
+    const cards = fixture.nativeElement.querySelectorAll('.response-card');
+    expect(cards.length).toBe(3);
+    expect(cards[0].textContent).toContain('Anonymous Tiger');
+    expect(cards[1].textContent).toContain('Anonymous Lion');
+    expect(cards[2].textContent).toContain('Anonymous Fox');
   });
 
   it('should render selected responses inside the idea-category-card when category is selected', () => {
