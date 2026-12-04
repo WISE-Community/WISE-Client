@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TeacherProjectTranslationService } from '../../../services/teacherProjectTranslationService';
 import { TranslationSuggestionsDialogComponent } from './translation-suggestions-dialog.component';
@@ -15,7 +16,7 @@ describe('TranslationSuggestionsDialogComponent', () => {
     currentLanguageContent: string;
     contentType: string;
   };
-  let getTranslationSuggestion: jasmine.Spy;
+  let getTranslationSuggestion: Mock;
 
   beforeEach(async () => {
     data = {
@@ -34,10 +35,9 @@ describe('TranslationSuggestionsDialogComponent', () => {
       ]
     }).compileComponents();
 
-    getTranslationSuggestion = spyOn(
-      TestBed.inject(TeacherProjectTranslationService),
-      'getTranslationSuggestion'
-    ).and.returnValue(of('Example translated text'));
+    getTranslationSuggestion = vi
+      .spyOn(TestBed.inject(TeacherProjectTranslationService), 'getTranslationSuggestion')
+      .mockReturnValue(of('Example translated text'));
   });
 
   function createComponent(): void {
