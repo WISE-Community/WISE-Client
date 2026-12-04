@@ -12,7 +12,7 @@ export class AnonymizerService {
     return new Anonymizer(workgroupId, workgroupIds).getName(prefix);
   }
 
-  getAnonymousWorkgroupIdOrder(periodId: number, workgroupId: number): number[] {
+  private getAnonymousWorkgroupIdOrder(periodId: number, workgroupId: number): number[] {
     const key = `${this.configService.getRunId()}-${periodId}`;
     if (!this.anonymousWorkgroupIdOrders.has(key)) {
       this.anonymousWorkgroupIdOrders.set(

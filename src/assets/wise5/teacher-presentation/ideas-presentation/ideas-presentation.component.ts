@@ -2,7 +2,10 @@ import { Component, Input, OnInit, OnChanges, inject, SimpleChanges } from '@ang
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TeacherPresentationSelectionStore } from '../state/teacher-presentation-selection.store';
-import { IdeasPresentationResponse, StudentNamesDisplayMode } from '../models/teacher-presentation-config';
+import {
+  IdeasPresentationResponse,
+  StudentNamesDisplayMode
+} from '../models/teacher-presentation-config';
 import { CRaterService } from '../../services/cRaterService';
 import { ConfigService } from '../../services/configService';
 import { AnonymizerService } from '../../services/anonymizerService';
@@ -36,6 +39,7 @@ export class IdeasPresentationComponent implements OnInit, OnChanges {
   private anonymizerService = inject(AnonymizerService);
   private configService = inject(ConfigService);
   private cRaterService = inject(CRaterService);
+  private anonymousNameCache = new Map<string, string>();
 
   get componentId(): string {
     return this.component?.id || '';
@@ -98,14 +102,23 @@ export class IdeasPresentationComponent implements OnInit, OnChanges {
 
   private getDisplayNames(workgroupId: number): string {
     const wg = this.workgroups?.find((workgroup) => workgroup.workgroupId === workgroupId);
-    return wg?.displayNames ?? $localize`Student ${workgroupId}`;
+    return wg?.displayNames ?? $localize`Team ${workgroupId}`;
   }
 
   protected getDisplayName(response: StudentResponseItem): string {
     if (this.studentNamesDisplayMode === 'anonymize') {
-      return this.anonymizerService.getAnonymousWorkgroupName(this.periodId, response.workgroupId);
+      return this.getAnonymousName(response.workgroupId);
     }
     return response.usernames;
+  }
+
+  private getAnonymousName(workgroupId: number): string {
+    const key = `${this.periodId}-${workgroupId}`;
+    return this.anonymousNameCache.has(key)
+      ? this.anonymousNameCache.get(key)
+      : this.anonymousNameCache
+          .set(key, this.anonymizerService.getAnonymousWorkgroupName(this.periodId, workgroupId))
+          .get(key);
   }
 
   protected getCardBackgroundColor(index: number): string {

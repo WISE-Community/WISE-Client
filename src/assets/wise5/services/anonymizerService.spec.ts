@@ -24,13 +24,16 @@ describe('AnonymizerService', () => {
     service = TestBed.inject(AnonymizerService);
   });
 
-  it('should filter workgroup ids by periodId and append unknown workgroup ids', () => {
-    expect(service.getAnonymousWorkgroupIdOrder(10, 11)).toEqual([11, 13]);
-    expect(service.getAnonymousWorkgroupIdOrder(10, 42)).toEqual([11, 13, 42]);
+  it('should assign period-scoped anonymous names and handle workgroups not in the roster', () => {
+    expect(service.getAnonymousWorkgroupName(10, 11)).toEqual('Anonymous Tiger');
+    expect(service.getAnonymousWorkgroupName(10, 13)).toEqual('Anonymous Lion');
+    expect(service.getAnonymousWorkgroupName(10, 42)).toEqual('Anonymous Fox');
   });
 
-  it('should include all periods when periodId is -1', () => {
-    expect(service.getAnonymousWorkgroupIdOrder(-1, 99)).toEqual([99, 11, 13]);
+  it('should assign anonymous names across all periods when periodId is -1', () => {
+    expect(service.getAnonymousWorkgroupName(-1, 99)).toEqual('Anonymous Tiger');
+    expect(service.getAnonymousWorkgroupName(-1, 11)).toEqual('Anonymous Lion');
+    expect(service.getAnonymousWorkgroupName(-1, 13)).toEqual('Anonymous Fox');
   });
 
   it('should keep stable anonymous names even if the roster changes', () => {

@@ -94,7 +94,7 @@ describe('IdeasPresentationComponent', () => {
     expect(cards[0].textContent).not.toContain('Chlorophyll is green');
   });
 
-  it('should present several messages by the same student under one idea', () => {
+  it('should present several messages by the same workgroup under one idea', () => {
     store.selectedIdeaIds.set(new Set(['idea_1']));
     store.selectedIdeaResponseMap.set(
       new Map([
@@ -159,23 +159,40 @@ describe('IdeasPresentationComponent', () => {
     expect(card.querySelector('mat-icon')?.textContent.trim()).toBe('account_circle');
   });
 
-  it('should assign period-scoped anonymous names consistently', () => {
-    const unknownStudent = message(42, 4000, 'Plants need water');
+  it('should assign period-scoped anonymous names consistently and cache them lazily', () => {
+    const anonymizerService = TestBed.inject(AnonymizerService);
+    const getNameSpy = spyOn(anonymizerService, 'getAnonymousWorkgroupName').and.callThrough();
+    const unknownWorkgroup = message(42, 4000, 'Plants need water');
     store.standaloneResponses.set(
       new Map([
         ['1:1000', aliceFirst],
+        ['1:2000', aliceSecond],
         ['2:3000', bob],
-        ['42:4000', unknownStudent]
+        ['42:4000', unknownWorkgroup]
       ])
     );
+
+    component.studentNamesDisplayMode = 'hide';
+    fixture.detectChanges();
+    expect(getNameSpy).not.toHaveBeenCalled();
+
+    component.studentNamesDisplayMode = 'show';
+    fixture.detectChanges();
+    expect(getNameSpy).not.toHaveBeenCalled();
+
     component.studentNamesDisplayMode = 'anonymize';
     fixture.detectChanges();
 
     const cards = fixture.nativeElement.querySelectorAll('.response-card');
-    expect(cards.length).toBe(3);
+    expect(cards.length).toBe(4);
     expect(cards[0].textContent).toContain('Anonymous Tiger');
-    expect(cards[1].textContent).toContain('Anonymous Lion');
-    expect(cards[2].textContent).toContain('Anonymous Fox');
+    expect(cards[1].textContent).toContain('Anonymous Tiger');
+    expect(cards[2].textContent).toContain('Anonymous Lion');
+    expect(cards[3].textContent).toContain('Anonymous Fox');
+    expect(getNameSpy).toHaveBeenCalledTimes(3);
+
+    fixture.detectChanges();
+    expect(getNameSpy).toHaveBeenCalledTimes(3);
   });
 
   it('should render selected responses inside the idea-category-card when category is selected', () => {
