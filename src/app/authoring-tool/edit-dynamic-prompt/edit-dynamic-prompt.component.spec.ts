@@ -11,9 +11,9 @@ let fixture: ComponentFixture<EditDynamicPromptComponent>;
 describe('EditDynamicPromptComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [MatCheckboxModule, StudentTeacherCommonServicesModule, EditDynamicPromptComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-}).compileComponents();
+      imports: [MatCheckboxModule, StudentTeacherCommonServicesModule, EditDynamicPromptComponent],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -31,12 +31,12 @@ function toggleDynamicPrompt() {
     it('should toggle dynamic prompt on when it does not exist', () => {
       expect(component.componentContent.dynamicPrompt).toBeUndefined();
       callToggleDynamicPrompt(true);
-      expect(component.componentContent.dynamicPrompt.enabled).toBeTrue();
+      expect(component.componentContent.dynamicPrompt.enabled).toBe(true);
     });
 
     it('should toggle dynamic prompt off', () => {
       callToggleDynamicPrompt(false);
-      expect(component.componentContent.dynamicPrompt.enabled).toBeFalse();
+      expect(component.componentContent.dynamicPrompt.enabled).toBe(false);
     });
   });
 }

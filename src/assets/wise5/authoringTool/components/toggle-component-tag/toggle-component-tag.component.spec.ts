@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ToggleComponentTagComponent } from './toggle-component-tag.component';
 import { TeacherProjectService } from '../../../services/teacherProjectService';
@@ -6,10 +7,12 @@ import { ComponentContent } from '../../../common/ComponentContent';
 describe('ToggleComponentTagComponent', () => {
   let component: ToggleComponentTagComponent;
   let fixture: ComponentFixture<ToggleComponentTagComponent>;
-  let mockProjectService: jasmine.SpyObj<TeacherProjectService>;
+  let mockProjectService: Pick<MockedObject<TeacherProjectService>, 'saveProject'>;
 
   beforeEach(async () => {
-    mockProjectService = jasmine.createSpyObj('TeacherProjectService', ['saveProject']);
+    mockProjectService = {
+      saveProject: vi.fn().mockName('TeacherProjectService.saveProject')
+    };
 
     await TestBed.configureTestingModule({
       imports: [ToggleComponentTagComponent],
@@ -31,7 +34,7 @@ describe('ToggleComponentTagComponent', () => {
       component.component.tags = ['other-tag'];
       fixture.detectChanges();
 
-      expect(component['hasTag']).toBeFalse();
+      expect(component['hasTag']).toBe(false);
       expect(component['tooltip']).toEqual('Bookmark for teachers');
     });
 
@@ -39,7 +42,7 @@ describe('ToggleComponentTagComponent', () => {
       component.component.tags = ['!important'];
       fixture.detectChanges();
 
-      expect(component['hasTag']).toBeTrue();
+      expect(component['hasTag']).toBe(true);
       expect(component['tooltip']).toEqual('Remove bookmark for teachers');
     });
 
@@ -60,7 +63,7 @@ describe('ToggleComponentTagComponent', () => {
       component['toggleTag']();
 
       expect(component.component.tags).toEqual(['other-tag']);
-      expect(component['hasTag']).toBeFalse();
+      expect(component['hasTag']).toBe(false);
       expect(component['tooltip']).toEqual('Bookmark for teachers');
       expect(mockProjectService.saveProject).toHaveBeenCalled();
     });
@@ -72,7 +75,7 @@ describe('ToggleComponentTagComponent', () => {
       component['toggleTag']();
 
       expect(component.component.tags).toEqual(['other-tag', '!important']);
-      expect(component['hasTag']).toBeTrue();
+      expect(component['hasTag']).toBe(true);
       expect(component['tooltip']).toEqual('Remove bookmark for teachers');
       expect(mockProjectService.saveProject).toHaveBeenCalled();
     });
@@ -84,7 +87,7 @@ describe('ToggleComponentTagComponent', () => {
       component['toggleTag']();
 
       expect(component.component.tags).toEqual(['!important']);
-      expect(component['hasTag']).toBeTrue();
+      expect(component['hasTag']).toBe(true);
       expect(component['tooltip']).toEqual('Remove bookmark for teachers');
       expect(mockProjectService.saveProject).toHaveBeenCalled();
     });

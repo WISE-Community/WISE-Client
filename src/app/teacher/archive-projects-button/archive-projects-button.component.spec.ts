@@ -19,7 +19,7 @@ describe('ArchiveProjectsButtonComponent', () => {
   });
 
   it('should display restore button and emit false when showArchive is false', () => {
-    spyOn(component.archiveProjectsEvent, 'emit');
+    vi.spyOn(component.archiveProjectsEvent, 'emit');
     const button = fixture.nativeElement.querySelector('button');
     const icon = fixture.nativeElement.querySelector('mat-icon');
 
@@ -32,7 +32,7 @@ describe('ArchiveProjectsButtonComponent', () => {
     fixture.componentRef.setInput('showArchive', true);
     fixture.detectChanges();
 
-    spyOn(component.archiveProjectsEvent, 'emit');
+    vi.spyOn(component.archiveProjectsEvent, 'emit');
     const button = fixture.nativeElement.querySelector('button');
     const icon = fixture.nativeElement.querySelector('mat-icon');
 
@@ -41,4 +41,3 @@ describe('ArchiveProjectsButtonComponent', () => {
     expect(component.archiveProjectsEvent.emit).toHaveBeenCalledWith(true);
   });
 });
-

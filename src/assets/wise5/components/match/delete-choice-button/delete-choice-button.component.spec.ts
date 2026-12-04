@@ -25,7 +25,7 @@ function deleteChoice() {
   describe('clicking on the button', () => {
     it('should delete a choice', async () => {
       expect(component.buckets[0].items.length).toEqual(2);
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       await (await loader.getHarness(MatButtonHarness)).click();
       expect(component.buckets[0].items.length).toEqual(1);
     });

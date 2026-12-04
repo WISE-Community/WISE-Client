@@ -28,13 +28,15 @@ function saveComment() {
     it('creates and saves annotation', async () => {
       const commentText = 'Good job.';
       const annotation = createAnnotation(commentText);
-      const createAnnotationSpy = spyOn(annotationService, 'createAnnotation').and.callFake(() => {
-        return annotation;
-      });
-      const saveAnnotationSpy = spyOn(annotationService, 'saveAnnotation').and.returnValue(
-        Promise.resolve()
-      );
-      const notificationShowSavedMessageSpy = spyOn(notificationService, 'showSavedMessage');
+      const createAnnotationSpy = vi
+        .spyOn(annotationService, 'createAnnotation')
+        .mockImplementation(() => {
+          return annotation;
+        });
+      const saveAnnotationSpy = vi
+        .spyOn(annotationService, 'saveAnnotation')
+        .mockReturnValue(Promise.resolve());
+      const notificationShowSavedMessageSpy = vi.spyOn(notificationService, 'showSavedMessage');
       component.saveComment(commentText);
       expect(createAnnotationSpy).toHaveBeenCalled();
       expect(saveAnnotationSpy).toHaveBeenCalledWith(annotation);

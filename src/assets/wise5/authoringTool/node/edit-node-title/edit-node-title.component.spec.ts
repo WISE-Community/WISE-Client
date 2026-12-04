@@ -24,17 +24,17 @@ describe('EditNodeTitleComponent', () => {
       providers: [provideAnimations(), TeacherProjectService, TeacherProjectTranslationService]
     });
     teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getLocale').and.returnValue(
+    vi.spyOn(teacherProjectService, 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en_us', supported: ['es', 'ja'] })
     );
-    spyOn(teacherProjectService, 'isDefaultLocale').and.returnValue(true);
+    vi.spyOn(teacherProjectService, 'isDefaultLocale').mockReturnValue(true);
     fixture = TestBed.createComponent(EditNodeTitleComponent);
     component = fixture.componentInstance;
     const node = new Node();
     node.title = 'First step';
     component.node = node;
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').and.returnValue(node);
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodePositionById').and.returnValue('1.1');
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').mockReturnValue(node);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodePositionById').mockReturnValue('1.1');
     component.ngOnChanges();
     fixture.detectChanges();
   });

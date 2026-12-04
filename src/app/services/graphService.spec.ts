@@ -31,7 +31,7 @@ describe('GraphService', () => {
     });
     service = TestBed.inject(GraphService);
     http = TestBed.inject(HttpTestingController);
-    spyOn(TestBed.inject(ConfigService), 'getRunId').and.returnValue(runId);
+    vi.spyOn(TestBed.inject(ConfigService), 'getRunId').mockReturnValue(runId);
   });
   createComponent();
   isCompleted();

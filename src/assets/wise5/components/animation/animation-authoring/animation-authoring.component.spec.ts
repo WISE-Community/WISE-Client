@@ -25,13 +25,13 @@ describe('AnimationAuthoring', () => {
       ]
     });
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
     fixture = TestBed.createComponent(AnimationAuthoring);
     component = fixture.componentInstance;
     const componentContent = createComponentContent();
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getComponent').and.returnValue(copy(componentContent));
-    spyOn(component, 'componentChanged');
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getComponent').mockReturnValue(copy(componentContent));
+    vi.spyOn(component, 'componentChanged');
     component.componentContent = copy(componentContent);
     fixture.detectChanges();
   });
@@ -86,7 +86,7 @@ function shouldAddADataSourceFromAnAnimationObject() {
 
 function shouldDeleteADataSourceFromAnAnimationObject() {
   it('should delete a data source from an animation object', () => {
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const animationObject = {
       dataSource: {}
     };

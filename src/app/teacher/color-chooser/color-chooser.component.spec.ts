@@ -29,7 +29,7 @@ describe('ColorChooserComponent', () => {
   });
 
   it('should emit colorChange when color model is modified', () => {
-    spyOn(component.color, 'set').and.callThrough();
+    vi.spyOn(component.color, 'set');
     component.color.set('#D50000');
     expect(component.color()).toBe('#D50000');
   });

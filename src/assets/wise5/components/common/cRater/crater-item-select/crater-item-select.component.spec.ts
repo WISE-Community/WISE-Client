@@ -33,7 +33,7 @@ describe('CRaterItemSelectComponent', () => {
 
   it('should get rubric and update component when item id is changed', async () => {
     const cRaterService = TestBed.inject(CRaterService);
-    const rubricSpy = spyOn(cRaterService, 'makeCRaterVerifyRequest').and.returnValue(
+    const rubricSpy = vi.spyOn(cRaterService, 'makeCRaterVerifyRequest').mockReturnValue(
       new Observable<any>((observer) => {
         observer.next({
           rubric: {
@@ -47,7 +47,7 @@ describe('CRaterItemSelectComponent', () => {
         observer.complete();
       })
     );
-    const saveSpy = spyOn(TestBed.inject(TeacherProjectService), 'saveProject');
+    const saveSpy = vi.spyOn(TestBed.inject(TeacherProjectService), 'saveProject');
     const select = await loader.getHarness(MatSelectHarness);
     await select.open();
     const options = await select.getOptions();

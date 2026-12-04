@@ -22,8 +22,8 @@ describe('AiChatStudentComponent', () => {
     component = fixture.componentInstance;
     component.component = new AiChatComponent({ id: 'component1', type: 'aiChat' }, 'node1');
     component.componentState = { studentData: { messages: [{ role: 'user' }] } };
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
     fixture.detectChanges();
   });
 

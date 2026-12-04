@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfigService } from '../services/configService';
 import { NotebookService } from '../services/notebookService';
@@ -16,7 +17,7 @@ import { StudentService } from '../../../app/student/student.service';
 let component: VLEComponent;
 let fixture: ComponentFixture<VLEComponent>;
 const node1Id: string = 'node1';
-let saveVLEEventSpy: jasmine.Spy;
+let saveVLEEventSpy: Mock;
 
 describe('VLEComponent', () => {
   beforeEach(async () => {
@@ -36,16 +37,16 @@ describe('VLEComponent', () => {
 
   beforeEach(() => {
     const vleProjectService = TestBed.inject(VLEProjectService);
-    spyOn(vleProjectService, 'getProjectScript').and.returnValue(null);
+    vi.spyOn(vleProjectService, 'getProjectScript').mockReturnValue(null);
     const notebookService = TestBed.inject(NotebookService);
-    spyOn(notebookService, 'isNotebookEnabled').and.returnValue(false);
+    vi.spyOn(notebookService, 'isNotebookEnabled').mockReturnValue(false);
     const configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'isEndedAndLocked').and.returnValue(false);
+    vi.spyOn(configService, 'isEndedAndLocked').mockReturnValue(false);
     const studentDataService = TestBed.inject(StudentDataService);
-    spyOn(studentDataService, 'getCurrentNode').and.returnValue({ id: node1Id });
-    spyOn(studentDataService, 'getCurrentNodeId').and.returnValue(node1Id);
-    saveVLEEventSpy = spyOn(studentDataService, 'saveVLEEvent');
-    saveVLEEventSpy.and.callFake(() => {
+    vi.spyOn(studentDataService, 'getCurrentNode').mockReturnValue({ id: node1Id });
+    vi.spyOn(studentDataService, 'getCurrentNodeId').mockReturnValue(node1Id);
+    saveVLEEventSpy = vi.spyOn(studentDataService, 'saveVLEEvent');
+    saveVLEEventSpy.mockImplementation(() => {
       return new Promise(() => {});
     });
     fixture = TestBed.createComponent(VLEComponent);

@@ -20,7 +20,7 @@ describe('ComputerAvatarSelectorComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ComputerAvatarSelectorComponent);
-    spyOn(TestBed.inject(ComputerAvatarService), 'getAvatars').and.returnValue(avatars);
+    vi.spyOn(TestBed.inject(ComputerAvatarService), 'getAvatars').mockReturnValue(avatars);
     component = fixture.componentInstance;
     component.computerAvatarSettings = {
       ids: ['robot', 'monkey'],
@@ -60,7 +60,7 @@ function onlyOneAvatar() {
     });
 
     it('clicking continue should emit selected avatar', () => {
-      const spy = spyOn(component.chooseAvatarEvent, 'emit');
+      const spy = vi.spyOn(component.chooseAvatarEvent, 'emit');
       getContinueButton().nativeElement.click();
       fixture.detectChanges();
       expect(spy).toHaveBeenCalledWith(avatars[0]);
@@ -83,7 +83,7 @@ function selectAvatar() {
       fixture.detectChanges();
     });
     it('should enable the continue button', () => {
-      expect(getContinueButton().nativeElement.disabled).toBeFalse();
+      expect(getContinueButton().nativeElement.disabled).toBe(false);
     });
 
     clickContinueButton_shouldEmitAvatar();
@@ -93,7 +93,7 @@ function selectAvatar() {
 function clickContinueButton_shouldEmitAvatar() {
   describe('click on continue button', () => {
     it('should emit selected avatar', () => {
-      const spy = spyOn(component.chooseAvatarEvent, 'emit');
+      const spy = vi.spyOn(component.chooseAvatarEvent, 'emit');
       getContinueButton().nativeElement.click();
       fixture.detectChanges();
       expect(spy).toHaveBeenCalledWith(avatars[0]);

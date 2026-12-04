@@ -43,7 +43,7 @@ function setCurrentNode_isVisitable_setCurrentNode() {
   describe('node is visitable', () => {
     it('should call StudentDataService to set current node', () => {
       spyOnIsVisitable(true);
-      const spy = spyOn(dataService, 'setCurrentNodeByNodeId');
+      const spy = vi.spyOn(dataService, 'setCurrentNodeByNodeId');
       service.setCurrentNode('node1');
       expect(spy).toHaveBeenCalledWith('node1');
     });
@@ -54,7 +54,7 @@ function setCurrentNode_isNotVisitable_nodeClickLocked() {
   describe('node is not visitable', () => {
     it('should show node locked dialog', () => {
       spyOnIsVisitable(false);
-      const spy = spyOn(dialog, 'open');
+      const spy = vi.spyOn(dialog, 'open');
       service.setCurrentNode('node1');
       expect(spy).toHaveBeenCalled();
     });
@@ -62,7 +62,7 @@ function setCurrentNode_isNotVisitable_nodeClickLocked() {
 }
 
 function spyOnIsVisitable(isVisitable: boolean) {
-  spyOn(nodeStatusService, 'getNodeStatusByNodeId').and.returnValue({
+  vi.spyOn(nodeStatusService, 'getNodeStatusByNodeId').mockReturnValue({
     isVisitable: isVisitable
   });
 }
@@ -77,7 +77,7 @@ function getNextNodeId() {
 function getNextNodeId_previouslyBranched_getsNodeFromPreviousBranchPathTaken() {
   describe('has previous branch path taken', () => {
     it('gets the node id from the previous branch path taken', async () => {
-      spyOn(dataService, 'getBranchPathTakenEventsByNodeId').and.returnValue([
+      vi.spyOn(dataService, 'getBranchPathTakenEventsByNodeId').mockReturnValue([
         { data: { toNodeId: nodeId2 } }
       ]);
       expect(await service.getNextNodeId()).toEqual(nodeId2);
@@ -92,7 +92,7 @@ function getNextNodeId_currentNodeHasTransition_getsNodeFromTransition() {
       node.transitionLogic = {
         transitions: [{ to: nodeId2 }]
       };
-      spyOn(projectService, 'getNode').and.returnValue(node);
+      vi.spyOn(projectService, 'getNode').mockReturnValue(node);
       expect(await service.getNextNodeId()).toEqual(nodeId2);
     });
   });

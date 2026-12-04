@@ -41,7 +41,7 @@ describe('DialogGuidanceFeedbackService', () => {
 function getFeedbackTextV1() {
   describe('getFeedbackText() in version 1 one feedbacks per each idea', () => {
     beforeEach(() => {
-      spyOn(component, 'isVersion1').and.returnValue(true);
+      vi.spyOn(component, 'isVersion1').mockReturnValue(true);
     });
     it('should return feedback in the feedback rule', () => {
       expect(service.getFeedbackText(component, feedbackRuleV1)).toEqual('feedbackRuleV1');
@@ -52,16 +52,16 @@ function getFeedbackTextV1() {
 function getFeedbackTextV2() {
   describe('getFeedbackText() in version 2 (multiple feedbacks per same idea)', () => {
     beforeEach(() => {
-      spyOn(component, 'isVersion1').and.returnValue(false);
+      vi.spyOn(component, 'isVersion1').mockReturnValue(false);
     });
     it('should return first feedback the first time', () => {
-      spyOn(studentDataService, 'getLatestSubmitComponentState').and.returnValue({
+      vi.spyOn(studentDataService, 'getLatestSubmitComponentState').mockReturnValue({
         studentData: { responses: [] }
       });
       expect(service.getFeedbackText(component, feedbackRuleV2_1)).toEqual('feedbackRuleV2_1 1');
     });
     it('should return second feedback the second time', () => {
-      spyOn(studentDataService, 'getLatestSubmitComponentState').and.returnValue({
+      vi.spyOn(studentDataService, 'getLatestSubmitComponentState').mockReturnValue({
         studentData: { responses: [{ feedbackRuleId: 'feedbackRuleV2_1' }] }
       });
       expect(service.getFeedbackText(component, feedbackRuleV2_1)).toEqual('feedbackRuleV2_1 2');

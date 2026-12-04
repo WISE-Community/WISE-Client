@@ -90,7 +90,7 @@ function ngOnInit() {
 function goToGroupTab() {
   describe('goToGroupTab()', () => {
     it("should call function to set new group's startNodeId", async () => {
-      const spy = spyOn(TestBed.inject(NodeService), 'setCurrentNode');
+      const spy = vi.spyOn(TestBed.inject(NodeService), 'setCurrentNode');
       await (await tabGroup.getTabs())[1].select();
       expect(spy).toHaveBeenCalledWith('node2');
     });

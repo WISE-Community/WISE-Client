@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ConfigService } from '../../assets/wise5/services/configService';
@@ -9,7 +10,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 let allPeerGroupings: PeerGrouping[];
 let configService: ConfigService;
-let getPeerGroupingsSpy: jasmine.Spy;
+let getPeerGroupingsSpy: Mock;
 let http: HttpTestingController;
 const name1: string = 'Group 1';
 const name2: string = 'Group 2';
@@ -21,7 +22,7 @@ const nodeTitle1: string = 'First Step';
 const nodeTitle2: string = 'Second Step';
 let projectService: TeacherProjectService;
 const runId: number = 1;
-let saveProjectSpy: jasmine.Spy;
+let saveProjectSpy: Mock;
 let service: PeerGroupingAuthoringService;
 const tag1: string = 'tag1';
 const tag2: string = 'tag2';
@@ -29,9 +30,14 @@ const tag2: string = 'tag2';
 describe('PeerGroupingAuthoringService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [PeerGroupingAuthoringService, TeacherProjectService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [
+        PeerGroupingAuthoringService,
+        TeacherProjectService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     service = TestBed.inject(PeerGroupingAuthoringService);
     configService = TestBed.inject(ConfigService);
     http = TestBed.inject(HttpTestingController);
@@ -39,12 +45,12 @@ describe('PeerGroupingAuthoringService', () => {
     peerGrouping1 = new PeerGrouping({ name: name1, tag: tag1 });
     peerGrouping2 = new PeerGrouping({ name: name2, tag: tag2 });
     allPeerGroupings = [peerGrouping1, peerGrouping2];
-    getPeerGroupingsSpy = spyOn(projectService, 'getPeerGroupings').and.returnValue(
-      allPeerGroupings
-    );
-    saveProjectSpy = spyOn(projectService, 'saveProject');
-    spyOn(configService, 'getRunId').and.returnValue(runId);
-    spyOn(projectService, 'getNodePositionAndTitle').and.callFake((id: string) => {
+    getPeerGroupingsSpy = vi
+      .spyOn(projectService, 'getPeerGroupings')
+      .mockReturnValue(allPeerGroupings);
+    saveProjectSpy = vi.spyOn(projectService, 'saveProject');
+    vi.spyOn(configService, 'getRunId').mockReturnValue(runId);
+    vi.spyOn(projectService, 'getNodePositionAndTitle').mockImplementation((id: string) => {
       switch (id) {
         case nodeId1:
           return nodeTitle1;
@@ -113,7 +119,7 @@ function getStepsUsedIn() {
     it('should get steps used in', () => {
       const step1 = createStepNode(nodeId1, [createComponent(tag1)]);
       const step2 = createStepNode(nodeId2, [createComponent(tag2)]);
-      spyOn(projectService, 'getApplicationNodes').and.returnValue([step1, step2]);
+      vi.spyOn(projectService, 'getApplicationNodes').mockReturnValue([step1, step2]);
       const stepsUsedIn = service.getStepsUsedIn(tag2);
       expect(stepsUsedIn).toEqual([nodeTitle2]);
     });

@@ -36,13 +36,15 @@ describe('StudentProgressComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(StudentProgressComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canViewStudentNames: true,
       canGradeStudentWork: true,
       canAuthorProject: true
     });
-    spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').and.returnValue([]);
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({ periodId: 1 });
+    vi.spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').mockReturnValue([]);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
+      periodId: 1
+    });
     fixture.detectChanges();
   });
 

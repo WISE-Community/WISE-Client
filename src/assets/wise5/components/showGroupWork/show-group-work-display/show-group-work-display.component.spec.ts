@@ -90,7 +90,7 @@ describe('ShowGroupWorkDisplayComponent', () => {
       layout: 'row',
       type: 'ShowGroupWork'
     };
-    spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').and.returnValue({
+    vi.spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').mockReturnValue({
       type: 'OpenResponse'
     });
     component.peerGroup = peerGroup;
@@ -147,7 +147,7 @@ function setWidths() {
 
     it('should set widths for narrow component type not including my work', () => {
       component.componentContent.isShowMyWork = false;
-      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(1);
+      vi.spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').mockReturnValue(1);
       component['setStudentWorkFromGroupMembers'](studentWork);
       component.setWidths();
       expect(component.widthMd).toEqual(50);
@@ -168,10 +168,12 @@ function setWidths() {
 function showGroupWorkInPreview() {
   describe('ngOnInit()', () => {
     it('should show group work in preview', () => {
-      spyOn(TestBed.inject(ConfigService), 'isPreview').and.returnValue(true);
-      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(workgroupId);
-      spyOn(TestBed.inject(ConfigService), 'getPeriodId').and.returnValue(periodId);
-      spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').and.returnValue(of(peerGroup));
+      vi.spyOn(TestBed.inject(ConfigService), 'isPreview').mockReturnValue(true);
+      vi.spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').mockReturnValue(workgroupId);
+      vi.spyOn(TestBed.inject(ConfigService), 'getPeriodId').mockReturnValue(periodId);
+      vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').mockReturnValue(
+        of(peerGroup)
+      );
       const latestComponentState = {
         id: 100,
         studentData: {
@@ -179,7 +181,7 @@ function showGroupWorkInPreview() {
         },
         workgroupId: workgroupId
       };
-      spyOn(TestBed.inject(PeerGroupService), 'retrieveStudentWork').and.returnValue(
+      vi.spyOn(TestBed.inject(PeerGroupService), 'retrieveStudentWork').mockReturnValue(
         of([latestComponentState])
       );
       component.ngOnInit();

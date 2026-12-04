@@ -319,5 +319,7 @@ function createDrawingToolDiv(drawingToolId: string): void {
 
 function expectToolToBeVisible(drawingToolId: string, name: string, isVisible: boolean): void {
   const label = service.toolFieldToLabel[name];
-  expect($(`#${drawingToolId}`).find(`[title="${label}"]`).is(':visible')).toEqual(isVisible);
+  const tool = $(`#${drawingToolId}`).find(`[title="${label}"]`);
+  expect(tool.length).toBeGreaterThan(0);
+  expect(tool.css('display') !== 'none').toEqual(isVisible);
 }

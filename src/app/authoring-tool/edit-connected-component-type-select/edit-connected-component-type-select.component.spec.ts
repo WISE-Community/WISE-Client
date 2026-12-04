@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EditConnectedComponentTypeSelectComponent } from './edit-connected-component-type-select.component';
-import { createConnectedComponentObject } from '../../../app/authoring-tool/edit-connected-components/edit-connected-components.component.spec';
+import { createConnectedComponentObject } from '../../../app/authoring-tool/edit-connected-components/connected-component-test-helper';
 
 describe('EditConnectedComponentTypeSelectComponent', () => {
   let component: EditConnectedComponentTypeSelectComponent;

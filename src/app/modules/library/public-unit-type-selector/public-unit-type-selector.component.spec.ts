@@ -32,14 +32,14 @@ describe('PublicUnitTypeSelectorComponent', () => {
   });
 
   it('should update filterValues and emit event when checkbox is clicked', async () => {
-    const spy = spyOn(component.publicUnitTypeUpdatedEvent, 'emit');
+    const spy = vi.spyOn(component.publicUnitTypeUpdatedEvent, 'emit');
     await checkbox1.check();
     expect(TestBed.inject(ProjectFilterValues).publicUnitTypeValue).toEqual(['wiseTested']);
     expect(spy).toHaveBeenCalled();
   });
 
   it('should show details when info is clicked', () => {
-    const spy = spyOn(TestBed.inject(MatDialog), 'open');
+    const spy = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue(null);
     fixture.debugElement.nativeElement.querySelector('a').click();
     fixture.detectChanges();
     expect(spy).toHaveBeenCalled();

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { NEVER } from 'rxjs';
@@ -11,10 +12,10 @@ import { MatDialog } from '@angular/material/dialog';
 describe('TranslatableInputComponent', () => {
   let component: TranslatableInputComponent;
   let fixture: ComponentFixture<TranslatableInputComponent>;
-  let getTranslationSuggestion: jasmine.Spy;
+  let getTranslationSuggestion: Mock;
 
   beforeEach(() => {
-    getTranslationSuggestion = jasmine.createSpy().and.returnValue(NEVER);
+    getTranslationSuggestion = vi.fn().mockReturnValue(NEVER);
     TestBed.configureTestingModule({
       imports: [TranslatableInputComponent],
       providers: [

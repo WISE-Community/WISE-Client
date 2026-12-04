@@ -46,7 +46,7 @@ describe('AnnouncementComponent', () => {
   });
 
   it('should emit dismiss event when dismiss button is clicked', () => {
-    spyOn(component.dismiss, 'emit');
+    vi.spyOn(component.dismiss, 'emit');
     const dismissBtn = fixture.nativeElement.querySelector('.announcement__dismiss');
     dismissBtn.click();
     expect(component.dismiss.emit).toHaveBeenCalled();
@@ -54,7 +54,7 @@ describe('AnnouncementComponent', () => {
 
   it('should open announcement dialog when showAnnouncementDetails is called', () => {
     const dialog = TestBed.inject(MatDialog);
-    const dialogSpy = spyOn(dialog, 'open');
+    const dialogSpy = vi.spyOn(dialog, 'open');
     const announcement = new Announcement();
     announcement.bannerText = 'Test';
     fixture.componentRef.setInput('announcement', announcement);

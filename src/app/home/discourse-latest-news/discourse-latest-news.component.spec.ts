@@ -3,6 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DiscourseLatestNewsComponent } from './discourse-latest-news.component';
 import { By } from '@angular/platform-browser';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { MockProvider } from 'ng-mocks';
+import { of } from 'rxjs';
 
 describe('DiscourseLatestNewsComponent', () => {
   let component: DiscourseLatestNewsComponent;
@@ -20,6 +23,9 @@ describe('DiscourseLatestNewsComponent', () => {
       imports: [],
       providers: [
         DiscourseLatestNewsComponent,
+        MockProvider(BreakpointObserver, {
+          observe: () => of({ matches: false, breakpoints: {} })
+        }),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
       ]

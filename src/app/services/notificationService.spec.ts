@@ -42,7 +42,7 @@ describe('NotificationService', () => {
     http = TestBed.inject(HttpTestingController);
     service = TestBed.inject(NotificationService);
     configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getNotificationURL').and.returnValue(retrieveNotificationsURL);
+    vi.spyOn(configService, 'getNotificationURL').mockReturnValue(retrieveNotificationsURL);
     notifications = createTestNotifications();
     service.notifications = notifications;
   });
@@ -133,12 +133,12 @@ function getDismissedNotificationsForWorkgroup_ShouldReturnDismissedNotification
 
 function dismissNotification_MultipleFromSameSource_ShouldDismissAllFromSameSource() {
   it('should dismiss all notifications from same source', () => {
-    const httpPostSpy = spyOn(TestBed.inject(HttpClient), 'post').and.callFake(
-      (url: string, body: any): any => {
+    const httpPostSpy = vi
+      .spyOn(TestBed.inject(HttpClient), 'post')
+      .mockImplementation((url: string, body: any): any => {
         return of(body);
-      }
-    );
-    const addNotificationSpy = spyOn(service, 'addNotification').and.callThrough();
+      });
+    const addNotificationSpy = vi.spyOn(service, 'addNotification');
     service.dismissNotification(notification6);
     expect(httpPostSpy).toHaveBeenCalledTimes(2);
     expect(addNotificationSpy).toHaveBeenCalledTimes(2);

@@ -29,18 +29,18 @@ describe('EditTableAdvancedComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(createComponent());
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(true);
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue([
-      'node1',
-      'node2',
-      'node3'
-    ]);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
+      createComponent()
+    );
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
+      ['node1', 'node2', 'node3']
+    );
     fixture = TestBed.createComponent(EditTableAdvancedComponent);
     component = fixture.componentInstance;
-    spyOn(component, 'setShowSubmitButtonValue').and.callFake(() => {});
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'setShowSubmitButtonValue').mockImplementation(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

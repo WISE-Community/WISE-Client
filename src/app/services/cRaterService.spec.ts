@@ -47,7 +47,7 @@ describe('CRaterService', () => {
 function makeCRaterScoringRequest() {
   describe('makeCRaterScoringRequest()', () => {
     it('should make a CRater scoring request', () => {
-      spyOn(configService, 'getCRaterRequestURL').and.returnValue('/c-rater');
+      vi.spyOn(configService, 'getCRaterRequestURL').mockReturnValue('/c-rater');
       const itemId = 'ColdBeverage1Sub';
       const responseId = 1;
       const responseText = 'Hello World.';
@@ -180,7 +180,7 @@ function getMultipleAttemptCRaterFeedbackTextByScore() {
 function makeCRaterVerifyRequest() {
   describe('makeCRaterVerifyRequest()', () => {
     it('should make a CRater verify request', () => {
-      spyOn(configService, 'getCRaterRequestURL').and.returnValue('/c-rater');
+      vi.spyOn(configService, 'getCRaterRequestURL').mockReturnValue('/c-rater');
       const itemId = 'ColdBeverage1Sub';
       service.makeCRaterVerifyRequest(itemId).subscribe();
       http.expectOne({
@@ -285,14 +285,14 @@ function getCRaterRubric() {
       projectService = TestBed.inject(ProjectService);
     });
     it('should get an idea from the rubric when rubric exists on the component', () => {
-      spyOn(projectService, 'getComponent').and.returnValue({
+      vi.spyOn(projectService, 'getComponent').mockReturnValue({
         cRaterRubric: { ideas: [{ name: '1', text: 'Idea 1' }] }
       } as unknown as ComponentContent);
       const cRaterRubric = service.getCRaterRubric('nodeId', 'componentId');
       expect(cRaterRubric.getIdea('1').text).toEqual('Idea 1');
     });
     it('should get an undefined idea when rubric does not exists on the component', () => {
-      spyOn(projectService, 'getComponent').and.returnValue({} as unknown as ComponentContent);
+      vi.spyOn(projectService, 'getComponent').mockReturnValue({} as unknown as ComponentContent);
       const cRaterRubric = service.getCRaterRubric('nodeId', 'componentId');
       expect(cRaterRubric.getIdea('1')).toBeUndefined();
     });

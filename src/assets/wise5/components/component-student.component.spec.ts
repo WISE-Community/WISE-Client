@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
 import { ComponentStudent } from './component-student.component';
@@ -9,10 +10,11 @@ import { MockProvider } from 'ng-mocks';
 
 let component: ComponentStudent;
 let fixture: ComponentFixture<ComponentStudentImpl>;
-let performSubmitSpy: jasmine.Spy;
+let performSubmitSpy: Mock;
 
 @Component({
-  imports: [StudentTeacherCommonServicesModule]
+  imports: [StudentTeacherCommonServicesModule],
+  template: ''
 })
 class ComponentStudentImpl extends ComponentStudent {}
 
@@ -22,15 +24,15 @@ describe('ComponentStudentComponent', () => {
       imports: [StudentTeacherCommonServicesModule, ComponentStudentImpl],
       providers: [provideHttpClient(), MockProvider(NotebookService)]
     }).compileComponents();
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(false);
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(false);
     fixture = TestBed.createComponent(ComponentStudentImpl);
     component = fixture.componentInstance;
     component.componentContent = {};
     component.component = { content: {} } as WISEComponent;
     component.isSubmitDirty = true;
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => false);
-    performSubmitSpy = spyOn(component, 'performSubmit');
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => false);
+    performSubmitSpy = vi.spyOn(component, 'performSubmit');
   });
   submit();
   isFromConnectedComponent();
@@ -46,7 +48,7 @@ function submit() {
 
 function submit_maxSubmitCountDoesNotExist_ShouldPerformSubmit() {
   it("should perform submit when maxSubmitCount doesn't exist", () => {
-    spyOn(component, 'hasMaxSubmitCount').and.returnValue(false);
+    vi.spyOn(component, 'hasMaxSubmitCount').mockReturnValue(false);
     fixture.detectChanges();
     component.submit('nodeSubmitButtonClicked');
     expect(performSubmitSpy).toHaveBeenCalledWith('nodeSubmitButtonClicked');
@@ -55,8 +57,8 @@ function submit_maxSubmitCountDoesNotExist_ShouldPerformSubmit() {
 
 function submit_maxSubmitCountNotReached_ShouldPerformSubmit() {
   it('should perform submit when maxSubmitCount is not reached', () => {
-    spyOn(component, 'hasMaxSubmitCount').and.returnValue(true);
-    spyOn(component, 'getNumberOfSubmitsLeft').and.returnValue(5);
+    vi.spyOn(component, 'hasMaxSubmitCount').mockReturnValue(true);
+    vi.spyOn(component, 'getNumberOfSubmitsLeft').mockReturnValue(5);
     fixture.detectChanges();
     component.submit('nodeSubmitButtonClicked');
     expect(performSubmitSpy).toHaveBeenCalledWith('nodeSubmitButtonClicked');
@@ -65,8 +67,8 @@ function submit_maxSubmitCountNotReached_ShouldPerformSubmit() {
 
 function submit_maxSubmitCountReached_ShouldNotPerformSubmit() {
   it('should not perform submit when maxSubmitCount is reached', () => {
-    spyOn(component, 'hasMaxSubmitCount').and.returnValue(true);
-    spyOn(component, 'getNumberOfSubmitsLeft').and.returnValue(0);
+    vi.spyOn(component, 'hasMaxSubmitCount').mockReturnValue(true);
+    vi.spyOn(component, 'getNumberOfSubmitsLeft').mockReturnValue(0);
     fixture.detectChanges();
     component.submit('nodeSubmitButtonClicked');
     expect(performSubmitSpy).not.toHaveBeenCalledWith('nodeSubmitButtonClicked');

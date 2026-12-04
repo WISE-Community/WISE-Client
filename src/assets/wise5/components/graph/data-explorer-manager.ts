@@ -1,4 +1,4 @@
-import * as covariance from 'compute-covariance';
+import covariance from 'compute-covariance';
 import { addPointFromTableIntoData, calculateMean, isMultipleYAxes, isSingleYAxis } from './util';
 import { Series } from './domain/series';
 

@@ -28,13 +28,13 @@ describe('ExportStudentWorkComponent', () => {
     fixture = TestBed.createComponent(ExportStudentWorkComponent);
     component = fixture.componentInstance;
     configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getPermissions').and.returnValue({
+    vi.spyOn(configService, 'getPermissions').mockReturnValue({
       canAuthorProject: true,
       canGradeStudentWork: true,
       canViewStudentNames: true
     });
     teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getNodeOrderOfProject').and.returnValue({
+    vi.spyOn(teacherProjectService, 'getNodeOrderOfProject').mockReturnValue({
       idToOrder: {},
       nodes: [group0]
     });

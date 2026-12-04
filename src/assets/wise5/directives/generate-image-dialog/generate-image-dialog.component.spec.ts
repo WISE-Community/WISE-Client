@@ -13,7 +13,7 @@ import { ProjectService } from '../../services/projectService';
 import { GenerateImageDialogComponent } from './generate-image-dialog.component';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
-xdescribe('GenerateImageDialogComponent', () => {
+describe.skip('GenerateImageDialogComponent', () => {
   let component: GenerateImageDialogComponent;
   let fixture: ComponentFixture<GenerateImageDialogComponent>;
 
@@ -31,7 +31,9 @@ xdescribe('GenerateImageDialogComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(GenerateImageDialogComponent);
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({} as ComponentContent);
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(
+      {} as ComponentContent
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -47,10 +49,9 @@ xdescribe('GenerateImageDialogComponent', () => {
 
   it('should call generateImageFromRenderedComponentState', () => {
     component.componentState = { componentType: 'Draw' };
-    const generateImageSpy = spyOn(
-      TestBed.inject(DrawService),
-      'generateImageFromRenderedComponentState'
-    ).and.returnValue(Promise.resolve({}));
+    const generateImageSpy = vi
+      .spyOn(TestBed.inject(DrawService), 'generateImageFromRenderedComponentState')
+      .mockReturnValue(Promise.resolve({}));
     component.generateImage();
     expect(generateImageSpy).toHaveBeenCalled();
   });

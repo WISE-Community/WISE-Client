@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { UpdateWorkgroupService } from '../../../../../../app/services/updateWorkgroupService';
@@ -14,7 +15,7 @@ let component: ManageTeamComponent;
 let configService: ConfigService;
 let dialog: MatDialog;
 let fixture: ComponentFixture<ManageTeamComponent>;
-let getPermissionsSpy: jasmine.Spy;
+let getPermissionsSpy: Mock;
 let http: HttpClient;
 let manageTeamHarness: ManageTeamHarness;
 const studentName = 'a a';
@@ -34,8 +35,8 @@ describe('ManageTeamComponent', () => {
     dialog = TestBed.inject(MatDialog);
     fixture = TestBed.createComponent(ManageTeamComponent);
     http = TestBed.inject(HttpClient);
-    getPermissionsSpy = spyOn(configService, 'getPermissions');
-    spyOn(configService, 'getRunId').and.returnValue(1);
+    getPermissionsSpy = vi.spyOn(configService, 'getPermissions');
+    vi.spyOn(configService, 'getRunId').mockReturnValue(1);
     spyOnCanGradeStudentWork(true);
     component = fixture.componentInstance;
     component.team = {
@@ -52,7 +53,7 @@ describe('ManageTeamComponent', () => {
 });
 
 function spyOnCanGradeStudentWork(canGrade: boolean) {
-  getPermissionsSpy.and.returnValue({
+  getPermissionsSpy.mockReturnValue({
     canGradeStudentWork: canGrade,
     canViewStudentNames: true,
     canAuthorProject: true
@@ -63,20 +64,20 @@ function changePeriodLinkVisibility() {
   describe('change period link', () => {
     describe('teacher has GradeStudentWork permission', () => {
       it('makes change period link visible', async () => {
-        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBeTrue();
+        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBe(true);
       });
     });
     describe('teacher does not have GradeStudentWork permission', () => {
       it('makes change period link not visible', async () => {
         spyOnCanGradeStudentWork(false);
         component.ngOnInit();
-        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBeFalse();
+        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBe(false);
       });
     });
     describe('team has no members', () => {
       it('makes change period link not visible', async () => {
         component.team.users = [];
-        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBeFalse();
+        expect(await manageTeamHarness.isChangePeriodLinkVisible()).toBe(false);
       });
     });
   });
@@ -86,10 +87,10 @@ function removeStudent() {
   describe('removeStudent()', () => {
     describe('click remove student button on a student', () => {
       it('removes student from the team', async () => {
-        spyOn(dialog, 'open').and.returnValue({
+        vi.spyOn(dialog, 'open').mockReturnValue({
           afterClosed: () => of(true)
         } as MatDialogRef<typeof RemoveUserConfirmDialogComponent>);
-        spyOn(http, 'delete').and.returnValue(of({}));
+        vi.spyOn(http, 'delete').mockReturnValue(of({}));
         await manageTeamHarness.clickRemoveUser(`${studentName} (${studentUsername})`);
         expect(await manageTeamHarness.getMemberCount()).toBe(0);
       });

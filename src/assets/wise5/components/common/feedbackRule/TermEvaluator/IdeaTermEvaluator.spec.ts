@@ -11,7 +11,7 @@ describe('IdeaTermEvaluator', () => {
     });
     describe('response does not contain the idea', () => {
       it('returns false', () => {
-        expect(evaluator.evaluate(response)).toBeFalse();
+        expect(evaluator.evaluate(response)).toBe(false);
       });
     });
     describe('response contains the idea', () => {
@@ -19,7 +19,7 @@ describe('IdeaTermEvaluator', () => {
         response.ideas = [new CRaterIdea('1', true), new CRaterIdea('2', true)];
       });
       it('returns true', () => {
-        expect(evaluator.evaluate(response)).toBeTrue();
+        expect(evaluator.evaluate(response)).toBe(true);
       });
     });
   });

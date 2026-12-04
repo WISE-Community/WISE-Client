@@ -45,13 +45,13 @@ describe('LibraryFiltersComponent', () => {
   });
 
   it('should call ProjectFilterValues.emitUpdated when the search value changes', waitForAsync(() => {
-    const spy = spyOn(TestBed.inject(ProjectFilterValues), 'emitUpdated');
+    const spy = vi.spyOn(TestBed.inject(ProjectFilterValues), 'emitUpdated');
     component['searchUpdated']('photo');
     expect(spy).toHaveBeenCalled();
   }));
 
   it('should call ProjectFilterValues.emitUpdated when a filter value changes', waitForAsync(() => {
-    const spy = spyOn(TestBed.inject(ProjectFilterValues), 'emitUpdated');
+    const spy = vi.spyOn(TestBed.inject(ProjectFilterValues), 'emitUpdated');
     component['filterUpdated'](['Earth Sciences', 'Physical Sciences'], 'discipline');
     expect(spy).toHaveBeenCalled();
   }));

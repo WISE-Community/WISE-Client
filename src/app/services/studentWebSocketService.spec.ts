@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { MockProvider, MockProviders } from 'ng-mocks';
 import { defer, delay, of, Subject, tap, throwError } from 'rxjs';
@@ -41,13 +42,13 @@ describe('StudentWebSocketService', () => {
     configService = TestBed.inject(ConfigService);
     service = TestBed.inject(StudentWebSocketService);
     configRequestCount = 0;
-    spyOn(configService, 'retrieveConfig').and.returnValue(
+    vi.spyOn(configService, 'retrieveConfig').mockReturnValue(
       defer(() => {
         configRequestCount++;
         return of({});
       })
     );
-    spyOn(Math, 'random').and.returnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
   });
   newWorkgroupJoinedRun();
 });
@@ -87,7 +88,7 @@ function newWorkgroupJoinedRun() {
 
     it('should finish slow config requests while joins keep arriving', fakeAsync(() => {
       let answered = 0;
-      (configService.retrieveConfig as jasmine.Spy).and.returnValue(
+      (configService.retrieveConfig as Mock).mockReturnValue(
         of({}).pipe(
           delay(6000),
           tap(() => answered++)
@@ -103,16 +104,19 @@ function newWorkgroupJoinedRun() {
     }));
 
     it('should keep listening after a config request fails', fakeAsync(() => {
-      (configService.retrieveConfig as jasmine.Spy).and.returnValues(
-        defer(() => {
-          configRequestCount++;
-          return throwError(() => new Error('network error'));
-        }),
-        defer(() => {
-          configRequestCount++;
-          return of({});
-        })
-      );
+      (configService.retrieveConfig as Mock)
+        .mockReturnValueOnce(
+          defer(() => {
+            configRequestCount++;
+            return throwError(() => new Error('network error'));
+          })
+        )
+        .mockReturnValueOnce(
+          defer(() => {
+            configRequestCount++;
+            return of({});
+          })
+        );
       service.initialize();
       sendNewWorkgroupJoinedRun();
       tick(2000);

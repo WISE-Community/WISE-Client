@@ -28,7 +28,7 @@ describe('MilestoneReportButtonComponent', () => {
 function reportAvailable() {
   describe('report is available', () => {
     it('should show button', () => {
-      spyOn(milestoneService, 'getMilestoneReport').and.returnValue({
+      vi.spyOn(milestoneService, 'getMilestoneReport').mockReturnValue({
         isReportAvailable: true
       });
       component.ngOnChanges();

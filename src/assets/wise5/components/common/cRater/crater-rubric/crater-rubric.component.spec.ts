@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CRaterRubricComponent } from './crater-rubric.component';
@@ -8,7 +9,7 @@ import { CRaterIdea } from '../CRaterIdea';
 describe('LibraryProjectDetailsComponent', () => {
   let component: CRaterRubricComponent;
   let fixture: ComponentFixture<CRaterRubricComponent>;
-  let closeDialogSpy: jasmine.Spy;
+  let closeDialogSpy: Mock;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -23,7 +24,7 @@ describe('LibraryProjectDetailsComponent', () => {
   });
 
   it('should close dialog when X is clicked', () => {
-    closeDialogSpy = spyOn(component['dialogRef'], 'close');
+    closeDialogSpy = vi.spyOn(component['dialogRef'], 'close');
     fixture.nativeElement.querySelector('button').click();
     expect(closeDialogSpy).toHaveBeenCalled();
   });

@@ -23,15 +23,15 @@ describe('StudentGradingToolsComponent', () => {
     fixture = TestBed.createComponent(StudentGradingToolsComponent);
     component = fixture.componentInstance;
     dataService = TestBed.inject(TeacherDataService);
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canAuthorProject: true,
       canGradeStudentWork: true,
       canViewStudentNames: true
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
       periodId: 1
     });
-    spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').and.returnValue([]);
+    vi.spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').mockReturnValue([]);
     fixture.detectChanges();
   });
 

@@ -29,13 +29,13 @@ describe('TeacherWebSocketService', () => {
     });
     configService = TestBed.inject(ConfigService);
     service = TestBed.inject(TeacherWebSocketService);
-    spyOn(service, 'initializeStomp').and.callFake(() => {
+    vi.spyOn(service, 'initializeStomp').mockImplementation(() => {
       service.rxStomp = { watch: () => classroomMessage$ } as unknown as RxStomp;
     });
-    spyOn(service, 'subscribeToTeacherTopic');
-    spyOn(service, 'subscribeToTeacherWorkgroupTopic');
+    vi.spyOn(service, 'subscribeToTeacherTopic').mockImplementation(() => {});
+    vi.spyOn(service, 'subscribeToTeacherWorkgroupTopic').mockImplementation(() => {});
     configRequestCount = 0;
-    spyOn(configService, 'retrieveConfig').and.returnValue(
+    vi.spyOn(configService, 'retrieveConfig').mockReturnValue(
       defer(() => {
         configRequestCount++;
         return of({});
@@ -80,7 +80,7 @@ function newWorkgroupJoinedRun() {
 
     it('should finish slow config requests while joins keep arriving', fakeAsync(() => {
       let answered = 0;
-      (configService.retrieveConfig as jasmine.Spy).and.returnValue(
+      vi.mocked(configService.retrieveConfig).mockReturnValue(
         of({}).pipe(
           delay(3000),
           tap(() => answered++)
@@ -96,16 +96,19 @@ function newWorkgroupJoinedRun() {
     }));
 
     it('should keep listening after a config request fails', fakeAsync(() => {
-      (configService.retrieveConfig as jasmine.Spy).and.returnValues(
-        defer(() => {
-          configRequestCount++;
-          return throwError(() => new Error('network error'));
-        }),
-        defer(() => {
-          configRequestCount++;
-          return of({});
-        })
-      );
+      vi.mocked(configService.retrieveConfig)
+        .mockReturnValueOnce(
+          defer(() => {
+            configRequestCount++;
+            return throwError(() => new Error('network error'));
+          })
+        )
+        .mockReturnValueOnce(
+          defer(() => {
+            configRequestCount++;
+            return of({});
+          })
+        );
       service.initialize();
       sendNewWorkgroupJoinedRun();
       tick(2000);

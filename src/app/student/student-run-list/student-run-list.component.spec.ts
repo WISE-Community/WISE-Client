@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { defer, Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { StudentRun } from '../student-run';
 import { StudentService } from '../student.service';
 import { StudentRunListComponent } from './student-run-list.component';
@@ -11,22 +11,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MockComponent } from 'ng-mocks';
 import { StudentRunListItemComponent } from '../student-run-list-item/student-run-list-item.component';
 
-export function fakeAsyncResponse<T>(data: T) {
-  return defer(() => Promise.resolve(data));
-}
-
 export class MockStudentService {
-  public newRunSource$ = fakeAsyncResponse({
-    id: 12345,
-    name: 'Test Project',
-    runCode: 'Panda123',
-    periodName: '1',
-    startTime: new Date('2018-08-22T00:00:00.0').getTime(),
-    teacherDisplayName: 'Spongebob Squarepants',
-    teacherFirstName: 'Spongebob',
-    teacherLastName: 'Squarepants',
-    projectThumb: '/wise/curriculum/360/assets/project_thumb.png'
-  });
+  public newRunSource$ = new Subject<StudentRun>();
   getRuns(): Observable<StudentRun[]> {
     const runs: Run[] = [
       new Run({

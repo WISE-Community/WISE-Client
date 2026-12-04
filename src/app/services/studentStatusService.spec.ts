@@ -35,9 +35,9 @@ const studentStatusUrl = '/api/studentStatus';
 describe('StudentStatusService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     configService = TestBed.inject(ConfigService);
     http = TestBed.inject(HttpClient);
     nodeProgressService = TestBed.inject(NodeProgressService);
@@ -59,7 +59,7 @@ function retrieveStudentStatus_ReceiveNull_SetNewStatus() {
   it('should retrieve new student status when backend returns null', () => {
     setIsPreview(false);
     expectNewStudentStatus();
-    const httpGetSpy = spyOn(http, 'get').and.returnValue(of(null));
+    const httpGetSpy = vi.spyOn(http, 'get').mockReturnValue(of(null));
     service.retrieveStudentStatus();
     expect(httpGetSpy).toHaveBeenCalled();
     expect(service.getStudentStatus()).toEqual(new StudentStatus());
@@ -72,7 +72,7 @@ function retrieveStudentStatus_ReceiveStudentStatus_SetStudentStatus() {
     expectNewStudentStatus();
     const studentStatus = new StudentStatus({ computerAvatarId: 'robot1' });
     const studentStatusWrapper = createStudentStatusWrapper(studentStatus);
-    const httpGetSpy = spyOn(http, 'get').and.returnValue(of(studentStatusWrapper));
+    const httpGetSpy = vi.spyOn(http, 'get').mockReturnValue(of(studentStatusWrapper));
     service.retrieveStudentStatus();
     expect(httpGetSpy).toHaveBeenCalled();
     expect(service.getStudentStatus()).toEqual(studentStatus);
@@ -89,16 +89,16 @@ function saveStudentStatus_nodeStatusChanged_PostStudentStatus() {
   it('should post student status on nodeStatusChanged', () => {
     setIsPreview(false);
     setIsRunActive(true);
-    spyOn(configService, 'getRunId').and.returnValue(runId);
-    spyOn(configService, 'getPeriodId').and.returnValue(periodId);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(workgroupId);
-    spyOn(configService, 'getStudentStatusURL').and.returnValue(studentStatusUrl);
-    spyOn(studentDataService, 'getCurrentNodeId').and.returnValue(nodeId);
-    spyOn(nodeProgressService, 'getNodeProgress').and.returnValue(projectCompletion);
-    spyOn(TestBed.inject(ProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(configService, 'getRunId').mockReturnValue(runId);
+    vi.spyOn(configService, 'getPeriodId').mockReturnValue(periodId);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId);
+    vi.spyOn(configService, 'getStudentStatusURL').mockReturnValue(studentStatusUrl);
+    vi.spyOn(studentDataService, 'getCurrentNodeId').mockReturnValue(nodeId);
+    vi.spyOn(nodeProgressService, 'getNodeProgress').mockReturnValue(projectCompletion);
+    vi.spyOn(TestBed.inject(ProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en_US', supported: [] })
     );
-    const httpPostSpy = spyOn(http, 'post').and.callFake((url: string, body: any) => {
+    const httpPostSpy = vi.spyOn(http, 'post').mockImplementation((url: string, body: any) => {
       return of({} as any);
     });
     service.setComputerAvatarId(computerAvatarId);
@@ -123,11 +123,11 @@ function saveStudentStatus_nodeStatusChanged_PostStudentStatus() {
 }
 
 function setIsPreview(value: boolean) {
-  spyOn(TestBed.inject(ConfigService), 'isPreview').and.returnValue(value);
+  vi.spyOn(TestBed.inject(ConfigService), 'isPreview').mockReturnValue(value);
 }
 
 function setIsRunActive(value: boolean) {
-  spyOn(TestBed.inject(ConfigService), 'isRunActive').and.returnValue(value);
+  vi.spyOn(TestBed.inject(ConfigService), 'isRunActive').mockReturnValue(value);
 }
 
 function expectNewStudentStatus() {

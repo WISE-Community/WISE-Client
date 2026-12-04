@@ -100,7 +100,7 @@ describe('ProjectService', () => {
 });
 
 function createNormalSpy() {
-  spyOn(configService, 'getConfigParam').and.callFake((param) => {
+  vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
     if (param === 'projectBaseURL') {
       return projectBaseURL;
     } else if (param === 'projectURL') {
@@ -203,7 +203,10 @@ function injectAssetPaths() {
 
 function shouldRetrieveProjectWhenConfigProjectURLIsValid() {
   it('should retrieve project when Config.projectURL is valid', () => {
-    spyOn(configService, 'getConfigParam').withArgs('projectURL').and.returnValue(projectURL);
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'projectURL') return projectURL;
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     service.retrieveProject().subscribe((response) => {
       expect(response).toEqual(scootersProjectJSON);
     });
@@ -213,7 +216,7 @@ function shouldRetrieveProjectWhenConfigProjectURLIsValid() {
 
 function shouldGetDefaultThemePath() {
   it('should get default theme path', () => {
-    spyOn(configService, 'getConfigParam').and.returnValue(wiseBaseURL);
+    vi.spyOn(configService, 'getConfigParam').mockReturnValue(wiseBaseURL);
     service.setProject(scootersProjectJSON);
     const expectedThemePath = wiseBaseURL + '/assets/wise5/themes/default';
     const actualThemePath = service.getThemePath();
@@ -608,7 +611,7 @@ function isDefaultLocale() {
   describe('isDefaultLocale()', () => {
     it('should return true when no project is loaded', () => {
       service.project = null;
-      expect(service.isDefaultLocale()).toBeTrue();
+      expect(service.isDefaultLocale()).toBe(true);
     });
   });
 }

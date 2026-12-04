@@ -30,7 +30,7 @@ describe('UnlinkGoogleAccountPasswordComponent', () => {
 
 function formSubmit_callUserServiceUnlinkGoogleUserFunction() {
   it('should call UserService.UnlinkGoogleUserFunction when form is submitted', () => {
-    const unlinkFunctionSpy = spyOn(userService, 'unlinkGoogleUser').and.returnValue(of({}));
+    const unlinkFunctionSpy = vi.spyOn(userService, 'unlinkGoogleUser').mockReturnValue(of({}));
     const newPassword = PasswordRequirementComponent.VALID_PASSWORD;
     component.newPasswordFormGroup.setValue({
       newPassword: newPassword,

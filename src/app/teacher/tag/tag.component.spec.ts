@@ -20,7 +20,7 @@ describe('TagComponent', () => {
   });
 
   it('should default inputs correctly', () => {
-    expect(component.allowRemove()).toBeFalse();
+    expect(component.allowRemove()).toBe(false);
     expect(component.color()).toBe('');
     expect(component.text()).toBe('');
     expect(component['textColor']()).toBe('');
@@ -59,7 +59,7 @@ describe('TagComponent', () => {
     const removeBtn = fixture.nativeElement.querySelector('.remove-tag');
     expect(removeBtn).not.toBeNull();
 
-    spyOn(component.removeTagEvent, 'emit');
+    vi.spyOn(component.removeTagEvent, 'emit');
     removeBtn.click();
     expect(component.removeTagEvent.emit).toHaveBeenCalled();
   });

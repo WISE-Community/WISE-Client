@@ -28,10 +28,10 @@ describe('EditBranchComponent', () => {
     }).compileComponents();
     window.history.pushState({ targetId: 'node1' }, '', '');
     projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getBranchesByBranchStartPointNodeId').and.returnValue([
+    vi.spyOn(projectService, 'getBranchesByBranchStartPointNodeId').mockReturnValue([
       new Branch('node1', [['node2'], ['node3'], ['node4']], 'node5')
     ]);
-    spyOn(projectService, 'getNodeById').and.returnValue({
+    vi.spyOn(projectService, 'getNodeById').mockReturnValue({
       title: 'node1',
       transitionLogic: {
         transitions: []

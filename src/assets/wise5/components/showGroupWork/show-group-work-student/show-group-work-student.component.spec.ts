@@ -42,7 +42,7 @@ describe('ShowGroupWorkStudentComponent', () => {
       showSubmitButton: true
     } as ComponentContent;
     component.component = new Component(componentContent, null);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

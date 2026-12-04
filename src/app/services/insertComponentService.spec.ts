@@ -28,8 +28,8 @@ describe('InsertComponentService', () => {
     node = new Node();
     node.id = 'n1';
     node.components = [{ id: 'c1' }, { id: 'c2' }];
-    spyOn(projectService, 'getNodeById').and.returnValue(node);
-    spyOn(projectService, 'getNode').and.returnValue(node);
+    vi.spyOn(projectService, 'getNodeById').mockReturnValue(node);
+    vi.spyOn(projectService, 'getNode').mockReturnValue(node);
   });
   insertComponents();
 });
