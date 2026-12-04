@@ -2,7 +2,7 @@ import { ArchiveProjectResponse } from '../../../domain/archiveProjectResponse';
 import { ArchiveProjectService } from '../../../services/archive-project.service';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { fakeAsyncResponse } from '../../../student/student-run-list/student-run-list.component.spec';
+import { fakeAsyncResponse } from '../library-test-helpers';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { LibraryProject } from '../libraryProject';
 import { LibraryService } from '../../../services/library.service';

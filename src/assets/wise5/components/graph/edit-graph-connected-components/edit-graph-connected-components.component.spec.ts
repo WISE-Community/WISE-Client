@@ -1,6 +1,6 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/edit-connected-components.component.spec';
+import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/connected-component-test-helper';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { EditGraphConnectedComponentsComponent } from './edit-graph-connected-components.component';
 

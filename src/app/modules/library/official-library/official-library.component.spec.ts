@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { OfficialLibraryComponent } from './official-library.component';
-import { fakeAsyncResponse } from '../../../student/student-run-list/student-run-list.component.spec';
+import { fakeAsyncResponse } from '../library-test-helpers';
 import { LibraryService } from '../../../services/library.service';
 import { LibraryGroup } from '../libraryGroup';
 import { BehaviorSubject, of } from 'rxjs';

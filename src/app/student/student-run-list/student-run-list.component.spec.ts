@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { defer, Observable, Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { StudentRun } from '../student-run';
 import { StudentService } from '../student.service';
 import { StudentRunListComponent } from './student-run-list.component';
@@ -10,10 +10,6 @@ import { ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MockComponent } from 'ng-mocks';
 import { StudentRunListItemComponent } from '../student-run-list-item/student-run-list-item.component';
-
-export function fakeAsyncResponse<T>(data: T) {
-  return defer(() => Promise.resolve(data));
-}
 
 export class MockStudentService {
   public newRunSource$ = new Subject<StudentRun>();
