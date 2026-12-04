@@ -2073,7 +2073,7 @@
           <context context-type="sourcefile">src/app/chatbot/chat-history-dialog.component.ts</context>
           <context context-type="linenumber">75</context>
         </context-group>
-        <target state="needs-translation">Are you sure you want to delete "<x id="PH" equiv-text="chat.title"/>"? This action cannot be undone.</target>
+        <target state="translated">「<x id="PH" equiv-text="chat.title"/>」を削除してもよろしいですか？この操作は元に戻せません。</target>
       </trans-unit>
       <trans-unit id="4272436583644511364" datatype="html">
         <source>Just now</source>
@@ -2345,7 +2345,7 @@
           <context context-type="sourcefile">src/app/classroom-monitor/teams-on-node/teams-on-node.component.ts</context>
           <context context-type="linenumber">48</context>
         </context-group>
-        <target state="needs-translation"><x id="PH" equiv-text="workgroups.length"/> <x id="PH_1" equiv-text="teams"/> on this <x id="PH_2" equiv-text="stepOrLesson"/>:</target>
+        <target state="translated"><x id="PH" equiv-text="workgroups.length"/> <x id="PH_1" equiv-text="teams"/> 人がこの <x id="PH_2" equiv-text="stepOrLesson"/>にいます:</target>
       </trans-unit>
       <trans-unit id="2129287670138965430" datatype="html">
         <source>Find a student</source>
@@ -5345,7 +5345,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">170,173</context>
         </context-group>
-        <target state="needs-translation">The Access Code will be displayed below the run title.</target>
+        <target state="translated">アクセスコードは、実行タイトルの下に表示されます。</target>
       </trans-unit>
       <trans-unit id="459299069072216499" datatype="html">
         <source>When should I set up my project run?</source>
@@ -5409,7 +5409,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">202,204</context>
         </context-group>
-        <target state="needs-translation">Find a project you would like to learn about.</target>
+        <target state="translated">知りたいユニットを見つけましょう。</target>
       </trans-unit>
       <trans-unit id="9139640785173601504" datatype="html">
         <source>Click on the project.</source>
@@ -5441,7 +5441,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">210,213</context>
         </context-group>
-        <target state="needs-translation">How do I fit a WISE project into my curriculum?</target>
+        <target state="translated">WISEユニットを自分のカリキュラムに組み込むにはどうすればいいですか？</target>
       </trans-unit>
       <trans-unit id="6212039397535002540" datatype="html">
         <source> In general students will benefit from some pre-teaching of the topic covered in the project. It is really up to the teacher to decide where it best fits to support student learning. Many teachers use a WISE project as a capstone activity while others integrate it into their curriculum at a midpoint. Some teachers elect to use WISE projects an introductory activity for a unit, or as a summation activity for a unit. </source>
@@ -5489,7 +5489,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">226,229</context>
         </context-group>
-        <target state="needs-translation">Enter a period name in the "Add New Period" field.</target>
+        <target state="translated">時限名を「新しい時限を追加」フィールドに入力します。</target>
       </trans-unit>
       <trans-unit id="7314701237995304748" datatype="html">
         <source>Click &quot;Add Period&quot;.</source>
@@ -5513,7 +5513,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">235,236</context>
         </context-group>
-        <target state="needs-translation">Find the period you want to delete and click the "Delete" button next to it.</target>
+        <target state="translated">削除したい時限を見つけて、その隣の「削除」ボタンをクリックします。</target>
       </trans-unit>
       <trans-unit id="6136961375656725795" datatype="html">
         <source>Note: You are not allowed to delete a period that has students in it.</source>
@@ -5521,7 +5521,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">236,239</context>
         </context-group>
-        <target state="needs-translation">Note: You are not allowed to delete a period that has students in it.</target>
+        <target state="translated">注意: 学生がいる時限を削除することはできません。</target>
       </trans-unit>
       <trans-unit id="7820515149823411424" datatype="html">
         <source> What if I run out of computer lab time but some of my students are not finished with the project? </source>
@@ -5529,7 +5529,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">239,244</context>
         </context-group>
-        <target state="needs-translation"> What if I run out of computer lab time but some of my students are not finished with the project? </target>
+        <target state="translated"> コンピュータラボの時間がなくなり、一部の学生がユニットを終了していない場合はどうなりますか？ </target>
       </trans-unit>
       <trans-unit id="7920099609144153907" datatype="html">
         <source> WISE is a web-based learning environments, so students can sign in from a computer at school or at home. This means that students can complete the project from any home or community based computer, per the teacher&apos;s discretion. </source>
@@ -5929,7 +5929,7 @@
           <context context-type="sourcefile">src/app/home/home.component.ts</context>
           <context context-type="linenumber">83</context>
         </context-group>
-        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="this.ngssLink.startTag"/>NGSS 3D熟練度<x id="CLOSE_LINK" ctype="x-a" equiv-text="this.ngssLink.closeTag"/> に対応する無料の、標準調整された研究ベースのカリキュラム</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="this.ngssLink.startTag"/>NGSS 3D学習熟練度<x id="CLOSE_LINK" ctype="x-a" equiv-text="this.ngssLink.closeTag"/> に対応する無料の、標準調整された研究ベースのカリキュラム</target>
       </trans-unit>
       <trans-unit id="2488461351187724080" datatype="html">
         <source>WISE unit on laptop</source>
@@ -6419,7 +6419,7 @@
           <context context-type="sourcefile">src/app/modules/header/header-signin/header-signin.component.html</context>
           <context context-type="linenumber">2,4</context>
         </context-group>
-        <target state="needs-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/join&quot;&gt;"/>Register<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> or <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/login&quot;&gt;"/>Sign In<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/join&quot;&gt;"/>新規登録<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> ・ <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/login&quot;&gt;"/>サインイン<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
       </trans-unit>
       <trans-unit id="6812916296756414097" datatype="html">
         <source>WISE header logo</source>
@@ -9065,7 +9065,7 @@
           <context context-type="sourcefile">src/app/student/add-project-dialog/add-project-dialog.component.html</context>
           <context context-type="linenumber">17,19</context>
         </context-group>
-        <target state="needs-translation">Invalid Access Code</target>
+        <target state="translated">アクセスコードが無効です</target>
       </trans-unit>
       <trans-unit id="7288075894785054882" datatype="html">
         <source>You have already added this unit.</source>
@@ -9073,7 +9073,7 @@
           <context context-type="sourcefile">src/app/student/add-project-dialog/add-project-dialog.component.html</context>
           <context context-type="linenumber">20,22</context>
         </context-group>
-        <target state="needs-translation">You have already added this unit.</target>
+        <target state="translated">このユニットは既に追加されています。</target>
       </trans-unit>
       <trans-unit id="5904883809370664549" datatype="html">
         <source>This run has ended. Please talk to your teacher.</source>
@@ -9433,7 +9433,7 @@
           <context context-type="sourcefile">src/app/student/team-sign-in-dialog/team-sign-in-dialog.component.ts</context>
           <context context-type="linenumber">178</context>
         </context-group>
-        <target state="needs-translation">Incorrect Google user. Please try again.</target>
+        <target state="translated">Googleユーザーが正しくありません。もう一度やり直してください。</target>
       </trans-unit>
       <trans-unit id="7758936399344634446" datatype="html">
         <source>No WISE user with this Google ID found.</source>
@@ -9441,7 +9441,7 @@
           <context context-type="sourcefile">src/app/student/team-sign-in-dialog/team-sign-in-dialog.component.ts</context>
           <context context-type="linenumber">221</context>
         </context-group>
-        <target state="needs-translation">No WISE user with this Google ID found.</target>
+        <target state="translated">この Google ID の WISE ユーザーは見つかりませんでした。</target>
       </trans-unit>
       <trans-unit id="1105807609740514625" datatype="html">
         <source><x id="studentName" equiv-text="this.getNameDisplay(                 targetMember               )"/> is already in a team with <x id="studentNames" equiv-text="teamMatesDisplay"/></source>
