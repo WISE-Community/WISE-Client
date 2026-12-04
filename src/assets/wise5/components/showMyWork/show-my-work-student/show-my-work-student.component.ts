@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, forwardRef } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AnnotationService } from '../../../services/annotationService';
 import { ConfigService } from '../../../services/configService';
@@ -14,7 +14,12 @@ import { MatCard, MatCardContent } from '@angular/material/card';
 import { ShowWorkStudentComponent } from '../../showWork/show-work-student/show-work-student.component';
 
 @Component({
-  imports: [ComponentHeaderComponent, MatCard, MatCardContent, ShowWorkStudentComponent],
+  imports: [
+    ComponentHeaderComponent,
+    MatCard,
+    MatCardContent,
+    forwardRef(() => ShowWorkStudentComponent)
+  ],
   styleUrl: './show-my-work-student.component.scss',
   templateUrl: './show-my-work-student.component.html'
 })

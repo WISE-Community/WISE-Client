@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, forwardRef, Input } from '@angular/core';
 import { ComponentShowWorkDirective } from '../../component-show-work.directive';
 import { ShowGroupWorkDisplayComponent } from '../show-group-work-display/show-group-work-display.component';
 
 @Component({
-  imports: [ShowGroupWorkDisplayComponent],
+  imports: [forwardRef(() => ShowGroupWorkDisplayComponent)],
   selector: 'show-group-work-grading',
   template: `
     <show-group-work-display
