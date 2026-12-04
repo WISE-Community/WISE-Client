@@ -25,7 +25,7 @@ let nodeInstance1;
 let nodeInstance2;
 let nodeInstanceId1 = 'studentNode1';
 let nodeInstanceId2 = 'studentNode2';
-describe.only('ConceptMapStudent', () => {
+describe('ConceptMapStudent', () => {
   // Tests only check component data (not SVG geometry), so SVG methods are stubbed
   const svgStubs = [
     { prototype: SVGElement.prototype, name: 'getBBox', value: () => new DOMRect() },
