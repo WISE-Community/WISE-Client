@@ -4,6 +4,7 @@ import { TeacherPresentationDialogComponent } from './teacher-presentation-dialo
 import { TeacherPresentationSelectionStore } from '../state/teacher-presentation-selection.store';
 import { TeacherPresentationConfigService } from '../services/teacher-presentation-config.service';
 import { ConfigService } from '../../services/configService';
+import { AnonymizerService } from '../../services/anonymizerService';
 import { MockProvider } from 'ng-mocks';
 import { CRaterService } from '../../services/cRaterService';
 
@@ -30,6 +31,7 @@ describe('TeacherPresentationDialogComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TeacherPresentationDialogComponent],
       providers: [
+        AnonymizerService,
         TeacherPresentationSelectionStore,
         MockProvider(CRaterService),
         { provide: TeacherPresentationConfigService, useValue: presentationConfigServiceSpy },

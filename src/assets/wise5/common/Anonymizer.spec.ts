@@ -18,7 +18,7 @@ describe('Anonymizer', () => {
   });
 
   it('should append numeric suffixes when the number of ids exceeds the available name options (86)', () => {
-    // There are 86 predefined internal names, so we create 87 ids to trigger the suffix logic.
+    // There are 86 predefined internal names, so create 87 ids to trigger the suffix logic.
     const manyIds = Array.from({ length: 87 }, (_, i) => i);
 
     // The very first user (index 0) will now be "Tiger 1" instead of "Tiger"
@@ -35,7 +35,7 @@ describe('Anonymizer', () => {
   });
 
   it('should append higher numeric suffixes dynamically if ids continue to increase vastly', () => {
-    // Let's create an array of 200 ids (which will overflow into the 3rd batch since 86 * 2 = 172)
+    // Create an array of 200 ids (which will overflow into the 3rd batch since 86 * 2 = 172)
     const massiveIds = Array.from({ length: 200 }, (_, i) => i);
 
     // Index 171 is the end of the second batch (Yeti 2)
@@ -50,6 +50,6 @@ describe('Anonymizer', () => {
   it('should support a custom prefix name', () => {
     const ids = [10, 20];
     const anonymizer = new Anonymizer(10, ids);
-    expect(anonymizer.getName('Participant')).toEqual('Participant Tiger');
+    expect(anonymizer.getName('Student')).toEqual('Student Tiger');
   });
 });

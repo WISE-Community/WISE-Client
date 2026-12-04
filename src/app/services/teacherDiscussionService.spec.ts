@@ -1,6 +1,7 @@
 import { DiscussionService } from '../../assets/wise5/components/discussion/discussionService';
 import { TestBed } from '@angular/core/testing';
 import { AnnotationService } from '../../assets/wise5/services/annotationService';
+import { AnonymizerService } from '../../assets/wise5/services/anonymizerService';
 import { ConfigService } from '../../assets/wise5/services/configService';
 import { ProjectService } from '../../assets/wise5/services/projectService';
 import { StudentAssetService } from '../../assets/wise5/services/studentAssetService';
@@ -39,6 +40,7 @@ describe('TeacherDiscussionService', () => {
     TestBed.configureTestingModule({
       providers: [
         AnnotationService,
+        AnonymizerService,
         ConfigService,
         DiscussionService,
         ProjectService,
