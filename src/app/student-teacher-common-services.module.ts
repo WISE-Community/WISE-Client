@@ -2,6 +2,7 @@ import { AchievementService } from '../assets/wise5/services/achievementService'
 import { AiChatService } from '../assets/wise5/components/aiChat/aiChatService';
 import { AnimationService } from '../assets/wise5/components/animation/animationService';
 import { AnnotationService } from '../assets/wise5/services/annotationService';
+import { AnonymizerService } from '../assets/wise5/services/anonymizerService';
 import { AudioOscillatorService } from '../assets/wise5/components/audioOscillator/audioOscillatorService';
 import { AudioRecorderService } from '../assets/wise5/services/audioRecorderService';
 import { BranchService } from '../assets/wise5/services/branchService';
@@ -66,6 +67,7 @@ import { WiseLinkService } from './services/wiseLinkService';
     AiChatService,
     AnimationService,
     AnnotationService,
+    AnonymizerService,
     AudioOscillatorService,
     AudioRecorderService,
     BranchService,
