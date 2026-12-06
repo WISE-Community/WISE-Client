@@ -606,7 +606,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">12,16</context>
+          <context context-type="linenumber">17,21</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/teacher-presentation/teacher-presentation-dialog/teacher-presentation-dialog.component.html</context>
@@ -3510,7 +3510,7 @@
           <context context-type="sourcefile">src/app/forgot/forgot-home/forgot-home.component.html</context>
           <context context-type="linenumber">1,2</context>
         </context-group>
-        <target state="needs-translation">Forgot Username or Password</target>
+        <target state="translated">Esqueceu Usuário ou Senha</target>
       </trans-unit>
       <trans-unit id="1951089763019042037" datatype="html">
         <source>Student</source>
@@ -3530,7 +3530,7 @@
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-progress/student-progress.component.ts</context>
           <context context-type="linenumber">45</context>
         </context-group>
-        <target state="needs-translation">Student</target>
+        <target state="translated">Estudante</target>
       </trans-unit>
       <trans-unit id="7105610884619319408" datatype="html">
         <source>Look up username or reset password for a student account</source>
@@ -3538,7 +3538,7 @@
           <context context-type="sourcefile">src/app/forgot/forgot-home/forgot-home.component.html</context>
           <context context-type="linenumber">10,14</context>
         </context-group>
-        <target state="needs-translation">Look up username or reset password for a student account</target>
+        <target state="translated">Procure o usuário ou redefine a senha de um estudante</target>
       </trans-unit>
       <trans-unit id="7243498058644650823" datatype="html">
         <source>Look up username or reset password for a teacher account</source>
@@ -3554,7 +3554,7 @@
           <context context-type="sourcefile">src/app/forgot/forgot-user-password-complete/forgot-user-password-complete.component.html</context>
           <context context-type="linenumber">3,5</context>
         </context-group>
-        <target state="needs-translation">Password Changed</target>
+        <target state="translated">Senha alterada</target>
       </trans-unit>
       <trans-unit id="4355329730643366876" datatype="html">
         <source>Your password has been successfully changed.</source>
@@ -3562,7 +3562,7 @@
           <context context-type="sourcefile">src/app/forgot/forgot-user-password-complete/forgot-user-password-complete.component.html</context>
           <context context-type="linenumber">4,5</context>
         </context-group>
-        <target state="needs-translation">Your password has been successfully changed.</target>
+        <target state="translated">Senha foi alterada com sucesso.</target>
       </trans-unit>
       <trans-unit id="840692109692540367" datatype="html">
         <source>Sign In</source>
@@ -3586,7 +3586,7 @@
           <context context-type="sourcefile">src/app/student/team-sign-in-dialog/team-sign-in-dialog.component.html</context>
           <context context-type="linenumber">61,63</context>
         </context-group>
-        <target state="needs-translation">Sign In</target>
+        <target state="translated">Entrar</target>
       </trans-unit>
       <trans-unit id="8529411548573789540" datatype="html">
         <source>You have entered an incorrect answer too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</source>
@@ -3594,7 +3594,7 @@
           <context context-type="sourcefile">src/app/forgot/student/abstract-forgot-student-password.component.ts</context>
           <context context-type="linenumber">21</context>
         </context-group>
-        <target state="needs-translation">You have entered an incorrect answer too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">Você ultrapassou o limite de tentativas. Por questões de segurança, impediremos a troca de senha por 10 minutos. Depois de 10 minutos, retorne para a página Esqueci a Senha de Estudante para tentar novamente ou peça ao seu professor para trocar sua senha.</target>
       </trans-unit>
       <trans-unit id="6582573664846559511" datatype="html">
         <source>Change Password</source>
@@ -3626,7 +3626,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password/forgot-student-password.component.html</context>
           <context context-type="linenumber">4,6</context>
         </context-group>
-        <target state="needs-translation">Forgot Student Password</target>
+        <target state="translated">Esqueci a Senha de Estudante</target>
       </trans-unit>
       <trans-unit id="41074547664783243" datatype="html">
         <source>Create New Account</source>
@@ -3662,7 +3662,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-username/forgot-teacher-username.component.html</context>
           <context context-type="linenumber">37,41</context>
         </context-group>
-        <target state="needs-translation">Create New Account</target>
+        <target state="translated">Criar nova conta</target>
       </trans-unit>
       <trans-unit id="6836735572532186849" datatype="html">
         <source>The answer to your security question was not accepted. Please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</source>
@@ -3670,7 +3670,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-change/forgot-student-password-change.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">The answer to your security question was not accepted. Please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">A resposta para sua pergunta de segurança está incorreta. Volte para a página Esqueci a Senha de Estudante e tente novamente ou peça ao seu professor para trocar a senha.</target>
       </trans-unit>
       <trans-unit id="5980951580505110609" datatype="html">
         <source>Answer Security Question</source>
@@ -3678,7 +3678,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-security/forgot-student-password-security.component.html</context>
           <context context-type="linenumber">4,7</context>
         </context-group>
-        <target state="needs-translation">Answer Security Question</target>
+        <target state="translated">Responda à pergunta de segurança</target>
       </trans-unit>
       <trans-unit id="6508197200126295833" datatype="html">
         <source>Answer required</source>
@@ -3686,7 +3686,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-security/forgot-student-password-security.component.html</context>
           <context context-type="linenumber">18,22</context>
         </context-group>
-        <target state="needs-translation">Answer required</target>
+        <target state="translated">Resposta obrigatória</target>
       </trans-unit>
       <trans-unit id="18036423310428495" datatype="html">
         <source>Incorrect answer, please try again. If you can&apos;t remember the answer to your security question, please ask your teacher to change your password or contact us for assistance.</source>
@@ -3694,7 +3694,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-security/forgot-student-password-security.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">Incorrect answer, please try again. If you can't remember the answer to your security question, please ask your teacher to change your password or contact us for assistance.</target>
+        <target state="translated">Resposta incorreta, tente novamente. Caso não lembre a resposta da senha de segurança, pergunte ao seu professor para trocar sua senha ou contacte a assistência.</target>
       </trans-unit>
       <trans-unit id="2665717943411228451" datatype="html">
         <source>Recaptcha failed. Please reload the page and try again.</source>
@@ -3718,7 +3718,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.html</context>
           <context context-type="linenumber">4,6</context>
         </context-group>
-        <target state="needs-translation">Forgot Student Username</target>
+        <target state="translated">Esqueci Usuário do Estudante</target>
       </trans-unit>
       <trans-unit id="5248717555542428023" datatype="html">
         <source>Username</source>
@@ -3758,7 +3758,7 @@
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/manageStudents/manage-show-student-info/manage-show-student-info.component.html</context>
           <context context-type="linenumber">17,20</context>
         </context-group>
-        <target state="needs-translation">Username</target>
+        <target state="translated">Usuário</target>
       </trans-unit>
       <trans-unit id="1090552674846882629" datatype="html">
         <source>Username required</source>
@@ -3770,7 +3770,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.html</context>
           <context context-type="linenumber">25,29</context>
         </context-group>
-        <target state="needs-translation">Username required</target>
+        <target state="translated">Usuário obrigatório</target>
       </trans-unit>
       <trans-unit id="2305544855268461756" datatype="html">
         <source>We could not find that username. Please make sure you are typing it correctly and try again. If you have forgotten your username, please use the forgot username option below.</source>
@@ -3782,7 +3782,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">We could not find that username. Please make sure you are typing it correctly and try again. If you have forgotten your username, please use the forgot username option below.</target>
+        <target state="translated">Não encontramos esse usuário. Certifique-se que a digitação está correta tente novamente. Caso tenha esquecido seu usuário, utilize a opção esqueci usuário abaixo.</target>
       </trans-unit>
       <trans-unit id="6028371114637047813" datatype="html">
         <source>First Name</source>
@@ -3814,7 +3814,7 @@
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-progress/student-progress.component.ts</context>
           <context context-type="linenumber">50</context>
         </context-group>
-        <target state="needs-translation">First Name</target>
+        <target state="translated">Primeiro nome</target>
       </trans-unit>
       <trans-unit id="8002081175565655432" datatype="html">
         <source>First Name required</source>
@@ -3838,7 +3838,7 @@
           <context context-type="sourcefile">src/app/teacher/account/edit-profile/edit-profile.component.html</context>
           <context context-type="linenumber">8,13</context>
         </context-group>
-        <target state="needs-translation">First Name required</target>
+        <target state="translated">Primeiro nome obrigatório</target>
       </trans-unit>
       <trans-unit id="4407559560004943843" datatype="html">
         <source>Last Name</source>
@@ -3870,7 +3870,7 @@
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-progress/student-progress.component.ts</context>
           <context context-type="linenumber">55</context>
         </context-group>
-        <target state="needs-translation">Last Name</target>
+        <target state="translated">Último nome</target>
       </trans-unit>
       <trans-unit id="5469305124226201713" datatype="html">
         <source>Last Name required</source>
@@ -3894,7 +3894,7 @@
           <context context-type="sourcefile">src/app/teacher/account/edit-profile/edit-profile.component.html</context>
           <context context-type="linenumber">17,22</context>
         </context-group>
-        <target state="needs-translation">Last Name required</target>
+        <target state="translated">Último nome obrigatório</target>
       </trans-unit>
       <trans-unit id="4580988005648117665" datatype="html">
         <source>Search</source>
@@ -3922,7 +3922,7 @@
           <context context-type="sourcefile">src/assets/wise5/directives/teacher-summary-display/ideas-summary/ideas-summary.component.html</context>
           <context context-type="linenumber">31,33</context>
         </context-group>
-        <target state="needs-translation">Search</target>
+        <target state="translated">Procurar</target>
       </trans-unit>
       <trans-unit id="8342090111716136539" datatype="html">
         <source>We did not find any usernames that match the information you provided. Please make sure you entered your information correctly. If you can&apos;t find your account, ask a teacher for help or contact us for assistance.</source>
@@ -3930,7 +3930,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">81</context>
         </context-group>
-        <target state="needs-translation">We did not find any usernames that match the information you provided. Please make sure you entered your information correctly. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">Não encontramos nenhum usuário a partir das informações fornecidas. Certifique-se que as informações estão corretas. Caso encontre sua conta, peça ajuda ao seu professor ou contacte a assistência.</target>
       </trans-unit>
       <trans-unit id="2728844381564590456" datatype="html">
         <source>We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</source>
@@ -3938,7 +3938,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">84</context>
         </context-group>
-        <target state="needs-translation">We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">Encontramos um usuário. Selecione-o para entrar. Caso o usuário não pertença a você, peça ajuda ao seu professor ou contacte a assistência.</target>
       </trans-unit>
       <trans-unit id="5966595713291556325" datatype="html">
         <source>We found multiple usernames that match. If one of these is yours, select it to log in. If you can&apos;t find your account, ask a teacher for help or contact us for assistance.</source>
@@ -3946,7 +3946,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">87</context>
         </context-group>
-        <target state="needs-translation">We found multiple usernames that match. If one of these is yours, select it to log in. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">Encontramos múltiplos usuários correspondentes. Caso alguma pertença a você, selecione-o para entra. Caso não encontre sua conta, peça ajuda ao seu professor ou contacte a assistência.</target>
       </trans-unit>
       <trans-unit id="69465984867529300" datatype="html">
         <source>Student Forgot Username or Password</source>
@@ -3954,7 +3954,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student/forgot-student.component.html</context>
           <context context-type="linenumber">1,2</context>
         </context-group>
-        <target state="needs-translation">Student Forgot Username or Password</target>
+        <target state="translated">Estudante esqueceu o usuário ou senha</target>
       </trans-unit>
       <trans-unit id="5368898535156606425" datatype="html">
         <source>Look up username</source>
@@ -3966,7 +3966,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher/forgot-teacher.component.html</context>
           <context context-type="linenumber">10,14</context>
         </context-group>
-        <target state="needs-translation">Look up username</target>
+        <target state="translated">Pesquisar usuário</target>
       </trans-unit>
       <trans-unit id="1431416938026210429" datatype="html">
         <source>Password</source>
@@ -3998,7 +3998,7 @@
           <context context-type="sourcefile">src/app/teacher/account/edit/edit.component.html</context>
           <context context-type="linenumber">14,17</context>
         </context-group>
-        <target state="needs-translation">Password</target>
+        <target state="translated">Senha</target>
       </trans-unit>
       <trans-unit id="1636934520301910285" datatype="html">
         <source>Reset password</source>
@@ -4010,7 +4010,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher/forgot-teacher.component.html</context>
           <context context-type="linenumber">20,24</context>
         </context-group>
-        <target state="needs-translation">Reset password</target>
+        <target state="translated">Redefinir senha</target>
       </trans-unit>
       <trans-unit id="3213107569926529391" datatype="html">
         <source>Teacher Forgot Password</source>
@@ -4026,7 +4026,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.html</context>
           <context context-type="linenumber">4,7</context>
         </context-group>
-        <target state="needs-translation">Teacher Forgot Password</target>
+        <target state="translated">Professor esqueceu a senha</target>
       </trans-unit>
       <trans-unit id="5604597042379546047" datatype="html">
         <source>The verification code has expired. Verification codes are valid for 10 minutes. Please go back to the Teacher Forgot Password page to generate a new one.</source>
@@ -4038,7 +4038,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.ts</context>
           <context context-type="linenumber">83</context>
         </context-group>
-        <target state="needs-translation">The verification code has expired. Verification codes are valid for 10 minutes. Please go back to the Teacher Forgot Password page to generate a new one.</target>
+        <target state="translated">O código de verificação expirou. Códigos de verificação são válidos por 10 minutos. Retorne a página Professor esqueceu a senha para gerar um novo código.</target>
       </trans-unit>
       <trans-unit id="861030852489811059" datatype="html">
         <source>The verification code is invalid. Please try again.</source>
@@ -4050,7 +4050,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.ts</context>
           <context context-type="linenumber">88</context>
         </context-group>
-        <target state="needs-translation">The verification code is invalid. Please try again.</target>
+        <target state="translated">Este código de verificação é inválido. Tente novamente.</target>
       </trans-unit>
       <trans-unit id="2199576463342303449" datatype="html">
         <source>You have submitted an invalid verification code too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, please go back to the Teacher Forgot Password page to generate a new verification code.</source>
@@ -4070,7 +4070,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-change/forgot-teacher-password-change.component.ts</context>
           <context context-type="linenumber">155</context>
         </context-group>
-        <target state="needs-translation">Passwords do not match, please try again.</target>
+        <target state="translated">Senhas não correspondem, tente novamente.</target>
       </trans-unit>
       <trans-unit id="5432244646362295821" datatype="html">
         <source>Enter Verification Code</source>
@@ -4078,7 +4078,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.html</context>
           <context context-type="linenumber">4,6</context>
         </context-group>
-        <target state="needs-translation">Enter Verification Code</target>
+        <target state="translated">Digite o código de verificação</target>
       </trans-unit>
       <trans-unit id="624140084572255780" datatype="html">
         <source> We have sent a verification code to your email. Please check your email and enter the verification code below. </source>
@@ -4086,7 +4086,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.html</context>
           <context context-type="linenumber">6,10</context>
         </context-group>
-        <target state="needs-translation"> We have sent a verification code to your email. Please check your email and enter the verification code below. </target>
+        <target state="translated"> Mandamos um código de verificação para seu e-mail. Cheque seu e-mail e digite o código de verificação. </target>
       </trans-unit>
       <trans-unit id="7451233168808859381" datatype="html">
         <source>Verification Code</source>
@@ -4094,7 +4094,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.html</context>
           <context context-type="linenumber">11,14</context>
         </context-group>
-        <target state="needs-translation">Verification Code</target>
+        <target state="translated">Código de verificação</target>
       </trans-unit>
       <trans-unit id="6238822055524359746" datatype="html">
         <source>Verification Code required</source>
@@ -4102,7 +4102,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.html</context>
           <context context-type="linenumber">21,25</context>
         </context-group>
-        <target state="needs-translation">Verification Code required</target>
+        <target state="translated">Código de verificação necessário</target>
       </trans-unit>
       <trans-unit id="6847175143154974012" datatype="html">
         <source>Forgot Teacher Username</source>
@@ -10276,7 +10276,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/shared/authoring-tool-bar/authoring-tool-bar.component.ts</context>
@@ -11868,7 +11868,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Unit Home</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">76</context>
+          <context context-type="linenumber">78</context>
         </context-group>
         <target state="needs-translation">Unit Home</target>
       </trans-unit>
@@ -11876,7 +11876,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>File Manager</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">92</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/shared/authoring-tool-bar/authoring-tool-bar.component.ts</context>
@@ -11888,7 +11888,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Notebook Settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">99</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/shared/authoring-tool-bar/authoring-tool-bar.component.ts</context>
@@ -11900,7 +11900,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Advanced Settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">106</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/shared/authoring-tool-bar/authoring-tool-bar.component.ts</context>
@@ -11912,7 +11912,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Unit List</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">113</context>
         </context-group>
         <target state="needs-translation">Unit List</target>
       </trans-unit>
@@ -11920,7 +11920,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>You have been inactive for a long time. Do you want to stay logged in?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">125</context>
+          <context context-type="linenumber">127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroom-monitor.component.ts</context>
@@ -11936,7 +11936,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Session Timeout</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">128</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroom-monitor.component.ts</context>
@@ -11952,7 +11952,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Saving...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">152</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/services/notificationService.ts</context>
@@ -11964,7 +11964,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Saved</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">164</context>
+          <context context-type="linenumber">166</context>
         </context-group>
         <target state="needs-translation">Saved</target>
       </trans-unit>
@@ -11972,7 +11972,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>Error Saving Unit. Please refresh the page.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">171</context>
+          <context context-type="linenumber">173</context>
         </context-group>
         <target state="needs-translation">Error Saving Unit. Please refresh the page.</target>
       </trans-unit>
@@ -11980,11 +11980,11 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         <source>You do not have permission to edit this unit.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">178</context>
+          <context context-type="linenumber">180</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/authoring-tool.component.ts</context>
-          <context context-type="linenumber">261</context>
+          <context context-type="linenumber">263</context>
         </context-group>
         <target state="needs-translation">You do not have permission to edit this unit.</target>
       </trans-unit>
@@ -16288,14 +16288,6 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/services/configService.ts</context>
           <context context-type="linenumber">560</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/teacher-presentation/ideas-presentation/ideas-presentation.component.ts</context>
-          <context context-type="linenumber">99</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/teacher-presentation/ideas-presentation/ideas-presentation.component.ts</context>
-          <context context-type="linenumber">104</context>
-        </context-group>
         <target state="needs-translation">Student <x id="PH" equiv-text="this.user.id"/></target>
       </trans-unit>
       <trans-unit id="5008745968518267369" datatype="html">
@@ -18089,6 +18081,702 @@ Are you sure you want to proceed?</target>
           <context context-type="linenumber">60</context>
         </context-group>
         <target state="needs-translation">Location</target>
+      </trans-unit>
+      <trans-unit id="4348308606328932540" datatype="html">
+        <source>Tiger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <target state="needs-translation">Tiger</target>
+      </trans-unit>
+      <trans-unit id="2137584686048358740" datatype="html">
+        <source>Lion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <target state="needs-translation">Lion</target>
+      </trans-unit>
+      <trans-unit id="7486534579624944939" datatype="html">
+        <source>Fox</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <target state="needs-translation">Fox</target>
+      </trans-unit>
+      <trans-unit id="183722403074487751" datatype="html">
+        <source>Owl</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <target state="needs-translation">Owl</target>
+      </trans-unit>
+      <trans-unit id="1832905674524000038" datatype="html">
+        <source>Panda</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <target state="needs-translation">Panda</target>
+      </trans-unit>
+      <trans-unit id="1379313477282267288" datatype="html">
+        <source>Hawk</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+        <target state="needs-translation">Hawk</target>
+      </trans-unit>
+      <trans-unit id="2157078139035509147" datatype="html">
+        <source>Mole</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <target state="needs-translation">Mole</target>
+      </trans-unit>
+      <trans-unit id="4298289798791599054" datatype="html">
+        <source>Falcon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+        <target state="needs-translation">Falcon</target>
+      </trans-unit>
+      <trans-unit id="2526182704547991221" datatype="html">
+        <source>Orca</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <target state="needs-translation">Orca</target>
+      </trans-unit>
+      <trans-unit id="5307470187095677068" datatype="html">
+        <source>Eagle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <target state="needs-translation">Eagle</target>
+      </trans-unit>
+      <trans-unit id="8326071933469281574" datatype="html">
+        <source>Manta</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <target state="needs-translation">Manta</target>
+      </trans-unit>
+      <trans-unit id="2178389529107729193" datatype="html">
+        <source>Otter</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <target state="needs-translation">Otter</target>
+      </trans-unit>
+      <trans-unit id="2744220263238810269" datatype="html">
+        <source>Cat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <target state="needs-translation">Cat</target>
+      </trans-unit>
+      <trans-unit id="3200103792034006827" datatype="html">
+        <source>Zebra</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <target state="needs-translation">Zebra</target>
+      </trans-unit>
+      <trans-unit id="6900335088391007475" datatype="html">
+        <source>Flea</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <target state="needs-translation">Flea</target>
+      </trans-unit>
+      <trans-unit id="10082399751312702" datatype="html">
+        <source>Wolf</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <target state="needs-translation">Wolf</target>
+      </trans-unit>
+      <trans-unit id="6211701622639397497" datatype="html">
+        <source>Dragon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <target state="needs-translation">Dragon</target>
+      </trans-unit>
+      <trans-unit id="2401469399758214434" datatype="html">
+        <source>Seal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <target state="needs-translation">Seal</target>
+      </trans-unit>
+      <trans-unit id="5538207541160626311" datatype="html">
+        <source>Cobra</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <target state="needs-translation">Cobra</target>
+      </trans-unit>
+      <trans-unit id="767733775493459640" datatype="html">
+        <source>Bug</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <target state="needs-translation">Bug</target>
+      </trans-unit>
+      <trans-unit id="783935118345982144" datatype="html">
+        <source>Gecko</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <target state="needs-translation">Gecko</target>
+      </trans-unit>
+      <trans-unit id="7385822291062024535" datatype="html">
+        <source>Fish</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <target state="needs-translation">Fish</target>
+      </trans-unit>
+      <trans-unit id="5044568296955064366" datatype="html">
+        <source>Koala</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <target state="needs-translation">Koala</target>
+      </trans-unit>
+      <trans-unit id="728862926652618704" datatype="html">
+        <source>Mouse</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <target state="needs-translation">Mouse</target>
+      </trans-unit>
+      <trans-unit id="5444546332784355061" datatype="html">
+        <source>Wombat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+        <target state="needs-translation">Wombat</target>
+      </trans-unit>
+      <trans-unit id="264035644112677223" datatype="html">
+        <source>Shark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <target state="needs-translation">Shark</target>
+      </trans-unit>
+      <trans-unit id="580222049558097084" datatype="html">
+        <source>Whale</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+        <target state="needs-translation">Whale</target>
+      </trans-unit>
+      <trans-unit id="6343864594297771387" datatype="html">
+        <source>Sloth</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+        <target state="needs-translation">Sloth</target>
+      </trans-unit>
+      <trans-unit id="2861306361489095884" datatype="html">
+        <source>Slug</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+        <target state="needs-translation">Slug</target>
+      </trans-unit>
+      <trans-unit id="1415422688193757492" datatype="html">
+        <source>Ant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <target state="needs-translation">Ant</target>
+      </trans-unit>
+      <trans-unit id="7922684197548836538" datatype="html">
+        <source>Mantis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <target state="needs-translation">Mantis</target>
+      </trans-unit>
+      <trans-unit id="2852161332598570485" datatype="html">
+        <source>Bat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <target state="needs-translation">Bat</target>
+      </trans-unit>
+      <trans-unit id="163344459050880069" datatype="html">
+        <source>Rhino</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <target state="needs-translation">Rhino</target>
+      </trans-unit>
+      <trans-unit id="1669656294000491884" datatype="html">
+        <source>Gator</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <target state="needs-translation">Gator</target>
+      </trans-unit>
+      <trans-unit id="6280399625746050320" datatype="html">
+        <source>Monkey</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+        <target state="needs-translation">Monkey</target>
+      </trans-unit>
+      <trans-unit id="8704771054419799555" datatype="html">
+        <source>Swan</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+        <target state="needs-translation">Swan</target>
+      </trans-unit>
+      <trans-unit id="1991891590478247822" datatype="html">
+        <source>Ray</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <target state="needs-translation">Ray</target>
+      </trans-unit>
+      <trans-unit id="5934787643334855796" datatype="html">
+        <source>Crow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <target state="needs-translation">Crow</target>
+      </trans-unit>
+      <trans-unit id="5816117052837662269" datatype="html">
+        <source>Goat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <target state="needs-translation">Goat</target>
+      </trans-unit>
+      <trans-unit id="1456752184060161220" datatype="html">
+        <source>Marmot</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <target state="needs-translation">Marmot</target>
+      </trans-unit>
+      <trans-unit id="990941812379234463" datatype="html">
+        <source>Dog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+        <target state="needs-translation">Dog</target>
+      </trans-unit>
+      <trans-unit id="5142714263134700591" datatype="html">
+        <source>Finch</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+        <target state="needs-translation">Finch</target>
+      </trans-unit>
+      <trans-unit id="4259321622551969016" datatype="html">
+        <source>Puffin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <target state="needs-translation">Puffin</target>
+      </trans-unit>
+      <trans-unit id="382975474342332270" datatype="html">
+        <source>Fly</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+        <target state="needs-translation">Fly</target>
+      </trans-unit>
+      <trans-unit id="8732990729917371187" datatype="html">
+        <source>Camel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <target state="needs-translation">Camel</target>
+      </trans-unit>
+      <trans-unit id="7401125251302544348" datatype="html">
+        <source>Kiwi</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+        <target state="needs-translation">Kiwi</target>
+      </trans-unit>
+      <trans-unit id="630998393861561995" datatype="html">
+        <source>Spider</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <target state="needs-translation">Spider</target>
+      </trans-unit>
+      <trans-unit id="7355663318247890275" datatype="html">
+        <source>Lizard</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+        <target state="needs-translation">Lizard</target>
+      </trans-unit>
+      <trans-unit id="7813501590989435524" datatype="html">
+        <source>Robin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+        <target state="needs-translation">Robin</target>
+      </trans-unit>
+      <trans-unit id="3118414200599668885" datatype="html">
+        <source>Bear</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+        <target state="needs-translation">Bear</target>
+      </trans-unit>
+      <trans-unit id="4765288601987353112" datatype="html">
+        <source>Boa</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <target state="needs-translation">Boa</target>
+      </trans-unit>
+      <trans-unit id="4207787349175815190" datatype="html">
+        <source>Cow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <target state="needs-translation">Cow</target>
+      </trans-unit>
+      <trans-unit id="8993176983602435509" datatype="html">
+        <source>Crab</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+        <target state="needs-translation">Crab</target>
+      </trans-unit>
+      <trans-unit id="9125210069047747718" datatype="html">
+        <source>Mule</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+        <target state="needs-translation">Mule</target>
+      </trans-unit>
+      <trans-unit id="6326589985711846411" datatype="html">
+        <source>Moth</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+        <target state="needs-translation">Moth</target>
+      </trans-unit>
+      <trans-unit id="1113129284663451022" datatype="html">
+        <source>Lynx</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+        <target state="needs-translation">Lynx</target>
+      </trans-unit>
+      <trans-unit id="9172859271696545318" datatype="html">
+        <source>Moose</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <target state="needs-translation">Moose</target>
+      </trans-unit>
+      <trans-unit id="677701704456307753" datatype="html">
+        <source>Skunk</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+        <target state="needs-translation">Skunk</target>
+      </trans-unit>
+      <trans-unit id="3332663286185310879" datatype="html">
+        <source>Mako</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+        <target state="needs-translation">Mako</target>
+      </trans-unit>
+      <trans-unit id="108662662041125128" datatype="html">
+        <source>Liger</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+        <target state="needs-translation">Liger</target>
+      </trans-unit>
+      <trans-unit id="6917709011487497690" datatype="html">
+        <source>Llama</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+        <target state="needs-translation">Llama</target>
+      </trans-unit>
+      <trans-unit id="671489466765383179" datatype="html">
+        <source>Shrimp</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+        <target state="needs-translation">Shrimp</target>
+      </trans-unit>
+      <trans-unit id="3673151339277085573" datatype="html">
+        <source>Parrot</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+        <target state="needs-translation">Parrot</target>
+      </trans-unit>
+      <trans-unit id="1552599557833207581" datatype="html">
+        <source>Pig</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+        <target state="needs-translation">Pig</target>
+      </trans-unit>
+      <trans-unit id="6186153081460295348" datatype="html">
+        <source>Clam</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <target state="needs-translation">Clam</target>
+      </trans-unit>
+      <trans-unit id="7114544732469166787" datatype="html">
+        <source>Urchin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+        <target state="needs-translation">Urchin</target>
+      </trans-unit>
+      <trans-unit id="359240374359300291" datatype="html">
+        <source>Toucan</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+        <target state="needs-translation">Toucan</target>
+      </trans-unit>
+      <trans-unit id="487523319258823955" datatype="html">
+        <source>Frog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+        <target state="needs-translation">Frog</target>
+      </trans-unit>
+      <trans-unit id="8987134592708673447" datatype="html">
+        <source>Toad</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+        <target state="needs-translation">Toad</target>
+      </trans-unit>
+      <trans-unit id="3210165342143580540" datatype="html">
+        <source>Turtle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+        <target state="needs-translation">Turtle</target>
+      </trans-unit>
+      <trans-unit id="3307890034015174575" datatype="html">
+        <source>Viper</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+        <target state="needs-translation">Viper</target>
+      </trans-unit>
+      <trans-unit id="5261448611357253284" datatype="html">
+        <source>Trout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+        <target state="needs-translation">Trout</target>
+      </trans-unit>
+      <trans-unit id="2449607567506927496" datatype="html">
+        <source>Hare</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+        <target state="needs-translation">Hare</target>
+      </trans-unit>
+      <trans-unit id="8446069528116398373" datatype="html">
+        <source>Bee</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+        <target state="needs-translation">Bee</target>
+      </trans-unit>
+      <trans-unit id="7779190411976611864" datatype="html">
+        <source>Krill</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+        <target state="needs-translation">Krill</target>
+      </trans-unit>
+      <trans-unit id="5775073306832602563" datatype="html">
+        <source>Dodo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+        <target state="needs-translation">Dodo</target>
+      </trans-unit>
+      <trans-unit id="3593620958227553513" datatype="html">
+        <source>Tuna</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+        <target state="needs-translation">Tuna</target>
+      </trans-unit>
+      <trans-unit id="7272317634035450738" datatype="html">
+        <source>Loon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+        <target state="needs-translation">Loon</target>
+      </trans-unit>
+      <trans-unit id="5556004893087681524" datatype="html">
+        <source>Leech</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+        <target state="needs-translation">Leech</target>
+      </trans-unit>
+      <trans-unit id="7017719389022483276" datatype="html">
+        <source>Python</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+        <target state="needs-translation">Python</target>
+      </trans-unit>
+      <trans-unit id="3891973742293597607" datatype="html">
+        <source>Wasp</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+        <target state="needs-translation">Wasp</target>
+      </trans-unit>
+      <trans-unit id="7782865079768098569" datatype="html">
+        <source>Yak</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+        <target state="needs-translation">Yak</target>
+      </trans-unit>
+      <trans-unit id="4104519939567221513" datatype="html">
+        <source>Snake</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+        <target state="needs-translation">Snake</target>
+      </trans-unit>
+      <trans-unit id="9039529742360603235" datatype="html">
+        <source>Duck</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+        <target state="needs-translation">Duck</target>
+      </trans-unit>
+      <trans-unit id="7469393138243404348" datatype="html">
+        <source>Worm</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+        <target state="needs-translation">Worm</target>
+      </trans-unit>
+      <trans-unit id="7449355324939813930" datatype="html">
+        <source>Yeti</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+        <target state="needs-translation">Yeti</target>
+      </trans-unit>
+      <trans-unit id="358462242581945792" datatype="html">
+        <source>Anonymous</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/common/Anonymizer.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <target state="needs-translation">Anonymous</target>
       </trans-unit>
       <trans-unit id="4385250158870992242" datatype="html">
         <source>Add response...</source>
@@ -20758,702 +21446,6 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></target>
         </context-group>
         <target state="needs-translation">Not selected</target>
       </trans-unit>
-      <trans-unit id="4348308606328932540" datatype="html">
-        <source>Tiger</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-        <target state="needs-translation">Tiger</target>
-      </trans-unit>
-      <trans-unit id="2137584686048358740" datatype="html">
-        <source>Lion</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-        <target state="needs-translation">Lion</target>
-      </trans-unit>
-      <trans-unit id="7486534579624944939" datatype="html">
-        <source>Fox</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-        <target state="needs-translation">Fox</target>
-      </trans-unit>
-      <trans-unit id="183722403074487751" datatype="html">
-        <source>Owl</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">11</context>
-        </context-group>
-        <target state="needs-translation">Owl</target>
-      </trans-unit>
-      <trans-unit id="1832905674524000038" datatype="html">
-        <source>Panda</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
-        <target state="needs-translation">Panda</target>
-      </trans-unit>
-      <trans-unit id="1379313477282267288" datatype="html">
-        <source>Hawk</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <target state="needs-translation">Hawk</target>
-      </trans-unit>
-      <trans-unit id="2157078139035509147" datatype="html">
-        <source>Mole</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <target state="needs-translation">Mole</target>
-      </trans-unit>
-      <trans-unit id="4298289798791599054" datatype="html">
-        <source>Falcon</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-        <target state="needs-translation">Falcon</target>
-      </trans-unit>
-      <trans-unit id="2526182704547991221" datatype="html">
-        <source>Orca</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-        <target state="needs-translation">Orca</target>
-      </trans-unit>
-      <trans-unit id="5307470187095677068" datatype="html">
-        <source>Eagle</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">17</context>
-        </context-group>
-        <target state="needs-translation">Eagle</target>
-      </trans-unit>
-      <trans-unit id="8326071933469281574" datatype="html">
-        <source>Manta</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-        <target state="needs-translation">Manta</target>
-      </trans-unit>
-      <trans-unit id="2178389529107729193" datatype="html">
-        <source>Otter</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <target state="needs-translation">Otter</target>
-      </trans-unit>
-      <trans-unit id="2744220263238810269" datatype="html">
-        <source>Cat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-        <target state="needs-translation">Cat</target>
-      </trans-unit>
-      <trans-unit id="3200103792034006827" datatype="html">
-        <source>Zebra</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">21</context>
-        </context-group>
-        <target state="needs-translation">Zebra</target>
-      </trans-unit>
-      <trans-unit id="6900335088391007475" datatype="html">
-        <source>Flea</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">22</context>
-        </context-group>
-        <target state="needs-translation">Flea</target>
-      </trans-unit>
-      <trans-unit id="10082399751312702" datatype="html">
-        <source>Wolf</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-        <target state="needs-translation">Wolf</target>
-      </trans-unit>
-      <trans-unit id="6211701622639397497" datatype="html">
-        <source>Dragon</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-        <target state="needs-translation">Dragon</target>
-      </trans-unit>
-      <trans-unit id="2401469399758214434" datatype="html">
-        <source>Seal</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">25</context>
-        </context-group>
-        <target state="needs-translation">Seal</target>
-      </trans-unit>
-      <trans-unit id="5538207541160626311" datatype="html">
-        <source>Cobra</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">26</context>
-        </context-group>
-        <target state="needs-translation">Cobra</target>
-      </trans-unit>
-      <trans-unit id="767733775493459640" datatype="html">
-        <source>Bug</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">27</context>
-        </context-group>
-        <target state="needs-translation">Bug</target>
-      </trans-unit>
-      <trans-unit id="783935118345982144" datatype="html">
-        <source>Gecko</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">28</context>
-        </context-group>
-        <target state="needs-translation">Gecko</target>
-      </trans-unit>
-      <trans-unit id="7385822291062024535" datatype="html">
-        <source>Fish</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-        <target state="needs-translation">Fish</target>
-      </trans-unit>
-      <trans-unit id="5044568296955064366" datatype="html">
-        <source>Koala</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-        <target state="needs-translation">Koala</target>
-      </trans-unit>
-      <trans-unit id="728862926652618704" datatype="html">
-        <source>Mouse</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-        <target state="needs-translation">Mouse</target>
-      </trans-unit>
-      <trans-unit id="5444546332784355061" datatype="html">
-        <source>Wombat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-        <target state="needs-translation">Wombat</target>
-      </trans-unit>
-      <trans-unit id="264035644112677223" datatype="html">
-        <source>Shark</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">33</context>
-        </context-group>
-        <target state="needs-translation">Shark</target>
-      </trans-unit>
-      <trans-unit id="580222049558097084" datatype="html">
-        <source>Whale</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
-        <target state="needs-translation">Whale</target>
-      </trans-unit>
-      <trans-unit id="6343864594297771387" datatype="html">
-        <source>Sloth</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-        <target state="needs-translation">Sloth</target>
-      </trans-unit>
-      <trans-unit id="2861306361489095884" datatype="html">
-        <source>Slug</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-        <target state="needs-translation">Slug</target>
-      </trans-unit>
-      <trans-unit id="1415422688193757492" datatype="html">
-        <source>Ant</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">37</context>
-        </context-group>
-        <target state="needs-translation">Ant</target>
-      </trans-unit>
-      <trans-unit id="7922684197548836538" datatype="html">
-        <source>Mantis</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">38</context>
-        </context-group>
-        <target state="needs-translation">Mantis</target>
-      </trans-unit>
-      <trans-unit id="2852161332598570485" datatype="html">
-        <source>Bat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">39</context>
-        </context-group>
-        <target state="needs-translation">Bat</target>
-      </trans-unit>
-      <trans-unit id="163344459050880069" datatype="html">
-        <source>Rhino</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">40</context>
-        </context-group>
-        <target state="needs-translation">Rhino</target>
-      </trans-unit>
-      <trans-unit id="1669656294000491884" datatype="html">
-        <source>Gator</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">41</context>
-        </context-group>
-        <target state="needs-translation">Gator</target>
-      </trans-unit>
-      <trans-unit id="6280399625746050320" datatype="html">
-        <source>Monkey</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">42</context>
-        </context-group>
-        <target state="needs-translation">Monkey</target>
-      </trans-unit>
-      <trans-unit id="8704771054419799555" datatype="html">
-        <source>Swan</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">43</context>
-        </context-group>
-        <target state="needs-translation">Swan</target>
-      </trans-unit>
-      <trans-unit id="1991891590478247822" datatype="html">
-        <source>Ray</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">44</context>
-        </context-group>
-        <target state="needs-translation">Ray</target>
-      </trans-unit>
-      <trans-unit id="5934787643334855796" datatype="html">
-        <source>Crow</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">45</context>
-        </context-group>
-        <target state="needs-translation">Crow</target>
-      </trans-unit>
-      <trans-unit id="5816117052837662269" datatype="html">
-        <source>Goat</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">46</context>
-        </context-group>
-        <target state="needs-translation">Goat</target>
-      </trans-unit>
-      <trans-unit id="1456752184060161220" datatype="html">
-        <source>Marmot</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">47</context>
-        </context-group>
-        <target state="needs-translation">Marmot</target>
-      </trans-unit>
-      <trans-unit id="990941812379234463" datatype="html">
-        <source>Dog</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">48</context>
-        </context-group>
-        <target state="needs-translation">Dog</target>
-      </trans-unit>
-      <trans-unit id="5142714263134700591" datatype="html">
-        <source>Finch</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">49</context>
-        </context-group>
-        <target state="needs-translation">Finch</target>
-      </trans-unit>
-      <trans-unit id="4259321622551969016" datatype="html">
-        <source>Puffin</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">50</context>
-        </context-group>
-        <target state="needs-translation">Puffin</target>
-      </trans-unit>
-      <trans-unit id="382975474342332270" datatype="html">
-        <source>Fly</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">51</context>
-        </context-group>
-        <target state="needs-translation">Fly</target>
-      </trans-unit>
-      <trans-unit id="8732990729917371187" datatype="html">
-        <source>Camel</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">52</context>
-        </context-group>
-        <target state="needs-translation">Camel</target>
-      </trans-unit>
-      <trans-unit id="7401125251302544348" datatype="html">
-        <source>Kiwi</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">53</context>
-        </context-group>
-        <target state="needs-translation">Kiwi</target>
-      </trans-unit>
-      <trans-unit id="630998393861561995" datatype="html">
-        <source>Spider</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-        <target state="needs-translation">Spider</target>
-      </trans-unit>
-      <trans-unit id="7355663318247890275" datatype="html">
-        <source>Lizard</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">55</context>
-        </context-group>
-        <target state="needs-translation">Lizard</target>
-      </trans-unit>
-      <trans-unit id="7813501590989435524" datatype="html">
-        <source>Robin</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">56</context>
-        </context-group>
-        <target state="needs-translation">Robin</target>
-      </trans-unit>
-      <trans-unit id="3118414200599668885" datatype="html">
-        <source>Bear</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">57</context>
-        </context-group>
-        <target state="needs-translation">Bear</target>
-      </trans-unit>
-      <trans-unit id="4765288601987353112" datatype="html">
-        <source>Boa</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">58</context>
-        </context-group>
-        <target state="needs-translation">Boa</target>
-      </trans-unit>
-      <trans-unit id="4207787349175815190" datatype="html">
-        <source>Cow</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">59</context>
-        </context-group>
-        <target state="needs-translation">Cow</target>
-      </trans-unit>
-      <trans-unit id="8993176983602435509" datatype="html">
-        <source>Crab</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">60</context>
-        </context-group>
-        <target state="needs-translation">Crab</target>
-      </trans-unit>
-      <trans-unit id="9125210069047747718" datatype="html">
-        <source>Mule</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">61</context>
-        </context-group>
-        <target state="needs-translation">Mule</target>
-      </trans-unit>
-      <trans-unit id="6326589985711846411" datatype="html">
-        <source>Moth</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">62</context>
-        </context-group>
-        <target state="needs-translation">Moth</target>
-      </trans-unit>
-      <trans-unit id="1113129284663451022" datatype="html">
-        <source>Lynx</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">63</context>
-        </context-group>
-        <target state="needs-translation">Lynx</target>
-      </trans-unit>
-      <trans-unit id="9172859271696545318" datatype="html">
-        <source>Moose</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">64</context>
-        </context-group>
-        <target state="needs-translation">Moose</target>
-      </trans-unit>
-      <trans-unit id="677701704456307753" datatype="html">
-        <source>Skunk</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">65</context>
-        </context-group>
-        <target state="needs-translation">Skunk</target>
-      </trans-unit>
-      <trans-unit id="3332663286185310879" datatype="html">
-        <source>Mako</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">66</context>
-        </context-group>
-        <target state="needs-translation">Mako</target>
-      </trans-unit>
-      <trans-unit id="108662662041125128" datatype="html">
-        <source>Liger</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">67</context>
-        </context-group>
-        <target state="needs-translation">Liger</target>
-      </trans-unit>
-      <trans-unit id="6917709011487497690" datatype="html">
-        <source>Llama</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">68</context>
-        </context-group>
-        <target state="needs-translation">Llama</target>
-      </trans-unit>
-      <trans-unit id="671489466765383179" datatype="html">
-        <source>Shrimp</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">69</context>
-        </context-group>
-        <target state="needs-translation">Shrimp</target>
-      </trans-unit>
-      <trans-unit id="3673151339277085573" datatype="html">
-        <source>Parrot</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">70</context>
-        </context-group>
-        <target state="needs-translation">Parrot</target>
-      </trans-unit>
-      <trans-unit id="1552599557833207581" datatype="html">
-        <source>Pig</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">71</context>
-        </context-group>
-        <target state="needs-translation">Pig</target>
-      </trans-unit>
-      <trans-unit id="6186153081460295348" datatype="html">
-        <source>Clam</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">72</context>
-        </context-group>
-        <target state="needs-translation">Clam</target>
-      </trans-unit>
-      <trans-unit id="7114544732469166787" datatype="html">
-        <source>Urchin</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">73</context>
-        </context-group>
-        <target state="needs-translation">Urchin</target>
-      </trans-unit>
-      <trans-unit id="359240374359300291" datatype="html">
-        <source>Toucan</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">74</context>
-        </context-group>
-        <target state="needs-translation">Toucan</target>
-      </trans-unit>
-      <trans-unit id="487523319258823955" datatype="html">
-        <source>Frog</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">75</context>
-        </context-group>
-        <target state="needs-translation">Frog</target>
-      </trans-unit>
-      <trans-unit id="8987134592708673447" datatype="html">
-        <source>Toad</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">76</context>
-        </context-group>
-        <target state="needs-translation">Toad</target>
-      </trans-unit>
-      <trans-unit id="3210165342143580540" datatype="html">
-        <source>Turtle</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">77</context>
-        </context-group>
-        <target state="needs-translation">Turtle</target>
-      </trans-unit>
-      <trans-unit id="3307890034015174575" datatype="html">
-        <source>Viper</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">78</context>
-        </context-group>
-        <target state="needs-translation">Viper</target>
-      </trans-unit>
-      <trans-unit id="5261448611357253284" datatype="html">
-        <source>Trout</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">79</context>
-        </context-group>
-        <target state="needs-translation">Trout</target>
-      </trans-unit>
-      <trans-unit id="2449607567506927496" datatype="html">
-        <source>Hare</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">80</context>
-        </context-group>
-        <target state="needs-translation">Hare</target>
-      </trans-unit>
-      <trans-unit id="8446069528116398373" datatype="html">
-        <source>Bee</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">81</context>
-        </context-group>
-        <target state="needs-translation">Bee</target>
-      </trans-unit>
-      <trans-unit id="7779190411976611864" datatype="html">
-        <source>Krill</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">82</context>
-        </context-group>
-        <target state="needs-translation">Krill</target>
-      </trans-unit>
-      <trans-unit id="5775073306832602563" datatype="html">
-        <source>Dodo</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">83</context>
-        </context-group>
-        <target state="needs-translation">Dodo</target>
-      </trans-unit>
-      <trans-unit id="3593620958227553513" datatype="html">
-        <source>Tuna</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">84</context>
-        </context-group>
-        <target state="needs-translation">Tuna</target>
-      </trans-unit>
-      <trans-unit id="7272317634035450738" datatype="html">
-        <source>Loon</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">85</context>
-        </context-group>
-        <target state="needs-translation">Loon</target>
-      </trans-unit>
-      <trans-unit id="5556004893087681524" datatype="html">
-        <source>Leech</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">86</context>
-        </context-group>
-        <target state="needs-translation">Leech</target>
-      </trans-unit>
-      <trans-unit id="7017719389022483276" datatype="html">
-        <source>Python</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">87</context>
-        </context-group>
-        <target state="needs-translation">Python</target>
-      </trans-unit>
-      <trans-unit id="3891973742293597607" datatype="html">
-        <source>Wasp</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">88</context>
-        </context-group>
-        <target state="needs-translation">Wasp</target>
-      </trans-unit>
-      <trans-unit id="7782865079768098569" datatype="html">
-        <source>Yak</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">89</context>
-        </context-group>
-        <target state="needs-translation">Yak</target>
-      </trans-unit>
-      <trans-unit id="4104519939567221513" datatype="html">
-        <source>Snake</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">90</context>
-        </context-group>
-        <target state="needs-translation">Snake</target>
-      </trans-unit>
-      <trans-unit id="9039529742360603235" datatype="html">
-        <source>Duck</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">91</context>
-        </context-group>
-        <target state="needs-translation">Duck</target>
-      </trans-unit>
-      <trans-unit id="7469393138243404348" datatype="html">
-        <source>Worm</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">92</context>
-        </context-group>
-        <target state="needs-translation">Worm</target>
-      </trans-unit>
-      <trans-unit id="7449355324939813930" datatype="html">
-        <source>Yeti</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">93</context>
-        </context-group>
-        <target state="needs-translation">Yeti</target>
-      </trans-unit>
-      <trans-unit id="358462242581945792" datatype="html">
-        <source>Anonymous</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/Anonymizer.ts</context>
-          <context context-type="linenumber">101</context>
-        </context-group>
-        <target state="needs-translation">Anonymous</target>
-      </trans-unit>
       <trans-unit id="1942410144330587547" datatype="html">
         <source>Students post messages for the whole class to see and can reply to other students&apos; posts.</source>
         <context-group purpose="location">
@@ -21720,7 +21712,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></target>
         <source><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">275</context>
         </context-group>
         <target state="needs-translation"><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</target>
       </trans-unit>
@@ -23736,7 +23728,7 @@ Warning: This will delete all existing choices and buckets in this activity.</ta
         <source>Item Text required</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">7,11</context>
+          <context context-type="linenumber">12,16</context>
         </context-group>
         <target state="needs-translation">Item Text required</target>
       </trans-unit>
@@ -23744,7 +23736,7 @@ Warning: This will delete all existing choices and buckets in this activity.</ta
         <source> OK </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/match/match-student/add-match-choice-dialog/add-match-choice-dialog.html</context>
-          <context context-type="linenumber">20,24</context>
+          <context context-type="linenumber">25,29</context>
         </context-group>
         <target state="needs-translation"> OK </target>
       </trans-unit>
@@ -26573,6 +26565,14 @@ If this problem continues, let your teacher know and move on to the next activit
           <context context-type="linenumber">37</context>
         </context-group>
         <target state="needs-translation">Portuguese (Brazilian)</target>
+      </trans-unit>
+      <trans-unit id="2411706397115165366" datatype="html">
+        <source>Team <x id="PH" equiv-text="workgroupId"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/teacher-presentation/ideas-presentation/ideas-presentation.component.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+        <target state="needs-translation">Team <x id="PH" equiv-text="workgroupId"/></target>
       </trans-unit>
       <trans-unit id="6522877977962061564" datatype="html">
         <source>Present</source>
