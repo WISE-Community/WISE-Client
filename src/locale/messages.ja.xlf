@@ -5469,7 +5469,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">233,235</context>
         </context-group>
-        <target state="needs-translation">On the run, click the three vertical dots to view the run options.</target>
+        <target state="translated">実行の3つの垂直方向の点をクリックしてオプションを表示します。</target>
       </trans-unit>
       <trans-unit id="5109666270606293521" datatype="html">
         <source>Click &quot;Edit Settings&quot;.</source>
@@ -5537,7 +5537,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">244,250</context>
         </context-group>
-        <target state="needs-translation"> WISE is a web-based learning environments, so students can sign in from a computer at school or at home. This means that students can complete the project from any home or community based computer, per the teacher's discretion. </target>
+        <target state="translated"> WISEは、ウェブベースの学習環境であるので、生徒達は学校、または自宅で、コンピューターからログインすることができます。 これため、学生が家庭やコミュニティベースのコンピュータからプロジェクトを完了することができます。 </target>
       </trans-unit>
       <trans-unit id="7180933412781533112" datatype="html">
         <source>How do I review and grade student work?</source>
@@ -6713,7 +6713,7 @@
           <context context-type="sourcefile">src/app/modules/library/library-project-details/library-project-details.component.html</context>
           <context context-type="linenumber">42,43</context>
         </context-group>
-        <target state="needs-translation">Duration: <x id="INTERPOLATION" equiv-text="{{ project.metadata.totalTime }}"/></target>
+        <target state="translated">期間: <x id="INTERPOLATION" equiv-text="{{ project.metadata.totalTime }}"/></target>
       </trans-unit>
       <trans-unit id="2099525903522028121" datatype="html">
         <source>Unit ID: <x id="INTERPOLATION" equiv-text="{{ project.id }}"/></source>
@@ -6721,7 +6721,7 @@
           <context context-type="sourcefile">src/app/modules/library/library-project-details/library-project-details.component.html</context>
           <context context-type="linenumber">47,48</context>
         </context-group>
-        <target state="needs-translation">Unit ID: <x id="INTERPOLATION" equiv-text="{{ project.id }}"/></target>
+        <target state="translated">ユニット ID: <x id="INTERPOLATION" equiv-text="{{ project.id }}"/></target>
       </trans-unit>
       <trans-unit id="7684343377021213931" datatype="html">
         <source>This unit is from an old version of WISE that is no longer supported. Please find an alternate unit to use in the future or contact us for upgrade options.</source>
