@@ -45,4 +45,10 @@ describe('EditComponentAdvancedComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('destroys the dynamically created editor when closed', () => {
+    const destroy = spyOn(component['componentRef'], 'destroy').and.callThrough();
+    fixture.destroy();
+    expect(destroy).toHaveBeenCalled();
+  });
 });

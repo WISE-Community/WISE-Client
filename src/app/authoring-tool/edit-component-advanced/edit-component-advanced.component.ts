@@ -64,4 +64,8 @@ export class EditComponentAdvancedComponent {
     });
     this.applicationRef.attachView(this.componentRef.hostView);
   }
+
+  ngOnDestroy(): void {
+    this.componentRef?.destroy();
+  }
 }

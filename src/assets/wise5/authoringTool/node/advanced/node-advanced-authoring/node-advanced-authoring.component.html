@@ -2,7 +2,7 @@
   <h2 mat-dialog-title i18n>Advanced Step Settings</h2>
   <mat-divider />
   <div mat-dialog-content>
-    <mat-tab-group animationDuration="0ms">
+    <mat-tab-group animationDuration="0ms" [preserveContent]="true">
       @if (isStepNode) {
         <mat-tab>
           <ng-template mat-tab-label>
@@ -42,7 +42,14 @@
   </div>
   <mat-divider />
   <mat-dialog-actions align="end">
-    <button class="enable-in-translation" mat-button mat-dialog-close cdkFocusRegionstart i18n>
+    <button
+      class="enable-in-translation"
+      mat-button
+      type="button"
+      (click)="closeDialog()"
+      cdkFocusRegionstart
+      i18n
+    >
       Close
     </button>
   </mat-dialog-actions>
