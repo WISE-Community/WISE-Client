@@ -3397,7 +3397,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">251,257</context>
         </context-group>
-        <target state="needs-translation"> WISE offers an extensive suite of integrated tools that help teachers plan, monitor progress, gain insights, provide feedback, and grade more efficiently. These tools are continually refined through collaborations with practicing teachers who understand the real challenges of managing modern classrooms. </target>
+        <target state="translated"> WISEは、教師の計画、進捗状況のモニタリング、洞察力の向上、フィードバックの提供、およびより効率的なグレードを支援する統合ツールの広範なスイートを提供します。 これらのツールは、現代の実践的な教師とのコラボレーションによって、絶えず洗練されています。 </target>
       </trans-unit>
       <trans-unit id="4076340603855966814" datatype="html">
         <source> By facilitating these necessary but time-consuming tasks, teachers are free to focus on what makes them indispensable: providing quality instruction to individual students. </source>
@@ -4785,7 +4785,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">351,355</context>
         </context-group>
-        <target state="needs-translation"> If you do not remember your username or password click the Lost Username or Password link and follow the instructions. </target>
+        <target state="translated"> ユーザー名またはパスワードを覚えていない場合は、リンクをクリックし、指示に従ってください。 </target>
       </trans-unit>
       <trans-unit id="6791411471343416687" datatype="html">
         <source>Can I use WISE in another language?</source>
@@ -4817,7 +4817,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">360,365</context>
         </context-group>
-        <target state="needs-translation"> Click on your account icon at the top right of the page. This should open a drop down with options. </target>
+        <target state="translated"> ページの右上にあるアカウントのアイコンをクリックします。オプションでドロップダウンが開きます。 </target>
       </trans-unit>
       <trans-unit id="827443108096110208" datatype="html">
         <source> Click the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/student/profile/edit&quot; target=&quot;_blank&quot;&gt;"/>&quot;Edit Profile&quot;<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> option. </source>
@@ -4829,7 +4829,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">364,367</context>
         </context-group>
-        <target state="needs-translation"> Click the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/student/profile/edit&quot; target=&quot;_blank&quot;&gt;"/>"Edit Profile"<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> option. </target>
+        <target state="translated"> <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/student/profile/edit&quot; target=&quot;_blank&quot;&gt;"/>『プロフィール編集』<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> オプションをクリックします。 </target>
       </trans-unit>
       <trans-unit id="7287604006547577023" datatype="html">
         <source>Near the bottom there will be a &quot;Language&quot; setting.</source>
@@ -4865,7 +4865,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">370,374</context>
         </context-group>
-        <target state="needs-translation"> Note 1: If your language is not listed as an option, or you'd like to help us improve the translation, please contact us and we'll help you get started! </target>
+        <target state="translated"> 注1:あなたの言語がオプションとしてリストされていない場合、もしくは翻訳の改善に貢献されたいなら、お問い合わせください！ </target>
       </trans-unit>
       <trans-unit id="3004827024945021875" datatype="html">
         <source> Note 2: Changing the language will change the language of the website but will not change the language of the projects. Projects must be independently translated which means that if you want to use a project in another language, you must translate it yourself or find a version of the project that has been translated by someone else. </source>
@@ -4877,7 +4877,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">374,380</context>
         </context-group>
-        <target state="needs-translation"> Note 2: Changing the language will change the language of the website but will not change the language of the projects. Projects must be independently translated which means that if you want to use a project in another language, you must translate it yourself or find a version of the project that has been translated by someone else. </target>
+        <target state="translated"> 注2:言語を変更するとウェブサイトの言語は変更されますが、ユニットの言語は変更されません。 他の言語でユニットを使用する場合、別に翻訳する必要があります。 自分で翻訳するか他の人が翻訳したユニットを見つけてください。 </target>
       </trans-unit>
       <trans-unit id="3603307978057482311" datatype="html">
         <source>Who do I contact when I have a problem I can&apos;t solve?</source>
@@ -5753,7 +5753,7 @@
           <context context-type="sourcefile">src/app/home/home.component.html</context>
           <context context-type="linenumber">37,41</context>
         </context-group>
-        <target state="translated"> 統合科学学習とテクノロジーを使った教育 </target>
+        <target state="translated"> テクノロジーを活用した科学の学習と指導 </target>
       </trans-unit>
       <trans-unit id="192631262427090987" datatype="html">
         <source> The WISE Advantage </source>
@@ -8145,7 +8145,7 @@
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">116,120</context>
         </context-group>
-        <target state="needs-translation"> When you log in, WISE will ask your browser to put a "cookie" on your computer. This allows WISE to remember that you are logged in when you go to a different page. You can delete this cookie at any time through your browser's settings. </target>
+        <target state="translated"> ログインすると、WISEはブラウザにコンピュータに「クッキー」を入れるように求めます。 これにより、別のページに移動したときにログインしていることを WISE に記憶させることができます。 ブラウザの設定からいつでもこのクッキーを削除できます。 </target>
       </trans-unit>
       <trans-unit id="4250762451700893239" datatype="html">
         <source>Google Analytics</source>
@@ -9649,7 +9649,7 @@
           <context context-type="sourcefile">src/app/teacher/create-run-dialog/create-run-dialog.component.html</context>
           <context context-type="linenumber">31,33</context>
         </context-group>
-        <target state="needs-translation">2. Choose Periods</target>
+        <target state="translated">２。時限を選択</target>
       </trans-unit>
       <trans-unit id="1140981832941308887" datatype="html">
         <source>Add your own periods</source>
@@ -9665,7 +9665,7 @@
           <context context-type="sourcefile">src/app/teacher/create-run-dialog/create-run-dialog.component.html</context>
           <context context-type="linenumber">46,50</context>
         </context-group>
-        <target state="needs-translation"> For "Period 9", just enter the number 9. Separate periods with commas (e.g. "Section 1, Section 2"). Manually named periods should be no more than 16 characters long. </target>
+        <target state="translated"> 『９時限』の場合は、単に数字の９と入力します。時限はカンマで区切ってください。 （例：セクション１,セクション２）。各時限名は16 文字以下でなければなりません。 </target>
       </trans-unit>
       <trans-unit id="3007521504895171335" datatype="html">
         <source>3. Choose Students Per Team</source>
@@ -9757,7 +9757,7 @@
           <context context-type="sourcefile">src/app/teacher/run-settings-dialog/run-settings-dialog.component.html</context>
           <context context-type="linenumber">124,127</context>
         </context-group>
-        <target state="needs-translation">If the End Date has passed and the unit is locked, students will no longer be able to save new work</target>
+        <target state="translated">終了日が過ぎてユニットがロックされている場合、生徒は新しいワークを保存できなくなります</target>
       </trans-unit>
       <trans-unit id="8318940539109373014" datatype="html">
         <source> Note: These dates can be changed at any time from your Class Schedule. Just select &quot;Edit Settings&quot; from the unit&apos;s dropdown menu. </source>
@@ -9781,7 +9781,7 @@
           <context context-type="sourcefile">src/app/teacher/create-run-dialog/create-run-dialog.component.html</context>
           <context context-type="linenumber">130,132</context>
         </context-group>
-        <target state="needs-translation">Success! This unit has been added to your Class Schedule.</target>
+        <target state="translated">このユニットはあなたのクラススケジュールに追加されました。</target>
       </trans-unit>
       <trans-unit id="6328373751938437981" datatype="html">
         <source>Access Code: <x id="INTERPOLATION" equiv-text="{{ run.runCode }}"/></source>
@@ -9793,7 +9793,7 @@
           <context context-type="sourcefile">src/app/teacher/teacher-run-list-item/teacher-run-list-item.component.html</context>
           <context context-type="linenumber">44,45</context>
         </context-group>
-        <target state="needs-translation">Access Code: <x id="INTERPOLATION" equiv-text="{{ run.runCode }}"/></target>
+        <target state="translated">アクセスコード: <x id="INTERPOLATION" equiv-text="{{ run.runCode }}"/></target>
       </trans-unit>
       <trans-unit id="1023355529686098818" datatype="html">
         <source> Important: Every classroom unit has a unique Access Code. Students use this code to register for a unit. Give the code to your students when they first sign up for a WISE account. If they already have WISE accounts, have them log in and then select &quot;Add Unit&quot; from the student home page. </source>
