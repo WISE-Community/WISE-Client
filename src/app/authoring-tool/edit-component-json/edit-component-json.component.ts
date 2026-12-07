@@ -4,6 +4,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { NotificationService } from '../../../assets/wise5/services/notificationService';
 import { TeacherProjectService } from '../../../assets/wise5/services/teacherProjectService';
 import { Component as WISEComponent } from '../../../assets/wise5/common/Component';
+import { isValidJSONString } from '../../../assets/wise5/common/string/string';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -28,6 +29,7 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class EditComponentJsonComponent {
   @Input() component: WISEComponent;
+  private editorKey: object;
   protected componentContentJSONString: string;
   protected jsonChanged: Subject<string> = new Subject<string>();
   private subscriptions: Subscription = new Subscription();
@@ -38,7 +40,15 @@ export class EditComponentJsonComponent {
   ) {}
 
   ngOnInit(): void {
+    this.editorKey = this.component.content;
     this.componentContentJSONString = JSON.stringify(this.component.content, null, 4);
+    const isJSONValid = isValidJSONString(this.componentContentJSONString);
+    this.notificationService.setJSONEditorValidity(this.editorKey, isJSONValid);
+    if (isJSONValid) {
+      this.notificationService.showJSONValidMessage();
+    } else {
+      this.notificationService.showJSONInvalidMessage();
+    }
     this.subscriptions.add(
       this.jsonChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe((newText) => {
         this.componentContentJSONString = newText;
@@ -48,6 +58,7 @@ export class EditComponentJsonComponent {
   }
 
   ngOnDestroy(): void {
+    this.notificationService.clearJSONEditorValidity(this.editorKey);
     this.subscriptions.unsubscribe();
   }
 
@@ -57,8 +68,10 @@ export class EditComponentJsonComponent {
         .getNode(this.component.nodeId)
         .replaceComponent(this.component.id, JSON.parse(this.componentContentJSONString));
       this.projectService.saveProject();
+      this.notificationService.setJSONEditorValidity(this.editorKey, true);
       this.notificationService.showJSONValidMessage();
     } catch (e) {
+      this.notificationService.setJSONEditorValidity(this.editorKey, false);
       this.notificationService.showJSONInvalidMessage();
     }
   }

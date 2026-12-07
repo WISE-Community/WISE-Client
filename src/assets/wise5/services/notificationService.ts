@@ -16,6 +16,7 @@ export class NotificationService {
   public notificationChanged$: Observable<any> = this.notificationChangedSource.asObservable();
   private setGlobalMessageSource: Subject<any> = new Subject<any>();
   public setGlobalMessage$: Observable<any> = this.setGlobalMessageSource.asObservable();
+  private invalidJSONEditors = new Set<object>();
   private setIsJSONValidSource: Subject<any> = new Subject<any>();
   public setIsJSONValid$: Observable<any> = this.setIsJSONValidSource.asObservable();
   private viewCurrentAmbientNotificationSource: Subject<any> = new Subject<any>();
@@ -433,6 +434,32 @@ export class NotificationService {
 
   broadcastNotificationChanged(notification: Notification) {
     this.notificationChangedSource.next(notification);
+  }
+
+  setJSONEditorValidity(editor: object, isValid: boolean): void {
+    if (isValid) {
+      this.invalidJSONEditors.delete(editor);
+    } else {
+      this.invalidJSONEditors.add(editor);
+    }
+  }
+
+  isJSONEditorInvalid(editor: object): boolean {
+    return this.invalidJSONEditors.has(editor);
+  }
+
+  hasInvalidJSONEditors(): boolean {
+    return this.invalidJSONEditors.size > 0;
+  }
+
+  clearJSONEditorValidity(editor: object): void {
+    this.invalidJSONEditors.delete(editor);
+  }
+
+  confirmLeavingInvalidJSON(): boolean {
+    return window.confirm(
+      $localize`The JSON is invalid and won't be saved if you leave. Select OK to leave or Cancel to stay and fix the errors.`
+    );
   }
 
   showJSONValidMessage() {

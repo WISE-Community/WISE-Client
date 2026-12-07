@@ -70,13 +70,16 @@ export class AdvancedProjectAuthoringComponent {
   }
 
   ngOnDestroy(): void {
+    this.notificationService.clearJSONEditorValidity(this);
     this.hideJSON();
   }
 
   private showJSON(): void {
     if (isValidJSONString(this.projectJSONString)) {
+      this.notificationService.setJSONEditorValidity(this, true);
       this.notificationService.showJSONValidMessage();
     } else {
+      this.notificationService.setJSONEditorValidity(this, false);
       this.notificationService.showJSONInvalidMessage();
     }
   }

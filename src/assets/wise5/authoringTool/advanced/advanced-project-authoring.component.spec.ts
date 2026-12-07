@@ -15,7 +15,10 @@ describe('AdvancedProjectAuthoringComponent', () => {
     notificationService = jasmine.createSpyObj('NotificationService', [
       'showJSONValidMessage',
       'showJSONInvalidMessage',
-      'hideJSONValidMessage'
+      'hideJSONValidMessage',
+      'setJSONEditorValidity',
+      'confirmLeavingInvalidJSON',
+      'clearJSONEditorValidity'
     ]);
 
     await TestBed.configureTestingModule({
@@ -60,6 +63,15 @@ describe('AdvancedProjectAuthoringComponent', () => {
     component['projectJSONString'] = '{ invalid JSON';
     component['saveProjectJSONString']();
     expect(notificationService.showJSONInvalidMessage).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not ask for confirmation when switching tabs with invalid JSON', () => {
+    component['tabChanged']({ index: 3 } as MatTabChangeEvent);
+    component['tabChanged']({ index: 0 } as MatTabChangeEvent);
+    component['tabChanged']({ index: 3 } as MatTabChangeEvent);
+
+    expect(notificationService.confirmLeavingInvalidJSON).not.toHaveBeenCalled();
+    expect(component['projectJSONString']).toBe('{ invalid JSON');
   });
 
   it('hides the JSON message when leaving the JSON tab', () => {

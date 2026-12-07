@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatIconModule } from '@angular/material/icon';
+import { isValidJSONString } from '../../../../common/string/string';
 
 @Component({
   imports: [CdkTextareaAutosize, FormsModule, MatFormFieldModule, MatIconModule, MatInputModule],
@@ -32,6 +33,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   @Input() node: any;
+  private editorKey: object;
   protected nodeContentJSONString: string;
   protected nodeContentChanged: Subject<string> = new Subject<string>();
   protected nodeContentChangedSubscription: Subscription;
@@ -42,8 +44,15 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.editorKey = this.node;
     this.nodeContentJSONString = JSON.stringify(this.node, null, 4);
-    this.notificationService.showJSONValidMessage();
+    const isJSONValid = isValidJSONString(this.nodeContentJSONString);
+    this.notificationService.setJSONEditorValidity(this.editorKey, isJSONValid);
+    if (isJSONValid) {
+      this.notificationService.showJSONValidMessage();
+    } else {
+      this.notificationService.showJSONInvalidMessage();
+    }
     this.nodeContentChangedSubscription = this.nodeContentChanged
       .pipe(debounceTime(1000), distinctUntilChanged())
       .subscribe((newText) => {
@@ -53,6 +62,7 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   }
 
   ngOnDestroy(): void {
+    this.notificationService.clearJSONEditorValidity(this.editorKey);
     this.nodeContentChangedSubscription.unsubscribe();
   }
 
@@ -64,8 +74,10 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
       this.projectService.saveProject().then(() => {
         this.projectService.refreshProject();
       });
+      this.notificationService.setJSONEditorValidity(this.editorKey, true);
       this.notificationService.showJSONValidMessage();
     } catch (e) {
+      this.notificationService.setJSONEditorValidity(this.editorKey, false);
       this.notificationService.showJSONInvalidMessage();
     }
   }

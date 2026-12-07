@@ -46,6 +46,48 @@ describe('NotificationService', () => {
     notifications = createTestNotifications();
     service.notifications = notifications;
   });
+
+  it('tracks whether an editor is invalid', () => {
+    const editor = {};
+
+    expect(service.isJSONEditorInvalid(editor)).toBe(false);
+    service.setJSONEditorValidity(editor, false);
+    expect(service.isJSONEditorInvalid(editor)).toBe(true);
+    service.setJSONEditorValidity(editor, true);
+    expect(service.isJSONEditorInvalid(editor)).toBe(false);
+  });
+
+  it('reports whether any editor is invalid', () => {
+    const firstEditor = {};
+    const secondEditor = {};
+    service.setJSONEditorValidity(firstEditor, false);
+    service.setJSONEditorValidity(secondEditor, false);
+
+    expect(service.hasInvalidJSONEditors()).toBe(true);
+
+    service.setJSONEditorValidity(firstEditor, true);
+    expect(service.hasInvalidJSONEditors()).toBe(true);
+
+    service.setJSONEditorValidity(secondEditor, true);
+    expect(service.hasInvalidJSONEditors()).toBe(false);
+  });
+
+  it('clears validity for only the given editor', () => {
+    const firstEditor = {};
+    const secondEditor = {};
+    service.setJSONEditorValidity(firstEditor, false);
+    service.setJSONEditorValidity(secondEditor, false);
+
+    service.clearJSONEditorValidity(firstEditor);
+
+    expect(service.isJSONEditorInvalid(firstEditor)).toBe(false);
+    expect(service.isJSONEditorInvalid(secondEditor)).toBe(true);
+    expect(service.hasInvalidJSONEditors()).toBe(true);
+
+    service.clearJSONEditorValidity(secondEditor);
+    expect(service.hasInvalidJSONEditors()).toBe(false);
+  });
+
   retrieveNotifications_Teacher_ShouldReturnAndSetNotifications();
   getLatestActiveNotificationsFromUniqueSource_ShouldReturnNotificationsFromUniqueSource();
   getDismissedNotificationsForWorkgroup_ShouldReturnDismissedNotifications();
