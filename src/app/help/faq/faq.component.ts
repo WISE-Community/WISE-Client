@@ -1,4 +1,5 @@
 import { Directive, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
 import { ConfigService } from '../../services/config.service';
 import { filter } from 'rxjs';
 
@@ -6,12 +7,16 @@ import { filter } from 'rxjs';
 export abstract class FaqComponent implements OnInit {
   protected contextPath: string;
 
-  constructor(private configService: ConfigService) {
+  constructor(
+    private configService: ConfigService,
+    private location: Location
+  ) {
     this.configService
       .getConfig()
       .pipe(filter((config) => config != null))
       .subscribe((config) => {
-        this.contextPath = config.contextPath;
+        // include the locale base href (e.g. /es) so links stay in the current language
+        this.contextPath = this.location.prepareExternalUrl(config.contextPath).replace(/\/$/, '');
       });
   }
 

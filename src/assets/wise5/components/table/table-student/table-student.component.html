@@ -3,7 +3,7 @@
   @if (resetTableButtonVisible) {
     <button mat-button color="accent" (click)="resetTable()" [disabled]="isDisabled">
       <mat-icon>restore</mat-icon>
-      Reset
+      <span i18n>Reset</span>
     </button>
   }
   @if (isAddToNotebookEnabled()) {

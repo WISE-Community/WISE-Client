@@ -11,7 +11,7 @@ import { Project } from '../../../domain/project';
 import { ParentProject } from '../../../domain/parentProject';
 import { ConfigService } from '../../../services/config.service';
 import { LibraryProjectMenuComponent } from '../library-project-menu/library-project-menu.component';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { UnitTagsComponent } from '../../../teacher/unit-tags/unit-tags.component';
@@ -57,6 +57,7 @@ export class LibraryProjectDetailsComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     public dialog: MatDialog,
     public dialogRef: MatDialogRef<LibraryProjectDetailsComponent>,
+    private location: Location,
     private userService: UserService
   ) {}
 
@@ -126,7 +127,7 @@ export class LibraryProjectDetailsComponent implements OnInit {
 
   private previewProjectV5(): void {
     if (this.project.metadata.unitType === 'Platform') {
-      window.open(`/preview/unit/${this.project.id}`);
+      window.open(this.location.prepareExternalUrl(`/preview/unit/${this.project.id}`));
     } else {
       window.open(this.project.metadata.resources[0].url);
     }

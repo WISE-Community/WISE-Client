@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, OnDestroy, OnChanges } from '@angular/core';
+import { Location } from '@angular/common';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
 import { ClassroomStatusService } from '../../../../services/classroomStatusService';
 import { TeacherDataService } from '../../../../services/teacherDataService';
@@ -64,6 +65,7 @@ export class NodeGradingComponent implements OnInit, OnDestroy, OnChanges {
     private classroomStatusService: ClassroomStatusService,
     private componentInfoService: ComponentInfoService,
     private dataService: TeacherDataService,
+    private location: Location,
     private projectService: TeacherProjectService
   ) {}
 
@@ -142,7 +144,7 @@ export class NodeGradingComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   protected previewProject(): void {
-    window.open(this.dataService.getPreviewUrl());
+    window.open(this.location.prepareExternalUrl(this.dataService.getPreviewUrl()));
   }
 
   protected getComponentTypeIcon(componentType: string): string {
