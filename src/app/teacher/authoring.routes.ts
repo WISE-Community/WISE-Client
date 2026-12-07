@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 import { AuthoringConfigResolver } from './authoring.config.resolver';
 import { AuthoringProjectResolver } from './authoring.project.resolver';
+import { ProjectAuthoringCanDeactivateGuard } from '../../assets/wise5/authoringTool/project-authoring-parent/project-authoring-can-deactivate.guard';
 import { RecoveryAuthoringProjectResolver } from './recovery-authoring-project.resolver';
 
 export const authoringRoutes: Routes = [
   {
     path: '',
+    providers: [ProjectAuthoringCanDeactivateGuard],
     loadComponent: () =>
       import('../../assets/wise5/authoringTool/authoring-tool.component').then(
         (m) => m.AuthoringToolComponent
@@ -36,6 +38,7 @@ export const authoringRoutes: Routes = [
       },
       {
         path: 'unit/:unitId',
+        canDeactivate: [ProjectAuthoringCanDeactivateGuard],
         loadComponent: () =>
           import(
             '../../assets/wise5/authoringTool/project-authoring-parent/project-authoring-parent.component'
@@ -72,6 +75,7 @@ export const authoringRoutes: Routes = [
           },
           {
             path: 'advanced',
+            canDeactivate: [ProjectAuthoringCanDeactivateGuard],
             loadComponent: () =>
               import(
                 '../../assets/wise5/authoringTool/advanced/advanced-project-authoring.component'
