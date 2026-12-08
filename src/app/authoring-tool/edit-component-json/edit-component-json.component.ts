@@ -12,11 +12,13 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
+import { JsonRevertButtonComponent } from './json-revert-button.component';
 
 @Component({
   imports: [
     CdkTextareaAutosize,
     FormsModule,
+    JsonRevertButtonComponent,
     MatButtonModule,
     MatFormFieldModule,
     MatIconModule,
@@ -60,6 +62,13 @@ export class EditComponentJsonComponent {
   ngOnDestroy(): void {
     this.notificationService.clearJSONEditorValidity(this.editorKey);
     this.subscriptions.unsubscribe();
+  }
+
+  protected onReverted(content: WISEComponent['content']): void {
+    this.projectService.getNode(this.component.nodeId).replaceComponent(this.component.id, content);
+    this.componentContentJSONString = JSON.stringify(content, null, 4);
+    this.notificationService.setJSONEditorValidity(this.editorKey, true);
+    this.notificationService.showJSONValidMessage();
   }
 
   private saveChanges(): void {

@@ -6,6 +6,11 @@
       need assistance, please contact WISE staff.
     </span>
   </div>
+  <json-revert-button
+    [nodeId]="component.nodeId"
+    [componentId]="component.id"
+    (reverted)="onReverted($event)"
+  />
   <mat-form-field class="w-full" appearance="outline" style="margin-top: 10px">
     <mat-label i18n>Edit Activity JSON</mat-label>
     <textarea

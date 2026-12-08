@@ -9,9 +9,17 @@ import { MatInputModule } from '@angular/material/input';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatIconModule } from '@angular/material/icon';
 import { isValidJSONString } from '../../../../common/string/string';
+import { JsonRevertButtonComponent } from '../../../../../../app/authoring-tool/edit-component-json/json-revert-button.component';
 
 @Component({
-  imports: [CdkTextareaAutosize, FormsModule, MatFormFieldModule, MatIconModule, MatInputModule],
+  imports: [
+    CdkTextareaAutosize,
+    FormsModule,
+    JsonRevertButtonComponent,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule
+  ],
   selector: 'node-advanced-json-authoring',
   template: `<div class="mb-2">
       <mat-icon color="warn" class="align-bottom">warning</mat-icon>
@@ -20,7 +28,8 @@ import { isValidJSONString } from '../../../../common/string/string';
         need assistance, please contact WISE staff.
       </span>
     </div>
-    <mat-form-field class="w-full" appearance="outline">
+    <json-revert-button [nodeId]="node.id" (reverted)="onReverted($event)" />
+    <mat-form-field class="w-full mt-2" appearance="outline">
       <mat-label i18n>Edit Step JSON</mat-label>
       <textarea
         class="mat-body-2"
@@ -64,6 +73,15 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   ngOnDestroy(): void {
     this.notificationService.clearJSONEditorValidity(this.editorKey);
     this.nodeContentChangedSubscription.unsubscribe();
+  }
+
+  protected onReverted(node: any): void {
+    this.projectService.setNode(this.node.id, node);
+    delete this.projectService.nodes[this.node.id];
+    this.node = node;
+    this.nodeContentJSONString = JSON.stringify(node, null, 4);
+    this.notificationService.setJSONEditorValidity(this.editorKey, true);
+    this.notificationService.showJSONValidMessage();
   }
 
   protected saveJSON(): void {
