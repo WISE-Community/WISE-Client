@@ -51,6 +51,10 @@ export class NodeAdvancedAuthoringComponent implements OnInit {
     this.dialogRef.backdropClick().subscribe(() => this.closeDialog());
   }
 
+  ngOnDestroy(): void {
+    this.notificationService.hideJSONValidMessage();
+  }
+
   protected closeDialog(): void {
     if (
       !this.notificationService.isJSONEditorInvalid(this.node) ||

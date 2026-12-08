@@ -1,4 +1,5 @@
 import { Directive, inject, Input } from '@angular/core';
+import { NotificationService } from '../../../assets/wise5/services/notificationService';
 import { ComponentContent } from '../../../assets/wise5/common/ComponentContent';
 import { Component } from '../../../assets/wise5/common/Component';
 import { NotebookService } from '../../../assets/wise5/services/notebookService';
@@ -23,6 +24,7 @@ export abstract class EditAdvancedComponentComponent {
   constructor(
     protected nodeService: TeacherNodeService,
     protected notebookService: NotebookService,
+    protected notificationService: NotificationService,
     protected teacherProjectService: TeacherProjectService
   ) {}
 
@@ -52,6 +54,10 @@ export abstract class EditAdvancedComponentComponent {
         this.selectedTabIndex = 0;
         break;
     }
+  }
+
+  ngOnDestroy(): void {
+    this.notificationService.hideJSONValidMessage();
   }
 
   setShowSubmitButtonValue(show: boolean = false): void {
