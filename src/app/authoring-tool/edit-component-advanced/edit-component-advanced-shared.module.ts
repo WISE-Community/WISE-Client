@@ -18,6 +18,7 @@ import { EditComponentAddToNotebookButtonComponent } from '../edit-component-add
 import { EditConnectedComponentsComponent } from '../edit-connected-components/edit-connected-components.component';
 import { EditComponentSummarizerSystemPromptComponent } from '../edit-component-summarizer-system-prompt/edit-component-summarizer-system-prompt.component';
 import { EditComponentTeacherReflectionsComponent } from '../edit-component-teacher-reflections/edit-component-teacher-reflections.component';
+import { JsonTabGuardDirective } from '../edit-component-json/json-tab-guard.directive';
 
 @NgModule({
   imports: [
@@ -36,6 +37,7 @@ import { EditComponentTeacherReflectionsComponent } from '../edit-component-teac
     EditComponentTagsComponent,
     EditComponentConstraintsComponent,
     EditComponentJsonComponent,
+    JsonTabGuardDirective,
     FormsModule,
     MatCheckboxModule,
     MatIconModule,
@@ -57,6 +59,7 @@ import { EditComponentTeacherReflectionsComponent } from '../edit-component-teac
     EditComponentTagsComponent,
     EditComponentConstraintsComponent,
     EditComponentJsonComponent,
+    JsonTabGuardDirective,
     FormsModule,
     MatCheckboxModule,
     MatIconModule,

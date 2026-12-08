@@ -8,6 +8,7 @@ import { PeerChatContent } from '../PeerChatContent';
 import { EditPeerChatAdvancedComponentComponent } from './edit-peer-chat-advanced-component.component';
 import { EditComponentJsonComponent } from '../../../../../app/authoring-tool/edit-component-json/edit-component-json.component';
 import { ComponentServiceLookupService } from '../../../services/componentServiceLookupService';
+import { NotificationService } from '../../../services/notificationService';
 
 describe('EditPeerChatAdvancedComponentComponent', () => {
   let component: EditPeerChatAdvancedComponentComponent;
@@ -19,6 +20,7 @@ describe('EditPeerChatAdvancedComponentComponent', () => {
       providers: [
         MockProviders(
           ComponentServiceLookupService,
+          NotificationService,
           TeacherNodeService,
           TeacherProjectService,
           NotebookService

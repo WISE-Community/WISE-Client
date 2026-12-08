@@ -16,6 +16,7 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { MilestonesAuthoringComponent } from '../milestones-authoring/milestones-authoring.component';
 import { EditUnitTypeComponent } from '../edit-unit-type/edit-unit-type.component';
 import { UserService } from '../../../../app/services/user.service';
+import { JsonTabGuardDirective } from '../../../../app/authoring-tool/edit-component-json/json-tab-guard.directive';
 import { JsonRevertButtonComponent } from '../../../../app/authoring-tool/edit-component-json/json-revert-button.component';
 
 @Component({
@@ -23,6 +24,7 @@ import { JsonRevertButtonComponent } from '../../../../app/authoring-tool/edit-c
     CdkTextareaAutosize,
     EditUnitTypeComponent,
     FormsModule,
+    JsonTabGuardDirective,
     JsonRevertButtonComponent,
     MatButtonModule,
     MatFormFieldModule,
@@ -95,6 +97,10 @@ export class AdvancedProjectAuthoringComponent {
     if (isValidJSONString(this.projectJSONString)) {
       this.saveProjectJSON(this.projectJSONString);
     }
+  }
+
+  protected jsonTextChanged(text: string): void {
+    this.notificationService.setJSONEditorValidity(this, isValidJSONString(text));
   }
 
   protected onReverted(project: any): void {

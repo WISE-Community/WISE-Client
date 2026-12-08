@@ -1,4 +1,4 @@
-<mat-tab-group dynamicHeight (selectedTabChange)="tabChanged($event)">
+<mat-tab-group dynamicHeight [wiseJsonEditorKey]="this" (selectedTabChange)="tabChanged($event)">
   <mat-tab>
     <ng-template mat-tab-label>
       <mat-icon>settings</mat-icon>&nbsp;<span i18n>General settings</span>
@@ -72,6 +72,7 @@
           matInput
           cdkTextareaAutosize
           [(ngModel)]="projectJSONString"
+          (ngModelChange)="jsonTextChanged($event)"
           (change)="saveProjectJSONString()"
         ></textarea>
       </mat-form-field>

@@ -12,10 +12,12 @@ import { EditNodeRubricComponent } from '../../editRubric/edit-node-rubric.compo
 import { NodeAdvancedConstraintAuthoringComponent } from '../constraint/node-advanced-constraint-authoring.component';
 import { NodeAdvancedPathAuthoringComponent } from '../path/node-advanced-path-authoring.component';
 import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-authoring.component';
+import { JsonTabGuardDirective } from '../../../../../../app/authoring-tool/edit-component-json/json-tab-guard.directive';
 
 @Component({
   imports: [
     EditNodeRubricComponent,
+    JsonTabGuardDirective,
     MatButtonModule,
     MatDialogModule,
     MatDivider,

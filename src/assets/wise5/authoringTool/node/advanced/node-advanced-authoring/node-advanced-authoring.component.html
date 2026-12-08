@@ -2,7 +2,7 @@
   <h2 mat-dialog-title i18n>Advanced Step Settings</h2>
   <mat-divider />
   <div mat-dialog-content>
-    <mat-tab-group animationDuration="0ms" [preserveContent]="true">
+    <mat-tab-group animationDuration="0ms" [preserveContent]="true" [wiseJsonEditorKey]="node">
       @if (isStepNode) {
         <mat-tab>
           <ng-template mat-tab-label>

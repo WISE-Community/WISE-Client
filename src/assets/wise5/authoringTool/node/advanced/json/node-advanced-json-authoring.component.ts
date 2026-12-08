@@ -36,7 +36,7 @@ import { JsonRevertButtonComponent } from '../../../../../../app/authoring-tool/
         matInput
         cdkTextareaAutosize
         [(ngModel)]="nodeContentJSONString"
-        (ngModelChange)="nodeContentChanged.next($event)"
+        (ngModelChange)="jsonTextChanged($event)"
       ></textarea>
     </mat-form-field>`
 })
@@ -82,6 +82,11 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
     this.nodeContentJSONString = JSON.stringify(node, null, 4);
     this.notificationService.setJSONEditorValidity(this.editorKey, true);
     this.notificationService.showJSONValidMessage();
+  }
+
+  protected jsonTextChanged(text: string): void {
+    this.notificationService.setJSONEditorValidity(this.editorKey, isValidJSONString(text));
+    this.nodeContentChanged.next(text);
   }
 
   protected saveJSON(): void {

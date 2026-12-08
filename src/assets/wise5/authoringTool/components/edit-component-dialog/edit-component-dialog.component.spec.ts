@@ -35,7 +35,7 @@ describe('EditComponentDialogComponent', () => {
     const editor = new EditComponentJsonComponent(notification, projectService);
     editor.component = new WISEComponent(content, 'node1');
     editor.ngOnInit();
-    editor['jsonChanged'].next('{ invalid JSON');
+    editor['jsonTextChanged']('{ invalid JSON');
     tick(1000);
     dialog['advancedMode'] = true;
     const confirm = spyOn(window, 'confirm').and.returnValue(false);

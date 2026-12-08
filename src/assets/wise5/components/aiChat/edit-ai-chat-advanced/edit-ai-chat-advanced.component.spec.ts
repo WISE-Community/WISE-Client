@@ -8,6 +8,7 @@ import { EditConnectedComponentsComponent } from '../../../../../app/authoring-t
 import { EditComponentJsonComponent } from '../../../../../app/authoring-tool/edit-component-json/edit-component-json.component';
 import { EditComponentWidthComponent } from '../../../../../app/authoring-tool/edit-component-width/edit-component-width.component';
 import { ComponentServiceLookupService } from '../../../services/componentServiceLookupService';
+import { NotificationService } from '../../../services/notificationService';
 
 describe('EditAiChatAdvancedComponent', () => {
   let component: EditAiChatAdvancedComponent;
@@ -26,6 +27,7 @@ describe('EditAiChatAdvancedComponent', () => {
       providers: [
         MockProviders(
           ComponentServiceLookupService,
+          NotificationService,
           NotebookService,
           TeacherNodeService,
           TeacherProjectService
