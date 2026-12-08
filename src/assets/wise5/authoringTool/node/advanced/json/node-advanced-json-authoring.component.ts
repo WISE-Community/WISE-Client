@@ -2,7 +2,7 @@ import { TeacherProjectService } from '../../../../services/teacherProjectServic
 import { NotificationService } from '../../../../services/notificationService';
 import { Component, Input, OnInit } from '@angular/core';
 import { Subject, Subscription } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, filter } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -45,7 +45,8 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   private editorKey: object;
   protected nodeContentJSONString: string;
   protected nodeContentChanged: Subject<string> = new Subject<string>();
-  protected nodeContentChangedSubscription: Subscription;
+  private hasPendingChanges = false;
+  private subscriptions = new Subscription();
 
   constructor(
     private notificationService: NotificationService,
@@ -62,20 +63,27 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
     } else {
       this.notificationService.showJSONInvalidMessage();
     }
-    this.nodeContentChangedSubscription = this.nodeContentChanged
-      .pipe(debounceTime(1000), distinctUntilChanged())
-      .subscribe((newText) => {
-        this.nodeContentJSONString = newText;
-        this.saveJSON();
-      });
+    this.subscriptions.add(
+      this.nodeContentChanged
+        .pipe(debounceTime(1000), filter(() => this.hasPendingChanges))
+        .subscribe((newText) => {
+          this.hasPendingChanges = false;
+          this.nodeContentJSONString = newText;
+          this.saveJSON();
+        })
+    );
   }
 
   ngOnDestroy(): void {
+    if (this.hasPendingChanges && isValidJSONString(this.nodeContentJSONString)) {
+      this.saveJSON();
+    }
     this.notificationService.clearJSONEditorValidity(this.editorKey);
-    this.nodeContentChangedSubscription.unsubscribe();
+    this.subscriptions.unsubscribe();
   }
 
   protected onReverted(node: any): void {
+    this.hasPendingChanges = false;
     this.projectService.setNode(this.node.id, node);
     delete this.projectService.nodes[this.node.id];
     this.node = node;
@@ -85,6 +93,7 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
   }
 
   protected jsonTextChanged(text: string): void {
+    this.hasPendingChanges = true;
     this.notificationService.setJSONEditorValidity(this.editorKey, isValidJSONString(text));
     this.nodeContentChanged.next(text);
   }

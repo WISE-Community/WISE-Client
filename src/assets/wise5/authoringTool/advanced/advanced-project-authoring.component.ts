@@ -44,6 +44,7 @@ export class AdvancedProjectAuthoringComponent {
   protected navigationType: 'default' | 'tab';
   protected projectJSONString: string;
   protected publishUnitUrl;
+  private hasPendingChanges = false;
 
   constructor(
     private configService: ConfigService,
@@ -74,6 +75,9 @@ export class AdvancedProjectAuthoringComponent {
   }
 
   ngOnDestroy(): void {
+    if (this.hasPendingChanges && isValidJSONString(this.projectJSONString)) {
+      this.saveProjectJSONString();
+    }
     this.notificationService.clearJSONEditorValidity(this);
     this.hideJSON();
   }
@@ -96,14 +100,17 @@ export class AdvancedProjectAuthoringComponent {
     this.showJSON();
     if (isValidJSONString(this.projectJSONString)) {
       this.saveProjectJSON(this.projectJSONString);
+      this.hasPendingChanges = false;
     }
   }
 
   protected jsonTextChanged(text: string): void {
+    this.hasPendingChanges = true;
     this.notificationService.setJSONEditorValidity(this, isValidJSONString(text));
   }
 
   protected onReverted(project: any): void {
+    this.hasPendingChanges = false;
     this.metadata = this.projectService.getProjectMetadata();
     this.navigationType = project.theme ?? 'default';
     this.projectJSONString = JSON.stringify(project, null, 4);

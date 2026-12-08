@@ -1,6 +1,6 @@
 import { Component, Input, Optional } from '@angular/core';
 import { Subject, Subscription } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, filter } from 'rxjs/operators';
 import { NotificationService } from '../../../assets/wise5/services/notificationService';
 import { TeacherProjectService } from '../../../assets/wise5/services/teacherProjectService';
 import { Component as WISEComponent } from '../../../assets/wise5/common/Component';
@@ -35,6 +35,7 @@ export class EditComponentJsonComponent {
   private editorKey: object;
   protected componentContentJSONString: string;
   protected jsonChanged: Subject<string> = new Subject<string>();
+  private hasPendingChanges = false;
   private subscriptions: Subscription = new Subscription();
 
   constructor(
@@ -55,20 +56,27 @@ export class EditComponentJsonComponent {
       this.notificationService.showJSONInvalidMessage();
     }
     this.subscriptions.add(
-      this.jsonChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe((newText) => {
-        this.componentContentJSONString = newText;
-        this.saveChanges();
-      })
+      this.jsonChanged
+        .pipe(debounceTime(1000), filter(() => this.hasPendingChanges))
+        .subscribe((newText) => {
+          this.hasPendingChanges = false;
+          this.componentContentJSONString = newText;
+          this.saveChanges();
+        })
     );
   }
 
   ngOnDestroy(): void {
+    if (this.hasPendingChanges && isValidJSONString(this.componentContentJSONString)) {
+      this.saveChanges();
+    }
     this.notificationService.clearJSONEditorValidity(this.editorKey);
     this.tabGuard?.unregisterEditor(this.editorKey);
     this.subscriptions.unsubscribe();
   }
 
   protected onReverted(content: WISEComponent['content']): void {
+    this.hasPendingChanges = false;
     this.projectService.getNode(this.component.nodeId).replaceComponent(this.component.id, content);
     this.componentContentJSONString = JSON.stringify(content, null, 4);
     this.notificationService.setJSONEditorValidity(this.editorKey, true);
@@ -76,6 +84,7 @@ export class EditComponentJsonComponent {
   }
 
   protected jsonTextChanged(text: string): void {
+    this.hasPendingChanges = true;
     this.notificationService.setJSONEditorValidity(this.editorKey, isValidJSONString(text));
     this.jsonChanged.next(text);
   }
