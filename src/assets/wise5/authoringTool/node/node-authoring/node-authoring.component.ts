@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { TeacherDataService } from '../../../services/teacherDataService';
 import { TeacherProjectService } from '../../../services/teacherProjectService';
@@ -6,7 +6,7 @@ import { ComponentServiceLookupService } from '../../../services/componentServic
 import { Node } from '../../../common/Node';
 import { ComponentContent } from '../../../common/ComponentContent';
 import { scrollToTopOfPage, temporarilyHighlightElement } from '../../../common/dom/dom';
-import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, CdkDragMove, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { TeacherNodeService } from '../../../services/teacherNodeService';
 import { DeleteTranslationsService } from '../../../services/deleteTranslationsService';
 import { AddComponentComponent } from '../add-component/add-component.component';
@@ -27,6 +27,17 @@ import { ToggleComponentTagComponent } from '../../components/toggle-component-t
 import { VisibilityConstraintIconComponent } from '../../components/visibility-constraint-icon/visibility-constraint-icon.component';
 import { EditNodeAdvancedButtonComponent } from '../../components/edit-node-advanced-button/edit-node-advanced-button.component';
 import { ComponentInfoService } from '../../../services/componentInfoService';
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface DropTarget {
+  index: number;
+  after: boolean;
+  vertical: boolean;
+}
 
 @Component({
   imports: [
@@ -54,7 +65,9 @@ import { ComponentInfoService } from '../../../services/componentInfoService';
 })
 export class NodeAuthoringComponent implements OnInit {
   private readonly allowedWidths = [25, 33, 50, 67, 75, 100];
+  @ViewChildren('column') private columnElements: QueryList<ElementRef<HTMLElement>>;
   components: ComponentContent[] = [];
+  protected dropTarget: DropTarget = null;
   protected resizingComponentId: string = null;
   private resizeOffset: number;
   private widthBeforeResize: number;
@@ -245,8 +258,81 @@ export class NodeAuthoringComponent implements OnInit {
       .forEach((component) => (component.showSaveButton = showSaveButton));
   }
 
+  protected onDragMoved(event: CdkDragMove, draggedIndex: number): void {
+    this.dropTarget = this.getDropTarget(
+      event.pointerPosition,
+      draggedIndex,
+      event.source.getPlaceholderElement()
+    );
+  }
+
   protected dropComponent(event: CdkDragDrop<ComponentContent[]>): void {
-    this.moveComponent(event.previousIndex, event.currentIndex);
+    const target = this.dropTarget;
+    this.dropTarget = null;
+    if (target == null) {
+      return;
+    }
+    let newIndex = target.after ? target.index + 1 : target.index;
+    if (event.previousIndex < newIndex) {
+      newIndex--;
+    }
+    if (newIndex !== event.previousIndex) {
+      this.moveComponent(event.previousIndex, newIndex);
+    }
+  }
+
+  protected getDropIndicatorClass(index: number): string {
+    if (this.dropTarget?.index !== index) {
+      return null;
+    }
+    if (this.dropTarget.vertical) {
+      return this.dropTarget.after ? 'drop-bottom' : 'drop-top';
+    }
+    return this.dropTarget.after ? 'drop-right' : 'drop-left';
+  }
+
+  /**
+   * Decide where a dragged activity would land: before or after the activity under the pointer,
+   * switching sides once the pointer passes that activity's midpoint.
+   */
+  private getDropTarget(point: Point, draggedIndex: number, placeholder: HTMLElement): DropTarget {
+    if (this.isInside(point, placeholder.getBoundingClientRect())) {
+      return null;
+    }
+    const columns = this.columnElements
+      .toArray()
+      .map((ref, index) => ({ index, rect: ref.nativeElement.getBoundingClientRect() }))
+      .filter((column) => column.index !== draggedIndex && column.rect.width > 0);
+    if (columns.length === 0) {
+      return null;
+    }
+    const sameRow = columns.filter(
+      (column) => point.y >= column.rect.top && point.y <= column.rect.bottom
+    );
+    const candidates = sameRow.length > 0 ? sameRow : columns;
+    const target = candidates.reduce((closest, column) =>
+      this.distanceToRect(point, column.rect) < this.distanceToRect(point, closest.rect)
+        ? column
+        : closest
+    );
+    const rowWidth = placeholder.parentElement.getBoundingClientRect().width;
+    const vertical = target.rect.width > rowWidth * 0.9;
+    const after = vertical
+      ? point.y > target.rect.top + target.rect.height / 2
+      : point.x > target.rect.left + target.rect.width / 2;
+    return { index: target.index, after, vertical };
+  }
+
+  private isInside(point: Point, rect: DOMRect): boolean {
+    return (
+      point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom
+    );
+  }
+
+  private distanceToRect(point: Point, rect: DOMRect): number {
+    const dx = Math.max(rect.left - point.x, 0, point.x - rect.right);
+    const dy = Math.max(rect.top - point.y, 0, point.y - rect.bottom);
+    return Math.hypot(dx, dy);
   }
 
   protected moveComponent(

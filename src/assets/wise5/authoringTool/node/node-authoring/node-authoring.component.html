@@ -9,7 +9,7 @@
 }
 <div
   cdkDropList
-  cdkDropListOrientation="mixed"
+  cdkDropListSortingDisabled
   cdkDropListAutoScrollStep="10"
   (cdkDropListDropped)="dropComponent($event)"
   cdkScrollable
@@ -27,7 +27,9 @@
       #column
       cdkDrag
       [cdkDragDisabled]="components.length < 2"
+      (cdkDragMoved)="onDragMoved($event, i)"
       class="flex flex-col min-w-0 px-1 @max-4xl:!w-full"
+      [ngClass]="getDropIndicatorClass(i)"
       [style.width.%]="component.componentWidth ?? 100"
     >
       <div class="flex flex-row grow">
