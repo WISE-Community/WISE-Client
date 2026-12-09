@@ -8,6 +8,7 @@ export interface ComponentContent {
     teacherSummarySystemPrompt?: string;
   };
   anonymizeResponses?: boolean;
+  componentWidth?: number;
   connectedComponents?: any[];
   title?: string;
   constraints?: any[];

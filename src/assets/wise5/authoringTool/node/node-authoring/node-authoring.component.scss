@@ -38,13 +38,65 @@ component-authoring {
 }
 
 .cdk-drag-placeholder {
-  opacity: .4;
-  background: #ccc;
-  border: dotted 3px #999;
-  min-height: 40px;
-  min-width: 360px;
+  opacity: 0.4;
+}
+
+// line showing where a dragged activity will be dropped
+.drop-left {
+  box-shadow: inset 4px 0 0 #7e57c2;
+}
+
+.drop-right {
+  box-shadow: inset -4px 0 0 #7e57c2;
+}
+
+.drop-top {
+  box-shadow: inset 0 4px 0 #7e57c2;
+}
+
+.drop-bottom {
+  box-shadow: inset 0 -4px 0 #7e57c2;
 }
 
 .mat-icon {
   margin: 0;
+}
+
+.width-handle {
+  position: relative;
+  flex: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.width-handle__grip {
+  width: 4px;
+  height: 48px;
+  border-radius: 2px;
+  background: #bdbdbd;
+  transition: background 0.15s, height 0.15s;
+}
+
+.width-handle:hover .width-handle__grip,
+.width-handle--active .width-handle__grip {
+  height: 80px;
+  background: #7e57c2;
+}
+
+.width-handle__label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #7e57c2;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
 }
