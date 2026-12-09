@@ -56,6 +56,7 @@ export class AdvancedProjectAuthoringComponent {
     }
     this.navigationType = this.projectService.project.theme ?? 'default';
     this.projectJSONString = JSON.stringify(this.projectService.project, null, 4);
+    this.projectJSONStringChanged(this.projectJSONString);
     this.publishUnitUrl = `${this.configService.getContextPath()}/contact?projectId=${this.configService.getProjectId()}&publish=true`;
     this.isMyUnit = this.metadata.authors.some(
       (author) => author.id === this.userService.getUserId()
@@ -94,6 +95,11 @@ export class AdvancedProjectAuthoringComponent {
     } catch (e) {
       this.notificationService.showJSONInvalidMessage();
     }
+  }
+
+  protected projectJSONStringChanged(projectJSONString: string): void {
+    this.projectJSONString = projectJSONString;
+    this.notificationService.setIsJSONValidMessage(isValidJSONString(projectJSONString));
   }
 
   private saveProjectJSON(projectJSONString: string): void {

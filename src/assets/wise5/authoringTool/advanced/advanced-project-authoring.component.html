@@ -70,7 +70,8 @@
           class="mat-body-2"
           matInput
           cdkTextareaAutosize
-          [(ngModel)]="projectJSONString"
+          [ngModel]="projectJSONString"
+          (ngModelChange)="projectJSONStringChanged($event)"
           (change)="saveProjectJSONString()"
         ></textarea>
       </mat-form-field>
