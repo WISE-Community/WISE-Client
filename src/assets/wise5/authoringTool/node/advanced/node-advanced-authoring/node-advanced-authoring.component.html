@@ -45,7 +45,7 @@
   </div>
   <mat-divider />
   <mat-dialog-actions align="end">
-    <button class="enable-in-translation" mat-button mat-dialog-close cdkFocusRegionstart i18n>
+    <button class="enable-in-translation" mat-button (click)="close()" cdkFocusRegionstart i18n>
       Close
     </button>
   </mat-dialog-actions>
