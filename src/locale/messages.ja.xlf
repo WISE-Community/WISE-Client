@@ -5017,7 +5017,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">83,86</context>
         </context-group>
-        <target state="needs-translation">A student has forgotten his/her username or password. What should I do?</target>
+        <target state="translated">学生がユーザー名またはパスワードを忘れてしまいました。どうすればいいですか？</target>
       </trans-unit>
       <trans-unit id="6899402651352516164" datatype="html">
         <source> First, we recommend always having students WRITE DOWN their username/password when they first register. </source>
@@ -5025,7 +5025,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">86,90</context>
         </context-group>
-        <target state="needs-translation"> First, we recommend always having students WRITE DOWN their username/password when they first register. </target>
+        <target state="translated"> 最初にユーザー名/パスワードをメモすることをお勧めします。 </target>
       </trans-unit>
       <trans-unit id="819523904749524557" datatype="html">
         <source> Second, encourage the students to solve the problem themselves. Tell them to go to the WISE home page, click the Lost username/password link, and click the Student button. If the student can answer their security question (created at registration) they can change their password. </source>
@@ -5197,7 +5197,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">112,115</context>
         </context-group>
-        <target state="needs-translation">How do I change a student team after they've started a project run?</target>
+        <target state="translated">ユニットの実行を開始した後、学生チームを変更するにはどうすればよいですか？</target>
       </trans-unit>
       <trans-unit id="3152022966578044674" datatype="html">
         <source> Drag-and-drop student names to move them from one team to another. Make sure to save your changes before leaving this window. </source>
@@ -5205,7 +5205,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">120,124</context>
         </context-group>
-        <target state="needs-translation"> Drag-and-drop student names to move them from one team to another. Make sure to save your changes before leaving this window. </target>
+        <target state="translated"> 学生名をドラッグ＆ドロップすると、別のチームに移動できます。このウィンドウを離れる前に変更を保存してください。 </target>
       </trans-unit>
       <trans-unit id="7105869338413101541" datatype="html">
         <source> If you want to move students into a brand new team, click New Team, then drag 1 or more students into the new team. Save your changes. </source>
@@ -5213,7 +5213,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">124,128</context>
         </context-group>
-        <target state="needs-translation"> If you want to move students into a brand new team, click New Team, then drag 1 or more students into the new team. Save your changes. </target>
+        <target state="translated"> 学生を新しいチームに移動させたい場合は、『チーム作成』をクリックし、1 人以上の学生を新しいチームにドラッグして変更を保存します。 </target>
       </trans-unit>
       <trans-unit id="5226687578046120004" datatype="html">
         <source>Warning 1</source>
@@ -5229,7 +5229,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">130,135</context>
         </context-group>
-        <target state="needs-translation">If you move Student A into an established team, student A loses all of their current work and inherits the current work of the established team.</target>
+        <target state="translated">学生Aを別のチームに移動した場合、学生Aは保存されたワークをすべて失い、移動されたチームのワークを継承します。</target>
       </trans-unit>
       <trans-unit id="563893321770288358" datatype="html">
         <source>Warning 2</source>
@@ -5245,7 +5245,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">137,142</context>
         </context-group>
-        <target state="needs-translation">If you move Student A into a newly created (blank) team, student A will lose all of their work.</target>
+        <target state="translated">学生Aを新しく作成されたチームに移動すると、学生Aはすべてのワークを失います。</target>
       </trans-unit>
       <trans-unit id="7040957209475660775" datatype="html">
         <source>How do I change the period for a student?</source>
@@ -5277,7 +5277,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">152,155</context>
         </context-group>
-        <target state="needs-translation"> A popup will show up that will allow you to choose a different period for the student. </target>
+        <target state="translated"> 学生を動かせる別の時限を選択できるポップアップが表示されます。 </target>
       </trans-unit>
       <trans-unit id="213339455196777680" datatype="html">
         <source>Choose a different period.</source>
@@ -5329,7 +5329,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">159,164</context>
         </context-group>
-        <target state="needs-translation">If you move a student to a different period, they will lose all of their work.</target>
+        <target state="translated">学生を別の時限に移動させると、すべてのワークが失われます。</target>
       </trans-unit>
       <trans-unit id="8567428443821430390" datatype="html">
         <source> I do not remember my teacher access code that students need to create their account for my new students. </source>
