@@ -39,6 +39,7 @@ export class AdvancedProjectAuthoringComponent {
   protected metadata: any;
   protected navigationType: 'default' | 'tab';
   protected projectJSONString: string;
+  protected isProjectJSONValid: boolean = true;
   protected publishUnitUrl;
   protected selectedTab: number;
 
@@ -89,17 +90,25 @@ export class AdvancedProjectAuthoringComponent {
   }
 
   protected saveProjectJSONString(): void {
+    this.projectJSONStringChanged(this.projectJSONString);
+    if (!this.isProjectJSONValid) {
+      this.notificationService.showJSONInvalidMessage();
+      return;
+    }
+
     try {
       this.saveProjectJSON(this.projectJSONString);
       this.notificationService.showJSONValidMessage();
     } catch (e) {
+      this.isProjectJSONValid = false;
       this.notificationService.showJSONInvalidMessage();
     }
   }
 
   protected projectJSONStringChanged(projectJSONString: string): void {
     this.projectJSONString = projectJSONString;
-    this.notificationService.setIsJSONValidMessage(isValidJSONString(projectJSONString));
+    this.isProjectJSONValid = isValidJSONString(projectJSONString);
+    this.notificationService.setIsJSONValidMessage(this.isProjectJSONValid);
   }
 
   private saveProjectJSON(projectJSONString: string): void {

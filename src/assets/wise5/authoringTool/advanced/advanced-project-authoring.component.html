@@ -1,5 +1,5 @@
 <mat-tab-group dynamicHeight (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
-  <mat-tab>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>settings</mat-icon>&nbsp;<span i18n>General settings</span>
     </ng-template>
@@ -37,7 +37,7 @@
       </div>
     </div>
   </mat-tab>
-  <mat-tab>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>message</mat-icon>&nbsp;<span i18n>Rubric</span>
     </ng-template>
@@ -46,7 +46,7 @@
       <rubric-authoring />
     </ng-template>
   </mat-tab>
-  <mat-tab>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>flag</mat-icon>&nbsp;<span i18n>Milestones</span>
     </ng-template>
