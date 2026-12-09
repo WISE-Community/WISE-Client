@@ -48,3 +48,42 @@ component-authoring {
 .mat-icon {
   margin: 0;
 }
+
+.width-handle {
+  position: relative;
+  flex: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.width-handle__grip {
+  width: 4px;
+  height: 48px;
+  border-radius: 2px;
+  background: #bdbdbd;
+  transition: background 0.15s, height 0.15s;
+}
+
+.width-handle:hover .width-handle__grip,
+.width-handle--active .width-handle__grip {
+  height: 80px;
+  background: #7e57c2;
+}
+
+.width-handle__label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #7e57c2;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}

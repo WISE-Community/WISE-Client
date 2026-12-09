@@ -24,9 +24,10 @@
   }
   @for (component of components; track component.id; let i = $index; let last = $last) {
     <div
+      #column
       cdkDrag
       [cdkDragDisabled]="components.length < 2"
-      class="flex flex-col min-w-0 px-1 @max-3xl:!w-full"
+      class="flex flex-col min-w-0 px-1 @max-4xl:!w-full"
       [style.width.%]="component.componentWidth ?? 100"
     >
       <div class="flex flex-row grow">
@@ -72,6 +73,21 @@
             <component-authoring [nodeId]="nodeId" [componentContent]="component" />
           </div>
         </mat-card>
+        <div
+          class="width-handle @max-4xl:hidden"
+          [class.width-handle--active]="resizingComponentId === component.id"
+          (pointerdown)="startResize($event, component, column)"
+          (pointermove)="resize($event, component, column)"
+          (pointerup)="endResize($event, component)"
+          (pointercancel)="endResize($event, component)"
+          title="Drag to change activity width"
+          i18n-title
+        >
+          <span class="width-handle__grip"></span>
+          @if (resizingComponentId === component.id) {
+            <span class="width-handle__label">{{ component.componentWidth ?? 100 }}%</span>
+          }
+        </div>
         <div class="flex flex-col">
           @if (i > 0) {
             <button

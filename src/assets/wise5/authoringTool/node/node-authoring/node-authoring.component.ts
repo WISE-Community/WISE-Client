@@ -53,7 +53,11 @@ import { ComponentInfoService } from '../../../services/componentInfoService';
   templateUrl: './node-authoring.component.html'
 })
 export class NodeAuthoringComponent implements OnInit {
+  private readonly allowedWidths = [25, 33, 50, 67, 75, 100];
   components: ComponentContent[] = [];
+  protected resizingComponentId: string = null;
+  private resizeOffset: number;
+  private widthBeforeResize: number;
   protected isGroupNode: boolean;
   protected node: Node;
   private nodeJson: any;
@@ -255,5 +259,45 @@ export class NodeAuthoringComponent implements OnInit {
       this.highlightComponents([this.components[currentIndex]]);
     }
     this.projectService.saveProject();
+  }
+
+  protected startResize(
+    event: PointerEvent,
+    component: ComponentContent,
+    column: HTMLElement
+  ): void {
+    event.preventDefault();
+    event.stopPropagation();
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    this.resizingComponentId = component.id;
+    this.resizeOffset = column.getBoundingClientRect().right - event.clientX;
+    this.widthBeforeResize = component.componentWidth ?? 100;
+  }
+
+  protected resize(event: PointerEvent, component: ComponentContent, column: HTMLElement): void {
+    if (this.resizingComponentId !== component.id) {
+      return;
+    }
+    const rowWidth = column.parentElement.getBoundingClientRect().width;
+    const columnLeft = column.getBoundingClientRect().left;
+    const percent = ((event.clientX + this.resizeOffset - columnLeft) / rowWidth) * 100;
+    component.componentWidth = this.snapToAllowedWidth(percent);
+  }
+
+  protected endResize(event: PointerEvent, component: ComponentContent): void {
+    if (this.resizingComponentId !== component.id) {
+      return;
+    }
+    (event.currentTarget as HTMLElement).releasePointerCapture(event.pointerId);
+    this.resizingComponentId = null;
+    if ((component.componentWidth ?? 100) !== this.widthBeforeResize) {
+      this.projectService.saveProject();
+    }
+  }
+
+  private snapToAllowedWidth(percent: number): number {
+    return this.allowedWidths.reduce((closest, width) =>
+      Math.abs(width - percent) < Math.abs(closest - percent) ? width : closest
+    );
   }
 }
