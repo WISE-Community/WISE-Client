@@ -12,8 +12,8 @@
       class="mat-body-2"
       matInput
       cdkTextareaAutosize
-      [(ngModel)]="componentContentJSONString"
-      (ngModelChange)="jsonChanged.next($event)"
+      [ngModel]="componentContentJSONString"
+      (ngModelChange)="updateJSON($event)"
     ></textarea>
   </mat-form-field>
 </div>

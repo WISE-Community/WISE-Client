@@ -11,6 +11,8 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
+import { isValidJSONString } from '../../../assets/wise5/common/string/string';
+import { ComponentJsonValidationDirective } from './component-json-validation.directive';
 
 @Component({
   imports: [
@@ -29,21 +31,30 @@ import { MatButtonModule } from '@angular/material/button';
 export class EditComponentJsonComponent {
   @Input() component: WISEComponent;
   protected componentContentJSONString: string;
-  protected jsonChanged: Subject<string> = new Subject<string>();
+  protected jsonChangedSubject: Subject<string> = new Subject<string>();
   private subscriptions: Subscription = new Subscription();
+  private isJSONValid: boolean = true;
 
   constructor(
     private notificationService: NotificationService,
-    private projectService: TeacherProjectService
+    private projectService: TeacherProjectService,
+    private componentJsonValidation: ComponentJsonValidationDirective
   ) {}
 
   ngOnInit(): void {
     this.componentContentJSONString = JSON.stringify(this.component.content, null, 4);
+    this.updateJSON(this.componentContentJSONString);
     this.subscriptions.add(
-      this.jsonChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe((newText) => {
-        this.componentContentJSONString = newText;
-        this.saveChanges();
-      })
+      this.jsonChangedSubject
+        .pipe(debounceTime(1000), distinctUntilChanged())
+        .subscribe((newText) => {
+          this.componentContentJSONString = newText;
+          if (isValidJSONString(newText)) {
+            this.saveChanges();
+          } else {
+            this.notificationService.showJSONInvalidMessage();
+          }
+        })
     );
   }
 
@@ -51,7 +62,19 @@ export class EditComponentJsonComponent {
     this.subscriptions.unsubscribe();
   }
 
+  protected updateJSON(newText: string): void {
+    this.componentContentJSONString = newText;
+    this.isJSONValid = isValidJSONString(newText);
+    this.componentJsonValidation.setJSONValid(this.isJSONValid);
+    this.jsonChangedSubject.next(newText);
+  }
+
   private saveChanges(): void {
+    if (!this.isJSONValid || !isValidJSONString(this.componentContentJSONString)) {
+      this.notificationService.showJSONInvalidMessage();
+      return;
+    }
+
     try {
       this.projectService
         .getNode(this.component.nodeId)
