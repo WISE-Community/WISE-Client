@@ -52,6 +52,7 @@ describe('AdvancedProjectAuthoringComponent', () => {
 
     fixture = TestBed.createComponent(AdvancedProjectAuthoringComponent);
     component = fixture.componentInstance;
+    component['selectedTab'] = 3;
     fixture.detectChanges();
   });
 
@@ -61,18 +62,26 @@ describe('AdvancedProjectAuthoringComponent', () => {
     textarea.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    const tabs = fixture.debugElement
-      .queryAll(By.directive(MatTab))
-      .map((tab) => tab.injector.get(MatTab));
-    expect(tabs.length).toBe(4);
-    expect(tabs.slice(0, 3).every((tab) => tab.disabled)).toBeTrue();
-    expect(tabs[3].disabled).toBeFalse();
+    const labels: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    expect(labels.map((label) => label.getAttribute('aria-disabled'))).toEqual([
+      'true',
+      'true',
+      'true',
+      'false'
+    ]);
     expect(jsonValidityMessages).toEqual([true, false]);
+    expect(labels.map((label) => label.getAttribute('title'))).toEqual([
+      'Fix JSON errors before changing other settings',
+      'Fix JSON errors before changing other settings',
+      'Fix JSON errors before changing other settings',
+      null
+    ]);
 
     textarea.value = '{"title":"valid"}';
     textarea.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    expect(tabs.slice(0, 3).every((tab) => !tab.disabled)).toBeTrue();
+    expect(labels.every((label) => label.getAttribute('aria-disabled') === 'false')).toBeTrue();
+    expect(labels.map((label) => label.getAttribute('title'))).toEqual([null, null, null, null]);
     expect(jsonValidityMessages).toEqual([true, false, true]);
   });
 

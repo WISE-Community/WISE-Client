@@ -16,12 +16,14 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { MilestonesAuthoringComponent } from '../milestones-authoring/milestones-authoring.component';
 import { EditUnitTypeComponent } from '../edit-unit-type/edit-unit-type.component';
 import { UserService } from '../../../../app/services/user.service';
+import { JsonInvalidTabsTooltipDirective } from '../../../../app/authoring-tool/edit-component-json/json-invalid-tabs-tooltip.directive';
 
 @Component({
   imports: [
     CdkTextareaAutosize,
     EditUnitTypeComponent,
     FormsModule,
+    JsonInvalidTabsTooltipDirective,
     MatButtonModule,
     MatFormFieldModule,
     MatIconModule,

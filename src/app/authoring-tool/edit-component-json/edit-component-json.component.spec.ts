@@ -1,7 +1,6 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { Component as AngularComponent } from '@angular/core';
 import { By } from '@angular/platform-browser';
-import { MatTab } from '@angular/material/tabs';
 import { Component as WISEComponent } from '../../../assets/wise5/common/Component';
 import { Node } from '../../../assets/wise5/common/Node';
 import { NotificationService } from '../../../assets/wise5/services/notificationService';
@@ -12,7 +11,7 @@ import { EditComponentJsonComponent } from './edit-component-json.component';
 @AngularComponent({
   imports: [EditComponentAdvancedSharedModule],
   template: `
-    <mat-tab-group>
+    <mat-tab-group [selectedIndex]="2">
       <mat-tab label="General">General settings</mat-tab>
       <mat-tab label="Visibility">Visibility settings</mat-tab>
       <mat-tab label="JSON">
@@ -68,18 +67,35 @@ describe('EditComponentJsonComponent', () => {
 
       const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
         .componentInstance as EditComponentJsonComponent;
-      const tabs = fixture.debugElement
-        .queryAll(By.directive(MatTab))
-        .map((tab) => tab.componentInstance as MatTab);
-
       jsonEditor['updateJSON']('{"type":');
       fixture.detectChanges();
 
-      expect(tabs.map((tab) => tab.disabled)).toEqual([true, true, false]);
+      const tabLabels: HTMLElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('[role="tab"]')
+      );
+      expect(tabLabels.map((label) => label.getAttribute('aria-disabled'))).toEqual([
+        'true',
+        'true',
+        'false'
+      ]);
+      expect(tabLabels.map((label) => label.getAttribute('title'))).toEqual([
+        'Fix JSON errors before changing other settings',
+        'Fix JSON errors before changing other settings',
+        null
+      ]);
+      expect(getComputedStyle(tabLabels[0]).pointerEvents).toBe('auto');
+      tabLabels[0].click();
+      fixture.detectChanges();
+      expect(tabLabels[2].getAttribute('aria-selected')).toBe('true');
 
       jsonEditor['updateJSON'](`{"id":"component1","type":"${componentType}"}`);
       fixture.detectChanges();
-      expect(tabs.map((tab) => tab.disabled)).toEqual([false, false, false]);
+      expect(tabLabels.map((label) => label.getAttribute('aria-disabled'))).toEqual([
+        'false',
+        'false',
+        'false'
+      ]);
+      expect(tabLabels.map((label) => label.getAttribute('title'))).toEqual([null, null, null]);
 
       tick(999);
       expect(projectService.saveProject).not.toHaveBeenCalled();

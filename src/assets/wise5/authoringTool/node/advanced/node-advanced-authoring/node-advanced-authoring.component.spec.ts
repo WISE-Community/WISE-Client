@@ -9,7 +9,6 @@ import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-a
 import { NodeAdvancedPathAuthoringComponent } from '../path/node-advanced-path-authoring.component';
 import { NodeAdvancedGeneralAuthoringComponent } from '../general/node-advanced-general-authoring.component';
 import { By } from '@angular/platform-browser';
-import { MatTab } from '@angular/material/tabs';
 
 describe('NodeAdvancedAuthoringComponent', () => {
   let component: NodeAdvancedAuthoringComponent;
@@ -50,15 +49,25 @@ describe('NodeAdvancedAuthoringComponent', () => {
     component['updateNodeJSONValidity'](false);
     fixture.detectChanges();
 
-    const tabs = fixture.debugElement
-      .queryAll(By.directive(MatTab))
-      .map((tab) => tab.injector.get(MatTab));
-    expect(tabs.length).toBe(5);
-    expect(tabs.slice(0, 4).every((tab) => tab.disabled)).toBeTrue();
-    expect(tabs[4].disabled).toBeFalse();
+    const labels: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    expect(labels.map((label) => label.getAttribute('aria-disabled'))).toEqual([
+      'true',
+      'true',
+      'true',
+      'true',
+      'false'
+    ]);
+    expect(labels.map((label) => label.getAttribute('title'))).toEqual([
+      'Fix JSON errors before changing other settings',
+      'Fix JSON errors before changing other settings',
+      'Fix JSON errors before changing other settings',
+      'Fix JSON errors before changing other settings',
+      null
+    ]);
 
     component['updateNodeJSONValidity'](true);
     fixture.detectChanges();
-    expect(tabs.slice(0, 4).every((tab) => !tab.disabled)).toBeTrue();
+    expect(labels.every((label) => label.getAttribute('aria-disabled') === 'false')).toBeTrue();
+    expect(labels.every((label) => label.getAttribute('title') === null)).toBeTrue();
   });
 });

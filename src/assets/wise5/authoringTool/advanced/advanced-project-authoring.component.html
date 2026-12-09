@@ -1,4 +1,9 @@
-<mat-tab-group dynamicHeight (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
+<mat-tab-group
+  dynamicHeight
+  (selectedTabChange)="tabChanged($event)"
+  [selectedIndex]="selectedTab"
+  [jsonInvalidTabsTooltip]="!isProjectJSONValid"
+>
   <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>settings</mat-icon>&nbsp;<span i18n>General settings</span>

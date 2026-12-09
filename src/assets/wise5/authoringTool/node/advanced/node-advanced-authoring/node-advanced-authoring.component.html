@@ -2,7 +2,7 @@
   <h2 mat-dialog-title i18n>Advanced Step Settings</h2>
   <mat-divider />
   <div mat-dialog-content>
-    <mat-tab-group animationDuration="0ms">
+    <mat-tab-group animationDuration="0ms" [jsonInvalidTabsTooltip]="!isNodeJSONValid">
       @if (isStepNode) {
         <mat-tab [disabled]="!isNodeJSONValid">
           <ng-template mat-tab-label>
