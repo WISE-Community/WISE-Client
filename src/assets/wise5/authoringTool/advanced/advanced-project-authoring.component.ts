@@ -1,6 +1,7 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +18,8 @@ import { MilestonesAuthoringComponent } from '../milestones-authoring/milestones
 import { EditUnitTypeComponent } from '../edit-unit-type/edit-unit-type.component';
 import { UserService } from '../../../../app/services/user.service';
 import { JsonInvalidTabsTooltipDirective } from '../../../../app/authoring-tool/edit-component-json/json-invalid-tabs-tooltip.directive';
+import { DialogWithConfirmComponent } from '../../directives/dialog-with-confirm/dialog-with-confirm.component';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [
@@ -37,6 +40,7 @@ import { JsonInvalidTabsTooltipDirective } from '../../../../app/authoring-tool/
   templateUrl: 'advanced-project-authoring.component.html'
 })
 export class AdvancedProjectAuthoringComponent {
+  @ViewChild('projectJSONEditor') private projectJSONEditor: ElementRef<HTMLTextAreaElement>;
   protected isMyUnit: boolean;
   protected metadata: any;
   protected navigationType: 'default' | 'tab';
@@ -47,6 +51,7 @@ export class AdvancedProjectAuthoringComponent {
 
   constructor(
     private configService: ConfigService,
+    private dialog: MatDialog,
     private notificationService: NotificationService,
     private projectService: TeacherProjectService,
     private userService: UserService
@@ -111,6 +116,37 @@ export class AdvancedProjectAuthoringComponent {
     this.projectJSONString = projectJSONString;
     this.isProjectJSONValid = isValidJSONString(projectJSONString);
     this.notificationService.setIsJSONValidMessage(this.isProjectJSONValid);
+  }
+
+  async canDeactivate(): Promise<boolean> {
+    this.updateProjectJSONStringFromEditor();
+    if (this.isProjectJSONValid) {
+      return true;
+    }
+    const dialogRef = this.dialog.open(DialogWithConfirmComponent, {
+      data: {
+        title: $localize`Invalid JSON`,
+        content: $localize`The JSON is invalid. If you leave, your unsaved changes will be lost.`,
+        cancelButtonText: $localize`Stay`,
+        confirmButtonText: $localize`Leave`
+      }
+    });
+    return (await firstValueFrom(dialogRef.afterClosed())) === true;
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    this.updateProjectJSONStringFromEditor();
+    if (!this.isProjectJSONValid) {
+      event.preventDefault();
+    }
+  }
+
+  private updateProjectJSONStringFromEditor(): void {
+    const currentProjectJSONString = this.projectJSONEditor?.nativeElement.value;
+    if (currentProjectJSONString != null && currentProjectJSONString !== this.projectJSONString) {
+      this.projectJSONStringChanged(currentProjectJSONString);
+    }
   }
 
   private saveProjectJSON(projectJSONString: string): void {

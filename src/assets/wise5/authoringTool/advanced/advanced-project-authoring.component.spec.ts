@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTab } from '@angular/material/tabs';
 import { MockComponents, MockProvider } from 'ng-mocks';
+import { of } from 'rxjs';
 import { ConfigService } from '../../services/configService';
 import { NotificationService } from '../../services/notificationService';
 import { TeacherProjectService } from '../../services/teacherProjectService';
@@ -15,10 +17,12 @@ describe('AdvancedProjectAuthoringComponent', () => {
   let component: AdvancedProjectAuthoringComponent;
   let fixture: ComponentFixture<AdvancedProjectAuthoringComponent>;
   let projectService: TeacherProjectService;
+  let dialogOpenSpy: jasmine.Spy;
   let jsonValidityMessages: boolean[];
 
   beforeEach(async () => {
     jsonValidityMessages = [];
+    dialogOpenSpy = jasmine.createSpy('open');
     await TestBed.configureTestingModule({
       imports: [
         AdvancedProjectAuthoringComponent,
@@ -38,6 +42,7 @@ describe('AdvancedProjectAuthoringComponent', () => {
             jsonValidityMessages.push(isJSONValid);
           }
         }),
+        { provide: MatDialog, useValue: { open: dialogOpenSpy } },
         MockProvider(TeacherProjectService),
         MockProvider(UserService, { getUserId: () => 1 })
       ]
@@ -122,5 +127,62 @@ describe('AdvancedProjectAuthoringComponent', () => {
     expect(projectService.setProject).toHaveBeenCalledWith({ title: 'valid' });
     expect(projectService.checkPotentialStartNodeIdChangeThenSaveProject).toHaveBeenCalled();
     expect(TestBed.inject(NotificationService).showJSONValidMessage).toHaveBeenCalled();
+  });
+
+  it('should stay on the page when the current JSON text is invalid', async () => {
+    const textarea = fixture.debugElement.query(By.css('textarea')).nativeElement;
+    textarea.value = '{"title":';
+    dialogOpenSpy.and.returnValue({ afterClosed: () => of(false) });
+
+    expect(await component.canDeactivate()).toBeFalse();
+
+    expect(dialogOpenSpy).toHaveBeenCalled();
+    const dialogData = dialogOpenSpy.calls.mostRecent().args[1].data;
+    expect(dialogData.content).toBe(
+      'The JSON is invalid. If you leave, your unsaved changes will be lost.'
+    );
+    expect(dialogData.cancelButtonText).toBe('Stay');
+    expect(dialogData.confirmButtonText).toBe('Leave');
+    expect(component['projectJSONString']).toBe('{"title":');
+    expect(component['isProjectJSONValid']).toBeFalse();
+  });
+
+  it('should leave the page and discard the current invalid JSON draft when confirmed', async () => {
+    const textarea = fixture.debugElement.query(By.css('textarea')).nativeElement;
+    textarea.value = '{"title":';
+    dialogOpenSpy.and.returnValue({ afterClosed: () => of(true) });
+
+    expect(await component.canDeactivate()).toBeTrue();
+
+    expect(dialogOpenSpy).toHaveBeenCalled();
+    expect(component['projectJSONString']).toBe('{"title":');
+    expect(projectService.project).toEqual({ theme: 'default' });
+  });
+
+  it('should not warn when leaving with valid pending JSON edits', async () => {
+    component['projectJSONStringChanged']('{"title":"valid"}');
+    fixture.detectChanges();
+
+    expect(await component.canDeactivate()).toBeTrue();
+
+    expect(dialogOpenSpy).not.toHaveBeenCalled();
+  });
+
+  it('should ask the browser to confirm before leaving when the current JSON is invalid', () => {
+    const textarea = fixture.debugElement.query(By.css('textarea')).nativeElement;
+    textarea.value = '{"title":';
+    const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
+
+    component['beforeUnload'](event);
+
+    expect(event.defaultPrevented).toBeTrue();
+  });
+
+  it('should not ask the browser to confirm before leaving when the JSON is valid', () => {
+    const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
+
+    component['beforeUnload'](event);
+
+    expect(event.defaultPrevented).toBeFalse();
   });
 });

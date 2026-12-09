@@ -75,7 +75,8 @@ export const authoringRoutes: Routes = [
             loadComponent: () =>
               import(
                 '../../assets/wise5/authoringTool/advanced/advanced-project-authoring.component'
-              ).then((m) => m.AdvancedProjectAuthoringComponent)
+              ).then((m) => m.AdvancedProjectAuthoringComponent),
+            canDeactivate: [(component) => component.canDeactivate()]
           },
           {
             path: 'asset',
