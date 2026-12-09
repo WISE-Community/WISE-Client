@@ -9,17 +9,26 @@
 }
 <div
   cdkDropList
-  cdkDropListLockAxis="y"
+  cdkDropListOrientation="mixed"
   cdkDropListAutoScrollStep="10"
   (cdkDropListDropped)="dropComponent($event)"
   cdkScrollable
-  class="flex flex-col"
+  class="flex flex-row flex-wrap @container"
 >
   @if (components.length > 0) {
-    <add-component [node]="node" (newComponentsEvent)="highlightComponents($event)" />
+    <add-component
+      class="w-full"
+      [node]="node"
+      (newComponentsEvent)="highlightComponents($event)"
+    />
   }
   @for (component of components; track component.id; let i = $index; let last = $last) {
-    <div cdkDrag [cdkDragDisabled]="components.length < 2">
+    <div
+      cdkDrag
+      [cdkDragDisabled]="components.length < 2"
+      class="min-w-0 px-1 @max-3xl:!w-full"
+      [style.width.%]="component.componentWidth ?? 100"
+    >
       <div class="flex flex-row">
         <mat-card [id]="component.id" class="component w-full min-w-0">
           <div class="component-header flex flex-row justify-start items-center">
