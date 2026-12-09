@@ -8,6 +8,8 @@ import { NodeAdvancedConstraintAuthoringComponent } from '../constraint/node-adv
 import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-authoring.component';
 import { NodeAdvancedPathAuthoringComponent } from '../path/node-advanced-path-authoring.component';
 import { NodeAdvancedGeneralAuthoringComponent } from '../general/node-advanced-general-authoring.component';
+import { By } from '@angular/platform-browser';
+import { MatTab } from '@angular/material/tabs';
 
 describe('NodeAdvancedAuthoringComponent', () => {
   let component: NodeAdvancedAuthoringComponent;
@@ -42,5 +44,21 @@ describe('NodeAdvancedAuthoringComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should disable non-JSON tabs while the node JSON is invalid', () => {
+    component['updateNodeJSONValidity'](false);
+    fixture.detectChanges();
+
+    const tabs = fixture.debugElement
+      .queryAll(By.directive(MatTab))
+      .map((tab) => tab.injector.get(MatTab));
+    expect(tabs.length).toBe(5);
+    expect(tabs.slice(0, 4).every((tab) => tab.disabled)).toBeTrue();
+    expect(tabs[4].disabled).toBeFalse();
+
+    component['updateNodeJSONValidity'](true);
+    fixture.detectChanges();
+    expect(tabs.slice(0, 4).every((tab) => !tab.disabled)).toBeTrue();
   });
 });

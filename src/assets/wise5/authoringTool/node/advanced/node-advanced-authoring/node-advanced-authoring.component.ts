@@ -31,6 +31,7 @@ import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-a
 })
 export class NodeAdvancedAuthoringComponent implements OnInit {
   protected isStepNode: boolean;
+  protected isNodeJSONValid: boolean = true;
   protected node: any;
 
   constructor(
@@ -41,5 +42,9 @@ export class NodeAdvancedAuthoringComponent implements OnInit {
   ngOnInit(): void {
     this.node = this.projectService.getNodeById(this.nodeId);
     this.isStepNode = this.node.type === 'node';
+  }
+
+  protected updateNodeJSONValidity(isValid: boolean): void {
+    this.isNodeJSONValid = isValid;
   }
 }
