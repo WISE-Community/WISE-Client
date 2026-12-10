@@ -19,6 +19,7 @@ import { NodeAdvancedPathAuthoringComponent } from '../path/node-advanced-path-a
 import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-authoring.component';
 import { JsonInvalidTabsTooltipDirective } from '../../../../../../app/authoring-tool/edit-component-json/json-invalid-tabs-tooltip.directive';
 import { DialogWithConfirmComponent } from '../../../../directives/dialog-with-confirm/dialog-with-confirm.component';
+import { NotificationService } from '../../../../services/notificationService';
 
 @Component({
   imports: [
@@ -49,7 +50,8 @@ export class NodeAdvancedAuthoringComponent implements OnDestroy, OnInit {
     @Inject(MAT_DIALOG_DATA) public nodeId: string,
     private projectService: TeacherProjectService,
     private dialog: MatDialog,
-    private dialogRef: MatDialogRef<NodeAdvancedAuthoringComponent>
+    private dialogRef: MatDialogRef<NodeAdvancedAuthoringComponent>,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -68,6 +70,7 @@ export class NodeAdvancedAuthoringComponent implements OnDestroy, OnInit {
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
+    this.notificationService.hideJSONValidMessage();
   }
 
   protected updateNodeJSONValidity(isValid: boolean): void {

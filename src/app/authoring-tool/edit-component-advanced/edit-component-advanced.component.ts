@@ -19,6 +19,7 @@ import { Component as WISEComponent } from '../../../assets/wise5/common/Compone
 import { components } from '../../../assets/wise5/components/Components';
 import { ComponentJsonExitGuardService } from '../edit-component-json/component-json-exit-guard.service';
 import { Subscription } from 'rxjs';
+import { NotificationService } from '../../../assets/wise5/services/notificationService';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -71,7 +72,8 @@ export class EditComponentAdvancedComponent implements OnInit, OnDestroy {
     private injector: EnvironmentInjector,
     private componentJsonExitGuard: ComponentJsonExitGuardService,
     @Optional() private dialogRef: MatDialogRef<EditComponentAdvancedComponent>,
-    @Optional() @Inject(MAT_DIALOG_DATA) private data: { component?: WISEComponent }
+    @Optional() @Inject(MAT_DIALOG_DATA) private data: { component?: WISEComponent },
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -97,6 +99,7 @@ export class EditComponentAdvancedComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.dialogExitSubscription?.unsubscribe();
+    this.notificationService.hideJSONValidMessage();
   }
 
   protected requestClose(): void {
