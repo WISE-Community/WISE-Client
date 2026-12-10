@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, flushMicrotasks, TestBed, tick } from '@angular/core/testing';
 import { Component as AngularComponent } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { Component as WISEComponent } from '../../../assets/wise5/common/Component';
@@ -126,6 +126,120 @@ describe('EditComponentJsonComponent', () => {
 
     expect(projectService.saveProject).not.toHaveBeenCalled();
     expect(replaceComponent).not.toHaveBeenCalled();
+  }));
+
+  it('disables undo for the saved text and treats formatting differences as changes', () => {
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const undoButton = fixture.nativeElement.querySelector('button');
+    const savedText = jsonEditor['savedComponentContentJSONString'];
+
+    expect(undoButton.disabled).toBeTrue();
+
+    jsonEditor['updateJSON'](JSON.stringify(JSON.parse(savedText)));
+    fixture.detectChanges();
+
+    expect(undoButton.disabled).toBeFalse();
+  });
+
+  it('undoes a pending edit without saving or reapplying the draft', fakeAsync(() => {
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const savedText = jsonEditor['savedComponentContentJSONString'];
+    const savedContent = JSON.parse(savedText);
+    jsonEditor['updateJSON']('{"type":"MultipleChoice","prompt":"draft"}');
+    jsonEditor['undoChanges']();
+    fixture.detectChanges();
+    tick(1000);
+
+    expect(jsonEditor['componentContentJSONString']).toBe(savedText);
+    expect(fixture.componentInstance.component.content).toEqual(savedContent);
+    expect(replaceComponent).toHaveBeenCalledWith('component1', savedContent);
+    expect(projectService.saveProject).not.toHaveBeenCalled();
+  }));
+
+  it('advances the undo snapshot only after a successful save', fakeAsync(() => {
+    let resolveSave: (response: { status: string }) => void;
+    projectService.saveProject.and.returnValue(new Promise((resolve) => (resolveSave = resolve)));
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const editedText = '{"type":"MultipleChoice","prompt":"saved"}';
+    jsonEditor['updateJSON'](editedText);
+    tick(1000);
+
+    expect(jsonEditor['savedComponentContentJSONString']).not.toBe(editedText);
+    resolveSave({ status: 'success' });
+    flushMicrotasks();
+
+    expect(jsonEditor['savedComponentContentJSONString']).toBe(editedText);
+  }));
+
+  it('keeps the previous snapshot after a failed save and undo restores in-memory content', fakeAsync(() => {
+    projectService.saveProject.and.returnValue(Promise.resolve({ status: 'error' }));
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const initialText = jsonEditor['savedComponentContentJSONString'];
+    const initialContent = JSON.parse(initialText);
+    jsonEditor['updateJSON']('{"type":"MultipleChoice","prompt":"failed"}');
+    tick(1000);
+    flushMicrotasks();
+
+    expect(jsonEditor['savedComponentContentJSONString']).toBe(initialText);
+    jsonEditor['undoChanges']();
+
+    expect(jsonEditor['componentContentJSONString']).toBe(initialText);
+    expect(fixture.componentInstance.component.content).toEqual(initialContent);
+    expect(replaceComponent).toHaveBeenCalledWith('component1', initialContent);
+    expect(projectService.saveProject).toHaveBeenCalledTimes(1);
+  }));
+
+  it('does not advance the undo snapshot when the save promise rejects', fakeAsync(() => {
+    spyOn(console, 'error');
+    projectService.saveProject.and.returnValue(Promise.reject(new Error('save failed')));
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const initialText = jsonEditor['savedComponentContentJSONString'];
+    jsonEditor['updateJSON']('{"type":"MultipleChoice","prompt":"rejected"}');
+    tick(1000);
+    flushMicrotasks();
+
+    expect(jsonEditor['savedComponentContentJSONString']).toBe(initialText);
+    expect(console.error).toHaveBeenCalled();
   }));
 
   it('warns before reloading or closing the tab when the current editor text is invalid', () => {

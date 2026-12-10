@@ -33,6 +33,7 @@ export class EditComponentJsonComponent {
   @Input() component: WISEComponent;
   @ViewChild('componentJSONEditor') private componentJSONEditor: ElementRef<HTMLTextAreaElement>;
   protected componentContentJSONString: string;
+  protected savedComponentContentJSONString: string;
   protected jsonChangedSubject: Subject<string> = new Subject<string>();
   private subscriptions: Subscription = new Subscription();
   private isJSONValid: boolean = true;
@@ -46,14 +47,18 @@ export class EditComponentJsonComponent {
 
   ngOnInit(): void {
     this.componentContentJSONString = JSON.stringify(this.component.content, null, 4);
+    this.savedComponentContentJSONString = this.componentContentJSONString;
     this.updateJSON(this.componentContentJSONString);
     this.subscriptions.add(
       this.jsonChangedSubject
         .pipe(debounceTime(1000), distinctUntilChanged())
         .subscribe((newText) => {
           this.componentContentJSONString = newText;
+          if (newText === this.savedComponentContentJSONString) {
+            return;
+          }
           if (isValidJSONString(newText)) {
-            this.saveChanges();
+            this.saveChanges(newText);
           } else {
             this.notificationService.showJSONInvalidMessage();
           }
@@ -83,17 +88,41 @@ export class EditComponentJsonComponent {
     this.jsonChangedSubject.next(newText);
   }
 
-  private saveChanges(): void {
-    if (!this.isJSONValid || !isValidJSONString(this.componentContentJSONString)) {
+  protected hasUnsavedChanges(): boolean {
+    return this.componentContentJSONString !== this.savedComponentContentJSONString;
+  }
+
+  protected undoChanges(): void {
+    const savedContent = JSON.parse(this.savedComponentContentJSONString);
+    this.updateJSON(this.savedComponentContentJSONString);
+    this.projectService
+      .getNode(this.component.nodeId)
+      .replaceComponent(this.component.id, savedContent);
+    this.component.content = savedContent;
+  }
+
+  private saveChanges(jsonString: string): void {
+    if (!this.isJSONValid || !isValidJSONString(jsonString)) {
       this.notificationService.showJSONInvalidMessage();
       return;
     }
 
     try {
+      const updatedContent = JSON.parse(jsonString);
       this.projectService
         .getNode(this.component.nodeId)
-        .replaceComponent(this.component.id, JSON.parse(this.componentContentJSONString));
-      this.projectService.saveProject();
+        .replaceComponent(this.component.id, updatedContent);
+      this.component.content = updatedContent;
+      const savePromise = this.projectService.saveProject();
+      if (savePromise != null) {
+        savePromise
+          .then((response) => {
+            if (response != null && response.status !== 'error') {
+              this.savedComponentContentJSONString = jsonString;
+            }
+          })
+          .catch((error) => console.error('Failed to save component JSON', error));
+      }
       this.notificationService.showJSONValidMessage();
     } catch (e) {
       this.notificationService.showJSONInvalidMessage();
