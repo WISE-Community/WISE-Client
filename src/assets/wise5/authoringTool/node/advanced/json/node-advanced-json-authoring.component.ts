@@ -71,7 +71,7 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
     this.notificationService.showJSONValidMessage();
     this.nodeContentChangedSubscription = this.nodeContentChanged
       .pipe(debounceTime(1000), distinctUntilChanged())
-      .subscribe(this.validateAndSaveJSON);
+      .subscribe((newText) => this.validateAndSaveJSON(newText));
     this.jsonValidityChanged.emit(this.isNodeJSONValid);
   }
 

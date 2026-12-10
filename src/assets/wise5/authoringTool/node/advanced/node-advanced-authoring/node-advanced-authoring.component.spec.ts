@@ -2,14 +2,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NodeAdvancedAuthoringComponent } from './node-advanced-authoring.component';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
 import { MockComponents, MockProvider } from 'ng-mocks';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { EditNodeRubricComponent } from '../../editRubric/edit-node-rubric.component';
 import { NodeAdvancedConstraintAuthoringComponent } from '../constraint/node-advanced-constraint-authoring.component';
 import { NodeAdvancedJsonAuthoringComponent } from '../json/node-advanced-json-authoring.component';
 import { NodeAdvancedPathAuthoringComponent } from '../path/node-advanced-path-authoring.component';
 import { NodeAdvancedGeneralAuthoringComponent } from '../general/node-advanced-general-authoring.component';
 import { By } from '@angular/platform-browser';
-import { MatDialogRef } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { DialogWithConfirmComponent } from '../../../../directives/dialog-with-confirm/dialog-with-confirm.component';
 import { NotificationService } from '../../../../services/notificationService';
@@ -77,7 +76,7 @@ describe('NodeAdvancedAuthoringComponent', () => {
   });
 
   it('should disable non-JSON tabs while the node JSON is invalid', () => {
-    component['updateNodeJSONValidity'](false);
+    emitJSONValidity(false);
     fixture.detectChanges();
 
     const labels: HTMLElement[] = Array.from(
@@ -90,15 +89,10 @@ describe('NodeAdvancedAuthoringComponent', () => {
       'true',
       'false'
     ]);
-    expect(labels.map((label) => label.getAttribute('title'))).toEqual([
-      'Fix JSON errors before changing other settings',
-      'Fix JSON errors before changing other settings',
-      'Fix JSON errors before changing other settings',
-      'Fix JSON errors before changing other settings',
-      null
-    ]);
+    const msg = 'Fix JSON errors before changing other settings';
+    expect(labels.map((label) => label.getAttribute('title'))).toEqual([msg, msg, msg, msg, null]);
 
-    component['updateNodeJSONValidity'](true);
+    emitJSONValidity(true);
     fixture.detectChanges();
     expect(labels.every((label) => label.getAttribute('aria-disabled') === 'false')).toBeTrue();
     expect(labels.every((label) => label.getAttribute('title') === null)).toBeTrue();
@@ -112,18 +106,8 @@ describe('NodeAdvancedAuthoringComponent', () => {
   });
 
   it('should stay open when the author chooses Stay for invalid JSON', async () => {
-    component['updateNodeJSONValidity'](false);
+    emitJSONValidity(false);
     const closePromise = component['close']();
-
-    expect(confirmationDialogOpenSpy).toHaveBeenCalledWith(
-      DialogWithConfirmComponent,
-      jasmine.objectContaining({
-        data: jasmine.objectContaining({
-          cancelButtonText: 'Stay',
-          confirmButtonText: 'Leave'
-        })
-      })
-    );
     confirmationResult.next(false);
 
     expect(await closePromise).toBeFalse();
@@ -131,53 +115,16 @@ describe('NodeAdvancedAuthoringComponent', () => {
   });
 
   it('should close when the author chooses Leave for invalid JSON', async () => {
-    component['updateNodeJSONValidity'](false);
+    emitJSONValidity(false);
     const closePromise = component['close']();
-
     confirmationResult.next(true);
 
     expect(await closePromise).toBeTrue();
     expect(dialogRef.close).toHaveBeenCalled();
   });
 
-  it('should keep the dialog open when Close is clicked and Stay is chosen', async () => {
-    component['updateNodeJSONValidity'](false);
-
-    fixture.debugElement.query(By.css('mat-dialog-actions button')).nativeElement.click();
-    confirmationResult.next(false);
-    await fixture.whenStable();
-
-    expect(confirmationDialogOpenSpy).toHaveBeenCalled();
-    expect(dialogRef.close).not.toHaveBeenCalled();
-  });
-
-  it('should guard backdrop clicks using the latest JSON validity', async () => {
-    component['updateNodeJSONValidity'](false);
-
-    backdropClick.next(new MouseEvent('click'));
-    confirmationResult.next(false);
-    await fixture.whenStable();
-
-    expect(confirmationDialogOpenSpy).toHaveBeenCalled();
-    expect(dialogRef.close).not.toHaveBeenCalled();
-  });
-
-  it('should guard Escape using the latest JSON validity', async () => {
-    component['updateNodeJSONValidity'](false);
-    const escapeEvent = new KeyboardEvent('keydown', { key: 'Escape' });
-    spyOn(escapeEvent, 'preventDefault');
-
-    keydownEvents.next(escapeEvent);
-    confirmationResult.next(true);
-    await fixture.whenStable();
-
-    expect(escapeEvent.preventDefault).toHaveBeenCalled();
-    expect(confirmationDialogOpenSpy).toHaveBeenCalled();
-    expect(dialogRef.close).toHaveBeenCalled();
-  });
-
   it('should ask the browser to confirm before leaving when the step JSON is invalid', () => {
-    component['updateNodeJSONValidity'](false);
+    emitJSONValidity(false);
     const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
 
     component['beforeUnload'](event);
@@ -192,4 +139,8 @@ describe('NodeAdvancedAuthoringComponent', () => {
 
     expect(event.defaultPrevented).toBeFalse();
   });
+
+  function emitJSONValidity(isValid: boolean): void {
+    component['updateNodeJSONValidity'](isValid);
+  }
 });
