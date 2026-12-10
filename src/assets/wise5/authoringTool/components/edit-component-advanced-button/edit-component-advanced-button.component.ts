@@ -21,6 +21,8 @@ export class EditComponentAdvancedButtonComponent {
   protected showComponentAdvancedAuthoring(): void {
     this.dialog.open(EditComponentAdvancedComponent, {
       data: { component: new WiseComponent(this.componentContent, this.nodeId), tab: 'general' },
+      disableClose: true,
+      closeOnNavigation: false,
       width: '80%'
     });
   }

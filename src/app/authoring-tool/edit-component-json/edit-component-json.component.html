@@ -12,6 +12,7 @@
       class="mat-body-2"
       matInput
       cdkTextareaAutosize
+      #componentJSONEditor
       [ngModel]="componentContentJSONString"
       (ngModelChange)="updateJSON($event)"
     ></textarea>

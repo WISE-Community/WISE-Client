@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { AuthoringConfigResolver } from './authoring.config.resolver';
 import { AuthoringProjectResolver } from './authoring.project.resolver';
 import { RecoveryAuthoringProjectResolver } from './recovery-authoring-project.resolver';
+import {
+  canActivateChildComponentJsonEditor,
+  canDeactivateComponentJsonEditor
+} from '../authoring-tool/edit-component-json/component-json-exit.guard';
 
 export const authoringRoutes: Routes = [
   {
@@ -10,6 +14,7 @@ export const authoringRoutes: Routes = [
       import('../../assets/wise5/authoringTool/authoring-tool.component').then(
         (m) => m.AuthoringToolComponent
       ),
+    canDeactivate: [canDeactivateComponentJsonEditor],
     resolve: { config: AuthoringConfigResolver },
     children: [
       {
@@ -41,6 +46,8 @@ export const authoringRoutes: Routes = [
             '../../assets/wise5/authoringTool/project-authoring-parent/project-authoring-parent.component'
           ).then((m) => m.ProjectAuthoringParentComponent),
         resolve: { project: AuthoringProjectResolver },
+        canActivateChild: [canActivateChildComponentJsonEditor],
+        canDeactivate: [canDeactivateComponentJsonEditor],
         children: [
           {
             path: '',

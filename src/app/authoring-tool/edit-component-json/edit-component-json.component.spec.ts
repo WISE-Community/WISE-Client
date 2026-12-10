@@ -127,4 +127,40 @@ describe('EditComponentJsonComponent', () => {
     expect(projectService.saveProject).not.toHaveBeenCalled();
     expect(replaceComponent).not.toHaveBeenCalled();
   }));
+
+  it('warns before reloading or closing the tab when the current editor text is invalid', () => {
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const textarea = fixture.nativeElement.querySelector('textarea');
+    textarea.value = '{"type":';
+    const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
+
+    jsonEditor['beforeUnload'](event);
+
+    expect(event.defaultPrevented).toBeTrue();
+  });
+
+  it('does not warn before reloading or closing the tab when the current editor text is valid', () => {
+    fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.component = new WISEComponent(
+      { id: 'component1', type: 'MultipleChoice' },
+      'node1'
+    );
+    fixture.detectChanges();
+
+    const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
+      .componentInstance as EditComponentJsonComponent;
+    const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
+
+    jsonEditor['beforeUnload'](event);
+
+    expect(event.defaultPrevented).toBeFalse();
+  });
 });
