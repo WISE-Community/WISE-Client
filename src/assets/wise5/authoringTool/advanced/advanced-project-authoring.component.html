@@ -62,25 +62,35 @@
   <mat-tab>
     <ng-template mat-tab-label><mat-icon>code</mat-icon>&nbsp;<span i18n>JSON</span></ng-template>
     <div class="pt-4">
-      <div class="mb-2">
-        <mat-icon color="warn" class="align-bottom">warning</mat-icon>
-        <span i18n class="warn">
-          Editing the JSON directly is generally not recommended, as errors can break the unit. If
-          you need assistance, please contact WISE staff.
-        </span>
+      <div class="unit-json-editor" (focusout)="projectJSONStringFocusOut($event)">
+        <button
+          mat-button
+          class="mb-2"
+          [disabled]="!hasUnsavedProjectJSONChanges()"
+          (click)="undoProjectJSONStringChanges()"
+        >
+          <mat-icon>undo</mat-icon>
+          <span i18n>Undo Changes</span>
+        </button>
+        <div class="mb-2">
+          <mat-icon color="warn" class="align-bottom">warning</mat-icon>
+          <span i18n class="warn">
+            Editing the JSON directly is generally not recommended, as errors can break the unit. If
+            you need assistance, please contact WISE staff.
+          </span>
+        </div>
+        <mat-form-field class="w-full" appearance="outline" style="margin-top: 10px">
+          <mat-label i18n>Edit Unit JSON</mat-label>
+          <textarea
+            #projectJSONEditor
+            class="mat-body-2"
+            matInput
+            cdkTextareaAutosize
+            [ngModel]="projectJSONString"
+            (ngModelChange)="projectJSONStringChanged($event)"
+          ></textarea>
+        </mat-form-field>
       </div>
-      <mat-form-field class="w-full" appearance="outline" style="margin-top: 10px">
-        <mat-label i18n>Edit Unit JSON</mat-label>
-        <textarea
-          #projectJSONEditor
-          class="mat-body-2"
-          matInput
-          cdkTextareaAutosize
-          [ngModel]="projectJSONString"
-          (ngModelChange)="projectJSONStringChanged($event)"
-          (change)="saveProjectJSONString()"
-        ></textarea>
-      </mat-form-field>
     </div>
   </mat-tab>
 </mat-tab-group>

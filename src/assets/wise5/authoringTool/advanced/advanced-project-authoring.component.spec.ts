@@ -18,6 +18,7 @@ describe('AdvancedProjectAuthoringComponent', () => {
   let fixture: ComponentFixture<AdvancedProjectAuthoringComponent>;
   let projectService: TeacherProjectService;
   let dialogOpenSpy: jasmine.Spy;
+  let saveProjectSpy: jasmine.Spy;
   let jsonValidityMessages: boolean[];
 
   beforeEach(async () => {
@@ -50,6 +51,10 @@ describe('AdvancedProjectAuthoringComponent', () => {
 
     projectService = TestBed.inject(TeacherProjectService);
     projectService.project = { theme: 'default' };
+    saveProjectSpy = spyOn(
+      projectService,
+      'checkPotentialStartNodeIdChangeThenSaveProject'
+    ).and.returnValue(Promise.resolve({ status: 'success' }));
     spyOn(projectService, 'getProjectMetadata').and.returnValue({
       authors: [],
       unitType: 'Platform'
@@ -120,13 +125,47 @@ describe('AdvancedProjectAuthoringComponent', () => {
     expect(jsonValidityMessages[jsonValidityMessages.length - 1]).toBeTrue();
   });
 
-  it('should save valid JSON', () => {
+  it('should save valid JSON', async () => {
     component['projectJSONStringChanged']('{"title":"valid"}');
-    component['saveProjectJSONString']();
+    saveProjectSpy.and.returnValue(Promise.resolve({ status: 'success' }));
+    await component['saveProjectJSONString']();
 
     expect(projectService.setProject).toHaveBeenCalledWith({ title: 'valid' });
     expect(projectService.checkPotentialStartNodeIdChangeThenSaveProject).toHaveBeenCalled();
     expect(TestBed.inject(NotificationService).showJSONValidMessage).toHaveBeenCalled();
+  });
+
+  it('should treat formatting differences as unsaved changes', () => {
+    const initialJSON = component['savedProjectJSONString'];
+    const undoButton = fixture.debugElement.query(By.css('.unit-json-editor button')).nativeElement;
+    expect(undoButton.disabled).toBeTrue();
+
+    component['projectJSONStringChanged'](JSON.stringify(JSON.parse(initialJSON)));
+    fixture.detectChanges();
+
+    expect(component['hasUnsavedProjectJSONChanges']()).toBeTrue();
+    expect(undoButton.disabled).toBeFalse();
+  });
+
+  it('should undo changes without saving and restore the in-memory project', () => {
+    const initialJSON = component['savedProjectJSONString'];
+    component['projectJSONStringChanged']('{"theme":"updated"}');
+
+    component['undoProjectJSONStringChanges']();
+
+    expect(component['projectJSONString']).toBe(initialJSON);
+    expect(projectService.setProject).toHaveBeenCalledWith(JSON.parse(initialJSON));
+    expect(projectService.checkPotentialStartNodeIdChangeThenSaveProject).not.toHaveBeenCalled();
+    expect(component['hasUnsavedProjectJSONChanges']()).toBeFalse();
+  });
+
+  it('should not save when focus moves from the editor to Undo Changes', () => {
+    const editor = fixture.debugElement.query(By.css('.unit-json-editor')).nativeElement;
+    const undoButton = fixture.debugElement.query(By.css('.unit-json-editor button')).nativeElement;
+
+    editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: undoButton }));
+
+    expect(projectService.checkPotentialStartNodeIdChangeThenSaveProject).not.toHaveBeenCalled();
   });
 
   it('should stay on the page when the current JSON text is invalid', async () => {
@@ -184,5 +223,41 @@ describe('AdvancedProjectAuthoringComponent', () => {
     component['beforeUnload'](event);
 
     expect(event.defaultPrevented).toBeFalse();
+  });
+
+  it('should advance the undo snapshot only after a successful save', async () => {
+    const editedJSON = '{\n  "theme": "saved"\n}';
+    component['projectJSONStringChanged'](editedJSON);
+    saveProjectSpy.and.returnValue(Promise.resolve({ status: 'success' }));
+
+    await component['saveProjectJSONString']();
+
+    expect(component['savedProjectJSONString']).toBe(editedJSON);
+    expect(component['hasUnsavedProjectJSONChanges']()).toBeFalse();
+  });
+
+  it('should keep the previous snapshot and restore it after a failed save', async () => {
+    const initialJSON = component['savedProjectJSONString'];
+    component['projectJSONStringChanged']('{"theme":"unsaved"}');
+    saveProjectSpy.and.returnValue(Promise.resolve({ status: 'error' }));
+
+    await component['saveProjectJSONString']();
+    component['undoProjectJSONStringChanges']();
+
+    expect(component['savedProjectJSONString']).toBe(initialJSON);
+    expect(component['projectJSONString']).toBe(initialJSON);
+    expect(projectService.setProject).toHaveBeenCalledWith(JSON.parse(initialJSON));
+  });
+
+  it('should not advance the snapshot when saving rejects', async () => {
+    const initialJSON = component['savedProjectJSONString'];
+    component['projectJSONStringChanged']('{"theme":"unsaved"}');
+    saveProjectSpy.and.returnValue(Promise.reject(new Error('save failed')));
+
+    await expectAsync(component['saveProjectJSONString']()).toBeRejected();
+
+    expect(component['savedProjectJSONString']).toBe(initialJSON);
+    component['undoProjectJSONStringChanges']();
+    expect(component['projectJSONString']).toBe(initialJSON);
   });
 });

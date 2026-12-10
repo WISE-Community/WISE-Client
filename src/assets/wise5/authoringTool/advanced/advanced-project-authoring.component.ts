@@ -45,6 +45,7 @@ export class AdvancedProjectAuthoringComponent {
   protected metadata: any;
   protected navigationType: 'default' | 'tab';
   protected projectJSONString: string;
+  protected savedProjectJSONString: string;
   protected isProjectJSONValid: boolean = true;
   protected publishUnitUrl;
   protected selectedTab: number;
@@ -64,6 +65,7 @@ export class AdvancedProjectAuthoringComponent {
     }
     this.navigationType = this.projectService.project.theme ?? 'default';
     this.projectJSONString = JSON.stringify(this.projectService.project, null, 4);
+    this.savedProjectJSONString = this.projectJSONString;
     this.projectJSONStringChanged(this.projectJSONString);
     this.publishUnitUrl = `${this.configService.getContextPath()}/contact?projectId=${this.configService.getProjectId()}&publish=true`;
     this.isMyUnit = this.metadata.authors.some(
@@ -96,26 +98,35 @@ export class AdvancedProjectAuthoringComponent {
     }
   }
 
-  protected saveProjectJSONString(): void {
+  protected saveProjectJSONString(): Promise<any> | void {
     this.projectJSONStringChanged(this.projectJSONString);
     if (!this.isProjectJSONValid) {
       this.notificationService.showJSONInvalidMessage();
       return;
     }
+    if (!this.hasUnsavedProjectJSONChanges()) {
+      return;
+    }
 
     try {
-      this.saveProjectJSON(this.projectJSONString);
+      const projectJSONString = this.projectJSONString;
+      const savePromise = this.saveProjectJSON(projectJSONString);
       this.notificationService.showJSONValidMessage();
+      if (savePromise != null) {
+        return savePromise.then((response) => {
+          if (response != null && response.status !== 'error') {
+            this.savedProjectJSONString = projectJSONString;
+          }
+        });
+      }
     } catch (e) {
       this.isProjectJSONValid = false;
       this.notificationService.showJSONInvalidMessage();
     }
   }
 
-  protected projectJSONStringChanged(projectJSONString: string): void {
-    this.projectJSONString = projectJSONString;
-    this.isProjectJSONValid = isValidJSONString(projectJSONString);
-    this.notificationService.setIsJSONValidMessage(this.isProjectJSONValid);
+  protected hasUnsavedProjectJSONChanges(): boolean {
+    return this.projectJSONString !== this.savedProjectJSONString;
   }
 
   async canDeactivate(): Promise<boolean> {
@@ -149,10 +160,34 @@ export class AdvancedProjectAuthoringComponent {
     }
   }
 
-  private saveProjectJSON(projectJSONString: string): void {
+  protected projectJSONStringFocusOut(event: FocusEvent): void {
+    const editor = event.currentTarget;
+    if (editor instanceof HTMLElement && event.relatedTarget instanceof Node) {
+      if (editor.contains(event.relatedTarget)) {
+        return;
+      }
+    }
+    this.saveProjectJSONString();
+  }
+
+  protected projectJSONStringChanged(projectJSONString: string): void {
+    this.projectJSONString = projectJSONString;
+    this.isProjectJSONValid = isValidJSONString(projectJSONString);
+    this.notificationService.setIsJSONValidMessage(this.isProjectJSONValid);
+  }
+
+  protected undoProjectJSONStringChanges(): void {
+    this.projectJSONStringChanged(this.savedProjectJSONString);
+    const savedProject = JSON.parse(this.savedProjectJSONString);
+    this.projectService.setProject(savedProject);
+    this.metadata = this.projectService.getProjectMetadata();
+    this.navigationType = this.projectService.project.theme ?? 'default';
+  }
+
+  private saveProjectJSON(projectJSONString: string): Promise<any> {
     const project = JSON.parse(projectJSONString);
     this.projectService.setProject(project);
-    this.projectService.checkPotentialStartNodeIdChangeThenSaveProject();
+    return this.projectService.checkPotentialStartNodeIdChangeThenSaveProject();
   }
 
   protected downloadProject(): void {

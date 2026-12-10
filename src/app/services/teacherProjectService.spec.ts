@@ -486,7 +486,7 @@ function shouldNotSaveProjectWhenTheUserDoesNotHavePermissionToEditTheProject() 
 }
 
 function shouldSaveProject() {
-  it('should save project', () => {
+  it('should save project', async () => {
     spyOn(configService, 'getConfigParam')
       .withArgs('canEditProject')
       .and.returnValue(true)
@@ -499,9 +499,11 @@ function shouldSaveProject() {
     spyOn(configService, 'getProjectId').and.returnValue(projectIdDefault);
     spyOn(configService, 'getMyUserInfo').and.returnValue({ id: 1 });
     service.setProject(scootersProjectJSON);
-    service.saveProject();
+    const savePromise = service.saveProject();
     expect(configService.getConfigParam).toHaveBeenCalledWith('saveProjectURL');
-    http.expectOne(saveProjectURL);
+    const response = { status: 'success' };
+    http.expectOne(saveProjectURL).flush(response);
+    await expectAsync(savePromise).toBeResolvedTo(response);
   });
 }
 
