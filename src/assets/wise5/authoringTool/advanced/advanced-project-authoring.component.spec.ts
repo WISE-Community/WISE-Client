@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MatDialog } from '@angular/material/dialog';
-import { MatTab } from '@angular/material/tabs';
 import { MockComponents, MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 import { ConfigService } from '../../services/configService';
@@ -23,8 +22,8 @@ describe('AdvancedProjectAuthoringComponent', () => {
 
   beforeEach(async () => {
     jsonValidityMessages = [];
-    dialogOpenSpy = jasmine.createSpy('open');
-    await TestBed.configureTestingModule({
+    dialogOpenSpy = jasmine.createSpy('open').and.returnValue({ afterClosed: () => of(false) });
+    TestBed.configureTestingModule({
       imports: [
         AdvancedProjectAuthoringComponent,
         MockComponents(
@@ -43,11 +42,16 @@ describe('AdvancedProjectAuthoringComponent', () => {
             jsonValidityMessages.push(isJSONValid);
           }
         }),
-        { provide: MatDialog, useValue: { open: dialogOpenSpy } },
         MockProvider(TeacherProjectService),
         MockProvider(UserService, { getUserId: () => 1 })
       ]
-    }).compileComponents();
+    });
+    TestBed.overrideComponent(AdvancedProjectAuthoringComponent, {
+      add: {
+        providers: [{ provide: MatDialog, useValue: { open: dialogOpenSpy } }]
+      }
+    });
+    await TestBed.compileComponents();
 
     projectService = TestBed.inject(TeacherProjectService);
     projectService.project = { theme: 'default' };
@@ -111,17 +115,19 @@ describe('AdvancedProjectAuthoringComponent', () => {
     component['saveProjectJSONString']();
     fixture.detectChanges();
 
-    const tabs = fixture.debugElement
-      .queryAll(By.directive(MatTab))
-      .map((tab) => tab.injector.get(MatTab));
-    expect(tabs.slice(0, 3).every((tab) => tab.disabled)).toBeTrue();
-    expect(tabs[3].disabled).toBeFalse();
+    const labels: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    expect(labels.map((label) => label.getAttribute('aria-disabled'))).toEqual([
+      'true',
+      'true',
+      'true',
+      'false'
+    ]);
     expect(TestBed.inject(NotificationService).showJSONInvalidMessage).toHaveBeenCalled();
     expect(projectService.checkPotentialStartNodeIdChangeThenSaveProject).not.toHaveBeenCalled();
 
     component['projectJSONStringChanged']('{"nodes":[{}]}');
     fixture.detectChanges();
-    expect(tabs.slice(0, 3).every((tab) => !tab.disabled)).toBeTrue();
+    expect(labels.every((label) => label.getAttribute('aria-disabled') === 'false')).toBeTrue();
     expect(jsonValidityMessages[jsonValidityMessages.length - 1]).toBeTrue();
   });
 
@@ -202,6 +208,16 @@ describe('AdvancedProjectAuthoringComponent', () => {
     component['projectJSONStringChanged']('{"title":"valid"}');
     fixture.detectChanges();
 
+    expect(await component.canDeactivate()).toBeTrue();
+
+    expect(dialogOpenSpy).not.toHaveBeenCalled();
+  });
+
+  it('should not warn when leaving after a save failure', async () => {
+    component['projectJSONStringChanged']('{"title":"valid"}');
+    saveProjectSpy.and.returnValue(Promise.resolve({ status: 'error' }));
+    await component['saveProjectJSONString']();
+    fixture.detectChanges();
     expect(await component.canDeactivate()).toBeTrue();
 
     expect(dialogOpenSpy).not.toHaveBeenCalled();

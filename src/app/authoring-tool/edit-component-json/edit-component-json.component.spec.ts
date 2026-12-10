@@ -223,7 +223,7 @@ describe('EditComponentJsonComponent', () => {
 
   it('does not advance the undo snapshot when the save promise rejects', fakeAsync(() => {
     spyOn(console, 'error');
-    projectService.saveProject.and.returnValue(Promise.reject(new Error('save failed')));
+    projectService.saveProject.and.callFake(() => Promise.reject(new Error('save failed')));
     fixture = TestBed.createComponent(TestHostComponent);
     fixture.componentInstance.component = new WISEComponent(
       { id: 'component1', type: 'MultipleChoice' },
@@ -271,6 +271,8 @@ describe('EditComponentJsonComponent', () => {
 
     const jsonEditor = fixture.debugElement.query(By.directive(EditComponentJsonComponent))
       .componentInstance as EditComponentJsonComponent;
+    const textarea = fixture.nativeElement.querySelector('textarea');
+    textarea.value = '{"type":"MultipleChoice"}';
     const event = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
 
     jsonEditor['beforeUnload'](event);

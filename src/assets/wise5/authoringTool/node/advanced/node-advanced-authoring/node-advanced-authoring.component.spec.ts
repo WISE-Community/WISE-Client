@@ -12,6 +12,7 @@ import { By } from '@angular/platform-browser';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { DialogWithConfirmComponent } from '../../../../directives/dialog-with-confirm/dialog-with-confirm.component';
+import { NotificationService } from '../../../../services/notificationService';
 
 describe('NodeAdvancedAuthoringComponent', () => {
   let component: NodeAdvancedAuthoringComponent;
@@ -50,11 +51,17 @@ describe('NodeAdvancedAuthoringComponent', () => {
       ],
       providers: [
         MockProvider(TeacherProjectService),
-        { provide: MatDialog, useValue: { open: confirmationDialogOpenSpy } },
+        MockProvider(NotificationService),
         { provide: MAT_DIALOG_DATA, useValue: 'node1' },
         { provide: MatDialogRef, useValue: dialogRef }
       ]
-    }).compileComponents();
+    });
+    TestBed.overrideComponent(NodeAdvancedAuthoringComponent, {
+      add: {
+        providers: [{ provide: MatDialog, useValue: { open: confirmationDialogOpenSpy } }]
+      }
+    });
+    await TestBed.compileComponents();
     fixture = TestBed.createComponent(NodeAdvancedAuthoringComponent);
     component = fixture.componentInstance;
     spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').and.returnValue({
