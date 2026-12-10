@@ -1,4 +1,12 @@
-import { AfterContentInit, ContentChildren, Directive, QueryList } from '@angular/core';
+import {
+  AfterContentInit,
+  ContentChildren,
+  DestroyRef,
+  Directive,
+  inject,
+  QueryList
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatTab } from '@angular/material/tabs';
 import { JsonInvalidTabsTooltipDirective } from './json-invalid-tabs-tooltip.directive';
 
@@ -7,6 +15,7 @@ import { JsonInvalidTabsTooltipDirective } from './json-invalid-tabs-tooltip.dir
   hostDirectives: [JsonInvalidTabsTooltipDirective]
 })
 export class ComponentJsonValidationDirective implements AfterContentInit {
+  private readonly destroyRef = inject(DestroyRef);
   @ContentChildren(MatTab) private tabs: QueryList<MatTab>;
   private originalDisabledStates = new Map<MatTab, boolean>();
   private isJSONValid: boolean = true;
@@ -17,14 +26,16 @@ export class ComponentJsonValidationDirective implements AfterContentInit {
   ngAfterContentInit(): void {
     this.tabs.forEach((tab) => this.originalDisabledStates.set(tab, tab.disabled));
     this.tabsInitialized = true;
-    this.tabs.changes.subscribe(() => {
-      this.tabs.forEach((tab) => {
-        if (!this.originalDisabledStates.has(tab)) {
-          this.originalDisabledStates.set(tab, tab.disabled);
-        }
+    this.tabs.changes
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.tabs.forEach((tab) => {
+          if (!this.originalDisabledStates.has(tab)) {
+            this.originalDisabledStates.set(tab, tab.disabled);
+          }
+        });
+        this.updateTabStates();
       });
-      this.updateTabStates();
-    });
     this.updateTabStates();
   }
 

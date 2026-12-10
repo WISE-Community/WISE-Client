@@ -71,17 +71,19 @@ export class NodeAdvancedJsonAuthoringComponent implements OnInit {
     this.notificationService.showJSONValidMessage();
     this.nodeContentChangedSubscription = this.nodeContentChanged
       .pipe(debounceTime(1000), distinctUntilChanged())
-      .subscribe((newText) => {
-        if (newText !== this.nodeContentJSONString) {
-          return;
-        }
-        if (!this.isNodeJSONValid || !isValidJSONString(newText)) {
-          this.notificationService.showJSONInvalidMessage();
-          return;
-        }
-        this.saveJSON(newText);
-      });
+      .subscribe(this.validateAndSaveJSON);
     this.jsonValidityChanged.emit(this.isNodeJSONValid);
+  }
+
+  validateAndSaveJSON(newText: string): void {
+    if (newText !== this.nodeContentJSONString) {
+      return;
+    }
+    if (!this.isNodeJSONValid || !isValidJSONString(newText)) {
+      this.notificationService.showJSONInvalidMessage();
+      return;
+    }
+    this.saveJSON(newText);
   }
 
   ngOnDestroy(): void {

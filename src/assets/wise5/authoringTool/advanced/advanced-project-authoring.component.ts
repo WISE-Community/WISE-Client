@@ -108,20 +108,31 @@ export class AdvancedProjectAuthoringComponent {
       return;
     }
 
+    return this.saveValidProjectJSONString();
+  }
+
+  private saveValidProjectJSONString(): Promise<any> | void {
+    const projectJSONString = this.projectJSONString;
     try {
-      const projectJSONString = this.projectJSONString;
       const savePromise = this.saveProjectJSON(projectJSONString);
       this.notificationService.showJSONValidMessage();
-      if (savePromise != null) {
-        return savePromise.then((response) => {
-          if (response != null && response.status !== 'error') {
-            this.savedProjectJSONString = projectJSONString;
-          }
-        });
-      }
+      return this.updateSavedProjectJSONStringAfterSave(savePromise, projectJSONString);
     } catch (e) {
       this.isProjectJSONValid = false;
       this.notificationService.showJSONInvalidMessage();
+    }
+  }
+
+  private updateSavedProjectJSONStringAfterSave(
+    savePromise: Promise<any>,
+    projectJSONString: string
+  ): Promise<any> | void {
+    if (savePromise !== null) {
+      return savePromise.then((response) => {
+        if (response != null && response.status !== 'error') {
+          this.savedProjectJSONString = projectJSONString;
+        }
+      });
     }
   }
 

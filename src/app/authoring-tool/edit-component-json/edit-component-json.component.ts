@@ -49,21 +49,22 @@ export class EditComponentJsonComponent {
     this.componentContentJSONString = JSON.stringify(this.component.content, null, 4);
     this.savedComponentContentJSONString = this.componentContentJSONString;
     this.updateJSON(this.componentContentJSONString);
-    this.subscriptions.add(
-      this.jsonChangedSubject
-        .pipe(debounceTime(1000), distinctUntilChanged())
-        .subscribe((newText) => {
-          this.componentContentJSONString = newText;
-          if (newText === this.savedComponentContentJSONString) {
-            return;
-          }
+    this.subscriptions.add(this.subscribeToJSONChanges());
+  }
+
+  private subscribeToJSONChanges() {
+    return this.jsonChangedSubject
+      .pipe(debounceTime(1000), distinctUntilChanged())
+      .subscribe((newText) => {
+        this.componentContentJSONString = newText;
+        if (newText !== this.savedComponentContentJSONString) {
           if (isValidJSONString(newText)) {
             this.saveChanges(newText);
           } else {
             this.notificationService.showJSONInvalidMessage();
           }
-        })
-    );
+        }
+      });
   }
 
   ngOnDestroy(): void {

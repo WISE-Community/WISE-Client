@@ -85,15 +85,14 @@ export class NodeAdvancedAuthoringComponent implements OnDestroy, OnInit {
     if (this.isNodeJSONValid) {
       this.dialogRef.close();
       return true;
-    }
-    if (this.pendingLeaveConfirmation != null) {
+    } else {
+      if (this.pendingLeaveConfirmation == null) {
+        this.pendingLeaveConfirmation = this.confirmLeavingInvalidJSON().finally(() => {
+          this.pendingLeaveConfirmation = null;
+        });
+      }
       return this.pendingLeaveConfirmation;
     }
-
-    this.pendingLeaveConfirmation = this.confirmLeavingInvalidJSON().finally(() => {
-      this.pendingLeaveConfirmation = null;
-    });
-    return this.pendingLeaveConfirmation;
   }
 
   @HostListener('window:beforeunload', ['$event'])

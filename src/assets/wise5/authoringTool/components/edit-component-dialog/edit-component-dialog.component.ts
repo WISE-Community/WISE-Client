@@ -163,8 +163,8 @@ export class EditComponentDialogComponent implements OnInit, OnDestroy {
           this.advancedMode = false;
         }
       });
-      return;
+    } else {
+      this.advancedMode = isAdvanced;
     }
-    this.advancedMode = isAdvanced;
   }
 }
