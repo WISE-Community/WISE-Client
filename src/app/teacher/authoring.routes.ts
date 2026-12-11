@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { AuthoringConfigResolver } from './authoring.config.resolver';
 import { AuthoringProjectResolver } from './authoring.project.resolver';
 import { RecoveryAuthoringProjectResolver } from './recovery-authoring-project.resolver';
+import {
+  canActivateChildComponentJsonEditor,
+  canDeactivateComponentJsonEditor
+} from '../authoring-tool/edit-component-json/component-json-exit.guard';
 
 export const authoringRoutes: Routes = [
   {
@@ -10,6 +14,7 @@ export const authoringRoutes: Routes = [
       import('../../assets/wise5/authoringTool/authoring-tool.component').then(
         (m) => m.AuthoringToolComponent
       ),
+    canDeactivate: [canDeactivateComponentJsonEditor],
     resolve: { config: AuthoringConfigResolver },
     children: [
       {
@@ -29,25 +34,27 @@ export const authoringRoutes: Routes = [
       {
         path: 'recovery/:unitId',
         loadComponent: () =>
-          import(
-            '../../assets/wise5/authoringTool/recovery-authoring/recovery-authoring.component'
-          ).then((m) => m.RecoveryAuthoringComponent),
+          import('../../assets/wise5/authoringTool/recovery-authoring/recovery-authoring.component').then(
+            (m) => m.RecoveryAuthoringComponent
+          ),
         resolve: { project: RecoveryAuthoringProjectResolver }
       },
       {
         path: 'unit/:unitId',
         loadComponent: () =>
-          import(
-            '../../assets/wise5/authoringTool/project-authoring-parent/project-authoring-parent.component'
-          ).then((m) => m.ProjectAuthoringParentComponent),
+          import('../../assets/wise5/authoringTool/project-authoring-parent/project-authoring-parent.component').then(
+            (m) => m.ProjectAuthoringParentComponent
+          ),
         resolve: { project: AuthoringProjectResolver },
+        canActivateChild: [canActivateChildComponentJsonEditor],
+        canDeactivate: [canDeactivateComponentJsonEditor],
         children: [
           {
             path: '',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/project-authoring/project-authoring.component'
-              ).then((m) => m.ProjectAuthoringComponent)
+              import('../../assets/wise5/authoringTool/project-authoring/project-authoring.component').then(
+                (m) => m.ProjectAuthoringComponent
+              )
           },
           {
             path: 'add-lesson',
@@ -73,30 +80,31 @@ export const authoringRoutes: Routes = [
           {
             path: 'advanced',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/advanced/advanced-project-authoring.component'
-              ).then((m) => m.AdvancedProjectAuthoringComponent)
+              import('../../assets/wise5/authoringTool/advanced/advanced-project-authoring.component').then(
+                (m) => m.AdvancedProjectAuthoringComponent
+              ),
+            canDeactivate: [(component) => component.canDeactivate()]
           },
           {
             path: 'asset',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component'
-              ).then((m) => m.ProjectAssetAuthoringComponent)
+              import('../../assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component').then(
+                (m) => m.ProjectAssetAuthoringComponent
+              )
           },
           {
             path: 'choose-copy-location',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/choose-node-location/choose-copy-node-location/choose-copy-node-location.component'
-              ).then((m) => m.ChooseCopyNodeLocationComponent)
+              import('../../assets/wise5/authoringTool/choose-node-location/choose-copy-node-location/choose-copy-node-location.component').then(
+                (m) => m.ChooseCopyNodeLocationComponent
+              )
           },
           {
             path: 'choose-move-location',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/choose-node-location/choose-move-node-location/choose-move-node-location.component'
-              ).then((m) => m.ChooseMoveNodeLocationComponent)
+              import('../../assets/wise5/authoringTool/choose-node-location/choose-move-node-location/choose-move-node-location.component').then(
+                (m) => m.ChooseMoveNodeLocationComponent
+              )
           },
           {
             path: 'edit-branch',
@@ -108,9 +116,9 @@ export const authoringRoutes: Routes = [
           {
             path: 'info',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component'
-              ).then((m) => m.ProjectInfoAuthoringComponent)
+              import('../../assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component').then(
+                (m) => m.ProjectInfoAuthoringComponent
+              )
           },
           {
             path: 'node/:nodeId',
@@ -122,9 +130,9 @@ export const authoringRoutes: Routes = [
           {
             path: 'notebook',
             loadComponent: () =>
-              import(
-                '../../assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component'
-              ).then((m) => m.NotebookAuthoringComponent)
+              import('../../assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component').then(
+                (m) => m.NotebookAuthoringComponent
+              )
           }
         ]
       }

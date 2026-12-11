@@ -29,7 +29,8 @@ export class EditNodeAdvancedButtonComponent {
   protected showNodeAdvancedAuthoring(): void {
     this.dialog.open(NodeAdvancedAuthoringComponent, {
       data: this.nodeId,
-      width: '80%'
+      width: '80%',
+      disableClose: true
     });
   }
 }

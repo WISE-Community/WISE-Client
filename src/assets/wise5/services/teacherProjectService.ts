@@ -518,7 +518,7 @@ export class TeacherProjectService extends ProjectService {
       .post(this.configService.getConfigParam('saveProjectURL'), JSON.stringify(this.project))
       .toPromise()
       .then((response: any) => {
-        this.handleSaveProjectResponse(response);
+        return this.handleSaveProjectResponse(response);
       });
   }
 

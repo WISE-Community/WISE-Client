@@ -97,6 +97,8 @@ export class ComponentAuthoringComponent {
         componentContent: this.componentContent,
         nodeId: this.nodeId
       },
+      disableClose: true,
+      closeOnNavigation: false,
       height: '90vh',
       panelClass: 'dialog-xl'
     });
