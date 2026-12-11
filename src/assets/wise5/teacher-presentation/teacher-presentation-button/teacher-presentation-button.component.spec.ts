@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -11,17 +12,24 @@ describe('TeacherPresentationButtonComponent', () => {
   let component: TeacherPresentationButtonComponent;
   let fixture: ComponentFixture<TeacherPresentationButtonComponent>;
   let store: TeacherPresentationSelectionStore;
-  let dialogSpy: jasmine.SpyObj<MatDialog>;
-  let configServiceSpy: jasmine.SpyObj<ConfigService>;
-  let teacherDataServiceSpy: jasmine.SpyObj<TeacherDataService>;
+  let dialogSpy: Pick<MockedObject<MatDialog>, 'open'>;
+  let configServiceSpy: Pick<MockedObject<ConfigService>, 'getPeriods' | 'getRunId'>;
+  let teacherDataServiceSpy: Pick<MockedObject<TeacherDataService>, 'saveEvent'>;
 
   beforeEach(async () => {
-    dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
-    dialogSpy.open.and.returnValue({ afterClosed: () => of(undefined) } as any);
-    configServiceSpy = jasmine.createSpyObj('ConfigService', ['getPeriods', 'getRunId']);
-    configServiceSpy.getPeriods.and.returnValue([{ periodId: 10, periodName: 'Period 1' }]);
-    teacherDataServiceSpy = jasmine.createSpyObj('TeacherDataService', ['saveEvent']);
-    teacherDataServiceSpy.saveEvent.and.returnValue(Promise.resolve([]));
+    dialogSpy = {
+      open: vi.fn().mockName('MatDialog.open')
+    };
+    dialogSpy.open.mockReturnValue({ afterClosed: () => of(undefined) } as any);
+    configServiceSpy = {
+      getPeriods: vi.fn().mockName('ConfigService.getPeriods'),
+      getRunId: vi.fn().mockName('ConfigService.getRunId')
+    };
+    configServiceSpy.getPeriods.mockReturnValue([{ periodId: 10, periodName: 'Period 1' }]);
+    teacherDataServiceSpy = {
+      saveEvent: vi.fn().mockName('TeacherDataService.saveEvent')
+    };
+    teacherDataServiceSpy.saveEvent.mockReturnValue(Promise.resolve([]));
 
     await TestBed.configureTestingModule({
       imports: [TeacherPresentationButtonComponent],
@@ -29,10 +37,10 @@ describe('TeacherPresentationButtonComponent', () => {
         TeacherPresentationSelectionStore,
         {
           provide: TeacherPresentationConfigService,
-          useValue: jasmine.createSpyObj('TeacherPresentationConfigService', [
-            'getConfig',
-            'saveConfig'
-          ])
+          useValue: {
+            getConfig: vi.fn().mockName('TeacherPresentationConfigService.getConfig'),
+            saveConfig: vi.fn().mockName('TeacherPresentationConfigService.saveConfig')
+          }
         },
         { provide: MatDialog, useValue: dialogSpy },
         { provide: ConfigService, useValue: configServiceSpy },
@@ -53,7 +61,7 @@ describe('TeacherPresentationButtonComponent', () => {
     store.select(100);
     fixture.detectChanges();
 
-    expect(component.isDisabled).toBeTrue();
+    expect(component.isDisabled).toBe(true);
     expect(component.tooltipText).toContain('Choose a specific period to present');
   });
 
@@ -61,7 +69,7 @@ describe('TeacherPresentationButtonComponent', () => {
     component.periodId = 10;
     fixture.detectChanges();
 
-    expect(component.isDisabled).toBeTrue();
+    expect(component.isDisabled).toBe(true);
     expect(component.tooltipText).toContain('Check at least one post or comment to present');
   });
 
@@ -70,7 +78,7 @@ describe('TeacherPresentationButtonComponent', () => {
     store.select(100);
     fixture.detectChanges();
 
-    expect(component.isDisabled).toBeFalse();
+    expect(component.isDisabled).toBe(false);
     expect(component.tooltipText).toContain('Launch presentation view');
   });
 
@@ -83,9 +91,9 @@ describe('TeacherPresentationButtonComponent', () => {
     component.openPresentationDialog();
 
     expect(dialogSpy.open).toHaveBeenCalledTimes(1);
-    const dialogArgs = dialogSpy.open.calls.mostRecent().args;
+    const dialogArgs = vi.mocked(dialogSpy.open).mock.lastCall;
     expect(dialogArgs[1]?.data).toEqual(
-      jasmine.objectContaining({
+      expect.objectContaining({
         nodeId: 'node1',
         periodId: 10,
         periodName: 'Period 1',
@@ -113,9 +121,9 @@ describe('TeacherPresentationButtonComponent', () => {
       'Discussion',
       'TeacherPresentation',
       'TeacherPresentationClosed',
-      jasmine.objectContaining({
+      expect.objectContaining({
         periodId: 10,
-        durationMs: jasmine.any(Number)
+        durationMs: expect.any(Number)
       })
     );
   });

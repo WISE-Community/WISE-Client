@@ -6,7 +6,7 @@ import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 
 class MockStudentService {
-  getStudentUsernames = jasmine.createSpy('getStudentUsernames').and.returnValue(of([]));
+  getStudentUsernames = vi.fn().mockReturnValue(of([]));
 }
 
 describe('ForgotStudentUsernameComponent', () => {
@@ -86,7 +86,9 @@ describe('ForgotStudentUsernameComponent', () => {
     component.submit();
     fixture.detectChanges();
 
-    expect(studentService.getStudentUsernames).toHaveBeenCalledOnceWith('Spongebob', 'Squarepants');
+    expect(studentService.getStudentUsernames).toHaveBeenCalledTimes(1);
+
+    expect(studentService.getStudentUsernames).toHaveBeenCalledWith('Spongebob', 'Squarepants');
     expect(fixture.debugElement.nativeElement.querySelector('.warn').textContent).toContain(
       'We did not find any usernames'
     );
@@ -94,7 +96,7 @@ describe('ForgotStudentUsernameComponent', () => {
 
   it('should navigate to the login page', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     const username = 'SpongebobS0101';
     component.loginWithUsername(username);
     expect(navigateSpy).toHaveBeenCalledWith(['/login', { username: username }]);
@@ -102,7 +104,7 @@ describe('ForgotStudentUsernameComponent', () => {
 
   it('should navigate to the login page when a username is clicked', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.foundUsernames = ['SpongebobS0101'];
     component.showSearchResults = true;
     fixture.detectChanges();

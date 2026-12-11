@@ -37,21 +37,23 @@ describe('PeerGroupDialogComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PeerGroupDialogComponent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getStartNodeId').and.returnValue('node1');
-    spyOn(TestBed.inject(TeacherProjectService), 'getRootNode').and.returnValue({ id: 'group0' });
-    spyOn(TestBed.inject(TeacherProjectService), 'getPeerGrouping').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getStartNodeId').mockReturnValue('node1');
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getRootNode').mockReturnValue({
+      id: 'group0'
+    });
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getPeerGrouping').mockReturnValue(
       new PeerGrouping()
     );
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').and.returnValue(1);
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').mockReturnValue(1);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
       periodId: 1,
       periodName: '1'
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getPeriods').and.returnValue([
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getPeriods').mockReturnValue([
       { periodId: 1, periodName: '1' },
       { id: 2, periodName: '2' }
     ]);
-    spyOn(TestBed.inject(WorkgroupService), 'getWorkgroupsInPeriod').and.returnValue(new Map());
+    vi.spyOn(TestBed.inject(WorkgroupService), 'getWorkgroupsInPeriod').mockReturnValue(new Map());
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

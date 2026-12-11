@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { EditCRaterDescriptionComponent } from './edit-crater-description.component';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
@@ -9,14 +10,14 @@ class MockTeacherProjectService {
 describe('EditCRaterDescriptionComponent', () => {
   let component: EditCRaterDescriptionComponent;
   let fixture: ComponentFixture<EditCRaterDescriptionComponent>;
-  let nodeChangedSpy: jasmine.Spy;
+  let nodeChangedSpy: Mock;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditCRaterDescriptionComponent],
       providers: [{ provide: TeacherProjectService, useClass: MockTeacherProjectService }]
     }).compileComponents();
-    nodeChangedSpy = spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
+    nodeChangedSpy = vi.spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
     fixture = TestBed.createComponent(EditCRaterDescriptionComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { MockComponent, MockProvider } from 'ng-mocks';
 import { NodeIconComponent } from '../../../../vle/node-icon/node-icon.component';
@@ -24,7 +25,7 @@ const nodeStatus2 = {
   isCompleted: false,
   progress: { completionPct: 0, completedItems: 0, totalItems: 1 }
 };
-let getCurrentNodeIdSpy: jasmine.Spy;
+let getCurrentNodeIdSpy: Mock;
 
 describe('StepSelectComponent', () => {
   let component: StepSelectComponent;
@@ -49,15 +50,19 @@ describe('StepSelectComponent', () => {
       group1: { order: 1 },
       node1: { order: 2 }
     };
-    spyOn(projectService, 'nodeHasWork').and.returnValue(true);
-    spyOn(projectService, 'getNodesByToNodeId').and.returnValue([]);
-    spyOn(projectService, 'isGroupNode').and.callFake((id: string) => id.startsWith('group'));
-    spyOn(projectService, 'getNodePositionAndTitle').and.callFake((id: string) => `Title ${id}`);
-    spyOn(projectService, 'getChildNodeIdsById').and.callFake((id: string) =>
+    vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(true);
+    vi.spyOn(projectService, 'getNodesByToNodeId').mockReturnValue([]);
+    vi.spyOn(projectService, 'isGroupNode').mockImplementation((id: string) =>
+      id.startsWith('group')
+    );
+    vi.spyOn(projectService, 'getNodePositionAndTitle').mockImplementation(
+      (id: string) => `Title ${id}`
+    );
+    vi.spyOn(projectService, 'getChildNodeIdsById').mockImplementation((id: string) =>
       id === 'group1' ? ['node1'] : []
     );
-    spyOn(projectService, 'getParentGroupId').and.returnValue('group1');
-    spyOn(projectService, 'getNode').and.callFake(
+    vi.spyOn(projectService, 'getParentGroupId').mockReturnValue('group1');
+    vi.spyOn(projectService, 'getNode').mockImplementation(
       (id: string) =>
         ({
           isGroup: () => id.startsWith('group'),
@@ -65,9 +70,9 @@ describe('StepSelectComponent', () => {
         }) as any
     );
 
-    getCurrentNodeIdSpy = spyOn(TestBed.inject(StudentDataService), 'getCurrentNodeId');
-    getCurrentNodeIdSpy.and.returnValue(nodeId1);
-    spyOn(TestBed.inject(NodeStatusService), 'getNodeStatuses').and.returnValue({
+    getCurrentNodeIdSpy = vi.spyOn(TestBed.inject(StudentDataService), 'getCurrentNodeId');
+    getCurrentNodeIdSpy.mockReturnValue(nodeId1);
+    vi.spyOn(TestBed.inject(NodeStatusService), 'getNodeStatuses').mockReturnValue({
       group0: {
         isVisible: true,
         isVisitable: true,
@@ -83,14 +88,14 @@ describe('StepSelectComponent', () => {
       node1: nodeStatus1,
       node2: nodeStatus2
     });
-    spyOn(TestBed.inject(NodeStatusService), 'getNodeStatusByNodeId').and.returnValue({
+    vi.spyOn(TestBed.inject(NodeStatusService), 'getNodeStatusByNodeId').mockReturnValue({
       isCompleted: true
     });
-    spyOn(TestBed.inject(StudentDataService), 'getRunStatus').and.returnValue({
+    vi.spyOn(TestBed.inject(StudentDataService), 'getRunStatus').mockReturnValue({
       runId: '1',
       periods: []
     });
-    spyOn(TestBed.inject(StudentService), 'getRunInfoById').and.returnValue(
+    vi.spyOn(TestBed.inject(StudentService), 'getRunInfoById').mockReturnValue(
       of({ isSurvey: false } as RunInfo)
     );
 
@@ -110,11 +115,11 @@ describe('StepSelectComponent', () => {
   });
 
   it('should expand current group and focus and scroll to active step when menu opens', fakeAsync(() => {
-    spyOn(component as any, 'setExpandedGroup');
+    vi.spyOn(component as any, 'setExpandedGroup');
     const mockButton = document.createElement('button');
-    spyOn(mockButton, 'focus');
-    spyOn(mockButton, 'scrollIntoView');
-    spyOn(document, 'querySelector').and.returnValue(mockButton);
+    vi.spyOn(mockButton, 'focus');
+    vi.spyOn(mockButton, 'scrollIntoView');
+    vi.spyOn(document, 'querySelector').mockReturnValue(mockButton);
 
     (component as any).onMenuOpened();
     expect((component as any).setExpandedGroup).toHaveBeenCalled();
@@ -127,7 +132,7 @@ describe('StepSelectComponent', () => {
 
   it('should navigate to selected node when chooseNode is called', () => {
     const nodeService = TestBed.inject(NodeService);
-    spyOn(nodeService, 'setCurrentNode');
+    vi.spyOn(nodeService, 'setCurrentNode');
     (component as any).chooseNode('node1');
     expect(nodeService.setCurrentNode).toHaveBeenCalledWith('node1');
   });

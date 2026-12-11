@@ -9,11 +9,15 @@ import { TeacherProjectService } from '../../../assets/wise5/services/teacherPro
 import { EditComponentAdvancedComponent } from './edit-component-advanced.component';
 import { ComponentServiceLookupService } from '../../../assets/wise5/services/componentServiceLookupService';
 import { Component } from '../../../assets/wise5/common/Component';
+import { components } from '../../../assets/wise5/components/Components';
 
 let component: EditComponentAdvancedComponent;
 let fixture: ComponentFixture<EditComponentAdvancedComponent>;
 describe('EditComponentAdvancedComponent', () => {
+  const authoringAdvanced = components.ShowMyWork.authoringAdvanced;
+
   beforeEach(async () => {
+    components.ShowMyWork.authoringAdvanced = MockComponent(EditShowMyWorkAdvancedComponent);
     await TestBed.configureTestingModule({
       imports: [MockComponent(EditShowMyWorkAdvancedComponent), EditComponentAdvancedComponent],
       providers: [
@@ -34,12 +38,16 @@ describe('EditComponentAdvancedComponent', () => {
       nodeId: 'node1',
       content: { type: 'ShowMyWork' }
     } as Component;
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue({
       type: 'ShowMyWork'
     } as ComponentContent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
 
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    components.ShowMyWork.authoringAdvanced = authoringAdvanced;
   });
 
   it('should create', () => {

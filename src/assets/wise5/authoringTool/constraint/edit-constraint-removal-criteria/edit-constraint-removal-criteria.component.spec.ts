@@ -28,8 +28,8 @@ describe('EditConstraintRemovalCriteriaComponent', () => {
     }).compileComponents();
 
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getComponents').and.returnValue([]);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([
+    vi.spyOn(projectService, 'getComponents').mockReturnValue([]);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([
       nodeId1,
       nodeId2,
       nodeId3

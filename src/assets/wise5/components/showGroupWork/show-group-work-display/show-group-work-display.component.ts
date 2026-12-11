@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, forwardRef, Input, OnInit } from '@angular/core';
 import { ConfigService } from '../../../services/configService';
 import { PeerGroupService } from '../../../services/peerGroupService';
 import { ProjectService } from '../../../services/projectService';
@@ -10,7 +10,14 @@ import { MatIcon } from '@angular/material/icon';
 import { ShowWorkStudentComponent } from '../../showWork/show-work-student/show-work-student.component';
 
 @Component({
-  imports: [NgClass, MatCard, MatIcon, NgStyle, MatCardContent, ShowWorkStudentComponent],
+  imports: [
+    NgClass,
+    MatCard,
+    MatIcon,
+    NgStyle,
+    MatCardContent,
+    forwardRef(() => ShowWorkStudentComponent)
+  ],
   selector: 'show-group-work-display',
   styleUrl: './show-group-work-display.component.scss',
   templateUrl: './show-group-work-display.component.html'

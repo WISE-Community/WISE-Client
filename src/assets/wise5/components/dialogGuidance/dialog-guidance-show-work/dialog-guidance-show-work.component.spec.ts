@@ -26,7 +26,7 @@ describe('DialogGuidanceShowWorkComponent', () => {
     fixture = TestBed.createComponent(DialogGuidanceShowWorkComponent);
     component = fixture.componentInstance;
     userService = TestBed.inject(UserService);
-    spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').and.returnValue(new CRaterRubric());
+    vi.spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').mockReturnValue(new CRaterRubric());
     component.componentState = {
       studentData: {}
     };
@@ -34,13 +34,13 @@ describe('DialogGuidanceShowWorkComponent', () => {
 
   describe('ngOnInit', () => {
     it('should show detected ideas when user is teacher', () => {
-      spyOn(userService, 'isTeacher').and.returnValue(true);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(true);
       fixture.detectChanges();
       expect(component['showDetectedIdeas']).toBe(true);
     });
 
     it('should show detected ideas when user is not a teacher but there is additional settings', () => {
-      spyOn(userService, 'isTeacher').and.returnValue(false);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(false);
       component.additionalSettings = { showDetectedIdeas: true };
       fixture.detectChanges();
       expect(component['showDetectedIdeas']).toBe(true);

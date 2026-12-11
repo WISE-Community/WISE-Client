@@ -55,13 +55,13 @@ describe('DrawAuthoringComponent', () => {
         provideHttpClient(withInterceptorsFromDi())
       ]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US' })
     );
     fixture = TestBed.createComponent(DrawAuthoring);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
       copy(componentContent)
     );
     component.componentContent = copy(componentContent);
@@ -75,7 +75,7 @@ function moveAStampUp() {
   it('should move a stamp up', () => {
     expect(component.componentContent.stamps.Stamps[0]).toEqual('carbon.png');
     expect(component.componentContent.stamps.Stamps[1]).toEqual('oxygen.png');
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     component.moveStampUp(1);
     expect(component.componentContent.stamps.Stamps[0]).toEqual('oxygen.png');
     expect(component.componentContent.stamps.Stamps[1]).toEqual('carbon.png');
@@ -86,7 +86,7 @@ function moveAStampDown() {
   it('should move a stamp down', () => {
     expect(component.componentContent.stamps.Stamps[0]).toEqual('carbon.png');
     expect(component.componentContent.stamps.Stamps[1]).toEqual('oxygen.png');
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     component.moveStampDown(0);
     expect(component.componentContent.stamps.Stamps[0]).toEqual('oxygen.png');
     expect(component.componentContent.stamps.Stamps[1]).toEqual('carbon.png');

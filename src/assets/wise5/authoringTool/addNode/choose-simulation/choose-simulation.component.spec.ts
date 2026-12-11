@@ -22,7 +22,10 @@ describe('ChooseSimulationComponent', () => {
           InsertFirstNodeInBranchPathService,
           InsertNodesService
         ),
-        MockProvider(TeacherProjectService, { retrieveProjectById: () => Promise.resolve({}) }),
+        MockProvider(TeacherProjectService, {
+          retrieveProjectById: () => Promise.resolve({}),
+          getNodeOrderOfProject: () => ({ nodes: [] })
+        }),
         provideRouter([])
       ]
     }).compileComponents();
@@ -30,6 +33,7 @@ describe('ChooseSimulationComponent', () => {
     fixture = TestBed.createComponent(ChooseSimulationComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

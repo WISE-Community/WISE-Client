@@ -14,8 +14,8 @@ describe('AccessLinkService', () => {
       providers: [AccessLinkService, MockProviders(ConfigService, HttpClient)]
     });
     service = TestBed.inject(AccessLinkService);
-    spyOn(TestBed.inject(ConfigService), 'getWISEHostname').and.returnValue('wise.berkeley.edu');
-    spyOn(TestBed.inject(ConfigService), 'getContextPath').and.returnValue('');
+    vi.spyOn(TestBed.inject(ConfigService), 'getWISEHostname').mockReturnValue('wise.berkeley.edu');
+    vi.spyOn(TestBed.inject(ConfigService), 'getContextPath').mockReturnValue('');
   });
 
   it('should get access links', () => {

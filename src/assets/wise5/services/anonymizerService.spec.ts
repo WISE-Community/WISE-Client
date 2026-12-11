@@ -4,15 +4,14 @@ import { ConfigService } from './configService';
 
 describe('AnonymizerService', () => {
   let service: AnonymizerService;
-  let configServiceSpy: jasmine.SpyObj<ConfigService>;
+  const configServiceSpy = {
+    getRunId: vi.fn().mockName('ConfigService.getRunId'),
+    getClassmateUserInfos: vi.fn().mockName('ConfigService.getClassmateUserInfos')
+  };
 
   beforeEach(() => {
-    configServiceSpy = jasmine.createSpyObj('ConfigService', [
-      'getRunId',
-      'getClassmateUserInfos'
-    ]);
-    configServiceSpy.getRunId.and.returnValue(1);
-    configServiceSpy.getClassmateUserInfos.and.returnValue([
+    configServiceSpy.getRunId.mockReturnValue(1);
+    configServiceSpy.getClassmateUserInfos.mockReturnValue([
       { workgroupId: 99, periodId: 20 },
       { workgroupId: 11, periodId: 10 },
       { workgroupId: 13, periodId: 10 }
@@ -40,7 +39,7 @@ describe('AnonymizerService', () => {
     const first = service.getAnonymousWorkgroupName(10, 13);
     expect(first).toEqual('Anonymous Lion');
 
-    configServiceSpy.getClassmateUserInfos.and.returnValue([{ workgroupId: 13, periodId: 10 }]);
+    configServiceSpy.getClassmateUserInfos.mockReturnValue([{ workgroupId: 13, periodId: 10 }]);
     expect(service.getAnonymousWorkgroupName(10, 13)).toEqual(first);
   });
 });

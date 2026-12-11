@@ -19,16 +19,16 @@ describe('TopBarComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TopBarComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getMyUserInfo').and.returnValue({});
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getMyUserInfo').mockReturnValue({});
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canAuthorProject: true,
       canGradeStudentWork: true,
       canViewStudentNames: true
     });
-    spyOn(
+    vi.spyOn(
       TestBed.inject(NotificationService),
       'getLatestActiveNotificationsFromUniqueSource'
-    ).and.returnValue([]);
+    ).mockReturnValue([]);
     fixture.detectChanges();
   });
 

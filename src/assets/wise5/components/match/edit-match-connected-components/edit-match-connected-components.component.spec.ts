@@ -1,6 +1,6 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/edit-connected-components.component.spec';
+import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/connected-component-test-helper';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { ProjectService } from '../../../services/projectService';
 import { MatchContent } from '../MatchContent';
@@ -56,17 +56,17 @@ function askIfWantToCopyChoicesAndBuckets() {
         choices: [createChoice('choice1', 'A Choice')],
         buckets: [createBucket('bucket1', 'A Bucket')]
       } as MatchContent;
-      spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue(componentContent);
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(componentContent);
       connectedComponent = createConnectedComponentObject(nodeId1, componentId1, 'importWork');
     });
     it('should copy choices and buckets from the connected component', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.askIfWantToCopyChoicesAndBuckets(connectedComponent);
       expect(component.componentContent.choices.length).toEqual(1);
       expect(component.componentContent.buckets.length).toEqual(1);
     });
     it('should not copy choices and buckets from the connected component', () => {
-      spyOn(window, 'confirm').and.returnValue(false);
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
       component.askIfWantToCopyChoicesAndBuckets(connectedComponent);
       expect(component.componentContent.choices.length).toEqual(0);
       expect(component.componentContent.buckets.length).toEqual(0);

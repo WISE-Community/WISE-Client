@@ -31,14 +31,14 @@ describe('SearchBarComponent', () => {
 
   it('should synchronize value input to the search field and toggle clear button visibility', () => {
     const clearBtn = fixture.nativeElement.querySelector('button[aria-label="Clear"]');
-    expect(clearBtn.classList.contains('invisible')).toBeTrue();
+    expect(clearBtn.classList.contains('invisible')).toBe(true);
 
     fixture.componentRef.setInput('value', 'photosynthesis');
     fixture.detectChanges();
 
     const inputEl: HTMLInputElement = fixture.nativeElement.querySelector('input');
     expect(inputEl.value).toBe('photosynthesis');
-    expect(clearBtn.classList.contains('invisible')).toBeFalse();
+    expect(clearBtn.classList.contains('invisible')).toBe(false);
   });
 
   it('should disable and enable the search input and clear button when disable input changes', () => {
@@ -50,14 +50,14 @@ describe('SearchBarComponent', () => {
       'button[aria-label="Clear"]'
     );
 
-    expect(inputEl.disabled).toBeTrue();
-    expect(clearBtn.disabled).toBeTrue();
+    expect(inputEl.disabled).toBe(true);
+    expect(clearBtn.disabled).toBe(true);
 
     fixture.componentRef.setInput('disable', false);
     fixture.detectChanges();
 
-    expect(inputEl.disabled).toBeFalse();
-    expect(clearBtn.disabled).toBeFalse();
+    expect(inputEl.disabled).toBe(false);
+    expect(clearBtn.disabled).toBe(false);
   });
 
   it('should emit update event with debounce when user types', fakeAsync(() => {

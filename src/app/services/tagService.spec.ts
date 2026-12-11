@@ -14,9 +14,9 @@ let service: TagService;
 describe('TagService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     http = TestBed.inject(HttpTestingController);
     configService = TestBed.inject(ConfigService);
     projectService = TestBed.inject(ProjectService);
@@ -45,7 +45,7 @@ function retrieveRunTags() {
 function getNextAvailableTag() {
   it('should get the next available tag', () => {
     const existingTags = [{ name: 'Group 1' }, { name: 'Group 2' }];
-    spyOn(projectService, 'getTags').and.returnValue(existingTags);
+    vi.spyOn(projectService, 'getTags').mockReturnValue(existingTags);
     expect(service.getNextAvailableTag()).toEqual('Group 3');
   });
 }

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { TeacherRunListComponent } from './teacher-run-list.component';
@@ -29,7 +30,7 @@ let component: TeacherRunListComponent;
 let configService: ConfigService;
 const currentTime = new Date().getTime();
 let fixture: ComponentFixture<TeacherRunListComponent>;
-let getRunsSpy: jasmine.Spy;
+let getRunsSpy: Mock;
 let http: HttpClient;
 const run1StartTime = new Date('2020-01-01').getTime();
 const run1Title = 'First Run';
@@ -92,17 +93,17 @@ describe('TeacherRunListComponent', () => {
     http = TestBed.inject(HttpClient);
     teacherService = TestBed.inject(TeacherService);
     userService = TestBed.inject(UserService);
-    getRunsSpy = spyOn(teacherService, 'getRuns');
-    getRunsSpy.and.returnValue(
+    getRunsSpy = vi.spyOn(teacherService, 'getRuns');
+    getRunsSpy.mockReturnValue(
       of([
         new TeacherRunStub(runId1, run1StartTime, currentTime - 1000, run1Title),
         new TeacherRunStub(runId2, run2StartTime, null, run2Title),
         new TeacherRunStub(runId3, currentTime + 86400000, null, run3Title)
       ])
     );
-    spyOn(configService, 'getCurrentServerTime').and.returnValue(currentTime);
-    spyOn(configService, 'getContextPath').and.returnValue('');
-    spyOn(userService, 'getUserId').and.returnValue(userId);
+    vi.spyOn(configService, 'getCurrentServerTime').mockReturnValue(currentTime);
+    vi.spyOn(configService, 'getContextPath').mockReturnValue('');
+    vi.spyOn(userService, 'getUserId').mockReturnValue(userId);
     fixture = TestBed.createComponent(TeacherRunListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -128,7 +129,7 @@ function archiveSelectedRuns(): void {
     it('should archive selected runs', async () => {
       await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
       await (await runListHarness.getRunListItem(run2Title)).checkCheckbox();
-      spyOn(http, 'put').and.returnValue(
+      vi.spyOn(http, 'put').mockReturnValue(
         of([
           new ArchiveProjectResponse(runId3, true, archivedTag),
           new ArchiveProjectResponse(runId2, true, archivedTag)
@@ -144,7 +145,7 @@ function archiveSelectedRuns(): void {
 function unarchiveSelectedRuns(): void {
   describe('unarchiveSelectedRuns()', () => {
     it('should unarchive selected runs', async () => {
-      getRunsSpy.and.returnValue(
+      getRunsSpy.mockReturnValue(
         of([
           new TeacherRunStub(runId1, run1StartTime, null, run1Title),
           new TeacherRunStub(runId2, run2StartTime, null, run2Title, [archivedTag]),
@@ -156,7 +157,7 @@ function unarchiveSelectedRuns(): void {
       expect(await runListHarness.getNumRunListItems()).toEqual(2);
       await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
       await (await runListHarness.getRunListItem(run2Title)).checkCheckbox();
-      spyOn(http, 'delete').and.returnValue(
+      vi.spyOn(http, 'delete').mockReturnValue(
         of([
           new ArchiveProjectResponse(runId3, false, archivedTag),
           new ArchiveProjectResponse(runId2, false, archivedTag)
@@ -172,11 +173,11 @@ function showArchivedChanged(): void {
   describe('showArchivedChanged()', () => {
     describe('active runs are shown and some runs are selected', () => {
       it('should unselect the runs', async () => {
-        expect(await runListHarness.isShowingArchived()).toBeFalse();
+        expect(await runListHarness.isShowingArchived()).toBe(false);
         await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
         await (await runListHarness.getRunListItem(run1Title)).checkCheckbox();
         await runListHarness.showArchived();
-        expect(await runListHarness.isShowingArchived()).toBeTrue();
+        expect(await runListHarness.isShowingArchived()).toBe(true);
         await expectRunsIsSelected([false, false, false]);
       });
     });
@@ -188,14 +189,14 @@ function runSelectedStatusChanged(): void {
     describe('one run is selected', () => {
       it('should show indeterminate for the select all checkbox', async () => {
         await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
-        expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBeTrue();
+        expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBe(true);
       });
     });
     describe('two runs are selected', () => {
       it('should show indeterminate for the select all checkbox', async () => {
         await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
         await (await runListHarness.getRunListItem(run2Title)).checkCheckbox();
-        expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBeTrue();
+        expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBe(true);
       });
     });
     describe('all runs are selected', () => {
@@ -203,7 +204,7 @@ function runSelectedStatusChanged(): void {
         await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
         await (await runListHarness.getRunListItem(run2Title)).checkCheckbox();
         await (await runListHarness.getRunListItem(run1Title)).checkCheckbox();
-        expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeTrue();
+        expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(true);
       });
     });
   });
@@ -221,10 +222,10 @@ function selectAllRuns() {
   describe('select all runs checkbox is not checked and it is clicked', () => {
     it('should select all runs', async () => {
       await expectRunsIsSelected([false, false, false]);
-      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeFalse();
+      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(false);
       await runListHarness.checkSelectRunsCheckbox();
       await expectRunsIsSelected([true, true, true]);
-      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeTrue();
+      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(true);
     });
   });
 }
@@ -234,10 +235,10 @@ function unselectAllRuns() {
     it('should unselect all runs', async () => {
       await runListHarness.checkSelectRunsCheckbox();
       await expectRunsIsSelected([true, true, true]);
-      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeTrue();
+      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(true);
       await runListHarness.uncheckSelectRunsCheckbox();
       await expectRunsIsSelected([false, false, false]);
-      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeFalse();
+      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(false);
     });
   });
 }
@@ -247,10 +248,10 @@ function someSelectedUnselectAllRuns() {
     it('should unselect all runs', async () => {
       await (await runListHarness.getRunListItem(run3Title)).checkCheckbox();
       await expectRunsIsSelected([true, false, false]);
-      expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBeTrue();
+      expect(await runListHarness.isSelectRunsCheckboxIndeterminate()).toBe(true);
       await runListHarness.toggleSelectRunsCheckbox();
       await expectRunsIsSelected([false, false, false]);
-      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBeFalse();
+      expect(await runListHarness.isSelectRunsCheckboxChecked()).toBe(false);
     });
   });
 }
@@ -287,12 +288,14 @@ function runArchiveStatusChanged(): void {
 function archiveRunNoLongerInActiveView() {
   describe('when a run is archived', () => {
     it('it should no longer be displayed in the active view', async () => {
-      expect(await runListHarness.isShowingArchived()).toBeFalse();
+      expect(await runListHarness.isShowingArchived()).toBe(false);
       expect(await runListHarness.getNumRunListItems()).toEqual(3);
-      spyOn(http, 'put').and.returnValue(of(new ArchiveProjectResponse(runId2, true, archivedTag)));
+      vi.spyOn(http, 'put').mockReturnValue(
+        of(new ArchiveProjectResponse(runId2, true, archivedTag))
+      );
       const runListItem = await runListHarness.getRunListItem(run2Title);
       await runListItem.clickArchiveMenuButton();
-      expect(await runListHarness.isShowingArchived()).toBeFalse();
+      expect(await runListHarness.isShowingArchived()).toBe(false);
       expect(await runListHarness.getNumRunListItems()).toEqual(2);
       await expectRunTitles([run3Title, run1Title]);
     });
@@ -302,7 +305,7 @@ function archiveRunNoLongerInActiveView() {
 function unarchiveRunNoLongerInArchivedView() {
   describe('when a run is unarchived', () => {
     it('it should no longer be displayed in the archived view', async () => {
-      getRunsSpy.and.returnValue(
+      getRunsSpy.mockReturnValue(
         of([
           new TeacherRunStub(runId1, run1StartTime, null, run1Title),
           new TeacherRunStub(runId2, run2StartTime, null, run2Title, [archivedTag]),
@@ -311,15 +314,15 @@ function unarchiveRunNoLongerInArchivedView() {
       );
       component.ngOnInit();
       await runListHarness.showArchived();
-      expect(await runListHarness.isShowingArchived()).toBeTrue();
+      expect(await runListHarness.isShowingArchived()).toBe(true);
       expect(await runListHarness.getNumRunListItems()).toEqual(1);
       await expectRunTitles([run2Title]);
-      spyOn(http, 'delete').and.returnValue(
+      vi.spyOn(http, 'delete').mockReturnValue(
         of(new ArchiveProjectResponse(runId2, false, archivedTag))
       );
       const runListItem = await runListHarness.getRunListItem(run2Title);
       await runListItem.clickUnarchiveMenuButton();
-      expect(await runListHarness.isShowingArchived()).toBeTrue();
+      expect(await runListHarness.isShowingArchived()).toBe(true);
       expect(await runListHarness.getNumRunListItems()).toEqual(0);
     });
   });
@@ -328,12 +331,12 @@ function unarchiveRunNoLongerInArchivedView() {
 function noRuns(): void {
   describe('when there are no runs', () => {
     beforeEach(() => {
-      getRunsSpy.and.returnValue(of([]));
+      getRunsSpy.mockReturnValue(of([]));
       component.ngOnInit();
     });
     describe('in the active view', () => {
       it('should display a message', async () => {
-        expect(await runListHarness.isShowingArchived()).toBeFalse();
+        expect(await runListHarness.isShowingArchived()).toBe(false);
         expect(await runListHarness.getNoRunsMessage()).toContain(
           "Hey there! Looks like you don't have any active classroom units."
         );
@@ -342,7 +345,7 @@ function noRuns(): void {
     describe('in the archived view', () => {
       it('should display a message', async () => {
         await runListHarness.showArchived();
-        expect(await runListHarness.isShowingArchived()).toBeTrue();
+        expect(await runListHarness.isShowingArchived()).toBe(true);
         expect(await runListHarness.getNoRunsMessage()).toContain(
           "Looks like you don't have any archived classroom units."
         );
@@ -352,7 +355,7 @@ function noRuns(): void {
 }
 
 function searchUnselectAllRuns(): void {
-  xdescribe('runs are selected', () => {
+  describe.skip('runs are selected', () => {
     describe('perform search', () => {
       it('unselects all runs', async () => {
         const runListItems = await runListHarness.getRunListItems();

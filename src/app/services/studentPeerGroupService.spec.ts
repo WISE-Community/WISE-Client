@@ -38,18 +38,18 @@ const peerGroup1 = new PeerGroup(
 describe('StudentPeerGroupService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     annotationService = TestBed.inject(AnnotationService);
     configService = TestBed.inject(ConfigService);
     http = TestBed.inject(HttpClient);
     projectService = TestBed.inject(ProjectService);
     service = TestBed.inject(StudentPeerGroupService);
     studentDataService = TestBed.inject(StudentDataService);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(workgroupId1);
-    spyOn(configService, 'getPeriodId').and.returnValue(periodId1);
-    spyOn(configService, 'getRunId').and.returnValue(runId1);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(workgroupId1);
+    vi.spyOn(configService, 'getPeriodId').mockReturnValue(periodId1);
+    vi.spyOn(configService, 'getRunId').mockReturnValue(runId1);
   });
   retrievePeerGroup();
   retrievePeerGroupWork();
@@ -59,11 +59,11 @@ describe('StudentPeerGroupService', () => {
 });
 
 function setIsPreview(isPreview: boolean) {
-  spyOn(configService, 'isPreview').and.returnValue(isPreview);
+  vi.spyOn(configService, 'isPreview').mockReturnValue(isPreview);
 }
 
 function spyOnHttpGetAndReturnObservableOfValue(value: any) {
-  return spyOn(http, 'get').and.returnValue(of(value));
+  return vi.spyOn(http, 'get').mockReturnValue(of(value));
 }
 
 function retrievePeerGroup() {
@@ -103,7 +103,7 @@ function retrievePeerGroupWork() {
   describe('retrievePeerGroupWork()', () => {
     it('should retrieve peer group work in preview', () => {
       setIsPreview(true);
-      spyOn(studentDataService, 'getComponentStatesByNodeIdAndComponentId').and.returnValue([
+      vi.spyOn(studentDataService, 'getComponentStatesByNodeIdAndComponentId').mockReturnValue([
         dummyStudentData
       ]);
       service
@@ -139,14 +139,14 @@ function retrieveQuestionBankStudentData() {
   describe('retrieveQuestionBankStudentData()', () => {
     it('should retrieve question bank student data in preview', () => {
       setIsPreview(true);
-      spyOn(projectService, 'getReferenceComponentForField').and.returnValue({
+      vi.spyOn(projectService, 'getReferenceComponentForField').mockReturnValue({
         nodeId: nodeId1,
         componentId: componentId1
       });
-      spyOn(studentDataService, 'getLatestComponentStateByNodeIdAndComponentId').and.returnValue(
+      vi.spyOn(studentDataService, 'getLatestComponentStateByNodeIdAndComponentId').mockReturnValue(
         dummyStudentData
       );
-      spyOn(annotationService, 'getLatestScoreAnnotation').and.returnValue(dummyAnnotation);
+      vi.spyOn(annotationService, 'getLatestScoreAnnotation').mockReturnValue(dummyAnnotation);
       service
         .retrieveQuestionBankStudentData(peerGroup1.id, nodeId1, componentId1)
         .subscribe((peerGroupStudentData) => {

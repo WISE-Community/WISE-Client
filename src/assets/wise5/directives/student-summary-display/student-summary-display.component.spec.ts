@@ -63,7 +63,7 @@ function calculateCountsAndPercentage() {
   describe('calculateCountsAndPercentage', () => {
     it('should calculate counts and percentage', () => {
       const totalWorkgroups = 20;
-      spyOn(component, 'getTotalWorkgroups').and.returnValue(totalWorkgroups);
+      vi.spyOn(component, 'getTotalWorkgroups').mockReturnValue(totalWorkgroups);
       const dataCount = 10;
       component.calculateCountsAndPercentage(dataCount);
       expect(component.numResponses).toEqual(dataCount);
@@ -110,21 +110,21 @@ function calculateMaxScore() {
 function getTotalWorkgroups() {
   describe('getTotalWorkgroups', () => {
     it('should get total workgroups when in vle preview mode', () => {
-      spyOn(component, 'isVLEPreview').and.returnValue(true);
+      vi.spyOn(component, 'isVLEPreview').mockReturnValue(true);
       const dataCount = 10;
       expect(component.getTotalWorkgroups(dataCount)).toEqual(dataCount);
     });
     it('should get total workgroups when in authoring preview mode', () => {
-      spyOn(component, 'isVLEPreview').and.returnValue(false);
-      spyOn(component, 'isAuthoringPreview').and.returnValue(true);
+      vi.spyOn(component, 'isVLEPreview').mockReturnValue(false);
+      vi.spyOn(component, 'isAuthoringPreview').mockReturnValue(true);
       const dataCount = 10;
       expect(component.getTotalWorkgroups(dataCount)).toEqual(dataCount);
     });
     it('should get total workgroups when not in preview mode', () => {
-      spyOn(component, 'isVLEPreview').and.returnValue(false);
-      spyOn(component, 'isAuthoringPreview').and.returnValue(false);
+      vi.spyOn(component, 'isVLEPreview').mockReturnValue(false);
+      vi.spyOn(component, 'isAuthoringPreview').mockReturnValue(false);
       const numWorkgroupsInPeriod = 20;
-      spyOn(TestBed.inject(ConfigService), 'getNumberOfWorkgroupsInPeriod').and.returnValue(
+      vi.spyOn(TestBed.inject(ConfigService), 'getNumberOfWorkgroupsInPeriod').mockReturnValue(
         numWorkgroupsInPeriod
       );
       const dataCount = 10;
@@ -202,7 +202,7 @@ function initializeOtherComponent() {
         id: 'component2',
         type: otherComponentType
       } as ComponentContent;
-      spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue(otherComponent);
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(otherComponent);
       component.initializeOtherComponent();
       expect(component.otherComponent).toEqual(otherComponent);
       expect(component.otherComponentType).toEqual(otherComponentType);

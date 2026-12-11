@@ -86,15 +86,19 @@ describe('PeerGroupPeriodComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PeerGroupPeriodComponent);
-    spyOn(TestBed.inject(PeerGroupService), 'moveWorkgroupToGroup').and.callFake(() => {
+    vi.spyOn(TestBed.inject(PeerGroupService), 'moveWorkgroupToGroup').mockImplementation(() => {
       return of({});
     });
-    spyOn(TestBed.inject(PeerGroupService), 'removeWorkgroupFromGroup').and.callFake(() => {
-      return of({});
-    });
-    spyOn(TestBed.inject(ConfigService), 'getDisplayUsernamesByWorkgroupId').and.callFake(() => {
-      return 'Student Name Here';
-    });
+    vi.spyOn(TestBed.inject(PeerGroupService), 'removeWorkgroupFromGroup').mockImplementation(
+      () => {
+        return of({});
+      }
+    );
+    vi.spyOn(TestBed.inject(ConfigService), 'getDisplayUsernamesByWorkgroupId').mockImplementation(
+      () => {
+        return 'Student Name Here';
+      }
+    );
     component = fixture.componentInstance;
     component.period = { periodId: 1, periodName: '1' };
     workgroup1 = createWorkgroup(1);
@@ -182,7 +186,7 @@ describe('PeerGroupPeriodComponent', () => {
     describe('createNewGroup()', () => {
       it('should create a new group', () => {
         expect(component.groupings.length).toEqual(2);
-        spyOn(TestBed.inject(PeerGroupService), 'createNewGroup').and.returnValue(of({ id: 5 }));
+        vi.spyOn(TestBed.inject(PeerGroupService), 'createNewGroup').mockReturnValue(of({ id: 5 }));
         component.createNewGroup();
         expect(component.groupings.length).toEqual(3);
       });

@@ -28,7 +28,7 @@ describe('ForgotTeacherPasswordChangeComponent', () => {
 
   const submitAndReceiveErrorResponse = (messageCode: string) => {
     const observableResponse = throwError({ error: { messageCode: messageCode } });
-    spyOn(TestBed.inject(TeacherService), 'changePassword').and.returnValue(observableResponse);
+    vi.spyOn(TestBed.inject(TeacherService), 'changePassword').mockReturnValue(observableResponse);
     component.submit();
     fixture.detectChanges();
   };
@@ -70,7 +70,7 @@ describe('ForgotTeacherPasswordChangeComponent', () => {
 
   it('should submit and navigate to the complete page', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.submit();
     const params = {
       username: null
@@ -83,7 +83,7 @@ describe('ForgotTeacherPasswordChangeComponent', () => {
 
   it('should navigate to the complete page after successfully submitting the new password', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.username = 'SpongebobSquarepants';
     component.verificationCode = '123456';
     const newPassword = PasswordRequirementComponent.VALID_PASSWORD;

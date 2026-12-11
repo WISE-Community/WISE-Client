@@ -12,13 +12,17 @@ let spongeBobAndPatrickAssets: any;
 describe('ProjectAssetService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [ProjectAssetService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [
+        ProjectAssetService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     http = TestBed.inject(HttpTestingController);
     configService = TestBed.inject(ConfigService);
     service = TestBed.inject(ProjectAssetService);
-    spyOn(configService, 'getConfigParam').and.callFake((param) => {
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
       if (param === 'projectAssetURL') {
         return '/author/project/asset/1';
       } else if (param === 'projectAssetTotalSizeMax') {
@@ -78,7 +82,7 @@ function uploadAssets() {
 
 function downloadAssetItem() {
   it('should make a request to download an asset item', () => {
-    spyOn(window, 'open');
+    vi.spyOn(window, 'open');
     service.downloadAssetItem({ fileName: 'spongebob.png' });
     expect(window.open).toHaveBeenCalledWith(
       '/author/project/asset/1/download?assetFileName=spongebob.png'
@@ -104,7 +108,7 @@ function deleteAssetItem() {
 
 function calculateAssetUsage() {
   it('should calculate asset usage when there are no text files', fakeAsync(() => {
-    spyOn(service, 'calculateUsedFiles');
+    vi.spyOn(service, 'calculateUsedFiles');
     service.calculateAssetUsage(spongeBobAndPatrickAssets);
     expect(service.calculateUsedFiles).toHaveBeenCalled();
   }));
@@ -118,12 +122,12 @@ function calculateAssetUsage() {
       ],
       totalFileSize: 4000
     };
-    spyOn(service, 'retrieveTextFilesAndCalculateUsedFiles');
+    vi.spyOn(service, 'retrieveTextFilesAndCalculateUsedFiles');
     service.calculateAssetUsage(assets);
     expect(service.retrieveTextFilesAndCalculateUsedFiles).toHaveBeenCalled();
   }));
   it('should calculate asset usage with usedTextContent containing project_thumb.png', () => {
-    spyOn(service, 'calculateUsedFiles');
+    vi.spyOn(service, 'calculateUsedFiles');
     service.calculateAssetUsage(spongeBobAndPatrickAssets);
     const usedTextContent = 'null' + service.projectThumbnailFileName;
     expect(service.calculateUsedFiles).toHaveBeenCalledWith(
@@ -161,8 +165,8 @@ function retrieveTextFilesAndCalculateUsedFiles() {
     const textFile1 = { url: 'model.html', body: '<html></html>' };
     const textFile2 = { url: 'model.js', body: 'let a = 0;' };
     const allUsedTextContent = usedTextContent + textFile1.body + textFile2.body;
-    spyOn(service, 'getAllUsedTextContent').and.returnValue(allUsedTextContent);
-    spyOn(service, 'calculateUsedFiles');
+    vi.spyOn(service, 'getAllUsedTextContent').mockReturnValue(allUsedTextContent);
+    vi.spyOn(service, 'calculateUsedFiles');
     service.retrieveTextFilesAndCalculateUsedFiles(
       spongeBobAndPatrickAssets,
       usedTextContent,

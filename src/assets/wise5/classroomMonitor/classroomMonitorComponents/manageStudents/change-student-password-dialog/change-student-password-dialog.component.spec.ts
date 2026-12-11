@@ -55,8 +55,8 @@ describe('ChangeStudentPasswordDialogComponent', () => {
 function changePassword() {
   describe('changePassword()', () => {
     beforeEach(() => {
-      snackBarOpenSpy = spyOn(snackBar, 'open');
-      dialogCloseAllSpy = spyOn(dialog, 'closeAll');
+      snackBarOpenSpy = vi.spyOn(snackBar, 'open');
+      dialogCloseAllSpy = vi.spyOn(dialog, 'closeAll');
     });
     afterEach(() => {
       expect(component.isChangingPassword).toBeFalsy();
@@ -68,7 +68,7 @@ function changePassword() {
 
 function changePassword_success_closeDialog() {
   it('should close dialog on success', () => {
-    spyOn(teacherService, 'changeStudentPassword').and.returnValue(of({}));
+    vi.spyOn(teacherService, 'changeStudentPassword').mockReturnValue(of({}));
     component.changePassword();
     expect(snackBarOpenSpy).toHaveBeenCalled();
     expect(dialogCloseAllSpy).toHaveBeenCalled();
@@ -77,7 +77,7 @@ function changePassword_success_closeDialog() {
 
 function changePassword_failure_keepDialogOpen() {
   it('should keep dialog open on failure', () => {
-    spyOn(teacherService, 'changeStudentPassword').and.returnValue(
+    vi.spyOn(teacherService, 'changeStudentPassword').mockReturnValue(
       throwError({
         error: { messageCode: 'invalidPassword' }
       })

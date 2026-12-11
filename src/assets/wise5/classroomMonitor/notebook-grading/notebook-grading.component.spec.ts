@@ -29,11 +29,11 @@ describe('NotebookGradingComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(NotebookGradingComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').and.returnValue([
+    vi.spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').mockReturnValue([
       WORKGROUP_1,
       WORKGROUP_2
     ]);
-    spyOn(TestBed.inject(NotebookService), 'getStudentNotebookConfig').and.returnValue({
+    vi.spyOn(TestBed.inject(NotebookService), 'getStudentNotebookConfig').mockReturnValue({
       itemTypes: {
         note: {
           enabled: true
@@ -44,7 +44,7 @@ describe('NotebookGradingComponent', () => {
         }
       }
     });
-    spyOn(TestBed.inject(TeacherDataService), 'isWorkgroupShown').and.returnValue(true);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'isWorkgroupShown').mockReturnValue(true);
     fixture.detectChanges();
   });
 

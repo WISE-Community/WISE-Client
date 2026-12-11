@@ -19,9 +19,13 @@ const teacherWorkgroupId2 = 102;
 describe('ConfigService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [ConfigService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        ConfigService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     http = TestBed.inject(HttpTestingController);
     service = TestBed.inject(ConfigService);
     configJSON = {
@@ -183,7 +187,7 @@ function getPeriodIdGivenWorkgroupId() {
   describe('getPeriodIdByWorkgroupId', () => {
     beforeEach(() => {
       service.setConfig(sampleConfig1);
-      spyOn(service, 'getUserInfoByWorkgroupId').and.callThrough();
+      vi.spyOn(service, 'getUserInfoByWorkgroupId');
     });
     it('should return null if given null workgroupId', () => {
       expect(service.getPeriodIdByWorkgroupId(null)).toBeNull();
@@ -215,11 +219,11 @@ function calculateIsRunActive_RunOnlyHasAStartTime_ReturnWhetherRunIsActive() {
       startTime: new Date(2019, 5, 10).getTime(),
       timestampDiff: 0
     };
-    jasmine.clock().mockDate(new Date(2019, 5, 9));
+    vi.setSystemTime(new Date(2019, 5, 9));
     expect(service.calculateIsRunActive(configJSON)).toBeFalsy();
-    jasmine.clock().mockDate(new Date(2019, 5, 10));
+    vi.setSystemTime(new Date(2019, 5, 10));
     expect(service.calculateIsRunActive(configJSON)).toBeTruthy();
-    jasmine.clock().mockDate(new Date(2019, 5, 11));
+    vi.setSystemTime(new Date(2019, 5, 11));
     expect(service.calculateIsRunActive(configJSON)).toBeTruthy();
   });
 }
@@ -248,12 +252,12 @@ function calculateIsRunActive_RunHasAStartTimeAndEndTimeAndIsLocked_ReturnWhethe
 }
 
 function expectIsRunActive(date, expectedValue) {
-  jasmine.clock().mockDate(date);
+  vi.setSystemTime(date);
   expect(service.calculateIsRunActive(configJSON)).toEqual(expectedValue);
 }
 
 function expectIsEndedAndLocked(date, expectedValue) {
-  jasmine.clock().mockDate(date);
+  vi.setSystemTime(date);
   expect(service.isEndedAndLocked(configJSON)).toEqual(expectedValue);
 }
 

@@ -31,12 +31,12 @@ describe('ExportStepVisitsComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ExportStepVisitsComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canAuthorProject: true,
       canGradeStudentWork: true,
       canViewStudentNames: true
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodeOrderOfProject').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeOrderOfProject').mockReturnValue({
       nodes: [{ node: group0 }, { node: group1 }, { node: node1 }, { node: node2 }, { node: node3 }]
     });
     fixture.detectChanges();

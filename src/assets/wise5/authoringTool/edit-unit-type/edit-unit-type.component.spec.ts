@@ -31,17 +31,17 @@ describe('EditUnitTypeComponent', () => {
     const [firstRadio, secondRadio] = await loader.getAllHarnesses(MatRadioButtonHarness);
     expect(await firstRadio.getLabelText()).toContain('Platform');
     expect(await secondRadio.getLabelText()).toContain('Other Platform');
-    expect(await firstRadio.isChecked()).toBeTrue();
+    expect(await firstRadio.isChecked()).toBe(true);
   });
 
   it('should check radio button and trigger a save', async () => {
     const buttons = await loader.getAllHarnesses(MatRadioButtonHarness);
-    const spy = spyOn(TestBed.inject(TeacherProjectService), 'saveProject').and.callFake(
-      () => new Promise((resolve) => resolve(true))
-    );
+    const spy = vi
+      .spyOn(TestBed.inject(TeacherProjectService), 'saveProject')
+      .mockImplementation(() => new Promise((resolve) => resolve(true)));
     await buttons[1].check();
-    expect(await buttons[1].isChecked()).toBeTrue();
-    expect(await buttons[0].isChecked()).toBeFalse();
+    expect(await buttons[1].isChecked()).toBe(true);
+    expect(await buttons[0].isChecked()).toBe(false);
     await fixture.whenStable();
     expect(spy).toHaveBeenCalled();
   });

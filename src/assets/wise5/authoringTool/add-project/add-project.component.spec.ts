@@ -26,7 +26,7 @@ describe('AddProjectComponent', () => {
   });
   // TODO: this test doesn't pass atm because AddProjectComponent.ngAfterViewInit() causes
   // the error which you can read about here: https://angular.io/errors/NG0100
-  xit('should create', () => {
+  it.skip('should create', () => {
     expect(component).toBeTruthy();
   });
 });

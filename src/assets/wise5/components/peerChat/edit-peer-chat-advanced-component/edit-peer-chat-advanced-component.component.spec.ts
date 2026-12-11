@@ -29,10 +29,10 @@ describe('EditPeerChatAdvancedComponentComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
       {} as PeerChatContent
     );
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
     fixture = TestBed.createComponent(EditPeerChatAdvancedComponentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

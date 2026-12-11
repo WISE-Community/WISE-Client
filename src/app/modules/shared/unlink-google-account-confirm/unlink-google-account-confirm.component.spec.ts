@@ -19,8 +19,8 @@ describe('UnlinkGoogleAccountConfirmComponent', () => {
 
 function continue_closeAllDialogsAndOpenChangePasswordDialog() {
   it('continue() should closeAllDialogs and open a new dialog to edit password', () => {
-    const closeAllDialogSpy = spyOn(component.dialog, 'closeAll');
-    const openDialogSpy = spyOn(component.dialog, 'open');
+    const closeAllDialogSpy = vi.spyOn(component.dialog, 'closeAll').mockImplementation(() => {});
+    const openDialogSpy = vi.spyOn(component.dialog, 'open').mockReturnValue(null);
     component.continue();
     expect(closeAllDialogSpy).toHaveBeenCalled();
     expect(openDialogSpy).toHaveBeenCalled();

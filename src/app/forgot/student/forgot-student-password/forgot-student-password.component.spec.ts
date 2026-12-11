@@ -24,7 +24,7 @@ describe('ForgotStudentPasswordComponent', () => {
   const submitAndReceiveResponse = (studentServiceFunctionName, status, messageCode) => {
     const studentService = TestBed.inject(StudentService);
     const observableResponse = createObservableResponse(status, messageCode);
-    spyOn(studentService, studentServiceFunctionName).and.returnValue(observableResponse);
+    vi.spyOn(studentService, studentServiceFunctionName).mockReturnValue(observableResponse);
     component.submit();
     fixture.detectChanges();
   };
@@ -84,7 +84,7 @@ describe('ForgotStudentPasswordComponent', () => {
 
   it('should navigate to the answer security question page', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     const username = 'SpongebobS0101';
     const questionKey = 'QUESTION_ONE';
     const question = 'What is your favorite snack?';

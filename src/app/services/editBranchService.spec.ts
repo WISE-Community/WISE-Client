@@ -45,7 +45,7 @@ describe('EditBranchService', () => {
     projectService = TestBed.inject(TeacherProjectService);
     service = TestBed.inject(EditBranchService);
     projectService.setProject(branchProjectJSON);
-    saveProjectSpy = spyOn(projectService, 'saveProject').and.returnValue(new Promise(() => {}));
+    saveProjectSpy = vi.spyOn(projectService, 'saveProject').mockReturnValue(new Promise(() => {}));
   });
   editBranch();
   addBranchPath();

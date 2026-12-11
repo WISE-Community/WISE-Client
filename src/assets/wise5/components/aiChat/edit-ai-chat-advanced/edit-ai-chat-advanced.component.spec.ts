@@ -35,11 +35,11 @@ describe('EditAiChatAdvancedComponent', () => {
     fixture = TestBed.createComponent(EditAiChatAdvancedComponent);
     component = fixture.componentInstance;
     component.nodeId = 'node1';
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue({
       id: 'component1',
       type: 'aiChat'
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
     fixture.detectChanges();
   });
 

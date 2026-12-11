@@ -30,10 +30,10 @@ describe('OpenResponseStudent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(ProjectService), 'getSpeechToTextSettings').and.returnValue({});
+    vi.spyOn(TestBed.inject(ProjectService), 'getSpeechToTextSettings').mockReturnValue({});
     fixture = TestBed.createComponent(OpenResponseStudent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
     component = fixture.componentInstance;
     const componentContent = {
       cRater: {},
@@ -44,14 +44,14 @@ describe('OpenResponseStudent', () => {
       showSubmitButton: true
     } as OpenResponseContent;
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'registerNotebookItemChosenListener').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -153,9 +153,9 @@ function expectPopupToBeCalledWith(
 ): void {
   let popupSpy;
   if (popupType === 'alert') {
-    popupSpy = spyOn(window, 'alert');
+    popupSpy = vi.spyOn(window, 'alert');
   } else if (popupType === 'confirm') {
-    popupSpy = spyOn(window, 'confirm');
+    popupSpy = vi.spyOn(window, 'confirm');
   }
   component[functionName](submitsLeft);
   expect(popupSpy).toHaveBeenCalledWith(message);
@@ -164,7 +164,7 @@ function expectPopupToBeCalledWith(
 function createComponentState() {
   describe('createComponentState', () => {
     it('should create component state', waitForAsync(() => {
-      spyOn(TestBed.inject(OpenResponseService), 'isCompletedV2').and.returnValue(true);
+      vi.spyOn(TestBed.inject(OpenResponseService), 'isCompletedV2').mockReturnValue(true);
       component.studentResponse = response;
       component.createComponentState('save').then((componentState: any) => {
         expect(componentState.componentId).toEqual(componentId);
@@ -177,10 +177,10 @@ function createComponentState() {
 
 function createComponentStateAdditionalProcessing() {
   describe('createComponentStateAdditionalProcessing', () => {
-    it('should perform create component state additional processing', (done) => {
-      spyOn(TestBed.inject(OpenResponseService), 'isCompletedV2').and.returnValue(true);
-      spyOn(TestBed.inject(CRaterService), 'isCRaterScoreOnEvent').and.returnValue(true);
-      spyOn(TestBed.inject(CRaterService), 'makeCRaterScoringRequest').and.returnValue(
+    it('should perform create component state additional processing', async () => {
+      vi.spyOn(TestBed.inject(OpenResponseService), 'isCompletedV2').mockReturnValue(true);
+      vi.spyOn(TestBed.inject(CRaterService), 'isCRaterScoreOnEvent').mockReturnValue(true);
+      vi.spyOn(TestBed.inject(CRaterService), 'makeCRaterScoringRequest').mockReturnValue(
         of({
           responses: {
             feedback: {
@@ -193,12 +193,11 @@ function createComponentStateAdditionalProcessing() {
         })
       );
       component.isSubmit = true;
-      component.createComponentState('submit').then((componentState: any) => {
+      await component.createComponentState('submit').then((componentState: any) => {
         expect(componentState.componentId).toEqual(componentId);
         expect(componentState.nodeId).toEqual(nodeId);
         expect(componentState.annotations.length).toEqual(1);
         expect(componentState.annotations[0].data.value).toEqual(1);
-        done();
       });
     });
   });
@@ -209,11 +208,11 @@ function snipButtonClicked() {
     it('should handle snip button clicked', () => {
       component.isDirty = false;
       const componentState = createComponentStateObject(response);
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getLatestComponentStateByNodeIdAndComponentId'
-      ).and.returnValue(componentState);
-      const addNoteSpy = spyOn(TestBed.inject(NotebookService), 'addNote');
+      ).mockReturnValue(componentState);
+      const addNoteSpy = vi.spyOn(TestBed.inject(NotebookService), 'addNote');
       component.snipButtonClicked({});
       expect(addNoteSpy).toHaveBeenCalled();
     });
@@ -271,13 +270,13 @@ function hasFeedback() {
 }
 
 function expectHasFeedbackToBe(isCRaterEnabled: boolean, value: boolean) {
-  spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').and.returnValue(isCRaterEnabled);
+  vi.spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').mockReturnValue(isCRaterEnabled);
   expect(component.hasFeedback()).toEqual(value);
 }
 
 function checkHasFeedbackWhenCRaterIsNotEnabled() {
   it('should check has feedback when crater is not enabled', () => {
-    spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').and.returnValue(false);
+    vi.spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').mockReturnValue(false);
     expect(component.hasFeedback()).toEqual(false);
   });
 }
@@ -288,7 +287,7 @@ function checkHasFeedbackWhenCRaterIsEnabledAndNotShowFeedbackOrScore() {
       showFeedback: false,
       showScore: false
     };
-    spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').and.returnValue(true);
+    vi.spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').mockReturnValue(true);
     expect(component.hasFeedback()).toEqual(false);
   });
 }
@@ -299,7 +298,7 @@ function checkHasFeedbackWhenCRaterIsEnabledAndShowFeedback() {
       showFeedback: true,
       showScore: false
     };
-    spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').and.returnValue(true);
+    vi.spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').mockReturnValue(true);
     expect(component.hasFeedback()).toEqual(true);
   });
 }
@@ -310,7 +309,7 @@ function checkHasFeedbackWhenCRaterIsEnabledAndShowScore() {
       showFeedback: false,
       showScore: true
     };
-    spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').and.returnValue(true);
+    vi.spyOn(TestBed.inject(CRaterService), 'isCRaterEnabled').mockReturnValue(true);
     expect(component.hasFeedback()).toEqual(true);
   });
 }

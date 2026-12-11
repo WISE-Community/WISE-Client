@@ -133,7 +133,7 @@ describe('TeacherEditProfileComponent', () => {
     const testBedUserService = TestBed.inject(UserService);
     const user = component.user;
     user.isGoogleUser = true;
-    spyOn(testBedUserService, 'getUser').and.returnValue(new BehaviorSubject(user as User));
+    vi.spyOn(testBedUserService, 'getUser').mockReturnValue(new BehaviorSubject(user as User));
     component.getUser();
     fixture.detectChanges();
     expect(component.editProfileFormGroup.get('email').disabled).toBe(true);

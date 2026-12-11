@@ -25,7 +25,7 @@ describe('ComponentTypeSelectorComponent', () => {
     });
     fixture = TestBed.createComponent(ComponentTypeSelectorComponent);
     const componentTypeService = TestBed.inject(ComponentTypeService);
-    spyOn(componentTypeService, 'getComponentGroups').and.returnValue([
+    vi.spyOn(componentTypeService, 'getComponentGroups').mockReturnValue([
       {
         name: 'View Information',
         types: [
@@ -149,10 +149,10 @@ describe('ComponentTypeSelectorComponent', () => {
     ]);
 
     configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getConfigParam').and.returnValue(true);
+    vi.spyOn(configService, 'getConfigParam').mockReturnValue(true);
     userService = TestBed.inject(UserService);
     userService.isAuthenticated = true;
-    spyOn(userService, 'getRoles').and.returnValue(['researcher', 'teacher']);
+    vi.spyOn(userService, 'getRoles').mockReturnValue(['researcher', 'teacher']);
     component = fixture.componentInstance;
     component.componentType = 'OpenResponse';
     fixture.detectChanges();
@@ -197,7 +197,7 @@ function selectComponent() {
       expect(component.componentType).toEqual('HTML');
       expect(
         await (await componentTypeSelectorHarness.getPreviousComponentTypeButton()).isDisabled()
-      ).toBeTrue();
+      ).toBe(true);
     });
   });
   describe('select last component type', () => {
@@ -210,7 +210,7 @@ function selectComponent() {
       expect(component.componentType).toEqual('ShowGroupWork');
       expect(
         await (await componentTypeSelectorHarness.getNextComponentTypeButton()).isDisabled()
-      ).toBeTrue();
+      ).toBe(true);
     });
   });
 }

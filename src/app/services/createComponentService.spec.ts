@@ -24,7 +24,7 @@ describe('CreateComponentService', () => {
     componentServiceLookupService = TestBed.inject(ComponentServiceLookupService);
     projectService = TestBed.inject(TeacherProjectService);
     service = TestBed.inject(CreateComponentService);
-    spyOn(projectService, 'getNode').and.returnValue(node);
+    vi.spyOn(projectService, 'getNode').mockReturnValue(node);
   });
   create_NullInsertAfterComponentId();
   create_NonNullInsertAfterComponentId();

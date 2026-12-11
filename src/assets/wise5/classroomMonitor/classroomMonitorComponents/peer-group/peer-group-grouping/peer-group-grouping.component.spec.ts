@@ -25,7 +25,7 @@ describe('PeerGroupGroupingComponent', () => {
     container2 = createContainer(2);
     component = fixture.componentInstance;
     component.grouping = { id: 1 };
-    dialogOpenSpy = spyOn(TestBed.inject(MatDialog), 'open');
+    dialogOpenSpy = vi.spyOn(TestBed.inject(MatDialog), 'open');
     fixture.detectChanges();
   });
 
@@ -66,7 +66,7 @@ describe('PeerGroupGroupingComponent', () => {
   });
 
   it('should drop workgroup onto different container', () => {
-    dialogOpenSpy.and.callThrough();
+    dialogOpenSpy;
     const event = createEvent(1, container1, container2);
     component.dropWorkgroup(event);
     expect(dialogOpenSpy).toHaveBeenCalled();
@@ -81,10 +81,13 @@ describe('PeerGroupGroupingComponent', () => {
   });
 
   function dropWorkgroupAndRespond(confirmResponse: boolean): void {
-    const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of(confirmResponse), close: null });
-    const dialogOpenConfirmSpy = dialogOpenSpy.and.returnValue(dialogRefSpyObj);
+    const dialogRefSpyObj = {
+      afterClosed: vi.fn().mockReturnValue(of(confirmResponse)),
+      close: vi.fn().mockReturnValue(null)
+    };
+    const dialogOpenConfirmSpy = dialogOpenSpy.mockReturnValue(dialogRefSpyObj);
     const event = createEvent(1, container1, container2);
-    const emitSpy = spyOn(component.moveWorkgroup, 'emit');
+    const emitSpy = vi.spyOn(component.moveWorkgroup, 'emit');
     expect(container2.element.nativeElement.classList.contains('primary-bg')).toBeTruthy();
     component.dropWorkgroup(event);
     expect(dialogOpenConfirmSpy).toHaveBeenCalled();

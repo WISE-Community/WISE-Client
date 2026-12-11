@@ -30,20 +30,20 @@ describe('EditOpenResponseAdvancedComponent', () => {
 
   beforeEach(() => {
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({} as ComponentContent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(true);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({} as ComponentContent);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(true);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([
       'node1',
       'node2',
       'node3'
     ]);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
     fixture = TestBed.createComponent(EditOpenResponseAdvancedComponent);
     component = fixture.componentInstance;
-    spyOn(component, 'setShowSubmitButtonValue').and.callFake(() => {});
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'setShowSubmitButtonValue').mockImplementation(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -86,7 +86,7 @@ function scoringRuleDeleteClicked() {
     it('should handle moving a scoring rule down', () => {
       component.componentContent.cRater = component.createCRaterObject();
       component.componentContent.cRater.scoringRules = [scoringRule1, scoringRule2, scoringRule3];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.scoringRuleDeleteClicked(1);
       expect(component.componentContent.cRater.scoringRules.length).toEqual(2);
       expect(component.componentContent.cRater.scoringRules[0]).toEqual(scoringRule1);
@@ -132,7 +132,7 @@ function multipleAttemptScoringRuleDeleteClicked() {
         multipleAttemptScoringRule2,
         multipleAttemptScoringRule3
       ];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.multipleAttemptScoringRuleDeleteClicked(1);
       expect(component.componentContent.cRater.multipleAttemptScoringRules.length).toEqual(2);
       expect(component.componentContent.cRater.multipleAttemptScoringRules[0]).toEqual(
@@ -210,7 +210,7 @@ function notificationDeleteClicked() {
       component.componentContent.notificationSettings.notifications[0].dismissCode = 'a';
       component.componentContent.notificationSettings.notifications[1].dismissCode = 'b';
       component.componentContent.notificationSettings.notifications[2].dismissCode = 'c';
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.notificationDeleteClicked(1);
       expect(component.componentContent.notificationSettings.notifications.length).toEqual(2);
       expect(component.componentContent.notificationSettings.notifications[0].dismissCode).toEqual(
@@ -234,7 +234,7 @@ function useCustomCompletionCriteriaClicked() {
     });
     it('should turn off custom completion criteria', () => {
       component.useCustomCompletionCriteria = true;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.componentContent.completionCriteria = component.createCompletionCriteria();
       component.useCustomCompletionCriteriaClicked({});
       expect(component.componentContent.completionCriteria).toBeUndefined();
@@ -287,7 +287,7 @@ function deleteCompletionCriteria() {
           criteria: [completionCriteria1, completionCriteria2, completionCriteria3]
         }
       } as OpenResponseContent;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteCompletionCriteria(1);
       expect(component.componentContent.completionCriteria.criteria.length).toEqual(2);
       expect(component.componentContent.completionCriteria.criteria[0]).toEqual(

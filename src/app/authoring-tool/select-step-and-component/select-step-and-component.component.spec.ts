@@ -40,9 +40,9 @@ describe('SelectStepAndComponentComponent', () => {
     component.allowedComponentTypes = ['OpenResponse'];
     component.thisComponentId = componentId1;
     projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getStepNodeIds').and.returnValue(nodeIds);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue(nodeIds);
-    spyOn(projectService, 'getNodePositionAndTitle').and.callFake((nodeId: string) => {
+    vi.spyOn(projectService, 'getStepNodeIds').mockReturnValue(nodeIds);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue(nodeIds);
+    vi.spyOn(projectService, 'getNodePositionAndTitle').mockImplementation((nodeId: string) => {
       switch (nodeId) {
         case nodeId1:
           return nodeTitle1;
@@ -72,9 +72,9 @@ function selectStep() {
         const selectComponent = await selectComponentHarness.getSelect();
         await selectComponent.open();
         const options = await selectComponent.getOptions();
-        expect(await options[0].isDisabled()).toBeTrue();
-        expect(await options[1].isDisabled()).toBeTrue();
-        expect(await options[2].isDisabled()).toBeFalse();
+        expect(await options[0].isDisabled()).toBe(true);
+        expect(await options[1].isDisabled()).toBe(true);
+        expect(await options[2].isDisabled()).toBe(false);
       });
     });
     describe('when the step has no components that can be selected', () => {
@@ -116,7 +116,7 @@ function createComponent(id: string, type: string): any {
 }
 
 function setUpGetComponentsSpy(components: any[]): void {
-  spyOn(TestBed.inject(ProjectService), 'getComponents').and.returnValue(components);
+  vi.spyOn(TestBed.inject(ProjectService), 'getComponents').mockReturnValue(components);
 }
 
 async function setComponentsAndCallStepChanged(

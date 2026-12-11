@@ -105,7 +105,7 @@ function generateUrlParameters() {
   describe('generateUrlParameters', () => {
     it('should generate url parameters when there are no parameters', () => {
       component['urlWithoutParameters'] = urlWithoutParameters;
-      const generatedUrlSpy = spyOn(component.generatedUrl, 'emit').and.callFake(() => {});
+      const generatedUrlSpy = vi.spyOn(component.generatedUrl, 'emit').mockImplementation(() => {});
       component.generateUrlParameters();
       expect(generatedUrlSpy).toHaveBeenCalledWith(`${urlWithoutParameters}`);
     });
@@ -115,7 +115,7 @@ function generateUrlParameters() {
         city: cityValue,
         onlyEnableParameter: walkToSchoolValue
       };
-      const generatedUrlSpy = spyOn(component.generatedUrl, 'emit').and.callFake(() => {});
+      const generatedUrlSpy = vi.spyOn(component.generatedUrl, 'emit').mockImplementation(() => {});
       component.generateUrlParameters();
       expect(generatedUrlSpy).toHaveBeenCalledWith(
         `${urlWithoutParameters}?city=${cityValue}&onlyEnableParameter=${walkToSchoolValue}`
@@ -127,7 +127,7 @@ function generateUrlParameters() {
         city: '',
         onlyEnableParameter: walkToSchoolValue
       };
-      const generatedUrlSpy = spyOn(component.generatedUrl, 'emit').and.callFake(() => {});
+      const generatedUrlSpy = vi.spyOn(component.generatedUrl, 'emit').mockImplementation(() => {});
       component.generateUrlParameters();
       expect(generatedUrlSpy).toHaveBeenCalledWith(
         `${urlWithoutParameters}?onlyEnableParameter=${walkToSchoolValue}`

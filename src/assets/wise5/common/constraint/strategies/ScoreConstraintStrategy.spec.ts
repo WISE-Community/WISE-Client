@@ -16,9 +16,9 @@ let strategy: ScoreConstraintStrategy;
 describe('ScoreConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     annotationService = TestBed.inject(AnnotationService);
     configService = TestBed.inject(ConfigService);
     dataService = TestBed.inject(StudentDataService);
@@ -49,8 +49,8 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, score: number, expected: boolean): void {
-  spyOn(configService, 'getWorkgroupId').and.returnValue(1);
-  spyOn(annotationService, 'getLatestScoreAnnotation').and.returnValue({} as Annotation);
-  spyOn(annotationService, 'getScoreValueFromScoreAnnotation').and.returnValue(score);
+  vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(1);
+  vi.spyOn(annotationService, 'getLatestScoreAnnotation').mockReturnValue({} as Annotation);
+  vi.spyOn(annotationService, 'getScoreValueFromScoreAnnotation').mockReturnValue(score);
   expect(strategy.evaluate(criteria)).toEqual(expected);
 }

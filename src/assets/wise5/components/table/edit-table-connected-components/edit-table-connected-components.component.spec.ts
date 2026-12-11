@@ -1,6 +1,6 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/edit-connected-components.component.spec';
+import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/connected-component-test-helper';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { EditTableConnectedComponentsComponent } from './edit-table-connected-components.component';
 
@@ -30,7 +30,7 @@ function afterComponentIdChanged() {
     it('should remove the showDataAtMouseX field if the connected component is not Graph', () => {
       const connectedComponent = createConnectedComponentObject(nodeId1, componentId1);
       connectedComponent.showDataAtMouseX = true;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('Table');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('Table');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.showDataAtMouseX).toBeUndefined();
     });

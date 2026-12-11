@@ -7,8 +7,8 @@ describe('IsSubmitNumberEvaluator', () => {
       const response_2nd_submit = createResponseWithSubmitNumber(2);
       const response_3rd_submit = createResponseWithSubmitNumber(3);
       const evaluator_2 = new IsSubmitNumberEvaluator('isSubmitNumber(2)');
-      expect(evaluator_2.evaluate(response_2nd_submit)).toBeTrue();
-      expect(evaluator_2.evaluate(response_3rd_submit)).toBeFalse();
+      expect(evaluator_2.evaluate(response_2nd_submit)).toBe(true);
+      expect(evaluator_2.evaluate(response_3rd_submit)).toBe(false);
     });
   });
 });

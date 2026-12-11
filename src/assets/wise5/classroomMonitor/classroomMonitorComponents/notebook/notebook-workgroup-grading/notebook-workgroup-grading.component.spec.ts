@@ -36,7 +36,7 @@ function toggleExpand() {
 
 function testToggleExpand(expandValueBefore: boolean, expandValueAfter: boolean) {
   component.expand = expandValueBefore;
-  const onUpdateExpandSpy = spyOn(component.onUpdateExpand, 'emit');
+  const onUpdateExpandSpy = vi.spyOn(component.onUpdateExpand, 'emit');
   component.toggleExpand();
   expect(onUpdateExpandSpy).toHaveBeenCalledWith({
     workgroupId: workgroupId,

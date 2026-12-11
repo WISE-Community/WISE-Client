@@ -37,14 +37,14 @@ describe('LabelStudentComponent', () => {
       canCreateLabels: true
     };
     component.component = new Component(componentContent, null);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'giveFocusToLabelTextInput').and.callFake(() => {});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'giveFocusToLabelTextInput').mockImplementation(() => {});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     loader = TestbedHarnessEnvironment.loader(fixture);
     fixture.detectChanges();
   });
@@ -120,7 +120,7 @@ function setStudentWork() {
     const componentState = createComponentState(
       createStudentDataObject(labels, backgroundImage, version)
     );
-    spyOn(component.canvas, 'setBackgroundImage').and.callFake(() => {});
+    vi.spyOn(component.canvas, 'setBackgroundImage').mockImplementation(() => {});
     component.setStudentWork(componentState);
     expect(component.studentDataVersion).toEqual(2);
     expect(component.labels.length).toEqual(3);
@@ -249,7 +249,7 @@ function getUnoccupiedPointLocation() {
     expect(unoccupiedPointLocation.pointY).toEqual(80);
   });
   it('should get unoccupied point location when there are occupied points', () => {
-    spyOn(component, 'getLabelData').and.returnValue([
+    vi.spyOn(component, 'getLabelData').mockReturnValue([
       { pointX: 80, pointY: 80 },
       { pointX: 280, pointY: 80 }
     ]);
