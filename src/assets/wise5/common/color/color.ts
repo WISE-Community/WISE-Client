@@ -31,16 +31,18 @@ function isRGB(str: string): boolean {
 }
 
 /**
- * The colors for the branch path steps. The colors are from
- * http://colorbrewer2.org/export/colorbrewer.js, 'qualitative', 'Set2'.
+ * The colors for the branch path steps. Chosen for accessibility with small
+ * dark text (WCAG AAA contrast ≥ 7.8:1 against #000000) and colorblind
+ * distinguishability with min pairwise ΔE00 across all vision types: 9.1
+ * (normal), 5.7 (protanopia), 5.6 (deuteranopia), and 8.1 (tritanopia).
  */
 export const branchPathBackgroundColors = [
-  '#66c2a5',
-  '#fc8d62',
-  '#8da0cb',
-  '#e78ac3',
-  '#a6d854',
-  '#ffd92f',
-  '#e5c494',
-  '#b3b3b3'
+  '#8CB4FA',
+  '#F4E5A2',
+  '#E6A2D7',
+  '#B5E2FB',
+  '#B795CF',
+  '#9099F1',
+  '#CB8D9D',
+  '#CDD0D2'
 ];
