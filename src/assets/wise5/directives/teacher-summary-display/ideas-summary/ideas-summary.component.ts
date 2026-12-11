@@ -206,6 +206,9 @@ export class IdeasSummaryComponent
   }
 
   override ngOnChanges(changes: SimpleChanges): void {
+    if (changes.periodId) {
+      this.expandedIdeaIds.clear();
+    }
     super.ngOnChanges(changes);
     if (changes.periodId || changes.componentId || changes.nodeId) {
       this.initPresentationStore();

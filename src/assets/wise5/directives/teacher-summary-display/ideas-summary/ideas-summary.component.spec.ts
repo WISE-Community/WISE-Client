@@ -1,5 +1,6 @@
 import { Annotation } from '../../../common/Annotation';
 import { AnnotationService } from '../../../services/annotationService';
+import { SimpleChange } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -172,6 +173,25 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
       // Collapse first row
       component['toggleRow'](rows[0]);
       expect(component['isExpanded'](rows[0])).toBe(false);
+    });
+
+    it('collapses all expanded rows when period changes', () => {
+      const rows = component['dataSource'].data;
+      component['toggleRow'](rows[0]);
+      component['toggleRow'](rows[1]);
+      expect(component['expandedIdeaIds'].size).toBe(2);
+      expect(component['isExpanded'](rows[0])).toBe(true);
+      expect(component['isExpanded'](rows[1])).toBe(true);
+
+      component.periodId = 2;
+      component.ngOnChanges({
+        periodId: new SimpleChange(1, 2, false)
+      });
+      fixture.detectChanges();
+
+      expect(component['expandedIdeaIds'].size).toBe(0);
+      expect(component['isExpanded'](component['dataSource'].data[0])).toBe(false);
+      expect(component['isExpanded'](component['dataSource'].data[1])).toBe(false);
     });
 
     it('filters ideas by idea text', () => {
