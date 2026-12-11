@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, flushMicrotasks, TestBed, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MatDialog } from '@angular/material/dialog';
 import { MockComponents, MockProvider } from 'ng-mocks';
@@ -109,6 +109,43 @@ describe('AdvancedProjectAuthoringComponent', () => {
 
     expect(jsonValidityMessages).toEqual([true, false, true]);
   });
+
+  it('should save valid JSON after one second without leaving the textarea', fakeAsync(() => {
+    const textarea: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+    document.body.appendChild(fixture.nativeElement);
+    textarea.focus();
+    setEditorText('{"theme":"updated"}');
+
+    tick(999);
+    expect(saveProjectSpy).not.toHaveBeenCalled();
+    tick(1);
+
+    expect(document.activeElement).toBe(textarea);
+    expect(projectService.setProject).toHaveBeenCalledWith({ theme: 'updated' });
+    expect(saveProjectSpy).toHaveBeenCalledTimes(1);
+    fixture.detectChanges();
+    const undoButton = fixture.debugElement.query(By.css('.unit-json-editor button')).nativeElement;
+    expect(undoButton.disabled).toBeTrue();
+    fixture.nativeElement.remove();
+  }));
+
+  it('should save immediately on focus-out without saving again after the debounce', fakeAsync(() => {
+    setEditorText('{"theme":"updated"}');
+    const textarea: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+    textarea.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    tick(1000);
+
+    expect(saveProjectSpy).toHaveBeenCalledTimes(1);
+  }));
+
+  it('should cancel a pending save when changes are undone', fakeAsync(() => {
+    setEditorText('{"theme":"updated"}');
+    component['undoProjectJSONStringChanges']();
+    tick(1000);
+
+    expect(saveProjectSpy).not.toHaveBeenCalled();
+    expect(component['hasUnsavedProjectJSONChanges']()).toBeFalse();
+  }));
 
   it('should not save invalid JSON', () => {
     component['projectJSONStringChanged']('{"title":');
