@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -44,6 +44,7 @@ export class ChooseImportComponentComponent implements OnInit {
     private configService: ConfigService,
     private dataService: TeacherDataService,
     private importComponentService: ImportComponentService,
+    private location: Location,
     private projectAssetService: ProjectAssetService,
     private projectService: TeacherProjectService,
     private route: ActivatedRoute,
@@ -64,11 +65,11 @@ export class ChooseImportComponentComponent implements OnInit {
   }
 
   protected previewProject(): void {
-    window.open(`${this.project.previewProjectURL}`);
+    window.open(this.location.prepareExternalUrl(this.project.previewProjectURL));
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.project.previewProjectURL}/${node.id}`);
+    window.open(this.location.prepareExternalUrl(`${this.project.previewProjectURL}/${node.id}`));
   }
 
   protected import(): void {

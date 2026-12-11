@@ -1,4 +1,5 @@
-import { Directive, OnInit } from '@angular/core';
+import { Directive, inject, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfigService } from '../../../services/configService';
 import { CopyNodesService } from '../../../services/copyNodesService';
@@ -11,6 +12,7 @@ import { ensureDefaultIcon } from '../../../common/Node';
 @Directive()
 export abstract class AbstractImportStepComponent implements OnInit {
   protected importProjectId: number;
+  protected location = inject(Location);
   protected submitting: boolean;
   protected target: AddStepTarget;
 

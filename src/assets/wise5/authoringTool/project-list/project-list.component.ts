@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ConfigService } from '../../services/configService';
 import { CopyProjectService } from '../../services/copyProjectService';
@@ -41,6 +41,7 @@ export class ProjectListComponent implements OnInit, OnDestroy {
     private configService: ConfigService,
     private copyProjectService: CopyProjectService,
     private dialog: MatDialog,
+    private location: Location,
     private router: Router,
     private sessionService: SessionService
   ) {}
@@ -139,7 +140,9 @@ export class ProjectListComponent implements OnInit, OnDestroy {
   }
 
   private getContactPageLink(projectId: number, runId?: number): string {
-    let link = `${this.configService.getWISEBaseURL()}/contact?authoringFailed=true&projectId=${projectId}`;
+    let link = this.location.prepareExternalUrl(
+      `${this.configService.getWISEBaseURL()}/contact?authoringFailed=true&projectId=${projectId}`
+    );
     if (runId) {
       link += `&runId=${runId}`;
     }
@@ -147,7 +150,11 @@ export class ProjectListComponent implements OnInit, OnDestroy {
   }
 
   protected previewProject(projectId: number): void {
-    window.open(`${this.configService.getWISEBaseURL()}/preview/unit/${projectId}`);
+    window.open(
+      this.location.prepareExternalUrl(
+        `${this.configService.getWISEBaseURL()}/preview/unit/${projectId}`
+      )
+    );
   }
 
   protected goHome(): void {

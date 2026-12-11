@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Location } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ProjectService } from '../../services/projectService';
@@ -14,6 +15,7 @@ export class SubmitSurveyComponent {
   private genericSubmitWarning = $localize`Are you sure you want to submit your final responses?`;
 
   constructor(
+    private location: Location,
     private nodeStatusService: NodeStatusService,
     private projectService: ProjectService,
     private sessionService: SessionService
@@ -54,6 +56,8 @@ export class SubmitSurveyComponent {
   private logOut(): void {
     this.sessionService
       .logOutWithoutHomeRedirect()
-      .subscribe(() => (window.location.href = `/survey/completed`));
+      .subscribe(
+        () => (window.location.href = this.location.prepareExternalUrl('/survey/completed'))
+      );
   }
 }

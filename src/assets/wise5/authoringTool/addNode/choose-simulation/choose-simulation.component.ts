@@ -108,7 +108,7 @@ export class ChooseSimulationComponent extends AbstractImportStepComponent {
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.project.previewProjectURL}/${node.id}`);
+    window.open(this.location.prepareExternalUrl(`${this.project.previewProjectURL}/${node.id}`));
   }
 
   protected itemSelected(item: any): void {

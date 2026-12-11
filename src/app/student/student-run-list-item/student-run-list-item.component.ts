@@ -17,7 +17,7 @@ import {
   MatCardSubtitle,
   MatCardActions
 } from '@angular/material/card';
-import { NgClass, NgTemplateOutlet, DatePipe } from '@angular/common';
+import { NgClass, NgTemplateOutlet, DatePipe, Location } from '@angular/common';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -54,6 +54,7 @@ export class StudentRunListItemComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private configService: ConfigService,
     public dialog: MatDialog,
+    private location: Location,
     private studentService: StudentService,
     private userService: UserService
   ) {}
@@ -99,7 +100,7 @@ export class StudentRunListItemComponent implements OnInit {
     this.studentService
       .launchRun(this.run.id, this.run.workgroupId, presentUserIds, absentUserIds)
       .subscribe((response: any) => {
-        window.location.href = response.startProjectUrl;
+        window.location.href = this.location.prepareExternalUrl(response.startProjectUrl);
       });
   }
 

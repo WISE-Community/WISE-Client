@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,6 +14,7 @@ export class CardSelectorComponent {
   @Input() items: any[] = [];
   @Output() itemSelected: any = new EventEmitter();
   @Input() previewProjectUrl: string;
+  private location = inject(Location);
   private selectedItem: any;
 
   protected isItemSelected(item: any): boolean {
@@ -21,7 +22,7 @@ export class CardSelectorComponent {
   }
 
   protected previewItem(item: any): void {
-    window.open(`${this.previewProjectUrl}/${item.id}`, '_blank');
+    window.open(this.location.prepareExternalUrl(`${this.previewProjectUrl}/${item.id}`), '_blank');
   }
 
   selectItem(item: any): void {
