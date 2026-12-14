@@ -3245,7 +3245,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">69,72</context>
         </context-group>
-        <target state="needs-translation">Construct explanations through reflection and discussion</target>
+        <target state="translated">反省と議論を通じて説明を作成する</target>
       </trans-unit>
       <trans-unit id="3273329944359332945" datatype="html">
         <source>Design and build evidence-based solutions</source>
@@ -3253,7 +3253,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">73,78</context>
         </context-group>
-        <target state="needs-translation">Design and build evidence-based solutions</target>
+        <target state="translated">エビデンスに基づくソリューションの構築</target>
       </trans-unit>
       <trans-unit id="5215529784637222349" datatype="html">
         <source>Inquiry-Based Learning</source>
@@ -3261,7 +3261,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">79,81</context>
         </context-group>
-        <target state="needs-translation">Inquiry-Based Learning</target>
+        <target state="translated">探究型学習</target>
       </trans-unit>
       <trans-unit id="8384350921231374772" datatype="html">
         <source> WISE engages students in the methods of real scientists and engineers. We take a multidisciplinary approach so that students learn inquiry through activities that emphasize essential skills in reading, writing, and multimedia literacy. Many of our units are also project-based and feature hands-on design challenges. </source>
@@ -3269,7 +3269,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">81,87</context>
         </context-group>
-        <target state="needs-translation"> WISE engages students in the methods of real scientists and engineers. We take a multidisciplinary approach so that students learn inquiry through activities that emphasize essential skills in reading, writing, and multimedia literacy. Many of our units are also project-based and feature hands-on design challenges. </target>
+        <target state="translated"> WISEでは、生徒たちが実際の科学者やエンジニアの手法に触れられるようにしています。私たちは学際的なアプローチを採用しており、生徒たちは、読み書きやマルチメディア・リテラシーといった不可欠なスキルを重視した活動を通じて、探究のあり方を学びます。また、多くの単元がプロジェクト型学習となっており、実際に手を動かして取り組む設計課題も盛り込まれています。 </target>
       </trans-unit>
       <trans-unit id="799320531883861298" datatype="html">
         <source> With WISE inquiry units, students not only learn skills that prepare them to be successful in STEM. They also learn skills necessary to be responsible, critical thinking citizens. </source>
@@ -3277,7 +3277,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">87,92</context>
         </context-group>
-        <target state="needs-translation"> With WISE inquiry units, students not only learn skills that prepare them to be successful in STEM. They also learn skills necessary to be responsible, critical thinking citizens. </target>
+        <target state="translated"> WISEの探究型学習ユニットを通じて、生徒たちはSTEM分野で成功するために必要なスキルを身につけるだけでなく、責任ある、批判的思考を備えた市民となるために不可欠なスキルも習得します。 </target>
       </trans-unit>
       <trans-unit id="1691431025787184750" datatype="html">
         <source>Standards-Aligned Curricula</source>
@@ -3373,7 +3373,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">232,237</context>
         </context-group>
-        <target state="needs-translation"> WISE provides a simple user interface, cognitive hints, embedded assessments, and online discussions, as well as tools for drawing, annotation, concept mapping, diagramming, and graphing. </target>
+        <target state="translated"> WISEは、シンプルなユーザーインターフェース、認知的ヒント、組み込み型の評価、オンラインディスカッションを提供するほか、描画、注釈付け、コンセプトマッピング、図解、グラフ作成のためのツールも備えています。 </target>
       </trans-unit>
       <trans-unit id="1707310959422416033" datatype="html">
         <source> Students conduct investigations using interactive simulations and models. A notebook tool helps students collect ideas and organize evidence into research and design reports. WISE units promote self-monitoring through collaborative reflection activities as well as automated, personalized guidance and adaptive instruction. </source>
@@ -3381,7 +3381,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">237,243</context>
         </context-group>
-        <target state="needs-translation"> Students conduct investigations using interactive simulations and models. A notebook tool helps students collect ideas and organize evidence into research and design reports. WISE units promote self-monitoring through collaborative reflection activities as well as automated, personalized guidance and adaptive instruction. </target>
+        <target state="translated"> 生徒は、インタラクティブなシミュレーションやモデルを用いて探究活動を行います。ノートブックツールは、生徒がアイデアを収集し、証拠を整理して、研究・設計レポートにまとめることを支援します。WISEの各単元では、協働的な振り返り活動に加え、自動化された個別ガイダンスや適応的な指導を通じて、生徒自身の自己モニタリングが促進されます。 </target>
       </trans-unit>
       <trans-unit id="8550806866234190053" datatype="html">
         <source>Comprehensive Instructional Supports</source>
@@ -3405,7 +3405,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">257,261</context>
         </context-group>
-        <target state="needs-translation"> By facilitating these necessary but time-consuming tasks, teachers are free to focus on what makes them indispensable: providing quality instruction to individual students. </target>
+        <target state="translated"> こうした必要不可欠でありながら時間を要する業務を円滑化することで、教師は、自分たちが不可欠な存在である所以――すなわち、個々の生徒に対して質の高い指導を行うこと――に専念できるようになる。 </target>
       </trans-unit>
       <trans-unit id="4022911629839473031" datatype="html">
         <source>WISE teacher progress</source>
@@ -3693,7 +3693,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-security/forgot-student-password-security.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">Incorrect answer, please try again. If you can't remember the answer to your security question, please ask your teacher to change your password or contact us for assistance.</target>
+        <target state="translated">回答が正しくありません。もう一度お試しください。セキュリティの質問の答えを思い出せない場合は、先生にパスワードの変更を依頼するか、サポートまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="2665717943411228451" datatype="html">
         <source>Recaptcha failed. Please reload the page and try again.</source>
