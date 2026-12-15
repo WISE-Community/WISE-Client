@@ -113,6 +113,7 @@
             "test": {
               "polyfills": [
                 "@angular/localize/init",
+                "src/happy-dom-polyfills.ts",
                 "zone.js"
               ],
               "assets": [
