@@ -250,7 +250,7 @@ function injectAssetPaths() {
       expectHtmlInjected(html, html);
     });
     it('should not inject twice with a root-relative base URL', () => {
-      (configService.getConfigParam as jasmine.Spy).and.returnValue('/curriculum/12345/');
+      vi.mocked(configService.getConfigParam).mockReturnValue('/curriculum/12345/');
       const html = '<img src="a (1).png"><a href="b.pdf">b</a>';
       const once = service.replaceAssetPaths(html);
       expect(once).toEqual(
