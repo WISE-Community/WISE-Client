@@ -93,7 +93,6 @@
     "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^9.8.8",
     "babel-loader": "^8.2.4",
-    "canvas": "^3.0.0",
     "commitizen": "^4.2.4",
     "cssnano": "^5.1.12",
     "cz-conventional-changelog": "^3.3.0",
@@ -127,7 +126,8 @@
     "tslint": "~6.1.0",
     "typescript": "^5.5.0",
     "url-loader": "^4.1.1",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "vitest-canvas-mock": "^1.2.0"
   },
   "overrides": {
     "form-data": "^2.5.5",
