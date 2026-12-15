@@ -1140,7 +1140,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-component-teacher-reflections/edit-component-teacher-reflections.component.html</context>
           <context context-type="linenumber">9,14</context>
         </context-group>
-        <target state="needs-translation">These questions will only appear for teachers (in the Grade by Step view for this activity in the Teacher Tools).</target>
+        <target state="translated">これらの質問は、教師に対してのみ表示されます（教師用ツール内の、当該アクティビティに関する「ステップごとの採点（Grade by Step）」ビューにおいて表示されます）。</target>
       </trans-unit>
       <trans-unit id="538784795536579313" datatype="html">
         <source>Add teacher reflection question</source>
@@ -1505,7 +1505,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-question-bank/edit-question-bank.component.html</context>
           <context context-type="linenumber">47,49</context>
         </context-group>
-        <target state="needs-translation">Reference Activity:</target>
+        <target state="translated">参照アクティビティ:</target>
       </trans-unit>
       <trans-unit id="3246427824711898331" datatype="html">
         <source>Pre Prompt (Optional)</source>
@@ -4409,7 +4409,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">54,57</context>
         </context-group>
-        <target state="needs-translation"> Choose the start date. Students will not be able to use the project until this date. </target>
+        <target state="translated"> 開始日を選択してください。この日付になるまで、受講者はプロジェクトを利用できません。 </target>
       </trans-unit>
       <trans-unit id="6603718829739376035" datatype="html">
         <source>Click &quot;Create Run&quot;.</source>
@@ -4421,7 +4421,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">56,57</context>
         </context-group>
-        <target state="needs-translation">Click "Create Run".</target>
+        <target state="translated">「実行を作成」をクリックします。</target>
       </trans-unit>
       <trans-unit id="1684155091033502677" datatype="html">
         <source>The run will be created and added to your Teacher Home.</source>
@@ -4445,7 +4445,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">59,64</context>
         </context-group>
-        <target state="needs-translation"> Copy the "Access Code" for the new run and write it down somewhere like on the white board. Students will need to use this access code to work on the run you created. </target>
+        <target state="translated"> 新しい「実行（ラン）」の「アクセスコード」をコピーし、ホワイトボードなど、どこかに書き留めておいてください。生徒が作成した「実行」に取り組む際、このアクセスコードが必要になります。 </target>
       </trans-unit>
       <trans-unit id="7775202976992157081" datatype="html">
         <source>Teacher FAQ</source>
@@ -4621,7 +4621,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">32,35</context>
         </context-group>
-        <target state="needs-translation"> Go to the forgot username page and follow the instructions to retrieve your username. </target>
+        <target state="translated"> ユーザー名を忘れた場合のページにアクセスし、画面の指示に従ってユーザー名を確認してください。 </target>
       </trans-unit>
       <trans-unit id="7144976436023577415" datatype="html">
         <source>I forgot my password, how can I change it?</source>
@@ -4637,7 +4637,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">37,40</context>
         </context-group>
-        <target state="needs-translation">Go to the forgot password page and follow the instructions to reset your password.</target>
+        <target state="translated">パスワードを忘れた場合のページにアクセスし、案内に従ってパスワードを再設定してください。</target>
       </trans-unit>
       <trans-unit id="992183088326525592" datatype="html">
         <source>How do I start working on a project?</source>
@@ -4653,7 +4653,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">41,45</context>
         </context-group>
-        <target state="needs-translation"> In order to start working on a project you must obtain an Access Code from your teacher. Once you have an Access Code, follow the directions below. </target>
+        <target state="translated"> プロジェクトの作業を開始するには、担当の先生からアクセスコードを入手する必要があります。アクセスコードを入手したら、以下の手順に従ってください。 </target>
       </trans-unit>
       <trans-unit id="2288542310701074285" datatype="html">
         <source>Log into WISE with your student account.</source>
@@ -4669,7 +4669,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">47,50</context>
         </context-group>
-        <target state="needs-translation"> Click on the "Add Unit" button at the top right of the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/student&quot; target=&quot;_blank&quot;&gt;"/>Student Home Page<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
+        <target state="translated"> <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/student&quot; target=&quot;_blank&quot;&gt;"/>学生用ホームページ<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>の右上にある「ユニットを追加」ボタンをクリックしてください。 </target>
       </trans-unit>
       <trans-unit id="1408807570012860713" datatype="html">
         <source>Enter the Access Code from your teacher.</source>
@@ -4749,7 +4749,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">332,337</context>
         </context-group>
-        <target state="needs-translation"> You can try <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;http://www.wikihow.com/Clear-Your-Browser's-Cache&quot; target=&quot;_blank&quot;         &gt;"/>clearing your browser cache<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a       &gt;"/> and then reloading the WISE web site. </target>
+        <target state="translated"> ブラウザのキャッシュを<x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;http://www.wikihow.com/Clear-Your-Browser's-Cache&quot; target=&quot;_blank&quot;         &gt;"/>削除<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a       &gt;"/>してから、WISEのウェブサイトを再読み込みしてみてください。 </target>
       </trans-unit>
       <trans-unit id="6076026363299172481" datatype="html">
         <source>You can try using a different web browser. We recommend using Chrome or Firefox.</source>
