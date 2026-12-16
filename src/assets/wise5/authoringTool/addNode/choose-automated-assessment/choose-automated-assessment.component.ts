@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TeacherProjectService } from '../../../services/teacherProjectService';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AddStepTarget } from '../../../../../app/domain/addStepTarget';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -32,6 +32,7 @@ export class ChooseAutomatedAssessmentComponent {
   protected projectItems: any;
 
   constructor(
+    private location: Location,
     private projectService: TeacherProjectService,
     protected route: ActivatedRoute,
     protected router: Router
@@ -59,7 +60,7 @@ export class ChooseAutomatedAssessmentComponent {
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.project.previewProjectURL}/${node.id}`);
+    window.open(this.location.prepareExternalUrl(`${this.project.previewProjectURL}/${node.id}`));
   }
 
   protected next(): void {

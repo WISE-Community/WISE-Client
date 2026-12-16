@@ -2,6 +2,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Location } from '@angular/common';
 import { ConfigService } from './configService';
 import { map, Observable, Subject } from 'rxjs';
 
@@ -30,7 +31,8 @@ export class SessionService {
 
   constructor(
     protected http: HttpClient,
-    protected configService: ConfigService
+    protected configService: ConfigService,
+    private location: Location
   ) {}
 
   calculateIntervals(sessionTimeout: number): any {
@@ -51,9 +53,9 @@ export class SessionService {
 
   goHome() {
     this.broadcastExit();
-    window.location.href = this.isAuthenticated()
-      ? `/${this.configService.getConfigParam('userType')}`
-      : '/';
+    window.location.href = this.location.prepareExternalUrl(
+      this.isAuthenticated() ? `/${this.configService.getConfigParam('userType')}` : '/'
+    );
   }
 
   broadcastExit() {
@@ -64,7 +66,7 @@ export class SessionService {
     this.broadcastExit();
     this.http.get(this.configService.getSessionLogOutURL()).subscribe(() => {
       this.sessionActive = false;
-      window.location.href = '/';
+      window.location.href = this.location.prepareExternalUrl('/');
     });
   }
 
@@ -260,6 +262,6 @@ export class SessionService {
   }
 
   protected navigateTo(url: string): void {
-    window.location.href = url;
+    window.location.href = this.location.prepareExternalUrl(url);
   }
 }

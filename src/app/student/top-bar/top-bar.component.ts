@@ -15,7 +15,7 @@ import { Language } from '../../domain/language';
 import { StudentProjectTranslationService } from '../../../assets/wise5/services/studentProjectTranslationService';
 import { ProjectLocale } from '../../domain/projectLocale';
 import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -60,6 +60,7 @@ export class TopBarComponent {
     private dialog: MatDialog,
     private configService: ConfigService,
     private constraintService: ConstraintService,
+    private location: Location,
     private nodeStatusService: NodeStatusService,
     private notificationService: NotificationService,
     private projectService: ProjectService,
@@ -162,11 +163,11 @@ export class TopBarComponent {
   private setHomeURL(): void {
     const userType = this.configService.getConfigParam('userType');
     if (userType === 'student') {
-      this.homeURL = '/student';
+      this.homeURL = this.location.prepareExternalUrl('/student');
     } else if (userType === 'teacher') {
-      this.homeURL = '/teacher';
+      this.homeURL = this.location.prepareExternalUrl('/teacher');
     } else {
-      this.homeURL = '/';
+      this.homeURL = this.location.prepareExternalUrl('/');
     }
   }
 

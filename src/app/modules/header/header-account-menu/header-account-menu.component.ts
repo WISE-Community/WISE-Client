@@ -2,6 +2,7 @@ import { Component, OnInit, Input, SimpleChanges } from '@angular/core';
 import { ConfigService } from '../../../services/config.service';
 import { User } from '../../../domain/user';
 import { HttpClient } from '@angular/common/http';
+import { Location } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -25,7 +26,8 @@ export class HeaderAccountMenuComponent implements OnInit {
 
   constructor(
     private configService: ConfigService,
-    private http: HttpClient
+    private http: HttpClient,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
@@ -52,13 +54,13 @@ export class HeaderAccountMenuComponent implements OnInit {
 
   protected switchToOriginalUser(): void {
     this.http.post(this.switchToOriginalUserURL, {}).subscribe(() => {
-      window.location.href = '/teacher';
+      window.location.href = this.location.prepareExternalUrl('/teacher');
     });
   }
 
   protected logOut(): void {
     this.http.get(this.logOutURL).subscribe(() => {
-      window.location.href = '/';
+      window.location.href = this.location.prepareExternalUrl('/');
     });
   }
 }

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { Location } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { Project } from '../../../domain/project';
 import { TeacherService } from '../../../teacher/teacher.service';
@@ -33,6 +34,7 @@ export class LibraryProjectMenuComponent {
     private archiveProjectService: ArchiveProjectService,
     private configService: ConfigService,
     private dialog: MatDialog,
+    private location: Location,
     private teacherService: TeacherService,
     private userService: UserService
   ) {}
@@ -76,7 +78,9 @@ export class LibraryProjectMenuComponent {
           panelClass: 'dialog-sm'
         });
       } else {
-        window.location.href = `${this.configService.getContextPath()}/teacher/edit/unit/${this.project.id}`;
+        window.location.href = this.location.prepareExternalUrl(
+          `${this.configService.getContextPath()}/teacher/edit/unit/${this.project.id}`
+        );
       }
     });
   }

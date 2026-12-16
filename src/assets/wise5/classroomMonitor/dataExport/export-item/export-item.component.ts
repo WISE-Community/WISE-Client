@@ -14,7 +14,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DataExportService } from '../../../services/dataExportService';
 import { TeacherDataService } from '../../../services/teacherDataService';
 import { AnnotationService } from '../../../services/annotationService';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -70,6 +70,7 @@ export class ExportItemComponent implements OnInit {
     public dataExportService: DataExportService,
     public dataService: TeacherDataService,
     private dialog: MatDialog,
+    private location: Location,
     public projectService: TeacherProjectService,
     private route: ActivatedRoute,
     private router: Router
@@ -144,11 +145,17 @@ export class ExportItemComponent implements OnInit {
   }
 
   protected previewProject(): void {
-    window.open(`${this.configService.getConfigParam('previewProjectURL')}`);
+    window.open(
+      this.location.prepareExternalUrl(this.configService.getConfigParam('previewProjectURL'))
+    );
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.configService.getConfigParam('previewProjectURL')}/${node.id}`);
+    window.open(
+      this.location.prepareExternalUrl(
+        `${this.configService.getConfigParam('previewProjectURL')}/${node.id}`
+      )
+    );
   }
 
   private showDownloadingExportMessage(): void {

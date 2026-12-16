@@ -42,11 +42,11 @@ export class ChooseImportStepComponent extends AbstractImportStepComponent {
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.project.previewProjectURL}/${node.id}`);
+    window.open(this.location.prepareExternalUrl(`${this.project.previewProjectURL}/${node.id}`));
   }
 
   protected previewProject(): void {
-    window.open(`${this.project.previewProjectURL}`);
+    window.open(this.location.prepareExternalUrl(this.project.previewProjectURL));
   }
 
   protected getSelectedNodesToImport(): any[] {

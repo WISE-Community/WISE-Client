@@ -11,7 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { NotificationsMenuComponent } from '../notifications-menu/notifications-menu.component';
 import { PauseScreensMenuComponent } from '../../pause-screens-menu/pause-screens-menu.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -34,7 +34,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 export class TopBarComponent implements OnInit {
   protected avatarColor: any;
   protected canAuthorProject: boolean;
-  protected contextPath: string;
+  protected homeUrl: string;
   @Input() logoPath: string;
   protected newNotifications: Notification[] = [];
   private notificationChangedSubscription: Subscription;
@@ -50,6 +50,7 @@ export class TopBarComponent implements OnInit {
   constructor(
     private configService: ConfigService,
     private dataService: TeacherDataService,
+    private location: Location,
     private notificationService: NotificationService,
     private router: Router,
     private sessionService: SessionService
@@ -67,7 +68,9 @@ export class TopBarComponent implements OnInit {
         this.setNotifications();
       }
     );
-    this.contextPath = this.configService.getContextPath();
+    this.homeUrl = this.location.prepareExternalUrl(
+      `${this.configService.getContextPath()}/teacher`
+    );
     const permissions = this.configService.getPermissions();
     this.canAuthorProject = permissions.canAuthorProject;
     this.runInfo = $localize`Run ID: ${this.runId} | Access Code: ${this.runCode}`;
@@ -123,7 +126,7 @@ export class TopBarComponent implements OnInit {
   }
 
   protected previewProject(): void {
-    window.open(this.dataService.getPreviewUrl());
+    window.open(this.location.prepareExternalUrl(this.dataService.getPreviewUrl()));
   }
 
   protected goHome(): void {

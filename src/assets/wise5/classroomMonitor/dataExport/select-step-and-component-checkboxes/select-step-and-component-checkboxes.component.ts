@@ -7,7 +7,7 @@ import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatIcon } from '@angular/material/icon';
 import { MatCheckbox } from '@angular/material/checkbox';
-import { NgClass } from '@angular/common';
+import { Location, NgClass } from '@angular/common';
 
 @Component({
   imports: [
@@ -35,6 +35,7 @@ export class SelectStepAndComponentCheckboxesComponent {
 
   constructor(
     public configService: ConfigService,
+    private location: Location,
     public projectService: TeacherProjectService
   ) {}
 
@@ -49,7 +50,9 @@ export class SelectStepAndComponentCheckboxesComponent {
   }
 
   protected previewProject(): void {
-    window.open(`${this.configService.getConfigParam('previewProjectURL')}`);
+    window.open(
+      this.location.prepareExternalUrl(this.configService.getConfigParam('previewProjectURL'))
+    );
   }
 
   protected selectAll(doSelect: boolean = true): void {
@@ -130,6 +133,10 @@ export class SelectStepAndComponentCheckboxesComponent {
   }
 
   protected previewNode(node: any): void {
-    window.open(`${this.configService.getConfigParam('previewProjectURL')}/${node.id}`);
+    window.open(
+      this.location.prepareExternalUrl(
+        `${this.configService.getConfigParam('previewProjectURL')}/${node.id}`
+      )
+    );
   }
 }

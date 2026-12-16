@@ -148,6 +148,7 @@ export class ExportStrategyTester {
       this.dataExportService,
       this.dataService,
       null,
+      null,
       this.teacherProjectService,
       null,
       null

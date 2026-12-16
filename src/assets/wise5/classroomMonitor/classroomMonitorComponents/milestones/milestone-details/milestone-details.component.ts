@@ -10,7 +10,7 @@ import { getAvatarColorForWorkgroupId } from '../../../../common/workgroup/workg
 import { SelectPeriodComponent } from '../../select-period/select-period.component';
 import { NavItemProgressComponent } from '../../../../../../app/classroom-monitor/nav-item-progress/nav-item-progress.component';
 import { MilestoneClassResponsesComponent } from '../milestone-class-responses/milestone-class-responses.component';
-import { NgTemplateOutlet, DatePipe } from '@angular/common';
+import { NgTemplateOutlet, DatePipe, Location } from '@angular/common';
 import { MatList, MatListItem } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
 
@@ -45,6 +45,7 @@ export class MilestoneDetailsComponent implements OnInit {
     private configService: ConfigService,
     private dataService: TeacherDataService,
     private dialog: MatDialog,
+    private location: Location,
     private projectService: TeacherProjectService,
     private sanitizer: DomSanitizer
   ) {}
@@ -138,7 +139,9 @@ export class MilestoneDetailsComponent implements OnInit {
 
   protected previewProject(): void {
     window.open(
-      this.configService.getConfigParam('previewProjectURL') + `/${this.milestone.nodeId}`
+      this.location.prepareExternalUrl(
+        this.configService.getConfigParam('previewProjectURL') + `/${this.milestone.nodeId}`
+      )
     );
   }
 

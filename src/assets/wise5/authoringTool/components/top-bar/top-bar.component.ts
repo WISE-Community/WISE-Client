@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
 import { getAvatarColorForWorkgroupId } from '../../../common/workgroup/workgroup';
 import { ConfigService } from '../../../services/configService';
 import { SessionService } from '../../../services/sessionService';
@@ -31,8 +32,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 })
 export class TopBarComponent implements OnInit {
   protected avatarColor: any;
-  protected contextPath: string;
   protected hasTranslations: boolean;
+  protected homeUrl: string;
   @Input() logoPath: string;
   @Input() projectId: number;
   protected projectInfo: string;
@@ -47,6 +48,7 @@ export class TopBarComponent implements OnInit {
   constructor(
     private configService: ConfigService,
     private dataService: TeacherDataService,
+    private location: Location,
     private notifyAuthorService: NotifyAuthorService,
     private projectService: TeacherProjectService,
     private router: Router,
@@ -60,7 +62,9 @@ export class TopBarComponent implements OnInit {
     }
     this.avatarColor = getAvatarColorForWorkgroupId(this.workgroupId);
     this.userInfo = this.configService.getMyUserInfo();
-    this.contextPath = this.configService.getContextPath();
+    this.homeUrl = this.location.prepareExternalUrl(
+      `${this.configService.getContextPath()}/teacher`
+    );
     this.subscriptions.add(
       this.projectService.projectSaved$.subscribe(() => {
         this.updateTranslationModel();
@@ -106,7 +110,7 @@ export class TopBarComponent implements OnInit {
     if (nodeId != null) {
       previewUrl += `/${nodeId}`;
     }
-    window.open(previewUrl);
+    window.open(this.location.prepareExternalUrl(previewUrl));
   }
 
   protected showHelp(): void {
