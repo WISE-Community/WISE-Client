@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { StudentDataService } from '../../services/studentDataService';
@@ -11,7 +12,7 @@ const DISMISS_CODE: string = 'computer';
 let fixture: ComponentFixture<DismissAmbientNotificationDialogComponent>;
 const INCORRECT_DISMISS_CODE: string = 'candy';
 const nodeId = 'node1';
-let saveVLEEventSpy: jasmine.Spy;
+let saveVLEEventSpy: Mock;
 describe('DismissAmbientNotificationDialogComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -30,9 +31,11 @@ describe('DismissAmbientNotificationDialogComponent', () => {
   });
 
   beforeEach(() => {
-    saveVLEEventSpy = spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent').and.callFake(() => {
-      return Promise.resolve({});
-    });
+    saveVLEEventSpy = vi
+      .spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent')
+      .mockImplementation(() => {
+        return Promise.resolve({});
+      });
     fixture = TestBed.createComponent(DismissAmbientNotificationDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -67,9 +70,9 @@ function dismissCodeShouldShowInvalidDismissCodeMessage(
 function visitNode(): void {
   describe('visitNode', () => {
     it('should visit node', () => {
-      const setCurrentNodeSpy = spyOn(TestBed.inject(NodeService), 'setCurrentNode').and.callFake(
-        () => {}
-      );
+      const setCurrentNodeSpy = vi
+        .spyOn(TestBed.inject(NodeService), 'setCurrentNode')
+        .mockImplementation(() => {});
       component.notification.nodeId = nodeId;
       component.visitNode();
       expect(saveVLEEventSpy).toHaveBeenCalled();

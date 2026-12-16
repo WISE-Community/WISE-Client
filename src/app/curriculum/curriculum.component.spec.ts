@@ -30,7 +30,7 @@ describe('CurriculumComponent', () => {
         provideRouter([])
       ]
     }).compileComponents();
-    spyOn(TestBed.inject(ConfigService), 'getAuthoringToolLink').and.returnValue('');
+    vi.spyOn(TestBed.inject(ConfigService), 'getAuthoringToolLink').mockReturnValue('');
 
     fixture = TestBed.createComponent(CurriculumComponent);
     component = fixture.componentInstance;
@@ -38,7 +38,7 @@ describe('CurriculumComponent', () => {
   });
 
   it('should hide My Units tab and authoring tool link when not logged in as a teacher', () => {
-    spyOn(TestBed.inject(UserService), 'isTeacher').and.returnValue(false);
+    vi.spyOn(TestBed.inject(UserService), 'isTeacher').mockReturnValue(false);
     component.ngOnInit();
     fixture.detectChanges();
     expect(numAuthoringToolButtonElements(fixture)).toEqual(0);
@@ -46,7 +46,7 @@ describe('CurriculumComponent', () => {
   });
 
   it('should show My Units tab and teacher home and authoring tool links when logged in as teacher', () => {
-    spyOn(TestBed.inject(UserService), 'isTeacher').and.returnValue(true);
+    vi.spyOn(TestBed.inject(UserService), 'isTeacher').mockReturnValue(true);
     component.ngOnInit();
     fixture.detectChanges();
     expect(numAuthoringToolButtonElements(fixture)).toEqual(2);

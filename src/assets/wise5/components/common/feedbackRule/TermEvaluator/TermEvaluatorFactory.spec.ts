@@ -32,7 +32,7 @@ describe('TermEvaluatorFactory', () => {
     ].forEach(({ term, evaluator }) => {
       describe(`term is ${term}`, () => {
         it(`returns ${evaluator.name}`, () => {
-          expect(factory.getTermEvaluator(term) instanceof evaluator).toBeTrue();
+          expect(factory.getTermEvaluator(term) instanceof evaluator).toBe(true);
         });
       });
     });

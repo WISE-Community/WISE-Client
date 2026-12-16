@@ -72,7 +72,7 @@ function moreThanOneComponent() {
       expect(await options[1].isSelected()).toBe(false);
     });
     it('clicking on an option should emit selected components', async () => {
-      const spy = spyOn(component.componentsChange, 'emit').and.callThrough();
+      const spy = vi.spyOn(component.componentsChange, 'emit');
       await select.open();
       const options = await select.getOptions();
       await options[1].click();

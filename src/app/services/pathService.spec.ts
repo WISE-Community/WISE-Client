@@ -40,8 +40,8 @@ function consolidatePaths() {
 function arePathsEmpty() {
   describe('arePathsEmpty()', () => {
     it('should return true iff all paths are empty', () => {
-      expect(service.arePathsEmpty([[], []])).toBeTrue();
-      expect(service.arePathsEmpty([['node1'], []])).toBeFalse();
+      expect(service.arePathsEmpty([[], []])).toBe(true);
+      expect(service.arePathsEmpty([['node1'], []])).toBe(false);
     });
   });
 }

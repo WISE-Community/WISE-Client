@@ -81,7 +81,7 @@ function surveyRun() {
   describe('when run is a survey run', () => {
     beforeEach(() => {
       component.run.isSurveyRun = () => true;
-      spyOn(TestBed.inject(AccessLinkService), 'getAccessLinks').and.returnValue([
+      vi.spyOn(TestBed.inject(AccessLinkService), 'getAccessLinks').mockReturnValue([
         'http://localhost:8080/run-survey/Dog123-1'
       ]);
       component.ngOnInit();

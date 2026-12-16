@@ -94,7 +94,7 @@ function replyEntered() {
       component.response.replyText = '我同意你的看法';
       fixture.detectChanges();
       textarea = fixture.nativeElement.querySelector('.new-reply-input');
-      spyOn(component.submitButtonClicked, 'emit');
+      vi.spyOn(component.submitButtonClicked, 'emit');
     });
 
     it('should not submit when Enter confirms an IME composition', () => {
@@ -119,7 +119,7 @@ function replyEntered() {
     it('should submit the reply exactly as typed when Enter is pressed', () => {
       const keydown = pressKey(textarea, 'keydown', { key: 'Enter' }, 13);
       pressKey(textarea, 'keyup', { key: 'Enter' }, 13);
-      expect(keydown.defaultPrevented).toBeTrue();
+      expect(keydown.defaultPrevented).toBe(true);
       expect(component.submitButtonClicked.emit).toHaveBeenCalledTimes(1);
       expect(component.response.replyText).toEqual('我同意你的看法');
     });

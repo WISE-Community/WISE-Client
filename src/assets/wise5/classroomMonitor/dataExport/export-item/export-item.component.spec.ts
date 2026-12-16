@@ -25,13 +25,13 @@ describe('ExportItemComponent', () => {
         provideHttpClientTesting()
       ]
     });
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canViewStudentNames: true,
       canGradeStudentWork: true,
       canAuthorProject: true
     });
     const teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getNodeOrderOfProject').and.returnValue({
+    vi.spyOn(teacherProjectService, 'getNodeOrderOfProject').mockReturnValue({
       idToOrder: {},
       nodes: []
     });

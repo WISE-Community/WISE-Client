@@ -32,9 +32,9 @@ const pathsWithNoMergePoint = [
 describe('BranchService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     configService = TestBed.inject(ConfigService);
     service = TestBed.inject(BranchService);
     paths = [
@@ -74,7 +74,7 @@ function getBranches_AnyMode_CalculateAndReturnBranchesWhenThereIsNoMergeStep() 
 
 function getBranches_AuthorMode() {
   describe('in author mode', () => {
-    beforeEach(() => spyOn(configService, 'getMode').and.returnValue('author'));
+    beforeEach(() => vi.spyOn(configService, 'getMode').mockReturnValue('author'));
     getBranches_AuthorMode_CalculateAndReturnBranches();
   });
 }
@@ -88,7 +88,7 @@ function getBranches_AuthorMode_CalculateAndReturnBranches() {
 
 function getBranches_NonAuthorMode() {
   describe('in non-author mode', () => {
-    beforeEach(() => spyOn(configService, 'getMode').and.returnValue('student'));
+    beforeEach(() => vi.spyOn(configService, 'getMode').mockReturnValue('student'));
     getBranches_NonAuthorModeCachedBranches_ReturnCachedBranches();
     getBranches_NonAuthorModeNoCachedBranches_CalculateAndReturnBranches();
   });

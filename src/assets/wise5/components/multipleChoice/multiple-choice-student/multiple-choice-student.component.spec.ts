@@ -109,7 +109,7 @@ describe('MultipleChoiceStudentComponent', () => {
       providers: [provideHttpClient(withInterceptorsFromDi())]
     });
     fixture = TestBed.createComponent(MultipleChoiceStudentComponent);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
     component = fixture.componentInstance;
     originalComponentContent = {
       id: componentId,
@@ -124,13 +124,13 @@ describe('MultipleChoiceStudentComponent', () => {
     };
     const componentContent = copy(originalComponentContent);
     component.component = new MultipleChoiceComponent(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
   testMultipleAnswerComponent();

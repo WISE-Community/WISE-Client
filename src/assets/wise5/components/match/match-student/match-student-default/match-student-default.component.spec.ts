@@ -92,15 +92,17 @@ describe('MatchStudentDefaultComponent', () => {
       ]
     };
     component.component = new Component(componentContent, nodeId);
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue(copy(componentContent));
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(
+      copy(componentContent)
+    );
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     componentStateChoice1 = createChoice(choiceId1, choiceValue1);
     componentStateChoice2 = createChoice(choiceId2, choiceValue2);
     componentStateChoice3 = createChoice(choiceId3, choiceValue3);
@@ -261,7 +263,7 @@ function getChoicesThatChangedSinceLastSubmit() {
       manuallyAddChoiceToBucket(choice1, bucket1);
       manuallyAddChoiceToBucket(choice2, bucket1);
       manuallyAddChoiceToBucket(choice3, bucket1);
-      spyOn(component, 'isAuthorHasSpecifiedACorrectPosition').and.returnValue(true);
+      vi.spyOn(component, 'isAuthorHasSpecifiedACorrectPosition').mockReturnValue(true);
       const choicesChanged = component.getUpdatedChoicesSinceLastSubmit(componentState);
       expect(choicesChanged.length).toEqual(2);
       expect(choicesChanged[0]).toEqual(choice1.id);
@@ -326,14 +328,14 @@ function expectBucketContents(component: any, expectedBucketContents: any[]) {
 function checkAnswer() {
   describe('checkAnswer', () => {
     it('should check answer where there is a correct answer', () => {
-      spyOn(component, 'checkAnswerAndDisplayFeedback').and.returnValue(true);
+      vi.spyOn(component, 'checkAnswerAndDisplayFeedback').mockReturnValue(true);
       component.hasCorrectAnswer = true;
       component.checkAnswer();
       expect(component.isCorrect).toEqual(true);
     });
 
     it('should check answer where there is no correct answer', () => {
-      spyOn(component, 'checkAnswerAndDisplayFeedback').and.returnValue(true);
+      vi.spyOn(component, 'checkAnswerAndDisplayFeedback').mockReturnValue(true);
       component.hasCorrectAnswer = false;
       component.checkAnswer();
       expect(component.isCorrect).toEqual(null);
@@ -347,7 +349,7 @@ function checkAnswerAndDisplayFeedback() {
       const feedbackText = 'This is correct';
       const isCorrect = true;
       const feedbackObject = createFeedback(choiceId1, feedbackText, isCorrect);
-      spyOn(component, 'getFeedbackObject').and.returnValue(feedbackObject);
+      vi.spyOn(component, 'getFeedbackObject').mockReturnValue(feedbackObject);
       component.checkAnswerAndDisplayFeedback(bucketId1, choice1, 1, true);
       expect(choice1.feedback).toEqual(feedbackText);
       expect(choice1.isCorrect).toEqual(isCorrect);
@@ -365,7 +367,7 @@ function checkAnswerAndDisplayFeedback() {
         position,
         incorrectPositionFeedbackText
       );
-      spyOn(component, 'getFeedbackObject').and.returnValue(feedbackObject);
+      vi.spyOn(component, 'getFeedbackObject').mockReturnValue(feedbackObject);
       component.componentContent.ordered = true;
       component.checkAnswerAndDisplayFeedback(bucketId1, choice1, 2, true);
       expect(choice1.feedback).toEqual(incorrectPositionFeedbackText);
@@ -465,7 +467,7 @@ function createMergedComponentState() {
         }
       };
       expect(component.buckets[0].items.length).toEqual(3);
-      spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').and.returnValue(
+      vi.spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').mockReturnValue(
         new CRaterRubric({
           ideas: [{ name: '1', text: '1 description' }]
         })

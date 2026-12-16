@@ -43,7 +43,7 @@ describe('ProjectLanguageChooserComponent', () => {
   it('keeps selected language option when language option changes', async () => {
     const menuHarness = await loader.getHarness(MatMenuHarness);
     await menuHarness.clickItem({ text: 'Japanese' });
-    spyOn(TestBed.inject(ProjectService), 'currentLanguage').and.returnValue({
+    vi.spyOn(TestBed.inject(ProjectService), 'currentLanguage').mockReturnValue({
       locale: 'ja',
       language: 'Japanese'
     });
@@ -54,11 +54,11 @@ describe('ProjectLanguageChooserComponent', () => {
   });
 
   it('emits languageChangedEvent when a language is chosen', async () => {
-    spyOn(component.languageChangedEvent, 'emit');
+    vi.spyOn(component.languageChangedEvent, 'emit');
     const menuHarness = await loader.getHarness(MatMenuHarness);
     await menuHarness.clickItem({ text: 'Spanish' });
     expect(component.languageChangedEvent.emit).toHaveBeenCalledWith(
-      jasmine.objectContaining({ locale: 'es', language: 'Spanish' })
+      expect.objectContaining({ locale: 'es', language: 'Spanish' })
     );
   });
 });

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { ConfigService } from '../../../services/configService';
 import { NotificationService } from '../../../services/notificationService';
@@ -23,7 +24,7 @@ const peerGroupId = 100;
 const periodId = 10;
 const response1 = 'Hello World';
 const response2 = 'Hello World 2';
-let retrievePeerGroupSpy: jasmine.Spy;
+let retrievePeerGroupSpy: Mock;
 const studentWorkgroupId1 = 1001;
 const studentWorkgroupId2 = 1002;
 const studentWorkgroupId3 = 1003;
@@ -106,27 +107,29 @@ describe('PeerChatStudentComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(PeerChatStudentComponent);
     const configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(studentWorkgroupId1);
-    spyOn(configService, 'getTeacherWorkgroupIds').and.returnValue([teacherWorkgroupId]);
-    spyOn(configService, 'isTeacherWorkgroupId').and.callFake((workgroupId: number) => {
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(studentWorkgroupId1);
+    vi.spyOn(configService, 'getTeacherWorkgroupIds').mockReturnValue([teacherWorkgroupId]);
+    vi.spyOn(configService, 'isTeacherWorkgroupId').mockImplementation((workgroupId: number) => {
       return workgroupId === teacherWorkgroupId;
     });
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    retrievePeerGroupSpy = spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup');
-    retrievePeerGroupSpy.and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    retrievePeerGroupSpy = vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup');
+    retrievePeerGroupSpy.mockImplementation(() => {
       return of(peerGroup);
     });
-    spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroupWork').and.returnValue(
+    vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroupWork').mockReturnValue(
       of([componentState1, componentState2])
     );
-    spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroupAnnotations').and.returnValue(of([]));
+    vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroupAnnotations').mockReturnValue(
+      of([])
+    );
     component = fixture.componentInstance;
     component.component = new PeerChatComponent(componentContent, nodeId);
     component.workgroupId = studentWorkgroupId1;
     component.peerGroup = peerGroup;
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -183,11 +186,11 @@ function createComponentState_WithoutDynamicPrompt_ShouldCreateComponentState() 
       studentWorkgroupId2,
       studentWorkgroupId3
     ];
-    const sendMessageToClassmateSpy = spyOn(
+    const sendMessageToClassmateSpy = vi.spyOn(
       TestBed.inject(StudentWebSocketService),
       'sendStudentWorkToClassmate'
     );
-    const saveNotificationToServerSpy = spyOn(
+    const saveNotificationToServerSpy = vi.spyOn(
       TestBed.inject(NotificationService),
       'saveNotificationToServer'
     );
@@ -200,12 +203,15 @@ function createComponentState_WithoutDynamicPrompt_ShouldCreateComponentState() 
 
 function createComponentState_WithDynamicPrompt_ShouldCreateComponentState() {
   it('should create component state when component has dynamic prompt', () => {
-    spyOn(TestBed.inject(StudentWebSocketService), 'sendStudentWorkToClassmate').and.callFake(
-      () => {}
+    vi.spyOn(
+      TestBed.inject(StudentWebSocketService),
+      'sendStudentWorkToClassmate'
+    ).mockImplementation(() => {});
+    vi.spyOn(TestBed.inject(NotificationService), 'saveNotificationToServer').mockImplementation(
+      () => {
+        return Promise.resolve({});
+      }
     );
-    spyOn(TestBed.inject(NotificationService), 'saveNotificationToServer').and.callFake(() => {
-      return Promise.resolve({});
-    });
     const dynamicPrompt = new FeedbackRule({
       id: 'abcde12345',
       expression: '2',

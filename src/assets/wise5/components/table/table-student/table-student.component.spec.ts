@@ -23,7 +23,7 @@ describe('TableStudentComponent', () => {
       providers: [provideHttpClient()]
     });
     fixture = TestBed.createComponent(TableStudentComponent);
-    spyOn(TestBed.inject(ProjectService), 'isSpaceExists').and.returnValue(false);
+    vi.spyOn(TestBed.inject(ProjectService), 'isSpaceExists').mockReturnValue(false);
     component = fixture.componentInstance;
     const componentContent = {
       cRater: {},
@@ -55,15 +55,15 @@ describe('TableStudentComponent', () => {
       type: 'Table'
     };
     component.component = new Component(componentContent, nodeId);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'registerNotebookItemChosenListener').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -130,7 +130,7 @@ function setupTable() {
   describe('setupTable', () => {
     it('should setup table', () => {
       component.tableData = null;
-      const convertTableDataToTabulatorSpy = spyOn(
+      const convertTableDataToTabulatorSpy = vi.spyOn(
         TestBed.inject(TabulatorDataService),
         'convertTableDataToTabulator'
       );
@@ -161,7 +161,7 @@ function resetTable() {
     it('should reset table', () => {
       component.tableData = createTestTableData();
       component.tableData[0][0].text = 'Time2';
-      const convertTableDataToTabulatorSpy = spyOn(
+      const convertTableDataToTabulatorSpy = vi.spyOn(
         TestBed.inject(TabulatorDataService),
         'convertTableDataToTabulator'
       );
@@ -486,14 +486,14 @@ function setDataExplorerYColumnIsDisabled() {
 function handleConnectedComponents() {
   describe('handleConnectedComponents', () => {
     it('should handle table connected component', () => {
-      spyOn(component, 'getConnectedComponentsAndTheirComponentStates').and.returnValue([
+      vi.spyOn(component, 'getConnectedComponentsAndTheirComponentStates').mockReturnValue([
         {
           connectedComponent: {},
           componentState: createTableComponentState(testTableData)
         }
       ]);
       component.tableData = null;
-      const convertTableDataToTabulatorSpy = spyOn(
+      const convertTableDataToTabulatorSpy = vi.spyOn(
         TestBed.inject(TabulatorDataService),
         'convertTableDataToTabulator'
       );
@@ -502,7 +502,7 @@ function handleConnectedComponents() {
       expect(convertTableDataToTabulatorSpy).toHaveBeenCalled();
     });
     it('should handle graph connected component', () => {
-      spyOn(component, 'getConnectedComponentsAndTheirComponentStates').and.returnValue([
+      vi.spyOn(component, 'getConnectedComponentsAndTheirComponentStates').mockReturnValue([
         {
           connectedComponent: {},
           componentState: createGraphComponentState([
@@ -512,7 +512,7 @@ function handleConnectedComponents() {
           ])
         }
       ]);
-      const convertTableDataToTabulatorSpy = spyOn(
+      const convertTableDataToTabulatorSpy = vi.spyOn(
         TestBed.inject(TabulatorDataService),
         'convertTableDataToTabulator'
       );
@@ -531,13 +531,13 @@ function handleConnectedComponents() {
         ['Time', 'Position'],
         ['100', '200']
       ]);
-      spyOn(component, 'getConnectedComponentsAndTheirComponentStates').and.returnValue([
+      vi.spyOn(component, 'getConnectedComponentsAndTheirComponentStates').mockReturnValue([
         {
           connectedComponent: {},
           componentState: createEmbeddedComponentState(tableData)
         }
       ]);
-      const convertTableDataToTabulatorSpy = spyOn(
+      const convertTableDataToTabulatorSpy = vi.spyOn(
         TestBed.inject(TabulatorDataService),
         'convertTableDataToTabulator'
       );
@@ -551,7 +551,7 @@ function handleConnectedComponents() {
 function processConnectedComponentState() {
   describe('processConnectedComponentState', () => {
     beforeEach(() => {
-      spyOn(component.component, 'getConnectedComponent').and.returnValue({
+      vi.spyOn(component.component, 'getConnectedComponent').mockReturnValue({
         nodeId: nodeId,
         componentId: componentId
       });
@@ -564,7 +564,7 @@ function processConnectedComponentState() {
           tableData: testTableData
         }
       };
-      spyOn(TestBed.inject(ProjectService), 'getComponentType').and.returnValue('Table');
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponentType').mockReturnValue('Table');
       component.tableData = null;
       component.processConnectedComponentState(componentState);
       expect(component.tableData).toEqual(testTableData);
@@ -575,8 +575,8 @@ function processConnectedComponentState() {
         nodeId: nodeId,
         studentData: {}
       };
-      spyOn(TestBed.inject(ProjectService), 'getComponentType').and.returnValue('Graph');
-      const setGraphDataIntoTableDataSpy = spyOn(component, 'setGraphDataIntoTableData');
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponentType').mockReturnValue('Graph');
+      const setGraphDataIntoTableDataSpy = vi.spyOn(component, 'setGraphDataIntoTableData');
       component.processConnectedComponentState(componentState);
       expect(setGraphDataIntoTableDataSpy).toHaveBeenCalled();
     });

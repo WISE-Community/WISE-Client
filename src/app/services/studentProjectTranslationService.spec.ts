@@ -22,7 +22,10 @@ describe('StudentProjectTranslationService', () => {
       providers: [
         {
           provide: StudentDataService,
-          useValue: jasmine.createSpyObj('StudentDataService', ['saveVLEEvent', 'getCurrentNodeId'])
+          useValue: {
+            saveVLEEvent: vi.fn().mockName('StudentDataService.saveVLEEvent'),
+            getCurrentNodeId: vi.fn().mockName('StudentDataService.getCurrentNodeId')
+          }
         }
       ]
     });
@@ -32,16 +35,16 @@ describe('StudentProjectTranslationService', () => {
     dataService = TestBed.inject(StudentDataService);
     projectService = TestBed.inject(ProjectService);
     service = TestBed.inject(StudentProjectTranslationService);
-    spyOn(projectService, 'getOriginalProject').and.returnValue(demoProjectJSON);
+    vi.spyOn(projectService, 'getOriginalProject').mockReturnValue(demoProjectJSON);
   });
   describe('switchLanguage()', () => {
     describe('has no translations to apply', () => {
       beforeEach(() => {
-        spyOn(projectService, 'getLocale').and.returnValue(
+        vi.spyOn(projectService, 'getLocale').mockReturnValue(
           new ProjectLocale({ default: 'en_US', supported: [] })
         );
-        spyOn(projectService, 'setCurrentLanguage').and.stub();
-        spyOn(configService, 'isRunActive').and.returnValue(true);
+        vi.spyOn(projectService, 'setCurrentLanguage').mockImplementation(() => {});
+        vi.spyOn(configService, 'isRunActive').mockReturnValue(true);
       });
       it('should keep original project in tact', () => {
         service.switchLanguage({ language: 'Japanese', locale: 'ja' }, 'student').then(() => {
@@ -51,10 +54,10 @@ describe('StudentProjectTranslationService', () => {
     });
     describe('has translations to apply', () => {
       beforeEach(() => {
-        spyOn(projectService, 'getLocale').and.returnValue(
+        vi.spyOn(projectService, 'getLocale').mockReturnValue(
           new ProjectLocale({ default: 'en_US', supported: ['es'] })
         );
-        spyOn(configService, 'getConfigParam').and.returnValue('/123/project.json');
+        vi.spyOn(configService, 'getConfigParam').mockReturnValue('/123/project.json');
       });
       it('should retrieve translation mapping file and translate project', () => {
         service.switchLanguage({ language: 'Spanish', locale: 'es' }, 'student').then(() => {

@@ -11,9 +11,13 @@ describe('ShowGroupWorkGradingComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShowGroupWorkGradingComponent, MockComponent(ShowGroupWorkDisplayComponent)],
+      imports: [ShowGroupWorkGradingComponent],
       providers: [MockProviders(NodeService, ProjectService)]
-    }).compileComponents();
+    })
+      .overrideComponent(ShowGroupWorkGradingComponent, {
+        set: { imports: [MockComponent(ShowGroupWorkDisplayComponent)] }
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(ShowGroupWorkGradingComponent);
     component = fixture.componentInstance;

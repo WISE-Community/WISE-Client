@@ -76,8 +76,10 @@ describe('NewsComponent', () => {
   };
 
   beforeEach(() => {
-    const userServiceSpy = jasmine.createSpyObj<UserService>(['isSignedIn']);
-    userServiceSpy.isSignedIn.and.callFake(() => true);
+    const userServiceSpy = {
+      isSignedIn: vi.fn()
+    };
+    userServiceSpy.isSignedIn.mockImplementation(() => true);
 
     TestBed.configureTestingModule({
       imports: [NewsComponent],

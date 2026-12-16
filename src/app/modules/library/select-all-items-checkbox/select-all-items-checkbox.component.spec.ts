@@ -29,8 +29,8 @@ describe('SelectAllItemsCheckboxComponent', () => {
     fixture.detectChanges();
 
     const matCheckbox = await loader.getHarness(MatCheckboxHarness);
-    expect(await matCheckbox.isChecked()).toBeFalse();
-    expect(await matCheckbox.isIndeterminate()).toBeFalse();
+    expect(await matCheckbox.isChecked()).toBe(false);
+    expect(await matCheckbox.isIndeterminate()).toBe(false);
   });
 
   it('should be indeterminate when some items are selected', async () => {
@@ -39,7 +39,7 @@ describe('SelectAllItemsCheckboxComponent', () => {
     fixture.detectChanges();
 
     const matCheckbox = await loader.getHarness(MatCheckboxHarness);
-    expect(await matCheckbox.isIndeterminate()).toBeTrue();
+    expect(await matCheckbox.isIndeterminate()).toBe(true);
   });
 
   it('should be checked when all items are selected', async () => {
@@ -48,8 +48,8 @@ describe('SelectAllItemsCheckboxComponent', () => {
     fixture.detectChanges();
 
     const matCheckbox = await loader.getHarness(MatCheckboxHarness);
-    expect(await matCheckbox.isChecked()).toBeTrue();
-    expect(await matCheckbox.isIndeterminate()).toBeFalse();
+    expect(await matCheckbox.isChecked()).toBe(true);
+    expect(await matCheckbox.isIndeterminate()).toBe(false);
   });
 
   it('should emit allSelectedEvent when clicked while unchecked', () => {
@@ -57,7 +57,7 @@ describe('SelectAllItemsCheckboxComponent', () => {
     fixture.componentRef.setInput('numSelectedItems', 0);
     fixture.detectChanges();
 
-    spyOn(component.allSelectedEvent, 'emit');
+    vi.spyOn(component.allSelectedEvent, 'emit');
     const checkboxEl = fixture.nativeElement.querySelector('mat-checkbox');
     checkboxEl.click();
     expect(component.allSelectedEvent.emit).toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('SelectAllItemsCheckboxComponent', () => {
     fixture.componentRef.setInput('numSelectedItems', 5);
     fixture.detectChanges();
 
-    spyOn(component.noneSelectedEvent, 'emit');
+    vi.spyOn(component.noneSelectedEvent, 'emit');
     const checkboxEl = fixture.nativeElement.querySelector('mat-checkbox');
     checkboxEl.click();
     expect(component.noneSelectedEvent.emit).toHaveBeenCalled();

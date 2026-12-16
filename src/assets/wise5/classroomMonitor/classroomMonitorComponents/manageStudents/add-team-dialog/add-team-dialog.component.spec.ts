@@ -105,19 +105,21 @@ function createTeam() {
     let dialogSpy;
     beforeEach(() => {
       component.initialTeamMembers = [{ id: 1, name: 'a' }];
-      dialogSpy = spyOn(dialog, 'open').and.returnValue({
+      dialogSpy = vi.spyOn(dialog, 'open').mockReturnValue({
         afterClosed: () => of(false)
       } as MatDialogRef<typeof MoveUserConfirmDialogComponent>);
     });
     it('should ask for confirmation when initialMember is in a workgroup', () => {
-      spyOn(workgroupService, 'isUserInAnyWorkgroup').and.returnValue(true);
+      vi.spyOn(workgroupService, 'isUserInAnyWorkgroup').mockReturnValue(true);
       component.createTeam();
       expect(dialogSpy).toHaveBeenCalled();
       expect(component.isProcessing).toBeFalsy();
     });
     it('should not ask for confirmation when initialMember is not in a workgroup', () => {
-      spyOn(workgroupService, 'isUserInAnyWorkgroup').and.returnValue(false);
-      const createWorkgroupSpy = spyOn(workgroupService, 'createWorkgroup').and.returnValue(of(10));
+      vi.spyOn(workgroupService, 'isUserInAnyWorkgroup').mockReturnValue(false);
+      const createWorkgroupSpy = vi
+        .spyOn(workgroupService, 'createWorkgroup')
+        .mockReturnValue(of(10));
       component.createTeam();
       expect(dialogSpy).not.toHaveBeenCalled();
       expect(createWorkgroupSpy).toHaveBeenCalled();

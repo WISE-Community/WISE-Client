@@ -34,9 +34,9 @@ describe('MultipleChoiceAuthoringComponent', () => {
     projectService = TestBed.inject(ProjectService);
     teacherProjectService = TestBed.inject(TeacherProjectService);
     const locale = new ProjectLocale({ default: 'en-US' });
-    spyOn(teacherProjectService, 'getLocale').and.returnValue(locale);
-    spyOn(teacherProjectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getLocale').and.returnValue(locale);
+    vi.spyOn(teacherProjectService, 'getLocale').mockReturnValue(locale);
+    vi.spyOn(teacherProjectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(locale);
     projectService.setCurrentLanguage(locale.getDefaultLanguage());
     fixture = TestBed.createComponent(MultipleChoiceAuthoring);
     component = fixture.componentInstance;
@@ -75,7 +75,7 @@ function deleteChoice() {
       component.componentContent.choices = [{ id: 'choice1', text: 'Choice A' }];
     });
     it('deletes a choice', async () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       await (await multipleChoiceAuthoringHarness.getDeleteChoiceButton(0)).click();
       expect(await multipleChoiceAuthoringHarness.getNumChoices()).toBe(0);
     });

@@ -70,7 +70,7 @@ describe('CopyProjectDialogComponent', () => {
     fixture = TestBed.createComponent(CopyProjectDialogComponent);
     component = fixture.componentInstance;
     component.dialog = TestBed.inject(MatDialog);
-    spyOn(component.dialog, 'closeAll').and.callThrough();
+    vi.spyOn(component.dialog, 'closeAll');
     fixture.detectChanges();
   });
 

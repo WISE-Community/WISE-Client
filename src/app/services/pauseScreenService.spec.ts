@@ -11,9 +11,13 @@ let service: PauseScreenService;
 describe('PauseScreenService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [PauseScreenService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [
+        PauseScreenService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     dialog = TestBed.inject(MatDialog);
     service = TestBed.inject(PauseScreenService);
   });
@@ -24,9 +28,10 @@ describe('PauseScreenService', () => {
 function pauseScreen() {
   describe('pauseScreen()', () => {
     it('should open a dialog with DialogWithoutCloseComponent', () => {
-      spyOn(dialog, 'open');
+      vi.spyOn(dialog, 'open');
       service.pauseScreen();
-      expect(dialog.open).toHaveBeenCalledOnceWith(DialogWithoutCloseComponent, {
+      expect(dialog.open).toHaveBeenCalledTimes(1);
+      expect(dialog.open).toHaveBeenCalledWith(DialogWithoutCloseComponent, {
         data: {
           content: 'Your teacher has paused all the screens in the class.',
           title: 'Screen Paused'
@@ -40,7 +45,7 @@ function pauseScreen() {
 function unPauseScreen() {
   describe('unPauseScreen()', () => {
     it('should close all dialogs', () => {
-      spyOn(dialog, 'closeAll');
+      vi.spyOn(dialog, 'closeAll');
       service.unPauseScreen();
       expect(dialog.closeAll).toHaveBeenCalledTimes(1);
     });

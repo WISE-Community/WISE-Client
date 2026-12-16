@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -13,14 +14,14 @@ import { provideHttpClient } from '@angular/common/http';
 
 let component: EditPeerGroupingDialogComponent;
 const componentId1 = 'component1';
-let dialogCloseSpy: jasmine.Spy;
+let dialogCloseSpy: Mock;
 let fixture: ComponentFixture<EditPeerGroupingDialogComponent>;
 const modeAny: string = 'any';
 const nodeId1 = 'node1';
 const modeMaximize: string = 'maximize';
 let snackBar: MatSnackBar;
-let peerGroupingAuthoringService;
-let updatePeerGroupingSpy: jasmine.Spy;
+let peerGroupingAuthoringService: PeerGroupingAuthoringService;
+let updatePeerGroupingSpy: Mock<PeerGroupingAuthoringService['updatePeerGrouping']>;
 
 describe('EditPeerGroupingDialogComponent', () => {
   beforeEach(async () => {
@@ -52,9 +53,9 @@ describe('EditPeerGroupingDialogComponent', () => {
     fixture = TestBed.createComponent(EditPeerGroupingDialogComponent);
     component = fixture.componentInstance;
     peerGroupingAuthoringService = TestBed.inject(PeerGroupingAuthoringService);
-    updatePeerGroupingSpy = spyOn(peerGroupingAuthoringService, 'updatePeerGrouping');
-    spyOn(peerGroupingAuthoringService, 'getStepsUsedIn').and.returnValue([]);
-    dialogCloseSpy = spyOn(TestBed.inject(MatDialogRef), 'close');
+    updatePeerGroupingSpy = vi.spyOn(peerGroupingAuthoringService, 'updatePeerGrouping');
+    vi.spyOn(peerGroupingAuthoringService, 'getStepsUsedIn').mockReturnValue([]);
+    dialogCloseSpy = vi.spyOn(TestBed.inject(MatDialogRef), 'close');
     snackBar = TestBed.inject(MatSnackBar);
     fixture.detectChanges();
   });
@@ -70,7 +71,7 @@ function savePeerGrouping() {
       it('closes the dialog', async () => {
         const settings = new PeerGrouping();
         component.peerGrouping = settings;
-        updatePeerGroupingSpy.and.returnValue(of(settings));
+        updatePeerGroupingSpy.mockReturnValue(of(settings));
         component.save();
         expect(updatePeerGroupingSpy).toHaveBeenCalledWith(settings);
         expect(dialogCloseSpy).toHaveBeenCalled();
@@ -131,8 +132,8 @@ function savePeerGrouping() {
 
     describe('save to backend returns not authorized error', () => {
       it('shows not authorized error', () => {
-        const snackBarSpy = spyOn(snackBar, 'open');
-        updatePeerGroupingSpy.and.returnValue(
+        const snackBarSpy = vi.spyOn(snackBar, 'open');
+        updatePeerGroupingSpy.mockReturnValue(
           throwError(() => {
             return {
               error: {
@@ -157,7 +158,7 @@ function savePeerGroupingWithLogic(logicType: string, mode: string, expectedLogi
     componentId: 'component1'
   };
   component.mode = mode;
-  updatePeerGroupingSpy.and.returnValue(of(peerGrouping));
+  updatePeerGroupingSpy.mockReturnValue(of(peerGrouping));
   component.save();
   expect(component.peerGrouping.logic).toEqual(expectedLogic);
 }
@@ -165,7 +166,7 @@ function savePeerGroupingWithLogic(logicType: string, mode: string, expectedLogi
 function deletePeerGrouping() {
   describe('delete is clicked', () => {
     it('deletes peer grouping', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.delete();
       expect(dialogCloseSpy).toHaveBeenCalled();
     });

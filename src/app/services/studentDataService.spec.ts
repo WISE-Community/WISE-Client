@@ -64,7 +64,9 @@ function shouldEvaluateIsNodeVisitedAfterTimestampTrue() {
 function shouldEvaluateHasWorkCreatedAfterTimestampFalse() {
   it('should evaluate has work created after timestamp false', () => {
     const componentState = { nodeId: 'node1', componentId: 'component1', clientSaveTime: 4000 };
-    spyOn(service, 'getLatestComponentStateByNodeIdAndComponentId').and.returnValue(componentState);
+    vi.spyOn(service, 'getLatestComponentStateByNodeIdAndComponentId').mockReturnValue(
+      componentState
+    );
     expect(service.hasWorkCreatedAfterTimestamp('node1', 'component1', 5000)).toEqual(false);
   });
 }
@@ -72,7 +74,9 @@ function shouldEvaluateHasWorkCreatedAfterTimestampFalse() {
 function shouldEvaluateHasWorkCreatedAfterTimestampTrue() {
   it('should evaluate has work created after timestamp true', () => {
     const componentState = { nodeId: 'node2', componentId: 'component2', clientSaveTime: 6000 };
-    spyOn(service, 'getLatestComponentStateByNodeIdAndComponentId').and.returnValue(componentState);
+    vi.spyOn(service, 'getLatestComponentStateByNodeIdAndComponentId').mockReturnValue(
+      componentState
+    );
     expect(service.hasWorkCreatedAfterTimestamp('node1', 'component1', 5000)).toEqual(true);
   });
 }
@@ -92,7 +96,7 @@ function shouldGetBranchPathTakenEventsByNodeId() {
 }
 
 function shouldHandleSaveStudentWorkToServerSuccess() {
-  xit('should handle save student work to server success', () => {
+  it.skip('should handle save student work to server success', () => {
     service.studentData = {
       componentStates: [
         createComponentState(1, 'node1', 'component1', false, 'a'),
@@ -115,7 +119,7 @@ function shouldHandleSaveStudentWorkToServerSuccess() {
     expect(service.studentData.componentStates[2].serverSaveTime).toEqual(3000);
     expect(service.studentData.componentStates[2].requestToken).toEqual(null);
   });
-  xit('should handle save student work to server success in preview mode', () => {
+  it.skip('should handle save student work to server success in preview mode', () => {
     service.studentData = {
       componentStates: [
         createComponentState(null, 'node1', 'component1', false, 'a'),
@@ -130,8 +134,8 @@ function shouldHandleSaveStudentWorkToServerSuccess() {
         createComponentState(3, 'node1', 'component1', false, 'c', null)
       ]
     };
-    spyOn(configService, 'getMode').and.returnValue('preview');
-    spyOn(service, 'updateNodeStatuses').and.callFake(() => {});
+    vi.spyOn(configService, 'getMode').mockReturnValue('preview');
+    vi.spyOn(service, 'updateNodeStatuses').mockImplementation(() => {});
     service.saveToServerRequestCount = 1;
     service.handleSaveToServerSuccess(savedStudentDataResponse);
     expect(service.studentData.componentStates[0].serverSaveTime).toBeDefined();
@@ -167,7 +171,7 @@ function createComponentState(
 }
 
 function shouldHandleSaveEventsToServerSuccess() {
-  xit('should handle save events to server success', () => {
+  it.skip('should handle save events to server success', () => {
     service.studentData = {
       events: [
         createEvent(1, 'node1', 'component1', 'nodeEntered', 'a'),
@@ -182,7 +186,7 @@ function shouldHandleSaveEventsToServerSuccess() {
         createEvent(3, 'node1', 'component1', 'nodeEntered', 'c', 3000)
       ]
     };
-    spyOn(service, 'updateNodeStatuses').and.callFake(() => {});
+    vi.spyOn(service, 'updateNodeStatuses').mockImplementation(() => {});
     service.saveToServerRequestCount = 1;
     service.handleSaveToServerSuccess(savedStudentDataResponse);
     expect(service.studentData.events[0].serverSaveTime).toEqual(1000);
@@ -215,7 +219,7 @@ function createEvent(
 }
 
 function shouldHandleSaveAnnotationsToServerSuccess() {
-  xit('should handle save annotations to server success', () => {
+  it.skip('should handle save annotations to server success', () => {
     service.studentData = {
       annotations: [createAnnotation(1, 'a'), createAnnotation(2, 'b'), createAnnotation(3, 'c')]
     };
@@ -226,8 +230,8 @@ function shouldHandleSaveAnnotationsToServerSuccess() {
         createAnnotation(3, 'c', 3000)
       ]
     };
-    spyOn(annotationService, 'broadcastAnnotationSavedToServer');
-    spyOn(service, 'updateNodeStatuses').and.callFake(() => {});
+    vi.spyOn(annotationService, 'broadcastAnnotationSavedToServer');
+    vi.spyOn(service, 'updateNodeStatuses').mockImplementation(() => {});
     service.saveToServerRequestCount = 1;
     service.handleSaveToServerSuccess(savedStudentDataResponse);
     expect(service.studentData.annotations[0].serverSaveTime).toEqual(1000);
@@ -237,7 +241,7 @@ function shouldHandleSaveAnnotationsToServerSuccess() {
     expect(service.studentData.annotations[2].serverSaveTime).toEqual(3000);
     expect(service.studentData.annotations[2].requestToken).toEqual(null);
     expect(annotationService.broadcastAnnotationSavedToServer).toHaveBeenCalledWith(
-      jasmine.any(Object)
+      expect.any(Object)
     );
     expect(service.saveToServerRequestCount).toEqual(0);
     expect(service.updateNodeStatuses).toHaveBeenCalled();
@@ -279,12 +283,12 @@ function shouldGetLatestComponentState() {
 function shouldCheckIsComponentSubmitDirty() {
   it('should check is component submit dirty false', () => {
     const componentState = { id: 100, isSubmit: false };
-    spyOn(service, 'getLatestComponentState').and.returnValue(componentState);
+    vi.spyOn(service, 'getLatestComponentState').mockReturnValue(componentState);
     expect(service.isComponentSubmitDirty()).toEqual(true);
   });
   it('should check is component submit dirty true', () => {
     const componentState = { id: 100, isSubmit: true };
-    spyOn(service, 'getLatestComponentState').and.returnValue(componentState);
+    vi.spyOn(service, 'getLatestComponentState').mockReturnValue(componentState);
     expect(service.isComponentSubmitDirty()).toEqual(false);
   });
 }
@@ -463,7 +467,7 @@ function shouldGetNodeStatusByNodeId() {
 function shouldGetLatestComponentStatesByNodeId() {
   it('should get latest component states by node id', () => {
     const node = { components: [{ id: 'component1' }, { id: 'component2' }] };
-    spyOn(projectService, 'getNodeById').and.returnValue(node);
+    vi.spyOn(projectService, 'getNodeById').mockReturnValue(node);
     service.studentData = {
       componentStates: [{ id: 1, nodeId: 'node1', componentId: 'component1' }]
     };
@@ -493,8 +497,11 @@ function shouldGetLatestComponentStateByNodeId() {
 
 function shouldGetStudentWorkById() {
   it('should get student work by id', () => {
-    spyOn(configService, 'getRunId').and.returnValue(1);
-    spyOn(configService, 'getConfigParam').withArgs('studentDataURL').and.returnValue('/student');
+    vi.spyOn(configService, 'getRunId').mockReturnValue(1);
+    vi.spyOn(configService, 'getConfigParam').mockImplementation((param) => {
+      if (param === 'studentDataURL') return '/student';
+      throw new Error(`Unexpected config param: ${param}`);
+    });
     service.getStudentWorkById(1000);
     http
       .expectOne(

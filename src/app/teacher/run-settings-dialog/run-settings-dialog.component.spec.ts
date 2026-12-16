@@ -96,7 +96,7 @@ describe('RunSettingsDialogComponent', () => {
 
   it('should populate the correct number of students per team', async () => {
     const singleMembershipOption = (await loader.getAllHarnesses(MatRadioButtonHarness))[0];
-    expect(await singleMembershipOption.isChecked()).toBeTrue();
+    expect(await singleMembershipOption.isChecked()).toBe(true);
   });
 
   it('should populate the correct start date', () => {
@@ -131,13 +131,13 @@ describe('RunSettingsDialogComponent', () => {
     component.maxStudentsPerTeam = '3';
     fixture.detectChanges();
     const multiMembershipOption = (await loader.getAllHarnesses(MatRadioButtonHarness))[1];
-    expect(await multiMembershipOption.isChecked()).toBeTrue();
+    expect(await multiMembershipOption.isChecked()).toBe(true);
   });
 
   it('should update is locked after end date false', () => {
     component.isLockedAfterEndDate = false;
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'updateIsLockedAfterEndDate').and.returnValue(of({}));
+    vi.spyOn(teacherService, 'updateIsLockedAfterEndDate').mockReturnValue(of({}));
     component.updateIsLockedAfterEndDate();
     expect(teacherService.updateIsLockedAfterEndDate).toHaveBeenCalledWith(1, false);
   });
@@ -145,7 +145,7 @@ describe('RunSettingsDialogComponent', () => {
   it('should update is locked after end date true', () => {
     component.isLockedAfterEndDate = true;
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'updateIsLockedAfterEndDate').and.returnValue(of({}));
+    vi.spyOn(teacherService, 'updateIsLockedAfterEndDate').mockReturnValue(of({}));
     component.updateIsLockedAfterEndDate();
     expect(teacherService.updateIsLockedAfterEndDate).toHaveBeenCalledWith(1, true);
   });
@@ -154,7 +154,7 @@ describe('RunSettingsDialogComponent', () => {
     component.endDate = new Date();
     component.isLockedAfterEndDateCheckboxEnabled = false;
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'updateIsLockedAfterEndDate').and.returnValue(of({}));
+    vi.spyOn(teacherService, 'updateIsLockedAfterEndDate').mockReturnValue(of({}));
     component.updateLockedAfterEndDateCheckbox();
     expect(component.isLockedAfterEndDateCheckboxEnabled).toEqual(true);
   });
@@ -163,7 +163,7 @@ describe('RunSettingsDialogComponent', () => {
     component.endDate = null;
     component.isLockedAfterEndDateCheckboxEnabled = true;
     const teacherService = TestBed.inject(TeacherService);
-    spyOn(teacherService, 'updateIsLockedAfterEndDate').and.returnValue(of({}));
+    vi.spyOn(teacherService, 'updateIsLockedAfterEndDate').mockReturnValue(of({}));
     component.updateLockedAfterEndDateCheckbox();
     expect(component.isLockedAfterEndDateCheckboxEnabled).toEqual(false);
   });

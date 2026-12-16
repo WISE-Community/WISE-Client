@@ -51,6 +51,6 @@ describe('NodeClassResponsesComponent', () => {
   it('clicking on the expand all button should expand all teams', async () => {
     expect(component['allWorkgroupsExpanded']).toBeFalsy();
     await (await loader.getHarness(MatButtonHarness.with({ text: '+ Expand all' }))).click();
-    expect(component['allWorkgroupsExpanded']).toBeTrue();
+    expect(component['allWorkgroupsExpanded']).toBe(true);
   });
 });

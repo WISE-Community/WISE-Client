@@ -34,14 +34,14 @@ describe('SummaryStudentComponent', () => {
       showSubmitButton: true
     } as ComponentContent;
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'isNotebookEnabled').and.returnValue(false);
-    spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
+    vi.spyOn(component, 'registerNotebookItemChosenListener').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -58,29 +58,29 @@ describe('SummaryStudentComponent', () => {
 function calculateIsShowDisplay() {
   describe('calculateIsShowDisplay', () => {
     it('should calculate is show display when submit is required and there is no submit', () => {
-      spyOn(component, 'isRequirementToSeeSummarySubmitWork').and.returnValue(true);
-      spyOn(component, 'studentHasSubmittedWork').and.returnValue(false);
+      vi.spyOn(component, 'isRequirementToSeeSummarySubmitWork').mockReturnValue(true);
+      vi.spyOn(component, 'studentHasSubmittedWork').mockReturnValue(false);
       expect(component.calculateIsShowDisplay()).toEqual(false);
     });
     it('should calculate is show display when submit is required and there is a submit', () => {
-      spyOn(component, 'isRequirementToSeeSummarySubmitWork').and.returnValue(true);
-      spyOn(component, 'studentHasSubmittedWork').and.returnValue(true);
+      vi.spyOn(component, 'isRequirementToSeeSummarySubmitWork').mockReturnValue(true);
+      vi.spyOn(component, 'studentHasSubmittedWork').mockReturnValue(true);
       expect(component.calculateIsShowDisplay()).toEqual(true);
     });
     it(`should calculate is show display when completion is required and student did not complete
         the component`, () => {
-      spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').and.returnValue(true);
-      spyOn(component, 'studentHasCompletedComponent').and.returnValue(false);
+      vi.spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').mockReturnValue(true);
+      vi.spyOn(component, 'studentHasCompletedComponent').mockReturnValue(false);
       expect(component.calculateIsShowDisplay()).toEqual(false);
     });
     it(`should calculate is show display when completion is required and student did complete the
         component`, () => {
-      spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').and.returnValue(true);
-      spyOn(component, 'studentHasCompletedComponent').and.returnValue(true);
+      vi.spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').mockReturnValue(true);
+      vi.spyOn(component, 'studentHasCompletedComponent').mockReturnValue(true);
       expect(component.calculateIsShowDisplay()).toEqual(true);
     });
     it('should calculate is show display when there is no requirement', () => {
-      spyOn(component, 'isRequirementToSeeSummaryNone').and.returnValue(true);
+      vi.spyOn(component, 'isRequirementToSeeSummaryNone').mockReturnValue(true);
       expect(component.calculateIsShowDisplay()).toEqual(true);
     });
   });
@@ -90,7 +90,7 @@ function getOtherPrompt() {
   describe('getOtherPrompt', () => {
     it('should get other prompt', () => {
       const prompt = 'Choose your favorite ice cream flavor.';
-      spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue({
         prompt: prompt
       } as ComponentContent);
       expect(component.getOtherPrompt('node2', 'component2')).toEqual(prompt);
@@ -101,17 +101,17 @@ function getOtherPrompt() {
 function isStudentHasWork() {
   describe('isStudentHasWork', () => {
     it('should check if student has work when student does not have work', () => {
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getComponentStatesByNodeIdAndComponentId'
-      ).and.returnValue([]);
+      ).mockReturnValue([]);
       expect(component.isStudentHasWork()).toEqual(false);
     });
     it('should check if student has work when student has work', () => {
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getComponentStatesByNodeIdAndComponentId'
-      ).and.returnValue([{}]);
+      ).mockReturnValue([{}]);
       expect(component.isStudentHasWork()).toEqual(true);
     });
   });
@@ -132,10 +132,10 @@ function studentHasSubmittedWork() {
 }
 
 function expectStudentHasSubmittedWork(componentStates: any[], expectedResult: boolean) {
-  spyOn(
+  vi.spyOn(
     TestBed.inject(StudentDataService),
     'getComponentStatesByNodeIdAndComponentId'
-  ).and.returnValue(componentStates);
+  ).mockReturnValue(componentStates);
   expect(component.studentHasSubmittedWork()).toEqual(expectedResult);
 }
 
@@ -143,18 +143,18 @@ function studentHasSavedWork() {
   describe('studentHasSavedWork', () => {
     it('should check if student has saved work when they have no work', () => {
       const componentStates = [];
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getComponentStatesByNodeIdAndComponentId'
-      ).and.returnValue(componentStates);
+      ).mockReturnValue(componentStates);
       expect(component.studentHasSavedWork()).toEqual(false);
     });
     it('should check if student has saved work when they have work', () => {
       const componentStates = [{}];
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getComponentStatesByNodeIdAndComponentId'
-      ).and.returnValue(componentStates);
+      ).mockReturnValue(componentStates);
       expect(component.studentHasSavedWork()).toEqual(true);
     });
   });
@@ -231,10 +231,10 @@ function expectGetWarningMessage(
   expectedMessage: string
 ) {
   component.otherStepTitle = otherStepTitle;
-  spyOn(component, 'isRequirementToSeeSummarySubmitWork').and.returnValue(
+  vi.spyOn(component, 'isRequirementToSeeSummarySubmitWork').mockReturnValue(
     isRequirementToSeeSummarySubmitWork
   );
-  spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').and.returnValue(
+  vi.spyOn(component, 'isRequirementToSeeSummaryCompleteComponent').mockReturnValue(
     isRequirementToSeeSummaryCompleteComponent
   );
   expect(component[functionName]()).toEqual(expectedMessage);
@@ -243,15 +243,15 @@ function expectGetWarningMessage(
 function setPeriodIfNecessary() {
   describe('setPeriodIfNecessary', () => {
     it('should set period when the source is period', () => {
-      spyOn(TestBed.inject(ConfigService), 'isStudentRun').and.returnValue(true);
+      vi.spyOn(TestBed.inject(ConfigService), 'isStudentRun').mockReturnValue(true);
       const periodId = 10;
-      spyOn(TestBed.inject(ConfigService), 'getPeriodId').and.returnValue(periodId);
+      vi.spyOn(TestBed.inject(ConfigService), 'getPeriodId').mockReturnValue(periodId);
       component.source = 'period';
       component.setPeriodIdIfNecessary();
       expect(component.periodId).toEqual(periodId);
     });
     it('should set period when the source is all periods', () => {
-      spyOn(TestBed.inject(ConfigService), 'isStudentRun').and.returnValue(true);
+      vi.spyOn(TestBed.inject(ConfigService), 'isStudentRun').mockReturnValue(true);
       component.source = 'allPeriods';
       component.setPeriodIdIfNecessary();
       expect(component.periodId).toEqual(null);

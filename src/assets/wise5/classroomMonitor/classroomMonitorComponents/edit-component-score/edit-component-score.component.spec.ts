@@ -58,13 +58,15 @@ function saveScore() {
     it('creates and saves annotation', async () => {
       const score = 5;
       const annotation = createAnnotation(score);
-      const createAnnotationSpy = spyOn(annotationService, 'createAnnotation').and.callFake(() => {
-        return annotation;
-      });
-      const saveAnnotationSpy = spyOn(annotationService, 'saveAnnotation').and.callFake(() =>
-        Promise.resolve()
-      );
-      const notificationShowSavedMessageSpy = spyOn(notificationService, 'showSavedMessage');
+      const createAnnotationSpy = vi
+        .spyOn(annotationService, 'createAnnotation')
+        .mockImplementation(() => {
+          return annotation;
+        });
+      const saveAnnotationSpy = vi
+        .spyOn(annotationService, 'saveAnnotation')
+        .mockImplementation(() => Promise.resolve());
+      const notificationShowSavedMessageSpy = vi.spyOn(notificationService, 'showSavedMessage');
       component.saveScore(score);
       expect(createAnnotationSpy).toHaveBeenCalled();
       expect(saveAnnotationSpy).toHaveBeenCalledWith(annotation);

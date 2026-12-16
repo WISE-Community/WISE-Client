@@ -39,16 +39,16 @@ function newPasswordValidation() {
 }
 
 function passwordIsMissing(): void {
-  xdescribe('password is missing', () => {
+  describe.skip('password is missing', () => {
     it('shows password required error', async () => {
       await newPasswordAndConfirmHarness.setNewPassword('');
-      expect(await newPasswordAndConfirmHarness.isNewPasswordRequiredErrorDisplayed()).toBeTrue();
+      expect(await newPasswordAndConfirmHarness.isNewPasswordRequiredErrorDisplayed()).toBe(true);
     });
   });
 }
 
 function passwordIsValid(): void {
-  xdescribe('password is valid', () => {
+  describe.skip('password is valid', () => {
     describe('password contains letters and numbers', () => {
       it('does not show any error', async () => {
         await setPasswordAndExpectNoErrors(PasswordRequirementComponent.VALID_PASSWORD);
@@ -64,7 +64,7 @@ function passwordIsValid(): void {
 
 async function setPasswordAndExpectNoErrors(password: string): Promise<void> {
   await newPasswordAndConfirmHarness.setNewPassword(password);
-  expect(await newPasswordAndConfirmHarness.isNewPasswordRequiredErrorDisplayed()).toBeFalse();
+  expect(await newPasswordAndConfirmHarness.isNewPasswordRequiredErrorDisplayed()).toBe(false);
 }
 
 function passwordErrorCases(): void {
@@ -86,7 +86,7 @@ function passwordErrorCases(): void {
     }
   ];
   errorCases.forEach(({ descriptionText, password, expectedErrors }) => {
-    xdescribe(`password is ${descriptionText}`, () => {
+    describe.skip(`password is ${descriptionText}`, () => {
       beforeEach(async () => {
         await newPasswordAndConfirmHarness.setNewPassword(password);
       });
@@ -108,24 +108,24 @@ async function checkPasswordRequirements(passwordErrors: PasswordErrors): Promis
 }
 
 function confirmPasswordValidation() {
-  xdescribe('passwords do not match', () => {
+  describe.skip('passwords do not match', () => {
     it('shows password does not match error', async () => {
       await newPasswordAndConfirmHarness.setNewPassword('a');
       await newPasswordAndConfirmHarness.setConfirmNewPassword('b');
       expect(
         await newPasswordAndConfirmHarness.isConfirmNewPasswordDoesNotMatchErrorDisplayed()
-      ).toBeTrue();
+      ).toBe(true);
     });
   });
 
-  xdescribe('passwords match', () => {
+  describe.skip('passwords match', () => {
     it('does not show any error', async () => {
       const password = PasswordRequirementComponent.VALID_PASSWORD;
       await newPasswordAndConfirmHarness.setNewPassword(password);
       await newPasswordAndConfirmHarness.setConfirmNewPassword(password);
       expect(
         await newPasswordAndConfirmHarness.isConfirmNewPasswordDoesNotMatchErrorDisplayed()
-      ).toBeFalse();
+      ).toBe(false);
     });
   });
 }

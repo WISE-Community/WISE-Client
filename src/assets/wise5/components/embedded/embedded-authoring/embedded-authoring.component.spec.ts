@@ -28,7 +28,7 @@ describe('EmbeddedAuthoringComponent', () => {
         provideHttpClient(withInterceptorsFromDi())
       ]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US' })
     );
     fixture = TestBed.createComponent(EmbeddedAuthoring);
@@ -43,8 +43,8 @@ describe('EmbeddedAuthoringComponent', () => {
       showAddToNotebookButton: true,
       width: null
     };
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
       copy(componentContent)
     );
     component.componentContent = copy(componentContent);

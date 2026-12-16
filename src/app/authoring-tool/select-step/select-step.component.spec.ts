@@ -14,7 +14,7 @@ describe('SelectStepComponent', () => {
     });
     fixture = TestBed.createComponent(SelectStepComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ProjectService), 'getStepNodeIds').and.returnValue(['node1']);
+    vi.spyOn(TestBed.inject(ProjectService), 'getStepNodeIds').mockReturnValue(['node1']);
     fixture.detectChanges();
   });
 

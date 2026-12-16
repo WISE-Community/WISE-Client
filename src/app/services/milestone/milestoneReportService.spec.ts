@@ -18,9 +18,13 @@ const reportSettingsCustomScoreValuesSample = {
 describe('MilestoneReportService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [MilestoneReportService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [
+        MilestoneReportService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     service = TestBed.inject(MilestoneReportService);
   });
 
@@ -97,7 +101,7 @@ function chooseTemplate() {
       };
       const templates = [template1, template2];
       const aggregateAutoScores = [];
-      spyOn(service, 'isTemplateMatch').and.callFake((template, aggregateAutoScores) => {
+      vi.spyOn(service, 'isTemplateMatch').mockImplementation((template, aggregateAutoScores) => {
         return template.id === 'template-2';
       });
       expect(service.chooseTemplate(templates, aggregateAutoScores)).toEqual(template2);
@@ -142,7 +146,7 @@ function generate() {
           scoreCount: 50
         }
       };
-      spyOn(service, 'calculateAggregateAutoScores').and.returnValue(aggregateAutoScores);
+      vi.spyOn(service, 'calculateAggregateAutoScores').mockReturnValue(aggregateAutoScores);
       const report = service.generate(projectAchievement, 1);
       expect(report.content).toEqual(content);
     });

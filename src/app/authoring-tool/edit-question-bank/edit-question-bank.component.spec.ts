@@ -27,11 +27,11 @@ function toggleComponent() {
     it('should toggle component on when it does not exist', () => {
       expect(component.componentContent.questionBank).toBeUndefined();
       component.toggleComponent({ checked: true } as MatCheckboxChange);
-      expect(component.componentContent.questionBank.enabled).toBeTrue();
+      expect(component.componentContent.questionBank.enabled).toBe(true);
     });
     it('should toggle component off', () => {
       component.toggleComponent({ checked: false } as MatCheckboxChange);
-      expect(component.componentContent.questionBank.enabled).toBeFalse();
+      expect(component.componentContent.questionBank.enabled).toBe(false);
     });
   });
 }

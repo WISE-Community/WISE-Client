@@ -66,8 +66,8 @@ describe('StudentAccountMenuComponent', () => {
       }
     };
     fixture = TestBed.createComponent(StudentAccountMenuComponent);
-    spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(1);
-    spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').and.returnValue([
+    vi.spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').mockReturnValue(1);
+    vi.spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').mockReturnValue([
       { name: 'Spongebob Squarepants' },
       { name: 'Patrick Star' }
     ]);
@@ -84,18 +84,18 @@ describe('StudentAccountMenuComponent', () => {
   });
 
   it('should go home', () => {
-    const saveEventSpy = spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent');
-    const goHomeSpy = spyOn(TestBed.inject(SessionService), 'goHome');
+    const saveEventSpy = vi.spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent');
+    const goHomeSpy = vi.spyOn(TestBed.inject(SessionService), 'goHome');
     component.goHome();
     expect(saveEventSpy).toHaveBeenCalled();
     expect(goHomeSpy).toHaveBeenCalled();
   });
 
   it('should log out', waitForAsync(() => {
-    const saveEventSpy = spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent').and.returnValue(
-      Promise.resolve({})
-    );
-    const logOutSpy = spyOn(TestBed.inject(SessionService), 'logOut');
+    const saveEventSpy = vi
+      .spyOn(TestBed.inject(StudentDataService), 'saveVLEEvent')
+      .mockReturnValue(Promise.resolve({}));
+    const logOutSpy = vi.spyOn(TestBed.inject(SessionService), 'logOut');
     component.logOut();
     expect(saveEventSpy).toHaveBeenCalled();
     fixture.whenStable().then(() => {

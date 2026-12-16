@@ -112,13 +112,13 @@ async function createAccount() {
       );
       const username = 'SpongebobSquarepants';
       const response: any = helpers.createAccountSuccessResponse(username);
-      spyOn(recaptchaV3Service, 'execute').and.returnValue(of('token'));
-      spyOn(teacherService, 'registerTeacherAccount').and.returnValue(of(response));
-      const routerNavigateSpy = spyOn(router, 'navigate').and.callFake(
-        (args: any[]): Promise<boolean> => {
+      vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of('token'));
+      vi.spyOn(teacherService, 'registerTeacherAccount').mockReturnValue(of(response));
+      const routerNavigateSpy = vi
+        .spyOn(router, 'navigate')
+        .mockImplementation((args: any[]): Promise<boolean> => {
           return of(true).toPromise();
-        }
-      );
+        });
       await component.createAccount();
       expect(routerNavigateSpy).toHaveBeenCalledWith([
         'join/teacher/complete',
@@ -146,14 +146,14 @@ async function createAccount() {
           )
         );
         component.user.isRecaptchaInvalid = true;
-        spyOn(recaptchaV3Service, 'execute').and.returnValue(of(''));
+        vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of(''));
         const errorMessage = 'recaptchaResponseInvalid';
         const response: any = helpers.createAccountErrorResponse(errorMessage);
-        spyOn(teacherService, 'registerTeacherAccount').and.returnValue(of(response));
+        vi.spyOn(teacherService, 'registerTeacherAccount').mockReturnValue(of(response));
         await component.createAccount();
         fixture.detectChanges();
         const recaptchaError = fixture.debugElement.queryAll(By.css('.recaptchaError'));
-        expect(recaptchaError).not.toHaveSize(0);
+        expect(recaptchaError).not.toHaveLength(0);
       });
     });
 
@@ -201,9 +201,9 @@ async function expectCreateAccountWithInvalidNameToShowError(
     )
   );
   const response: any = helpers.createAccountErrorResponse(errorCode);
-  spyOn(recaptchaV3Service, 'execute').and.returnValue(of('token'));
-  spyOn(teacherService, 'registerTeacherAccount').and.returnValue(throwError(response));
-  const snackBarSpy = spyOn(snackBar, 'open');
+  vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of('token'));
+  vi.spyOn(teacherService, 'registerTeacherAccount').mockReturnValue(throwError(response));
+  const snackBarSpy = vi.spyOn(snackBar, 'open');
   await component.createAccount();
   expect(snackBarSpy).toHaveBeenCalledWith(errorMessage);
 }

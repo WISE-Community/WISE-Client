@@ -94,9 +94,11 @@ function importantTag() {
 
     it('shows bookmark icon when node contains a component with !important tag', () => {
       const node = new Node();
-      spyOn(node, 'getComponents').and.returnValue([{ id: 'comp1', tags: ['!important'] }] as any);
-      spyOn(projectService, 'getNode').and.returnValue(node);
-      spyOn(projectService, 'nodeHasWork').and.returnValue(true);
+      vi.spyOn(node, 'getComponents').mockReturnValue([
+        { id: 'comp1', tags: ['!important'] }
+      ] as any);
+      vi.spyOn(projectService, 'getNode').mockReturnValue(node);
+      vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(true);
 
       component.type = 'list';
       component.ngOnInit();
@@ -105,14 +107,14 @@ function importantTag() {
       const icons = Array.from(fixture.nativeElement.querySelectorAll('mat-icon'));
       const starIcon = icons.find((icon: any) => icon.textContent.trim() === 'bookmark');
       expect(starIcon).toBeTruthy();
-      expect(component['hasImportantComponent']).toBeTrue();
+      expect(component['hasImportantComponent']).toBe(true);
     });
 
     it('does not show bookmark icon when node does not contain a component with !important tag', () => {
       const node = new Node();
-      spyOn(node, 'getComponents').and.returnValue([{ id: 'comp1', tags: ['other'] }] as any);
-      spyOn(projectService, 'getNode').and.returnValue(node);
-      spyOn(projectService, 'nodeHasWork').and.returnValue(true);
+      vi.spyOn(node, 'getComponents').mockReturnValue([{ id: 'comp1', tags: ['other'] }] as any);
+      vi.spyOn(projectService, 'getNode').mockReturnValue(node);
+      vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(true);
 
       component.type = 'list';
       component.ngOnInit();
@@ -121,7 +123,7 @@ function importantTag() {
       const icons = Array.from(fixture.nativeElement.querySelectorAll('mat-icon'));
       const starIcon = icons.find((icon: any) => icon.textContent.trim() === 'bookmark');
       expect(starIcon).toBeFalsy();
-      expect(component['hasImportantComponent']).toBeFalse();
+      expect(component['hasImportantComponent']).toBe(false);
     });
   });
 }
@@ -132,18 +134,18 @@ function itemClicked() {
       component['isGroup'] = true;
       component['expanded'] = true;
       component.itemClicked();
-      expect(component['expanded']).toBeFalse();
+      expect(component['expanded']).toBe(false);
     });
 
     it('should set expanded to true when itemClicked() is called on a collapsed group', () => {
       component['isGroup'] = true;
       component['expanded'] = false;
       component.itemClicked();
-      expect(component['expanded']).toBeTrue();
+      expect(component['expanded']).toBe(true);
     });
 
     it('should set current node when a step is clicked', () => {
-      const spy = spyOn(TestBed.inject(NodeService), 'setCurrentNode');
+      const spy = vi.spyOn(TestBed.inject(NodeService), 'setCurrentNode');
       component['isGroup'] = false;
       component.itemClicked();
       expect(spy).toHaveBeenCalled();
@@ -163,12 +165,12 @@ function toggleLockNode() {
       component.type = 'card';
       fixture.detectChanges();
       projectService = TestBed.inject(TeacherProjectService);
-      saveSpy = spyOn(projectService, 'saveProject').and.returnValue(new Promise(() => {}));
+      saveSpy = vi.spyOn(projectService, 'saveProject').mockReturnValue(new Promise(() => {}));
       lockNodeButton = fixture.debugElement.nativeElement.querySelector('button');
     });
     describe('when there is no teacherRemovalConstraint', () => {
       it('should add constraint', () => {
-        const getNodeSpy = spyOn(projectService, 'getNodeById').and.returnValue(node1);
+        const getNodeSpy = vi.spyOn(projectService, 'getNodeById').mockReturnValue(node1);
         expect(node1.constraints.length).toEqual(0);
         lockNodeButton.click();
         expect(getNodeSpy).toHaveBeenCalled();
@@ -188,9 +190,9 @@ function toggleLockNode() {
             Object({ name: 'teacherRemoval', params: Object({ periodId: periodId }) })
           ]
         });
-        const getNodeSpy = spyOn(projectService, 'getNodeById').and.returnValue(node1);
+        const getNodeSpy = vi.spyOn(projectService, 'getNodeById').mockReturnValue(node1);
         const dataService = TestBed.inject(TeacherDataService);
-        const currentPeriodSpy = spyOn(dataService, 'getCurrentPeriod').and.returnValue({
+        const currentPeriodSpy = vi.spyOn(dataService, 'getCurrentPeriod').mockReturnValue({
           periodId: periodId
         });
         lockNodeButton.click();

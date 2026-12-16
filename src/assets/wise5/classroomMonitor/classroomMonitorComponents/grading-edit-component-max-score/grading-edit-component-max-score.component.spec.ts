@@ -21,10 +21,12 @@ describe('GradingEditComponentMaxScoreComponent', () => {
     fixture = TestBed.createComponent(GradingEditComponentMaxScoreComponent);
     component = fixture.componentInstance;
     component.componentId = 'c1';
-    saveProjectSpy = spyOn(projectService, 'saveProject').and.callFake(() => new Promise(() => {}));
+    saveProjectSpy = vi
+      .spyOn(projectService, 'saveProject')
+      .mockImplementation(() => new Promise(() => {}));
     const node = new Node();
     node.components = [{ id: 'c1' }];
-    getNodeSpy = spyOn(projectService, 'getNode').and.returnValue(node);
+    getNodeSpy = vi.spyOn(projectService, 'getNode').mockReturnValue(node);
   });
   saveMaxScore();
 });

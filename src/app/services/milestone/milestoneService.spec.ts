@@ -61,7 +61,7 @@ describe('MilestoneService', () => {
 function getProjectMilestones() {
   describe('getProjectMilestones()', () => {
     it('should get project milestones when it is not enabled', () => {
-      spyOn(projectService, 'getAchievements').and.returnValue({ isEnabled: false });
+      vi.spyOn(projectService, 'getAchievements').mockReturnValue({ isEnabled: false });
       const milestones = service.getProjectMilestones();
       expect(milestones.length).toEqual(0);
     });
@@ -77,7 +77,7 @@ function getProjectMilestones() {
           }
         ]
       };
-      spyOn(projectService, 'getAchievements').and.returnValue(achievements);
+      vi.spyOn(projectService, 'getAchievements').mockReturnValue(achievements);
       const milestones = service.getProjectMilestones();
       expect(milestones.length).toEqual(2);
     });
@@ -120,12 +120,12 @@ function getProjectMilestoneStatus() {
           createStudentAchievement('milestone1', 1000, 5)
         ]
       };
-      spyOn(achievementService, 'getAchievementIdToStudentAchievementsMappings').and.returnValue(
+      vi.spyOn(achievementService, 'getAchievementIdToStudentAchievementsMappings').mockReturnValue(
         achievements
       );
-      spyOn(configService, 'getDisplayUsernamesByWorkgroupId').and.returnValue('student');
-      spyOn(teacherDataService, 'getCurrentPeriod').and.returnValue(1);
-      spyOn(projectService, 'getAchievementByAchievementId').and.returnValue(milestone);
+      vi.spyOn(configService, 'getDisplayUsernamesByWorkgroupId').mockReturnValue('student');
+      vi.spyOn(teacherDataService, 'getCurrentPeriod').mockReturnValue(1);
+      vi.spyOn(projectService, 'getAchievementByAchievementId').mockReturnValue(milestone);
       const milestoneStatus = service.getProjectMilestoneStatus(milestoneId);
       expect(milestoneStatus.items).toBeDefined();
       expect(milestoneStatus.numberOfStudentsCompleted).toBeDefined();
@@ -191,10 +191,10 @@ function insertMilestoneCompletion() {
           createStudentAchievement('milestone1', 1000, 5)
         ]
       };
-      spyOn(achievementService, 'getAchievementIdToStudentAchievementsMappings').and.returnValue(
+      vi.spyOn(achievementService, 'getAchievementIdToStudentAchievementsMappings').mockReturnValue(
         achievements
       );
-      spyOn(configService, 'getDisplayUsernamesByWorkgroupId').and.returnValue('student');
+      vi.spyOn(configService, 'getDisplayUsernamesByWorkgroupId').mockReturnValue('student');
       service.workgroupIds = [1, 2, 3, 4, 5];
       service.insertMilestoneCompletion(milestone);
       expect(milestone.numberOfStudentsCompleted).toEqual(5);
@@ -255,7 +255,7 @@ function insertMilestoneReport() {
           scoreCount: 50
         }
       };
-      spyOn(milestoneReportService, 'calculateAggregateAutoScores').and.returnValue(
+      vi.spyOn(milestoneReportService, 'calculateAggregateAutoScores').mockReturnValue(
         aggregateAutoScores
       );
       service.insertMilestoneReport(milestone);
@@ -268,8 +268,8 @@ function insertMilestoneReport() {
 function setWorkgroupsInCurrentPeriod() {
   describe('setWorkgroupsInCurrentPeriod()', () => {
     it('should set workgroups in current period', () => {
-      spyOn(configService, 'getClassmateWorkgroupIds').and.returnValue([1, 2, 3]);
-      spyOn(configService, 'getPeriodIdByWorkgroupId').and.returnValue(1);
+      vi.spyOn(configService, 'getClassmateWorkgroupIds').mockReturnValue([1, 2, 3]);
+      vi.spyOn(configService, 'getPeriodIdByWorkgroupId').mockReturnValue(1);
       service.periodId = 1;
       service.setWorkgroupsInCurrentPeriod();
       expect(service.numberOfStudentsInRun).toEqual(3);

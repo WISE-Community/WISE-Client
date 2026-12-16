@@ -27,7 +27,7 @@ describe('MyChoiceChosenTermEvaluator', () => {
     ].forEach(({ description, choiceChosen, expected }) => {
       describe(description, () => {
         beforeEach(() => {
-          spyOn(mockConstraintService, 'evaluateCriteria').and.returnValue(choiceChosen);
+          vi.spyOn(mockConstraintService, 'evaluateCriteria').mockReturnValue(choiceChosen);
         });
         it(`returns ${expected}`, () => {
           expect(evaluator1.evaluate(new CRaterResponse())).toEqual(expected);

@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TeacherPresentationDialogComponent } from './teacher-presentation-dialog.component';
@@ -12,21 +13,29 @@ describe('TeacherPresentationDialogComponent', () => {
   let component: TeacherPresentationDialogComponent;
   let fixture: ComponentFixture<TeacherPresentationDialogComponent>;
   let store: TeacherPresentationSelectionStore;
-  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<TeacherPresentationDialogComponent>>;
-  let configServiceSpy: jasmine.SpyObj<ConfigService>;
-  let presentationConfigServiceSpy: jasmine.SpyObj<TeacherPresentationConfigService>;
+  let dialogRefSpy: Pick<MockedObject<MatDialogRef<TeacherPresentationDialogComponent>>, 'close'>;
+  let configServiceSpy: Pick<
+    MockedObject<ConfigService>,
+    'getRunId' | 'getPeriods' | 'getClassmateUserInfos'
+  >;
+  let presentationConfigServiceSpy: Pick<
+    MockedObject<TeacherPresentationConfigService>,
+    'getConfig' | 'saveConfig'
+  >;
 
   beforeEach(async () => {
-    dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
-    configServiceSpy = jasmine.createSpyObj('ConfigService', [
-      'getRunId',
-      'getPeriods',
-      'getClassmateUserInfos'
-    ]);
-    presentationConfigServiceSpy = jasmine.createSpyObj('TeacherPresentationConfigService', [
-      'getConfig',
-      'saveConfig'
-    ]);
+    dialogRefSpy = {
+      close: vi.fn().mockName('MatDialogRef.close')
+    };
+    configServiceSpy = {
+      getRunId: vi.fn().mockName('ConfigService.getRunId'),
+      getPeriods: vi.fn().mockName('ConfigService.getPeriods'),
+      getClassmateUserInfos: vi.fn().mockName('ConfigService.getClassmateUserInfos')
+    };
+    presentationConfigServiceSpy = {
+      getConfig: vi.fn().mockName('TeacherPresentationConfigService.getConfig'),
+      saveConfig: vi.fn().mockName('TeacherPresentationConfigService.saveConfig')
+    };
 
     await TestBed.configureTestingModule({
       imports: [TeacherPresentationDialogComponent],
@@ -77,29 +86,29 @@ describe('TeacherPresentationDialogComponent', () => {
   it('should allow presentation prompt to be an empty string', () => {
     store.prompt.set('');
     expect(component.effectivePrompt).toBe('');
-    expect(component.isSavedPromptDifferentFromDefault).toBeTrue();
+    expect(component.isSavedPromptDifferentFromDefault).toBe(true);
   });
 
   it('should allow editing prompt and saving to store', () => {
     component.startEditPrompt();
     component['editedPrompt'] = 'Newly edited prompt';
-    spyOn(store, 'setPrompt');
+    vi.spyOn(store, 'setPrompt');
 
     component.savePrompt();
 
     expect(store.setPrompt).toHaveBeenCalledWith('Newly edited prompt');
-    expect(component['isEditingPrompt']).toBeFalse();
+    expect(component['isEditingPrompt']).toBe(false);
   });
 
   it('should allow saving an empty string prompt to store', () => {
     component.startEditPrompt();
     component['editedPrompt'] = '   ';
-    spyOn(store, 'setPrompt');
+    vi.spyOn(store, 'setPrompt');
 
     component.savePrompt();
 
     expect(store.setPrompt).toHaveBeenCalledWith('');
-    expect(component['isEditingPrompt']).toBeFalse();
+    expect(component['isEditingPrompt']).toBe(false);
   });
 
   it('should save prompt when Enter key is pressed in textarea', () => {
@@ -110,8 +119,8 @@ describe('TeacherPresentationDialogComponent', () => {
     expect(textarea).toBeTruthy();
 
     component['editedPrompt'] = 'Prompt via Enter key';
-    spyOn(component, 'savePrompt').and.callThrough();
-    spyOn(store, 'setPrompt');
+    vi.spyOn(component, 'savePrompt');
+    vi.spyOn(store, 'setPrompt');
 
     const event = new KeyboardEvent('keydown', {
       key: 'Enter',
@@ -121,43 +130,43 @@ describe('TeacherPresentationDialogComponent', () => {
 
     expect(component.savePrompt).toHaveBeenCalled();
     expect(store.setPrompt).toHaveBeenCalledWith('Prompt via Enter key');
-    expect(component['isEditingPrompt']).toBeFalse();
-    expect(event.defaultPrevented).toBeTrue();
+    expect(component['isEditingPrompt']).toBe(false);
+    expect(event.defaultPrevented).toBe(true);
   });
 
   it('should cancel prompt editing', () => {
     component.startEditPrompt();
-    expect(component['isEditingPrompt']).toBeTrue();
+    expect(component['isEditingPrompt']).toBe(true);
 
     component.cancelEditPrompt();
-    expect(component['isEditingPrompt']).toBeFalse();
+    expect(component['isEditingPrompt']).toBe(false);
   });
 
   it('should allow resetting prompt to default', () => {
     store.prompt.set('Custom override');
-    spyOn(store, 'setPrompt');
+    vi.spyOn(store, 'setPrompt');
 
     component.resetPromptToDefault();
 
     expect(store.setPrompt).toHaveBeenCalledWith(null);
-    expect(component['isEditingPrompt']).toBeFalse();
+    expect(component['isEditingPrompt']).toBe(false);
   });
 
   it('should determine whether saved prompt matches default prompt', () => {
     // Initially store prompt is null, so effectivePrompt matches default prompt
-    expect(component.isSavedPromptDifferentFromDefault).toBeFalse();
+    expect(component.isSavedPromptDifferentFromDefault).toBe(false);
 
     // When store prompt has a custom value different from default prompt
     store.prompt.set('Customized prompt text');
-    expect(component.isSavedPromptDifferentFromDefault).toBeTrue();
+    expect(component.isSavedPromptDifferentFromDefault).toBe(true);
 
     // When store prompt has text matching default prompt
     store.prompt.set('Component default prompt');
-    expect(component.isSavedPromptDifferentFromDefault).toBeFalse();
+    expect(component.isSavedPromptDifferentFromDefault).toBe(false);
   });
 
   it('should update studentNamesDisplay mode in store when names display changed', () => {
-    spyOn(store, 'setStudentNamesDisplay');
+    vi.spyOn(store, 'setStudentNamesDisplay');
 
     component.onNamesDisplayChange('anonymize');
     expect(store.setStudentNamesDisplay).toHaveBeenCalledWith('anonymize');
@@ -167,26 +176,26 @@ describe('TeacherPresentationDialogComponent', () => {
   });
 
   it('should toggle hideControls when toggleControls is called', () => {
-    expect(component['hideControls']).toBeFalse();
+    expect(component['hideControls']).toBe(false);
 
     component.toggleControls(false);
-    expect(component['hideControls']).toBeTrue();
+    expect(component['hideControls']).toBe(true);
 
     component.toggleControls(true);
-    expect(component['hideControls']).toBeFalse();
+    expect(component['hideControls']).toBe(false);
 
     component.toggleControls();
-    expect(component['hideControls']).toBeTrue();
+    expect(component['hideControls']).toBe(true);
   });
 
   it('should set isEditingPrompt to false when hiding controls via toggleControls', () => {
     component.startEditPrompt();
     fixture.detectChanges();
-    expect(component['isEditingPrompt']).toBeTrue();
+    expect(component['isEditingPrompt']).toBe(true);
 
     component.toggleControls(false); // hide controls
-    expect(component['hideControls']).toBeTrue();
-    expect(component['isEditingPrompt']).toBeFalse();
+    expect(component['hideControls']).toBe(true);
+    expect(component['isEditingPrompt']).toBe(false);
   });
 
   it('should disable toggle controls button when editing prompt and textarea is dirty', () => {
@@ -195,12 +204,12 @@ describe('TeacherPresentationDialogComponent', () => {
 
     // Pristine: toggle controls button is NOT disabled
     const toggleButton = fixture.nativeElement.querySelector('mat-button-toggle');
-    expect(component.isPromptDirty).toBeFalse();
+    expect(component.isPromptDirty).toBe(false);
     expect(
       toggleButton.classList.contains('mat-button-toggle-disabled') ||
         toggleButton.querySelector('button[disabled]') != null ||
         toggleButton.attributes.getNamedItem('ng-reflect-disabled')?.value === 'true'
-    ).toBeFalse();
+    ).toBe(false);
 
     // Dirty: toggle controls button IS disabled
     const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
@@ -208,12 +217,12 @@ describe('TeacherPresentationDialogComponent', () => {
     textarea.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    expect(component.isPromptDirty).toBeTrue();
+    expect(component.isPromptDirty).toBe(true);
     expect(
       toggleButton.classList.contains('mat-button-toggle-disabled') ||
         toggleButton.querySelector('button[disabled]') != null ||
         toggleButton.attributes.getNamedItem('ng-reflect-disabled')?.value === 'true'
-    ).toBeTrue();
+    ).toBe(true);
   });
 
   it('should show placeholder text when prompt is empty and controls are shown', () => {
@@ -289,7 +298,7 @@ describe('TeacherPresentationDialogComponent', () => {
   });
 
   it('should update componentPromptDisplay when onComponentPromptDisplayChange is called', () => {
-    spyOn(store, 'setShowComponentPrompt').and.callThrough();
+    vi.spyOn(store, 'setShowComponentPrompt');
 
     component.onComponentPromptDisplayChange('hide');
     expect(store.setShowComponentPrompt).toHaveBeenCalledWith(false);

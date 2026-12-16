@@ -37,8 +37,8 @@ describe('ShowMyWorkStudentComponent', () => {
       showSubmitButton: true
     } as ComponentContent;
     component.component = new Component(componentContent, null);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

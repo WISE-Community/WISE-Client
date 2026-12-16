@@ -43,8 +43,8 @@ const link2DestinationNodeInstanceId = 'studentNode2';
 describe('ConceptMapService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule],
-    providers: [
+      imports: [MatDialogModule],
+      providers: [
         AnnotationService,
         ConceptMapService,
         ConfigService,
@@ -54,8 +54,8 @@ describe('ConceptMapService', () => {
         TagService,
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
-    ]
-});
+      ]
+    });
     service = TestBed.inject(ConceptMapService);
     conceptMapNode1 = createConceptMapNode(
       node1OriginalId,
@@ -373,7 +373,7 @@ function getLinksByLabels() {
 }
 
 function spyOnEvaluateRuleByRuleName(ruleToResult: any) {
-  spyOn(service, 'evaluateRuleByRuleName').and.callFake(
+  vi.spyOn(service, 'evaluateRuleByRuleName').mockImplementation(
     (componentContent: any, conceptMapData: any, ruleName: string) => {
       return ruleToResult[ruleName];
     }

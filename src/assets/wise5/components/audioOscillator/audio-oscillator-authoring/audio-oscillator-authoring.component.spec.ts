@@ -24,16 +24,16 @@ describe('AudioOscillatorAuthoring', () => {
         provideHttpClient(withInterceptorsFromDi())
       ]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getLocale').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getLocale').mockReturnValue(
       new ProjectLocale({ default: 'en-US' })
     );
     fixture = TestBed.createComponent(AudioOscillatorAuthoring);
     component = fixture.componentInstance;
     const componentContent = createComponentContent();
     component.componentContent = componentContent;
-    spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').and.returnValue(true);
-    getComponentSpy = spyOn(TestBed.inject(TeacherProjectService), 'getComponent');
-    getComponentSpy.and.returnValue(componentContent);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'isDefaultLocale').mockReturnValue(true);
+    getComponentSpy = vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent');
+    getComponentSpy.mockReturnValue(componentContent);
     fixture.detectChanges();
   });
 

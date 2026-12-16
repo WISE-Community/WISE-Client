@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { WritableSignal, signal } from '@angular/core';
 import { NEVER } from 'rxjs';
@@ -14,12 +15,12 @@ import { Language } from '../../../../../app/domain/language';
 describe('TranslatableTextareaComponent', () => {
   let component: TranslatableTextareaComponent;
   let fixture: ComponentFixture<TranslatableTextareaComponent>;
-  let getTranslationSuggestion: jasmine.Spy;
+  let getTranslationSuggestion: Mock;
   let projectLocale: ProjectLocale;
   let currentLanguage: WritableSignal<Language>;
 
   beforeEach(() => {
-    getTranslationSuggestion = jasmine.createSpy().and.returnValue(NEVER);
+    getTranslationSuggestion = vi.fn().mockReturnValue(NEVER);
     projectLocale = new ProjectLocale({ default: 'en_US' });
     currentLanguage = signal({ language: 'Spanish', locale: 'es' });
     TestBed.configureTestingModule({

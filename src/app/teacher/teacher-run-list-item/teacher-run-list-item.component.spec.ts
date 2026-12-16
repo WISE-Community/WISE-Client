@@ -58,7 +58,7 @@ describe('TeacherRunListItemComponent', () => {
     });
     http = TestBed.inject(HttpClient);
     userService = TestBed.inject(UserService);
-    spyOn(userService, 'getUserId').and.returnValue(userId);
+    vi.spyOn(userService, 'getUserId').mockReturnValue(userId);
     fixture = TestBed.createComponent(TeacherRunListItemComponent);
     component = fixture.componentInstance;
     component.run = new TeacherRun({
@@ -105,10 +105,10 @@ function render() {
 function runArchiveStatusChanged() {
   describe('run is not archived and archive menu button is clicked', () => {
     it('should archive run and emit events', async () => {
-      expect(await runListItemHarness.isArchived()).toBeFalse();
-      spyOn(http, 'put').and.returnValue(of(new ArchiveProjectResponse(1, true, archivedTag)));
+      expect(await runListItemHarness.isArchived()).toBe(false);
+      vi.spyOn(http, 'put').mockReturnValue(of(new ArchiveProjectResponse(1, true, archivedTag)));
       await runListItemHarness.clickArchiveMenuButton();
-      expect(await runListItemHarness.isArchived()).toBeTrue();
+      expect(await runListItemHarness.isArchived()).toBe(true);
     });
   });
 }

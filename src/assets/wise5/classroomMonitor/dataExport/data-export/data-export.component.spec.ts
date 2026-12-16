@@ -38,22 +38,24 @@ describe('DataExportComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DataExportComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canAuthorProject: true,
       canGradeStudentWork: true,
       canViewStudentNames: true
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'cleanupBeforeSave').and.callFake(() => {});
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'cleanupBeforeSave').mockImplementation(
+      () => {}
+    );
     const idToOrder = {};
     idToOrder[group0Id] = group0ProjectItem;
     idToOrder[group1Id] = group1ProjectItem;
     idToOrder[node1Id] = node1ProjectItem;
     idToOrder[node2Id] = node2ProjectItem;
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodeOrderOfProject').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeOrderOfProject').mockReturnValue({
       idToOrder: idToOrder,
       nodes: [group0ProjectItem, group1ProjectItem, node1ProjectItem, node2ProjectItem]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
       []
     );
     fixture.detectChanges();

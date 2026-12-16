@@ -16,7 +16,7 @@ describe('EditCRaterInfoComponent', () => {
       imports: [EditCRaterInfoComponent],
       providers: [{ provide: TeacherProjectService, useClass: MockTeacherProjectService }]
     }).compileComponents();
-    spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
 
     fixture = TestBed.createComponent(EditCRaterInfoComponent);
     component = fixture.componentInstance;

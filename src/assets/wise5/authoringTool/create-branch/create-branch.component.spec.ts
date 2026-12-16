@@ -23,7 +23,7 @@ describe('CreateBranchComponent', () => {
     });
     window.history.pushState({}, '', '');
     projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([]);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([]);
     fixture = TestBed.createComponent(CreateBranchComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

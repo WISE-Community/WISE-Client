@@ -22,7 +22,7 @@ describe('ForgotUserPasswordCompleteComponent', () => {
   });
 
   it('should go go the sign in page when the sign in button is clicked', async () => {
-    const navigateSpy = spyOn(TestBed.inject(Router), 'navigate');
+    const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate');
     const username = 'SpongebobSquarepants';
     component.username = username;
     await (await loader.getHarness(MatButtonHarness)).click();

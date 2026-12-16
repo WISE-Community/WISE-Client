@@ -97,7 +97,7 @@ function passwordMismatch_disableSubmitButtonAndInvalidateForm() {
 function oldPasswordIncorrect_disableSubmitButtonAndShowError() {
   describe('server returns response that says old password is incorrect', () => {
     it('shows the incorrect password error and disables the submit button', async () => {
-      spyOn(TestBed.inject(UserService), 'changePassword').and.returnValue(
+      vi.spyOn(TestBed.inject(UserService), 'changePassword').mockReturnValue(
         generateErrorObservable('incorrectPassword')
       );
       setPasswords(INCORRECT_OLD_PASSWORD, NEW_PASSWORD_1, NEW_PASSWORD_1);
@@ -114,7 +114,7 @@ function saveChanges_newPasswordPatternInvalid_ShowError() {
   describe('server returns response that says new password is not valid', () => {
     it('shows the new password error messages and disables the submit button', async () => {
       const passwordErrors = new PasswordErrors(false, false, true);
-      spyOn(TestBed.inject(UserService), 'changePassword').and.returnValue(
+      vi.spyOn(TestBed.inject(UserService), 'changePassword').mockReturnValue(
         generateErrorObservable(passwordErrors)
       );
       setPasswords(CORRECT_OLD_PASSWORD, INVALID_PASSWORD, INVALID_PASSWORD);
@@ -142,7 +142,7 @@ function expectPasswordErrors(
 function formSubmit_disableSubmitButton() {
   describe('form is successfully submitted', () => {
     it('disables the submit button', async () => {
-      spyOn(TestBed.inject(UserService), 'changePassword').and.returnValue(
+      vi.spyOn(TestBed.inject(UserService), 'changePassword').mockReturnValue(
         generateSuccessObservable('passwordChanged')
       );
       setPasswords(CORRECT_OLD_PASSWORD, NEW_PASSWORD_1, NEW_PASSWORD_1);
@@ -163,7 +163,7 @@ function notGoogleUser_showUnlinkOption() {
 function unlinkGoogleButtonClick_showDialog() {
   describe('user is a google user and clicks unlink google account button', () => {
     it('opens dialog', () => {
-      const dialogSpy = spyOn(component.dialog, 'open');
+      const dialogSpy = vi.spyOn(component.dialog, 'open');
       setGoogleUser();
       getUnlinkGoogleAccountButton().click();
       expect(dialogSpy).toHaveBeenCalled();

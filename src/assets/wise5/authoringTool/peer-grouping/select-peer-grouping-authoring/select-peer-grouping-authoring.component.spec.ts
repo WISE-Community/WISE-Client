@@ -23,7 +23,7 @@ describe('SelectPeerGroupingAuthoringComponent', () => {
     fixture = TestBed.createComponent(SelectPeerGroupingAuthoringComponent);
     component = fixture.componentInstance;
     peerGrouping1 = new PeerGrouping({ tag: tag1 });
-    spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGrouping').and.returnValue(
+    vi.spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGrouping').mockReturnValue(
       peerGrouping1
     );
     fixture.detectChanges();
@@ -34,7 +34,7 @@ describe('SelectPeerGroupingAuthoringComponent', () => {
 
 function selectGroupingLogic() {
   it('should select grouping logic', () => {
-    const dialogOpenSpy = spyOn(TestBed.inject(MatDialog), 'open');
+    const dialogOpenSpy = vi.spyOn(TestBed.inject(MatDialog), 'open');
     component.selectGroupingLogic();
     expect(dialogOpenSpy).toHaveBeenCalled();
   });

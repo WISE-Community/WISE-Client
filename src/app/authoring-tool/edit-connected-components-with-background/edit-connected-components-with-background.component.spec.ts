@@ -39,7 +39,7 @@ function afterComponentIdChanged() {
     let getComponentSpy: any;
     beforeEach(() => {
       component.componentTypesThatCanImportWorkAsBackground = ['Draw'];
-      getComponentSpy = spyOn(TestBed.inject(ProjectService), 'getComponent');
+      getComponentSpy = vi.spyOn(TestBed.inject(ProjectService), 'getComponent');
       connectedComponent = createConnectedComponentObject(nodeId1, componentId1, importWorkType);
     });
     it('should set import work as background', () => {
@@ -58,7 +58,7 @@ function afterComponentIdChanged() {
 }
 
 function setSpyReturnComponentType(getComponentSpy: any, type: string): void {
-  getComponentSpy.and.returnValue({
+  getComponentSpy.mockReturnValue({
     nodeId: nodeId1,
     componentId: componentId1,
     type: type

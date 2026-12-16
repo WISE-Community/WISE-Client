@@ -25,8 +25,8 @@ describe('WiseLinkComponent', () => {
   });
 
   it('should go to step', () => {
-    const closeAllSpy = spyOn(TestBed.inject(MatDialog), 'closeAll');
-    const setCurrentNodeByNodeIdSpy = spyOn(
+    const closeAllSpy = vi.spyOn(TestBed.inject(MatDialog), 'closeAll');
+    const setCurrentNodeByNodeIdSpy = vi.spyOn(
       TestBed.inject(StudentDataService),
       'setCurrentNodeByNodeId'
     );

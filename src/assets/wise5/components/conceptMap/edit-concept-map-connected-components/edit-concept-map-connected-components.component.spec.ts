@@ -51,7 +51,7 @@ function createLink(id: string, label: string, color: string = 'blue'): any {
 function askIfWantToCopyNodesAndLinks() {
   describe('askIfWantToCopyNodesAndLinks', () => {
     beforeEach(() => {
-      spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({
+      vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue({
         id: componentId1,
         nodes: [createNode('node1', 'Tree', 'tree.png')],
         links: [createLink('link1', 'Energy', 'green')]
@@ -59,13 +59,13 @@ function askIfWantToCopyNodesAndLinks() {
     });
     it('should copy nodes and links', () => {
       expectNumberOfNodesAndLinks(component.componentContent, 0, 0);
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.askIfWantToCopyNodesAndLinks({ nodeId: nodeId1, componentId: componentId1 });
       expectNumberOfNodesAndLinks(component.componentContent, 1, 1);
     });
     it('should not copy nodes and links', () => {
       expectNumberOfNodesAndLinks(component.componentContent, 0, 0);
-      spyOn(window, 'confirm').and.returnValue(false);
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
       component.askIfWantToCopyNodesAndLinks({ nodeId: nodeId1, componentId: componentId1 });
       expectNumberOfNodesAndLinks(component.componentContent, 0, 0);
     });

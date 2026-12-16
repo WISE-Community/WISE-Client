@@ -9,72 +9,72 @@ describe('DiscussionSelectionState', () => {
 
   it('initializes with empty selection', () => {
     expect(state.selectedCount()).toBe(0);
-    expect(state.hasSelections()).toBeFalse();
+    expect(state.hasSelections()).toBe(false);
     expect(state.selectedIds().size).toBe(0);
   });
 
   it('selects and deselects single items', () => {
-    expect(state.select(101)).toBeTrue();
-    expect(state.isSelected(101)).toBeTrue();
+    expect(state.select(101)).toBe(true);
+    expect(state.isSelected(101)).toBe(true);
     expect(state.selectedCount()).toBe(1);
-    expect(state.hasSelections()).toBeTrue();
+    expect(state.hasSelections()).toBe(true);
 
     // Selecting again should return false (no change)
-    expect(state.select(101)).toBeFalse();
+    expect(state.select(101)).toBe(false);
 
-    expect(state.deselect(101)).toBeTrue();
-    expect(state.isSelected(101)).toBeFalse();
+    expect(state.deselect(101)).toBe(true);
+    expect(state.isSelected(101)).toBe(false);
     expect(state.selectedCount()).toBe(0);
-    expect(state.hasSelections()).toBeFalse();
+    expect(state.hasSelections()).toBe(false);
 
     // Deselecting non-selected should return false
-    expect(state.deselect(101)).toBeFalse();
+    expect(state.deselect(101)).toBe(false);
   });
 
   it('toggles item selection', () => {
-    expect(state.toggle(101)).toBeTrue();
-    expect(state.isSelected(101)).toBeTrue();
+    expect(state.toggle(101)).toBe(true);
+    expect(state.isSelected(101)).toBe(true);
 
-    expect(state.toggle(101)).toBeTrue();
-    expect(state.isSelected(101)).toBeFalse();
+    expect(state.toggle(101)).toBe(true);
+    expect(state.isSelected(101)).toBe(false);
   });
 
   it('handles multiple selection operations', () => {
-    expect(state.selectMultiple([1, 2, 3])).toBeTrue();
+    expect(state.selectMultiple([1, 2, 3])).toBe(true);
     expect(state.selectedCount()).toBe(3);
 
     // Partial overlap
-    expect(state.selectMultiple([2, 3, 4])).toBeTrue();
+    expect(state.selectMultiple([2, 3, 4])).toBe(true);
     expect(state.selectedCount()).toBe(4);
 
     // Exact overlap
-    expect(state.selectMultiple([1, 2, 3, 4])).toBeFalse();
+    expect(state.selectMultiple([1, 2, 3, 4])).toBe(false);
 
-    expect(state.deselectMultiple([1, 2])).toBeTrue();
+    expect(state.deselectMultiple([1, 2])).toBe(true);
     expect(state.selectedCount()).toBe(2);
-    expect(state.isSelected(1)).toBeFalse();
-    expect(state.isSelected(3)).toBeTrue();
+    expect(state.isSelected(1)).toBe(false);
+    expect(state.isSelected(3)).toBe(true);
 
     // Deselect non-present items
-    expect(state.deselectMultiple([99, 100])).toBeFalse();
+    expect(state.deselectMultiple([99, 100])).toBe(false);
   });
 
   it('sets selections from Set or Array', () => {
     state.setSelections([10, 20]);
     expect(state.selectedCount()).toBe(2);
-    expect(state.isSelected(10)).toBeTrue();
+    expect(state.isSelected(10)).toBe(true);
 
     state.setSelections(new Set([30]));
     expect(state.selectedCount()).toBe(1);
-    expect(state.isSelected(30)).toBeTrue();
-    expect(state.isSelected(10)).toBeFalse();
+    expect(state.isSelected(30)).toBe(true);
+    expect(state.isSelected(10)).toBe(false);
   });
 
   it('clears selections', () => {
     state.select(1);
-    expect(state.clear()).toBeTrue();
+    expect(state.clear()).toBe(true);
     expect(state.selectedCount()).toBe(0);
-    expect(state.clear()).toBeFalse();
+    expect(state.clear()).toBe(false);
   });
 
   it('loads from items and serializes to payload items', () => {
@@ -86,13 +86,10 @@ describe('DiscussionSelectionState', () => {
     ]);
 
     expect(state.selectedCount()).toBe(2);
-    expect(state.isSelected(101)).toBeTrue();
-    expect(state.isSelected(102)).toBeTrue();
+    expect(state.isSelected(101)).toBe(true);
+    expect(state.isSelected(102)).toBe(true);
 
     const payload = state.toPayloadItems();
-    expect(payload).toEqual([
-      { studentWorkId: 101 },
-      { studentWorkId: 102 }
-    ]);
+    expect(payload).toEqual([{ studentWorkId: 101 }, { studentWorkId: 102 }]);
   });
 });

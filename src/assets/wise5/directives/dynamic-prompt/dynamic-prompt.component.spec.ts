@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MockProviders } from 'ng-mocks';
 import { of } from 'rxjs';
@@ -41,10 +42,10 @@ describe('DynamicPromptComponent', () => {
 
   beforeEach(() => {
     const projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       type: 'OpenResponse'
     } as ComponentContent);
-    spyOn(projectService, 'getReferenceComponent').and.returnValue({
+    vi.spyOn(projectService, 'getReferenceComponent').mockReturnValue({
       content: { type: 'OpenResponse' }
     } as Component);
     fixture = TestBed.createComponent(DynamicPromptComponent);
@@ -59,11 +60,11 @@ describe('DynamicPromptComponent', () => {
 function peerGroupingTagDisabled(): void {
   describe('peerGroupingTagDisabled', () => {
     beforeEach(() => {
-      spyOn(
+      vi.spyOn(
         TestBed.inject(StudentDataService),
         'getLatestComponentStateByNodeIdAndComponentId'
-      ).and.returnValue(createComponentState(1));
-      spyOn(TestBed.inject(AnnotationService), 'getLatestScoreAnnotation').and.returnValue(
+      ).mockReturnValue(createComponentState(1));
+      vi.spyOn(TestBed.inject(AnnotationService), 'getLatestScoreAnnotation').mockReturnValue(
         createAnnotation([], 1)
       );
       fixture.detectChanges();
@@ -87,27 +88,27 @@ function peerGroupingTagDisabled(): void {
 }
 
 function peerGroupingTagEnabled(): void {
-  let retrieveStudentDataSpy: jasmine.Spy;
+  let retrieveStudentDataSpy: Mock;
   describe('peerGroupingTagEnabled', () => {
     beforeEach(() => {
       component.dynamicPrompt.peerGroupingTag = 'apple';
-      spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').and.returnValue(
+      vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').mockReturnValue(
         of(createPeerGroup())
       );
-      retrieveStudentDataSpy = spyOn(
+      retrieveStudentDataSpy = vi.spyOn(
         TestBed.inject(PeerGroupService),
         'retrieveDynamicPromptStudentData'
       );
     });
 
     it('should display the dynamic prompt when idea 2 and 3 are detected', () => {
-      retrieveStudentDataSpy.and.returnValue(of([createPeerGroupStudentData(['2', '3'], 2, 1)]));
+      retrieveStudentDataSpy.mockReturnValue(of([createPeerGroupStudentData(['2', '3'], 2, 1)]));
       fixture.detectChanges();
       expectDynamicPromptToEqual(promptIdea2And3);
     });
 
     it('should display the dynamic prompt when idea 2 or 3 are detected', () => {
-      retrieveStudentDataSpy.and.returnValue(of([createPeerGroupStudentData(['2'], 2, 1)]));
+      retrieveStudentDataSpy.mockReturnValue(of([createPeerGroupStudentData(['2'], 2, 1)]));
       fixture.detectChanges();
       expectDynamicPromptToEqual(promptIdea2Or3);
     });

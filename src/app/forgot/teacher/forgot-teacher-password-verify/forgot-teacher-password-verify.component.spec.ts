@@ -23,7 +23,7 @@ describe('ForgotTeacherPasswordVerifyComponent', () => {
   const submitAndReceiveResponse = (teacherServiceFunctionName, status, messageCode) => {
     const teacherService = TestBed.inject(TeacherService);
     const observableResponse = createObservableResponse(status, messageCode);
-    spyOn(teacherService, teacherServiceFunctionName).and.returnValue(observableResponse);
+    vi.spyOn(teacherService, teacherServiceFunctionName).mockReturnValue(observableResponse);
     component.submit();
     fixture.detectChanges();
   };
@@ -77,7 +77,7 @@ describe('ForgotTeacherPasswordVerifyComponent', () => {
 
   it('should navigate to the change password page', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.goToChangePasswordPage();
     const params = {
       username: null,
@@ -91,7 +91,7 @@ describe('ForgotTeacherPasswordVerifyComponent', () => {
 
   it('should navigate to the change password page after successfully submitting the verification code', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     component.username = 'SpongebobSquarepants';
     component.setControlFieldValue('verificationCode', '123456');
     component.submit();

@@ -16,8 +16,8 @@ describe('AudioOscillatorShowWorkComponent', () => {
     });
     fixture = TestBed.createComponent(AudioOscillatorShowWorkComponent);
     const projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({} as ComponentContent);
-    spyOn(projectService, 'injectAssetPaths').and.callFake((arg) => arg);
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({} as ComponentContent);
+    vi.spyOn(projectService, 'injectAssetPaths').mockImplementation((arg) => arg);
     component = fixture.componentInstance;
     const audioOscillatorStudentData = {
       amplitudesPlayed: null,

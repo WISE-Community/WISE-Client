@@ -27,9 +27,9 @@ describe('EditComponentPeerGroupingTagComponent', () => {
     component = fixture.componentInstance;
     component.componentContent = { peerGroupingTag: tag1 };
     projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getPeerGroupings').and.returnValue([]);
+    vi.spyOn(projectService, 'getPeerGroupings').mockReturnValue([]);
     const peerGrouping1 = new PeerGrouping({ tag: tag1 });
-    spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGrouping').and.returnValue(
+    vi.spyOn(TestBed.inject(PeerGroupingAuthoringService), 'getPeerGrouping').mockReturnValue(
       peerGrouping1
     );
     fixture.detectChanges();
@@ -40,7 +40,7 @@ describe('EditComponentPeerGroupingTagComponent', () => {
 
 function peerGroupingTagChanged() {
   it('should handle peer grouping tag changed', () => {
-    const componentChangedSpy = spyOn(projectService, 'componentChanged');
+    const componentChangedSpy = vi.spyOn(projectService, 'componentChanged');
     expect(component.componentContent.peerGroupingTag).toEqual(tag1);
     component.peerGroupingTagChanged(tag2);
     expect(component.componentContent.peerGroupingTag).toEqual(tag2);

@@ -58,13 +58,13 @@ function allCommonItems_returnAllItems() {
 
 describe('arraysContainSameValues()', () => {
   it('should return true when arrays have same values, even when not in the same order', () => {
-    expect(arraysContainSameValues([], [])).toBeTrue();
-    expect(arraysContainSameValues(['a', 'b'], ['a', 'b'])).toBeTrue();
-    expect(arraysContainSameValues(['b', 'a'], ['a', 'b'])).toBeTrue();
+    expect(arraysContainSameValues([], [])).toBe(true);
+    expect(arraysContainSameValues(['a', 'b'], ['a', 'b'])).toBe(true);
+    expect(arraysContainSameValues(['b', 'a'], ['a', 'b'])).toBe(true);
   });
   it('should return false when arrays have different values', () => {
-    expect(arraysContainSameValues(['a'], [])).toBeFalse();
-    expect(arraysContainSameValues(['a', 'b'], ['a'])).toBeFalse();
+    expect(arraysContainSameValues(['a'], [])).toBe(false);
+    expect(arraysContainSameValues(['a', 'b'], ['a'])).toBe(false);
   });
 });
 

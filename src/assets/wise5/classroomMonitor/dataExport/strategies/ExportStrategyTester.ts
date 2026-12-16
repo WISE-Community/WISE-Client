@@ -13,6 +13,7 @@ import { Annotation } from '../../../common/Annotation';
 import { ComponentDataExportParams } from '../ComponentDataExportParams';
 import { ExportItemComponent } from '../export-item/export-item.component';
 import { Node } from '../../../common/Node';
+import { vi } from 'vitest';
 
 export class ExportStrategyTester {
   annotationService: AnnotationService = new AnnotationService(null, null, null);
@@ -26,7 +27,6 @@ export class ExportStrategyTester {
   dataExportService: DataExportService;
   endTimeMilliseconds: number = 1606780800000; // 2020-11-30
   endDate = millisecondsToDateTime(this.endTimeMilliseconds);
-  generateCSVFileSpy: jasmine.Spy;
   nodeId: string = 'node1';
   nodePositionAndTitle: string = '1.1: Test Step';
   periodId: number = 100;
@@ -67,7 +67,7 @@ export class ExportStrategyTester {
   userId2: number = 101;
   workgroupId1: number = 1000;
   workgroupId2: number = 1001;
-  workgroupIdToUserInfo = {};
+  workgroupIdToUserInfo: Record<number, any> = {};
   workgroupUserInfo1 = {
     periodName: this.periodName,
     users: [{ id: this.userId1, name: this.studentName1 }]
@@ -87,12 +87,12 @@ export class ExportStrategyTester {
 
   setUpConfigService(): void {
     this.configService = new ConfigService(null, null);
-    spyOn(this.configService, 'getUserInfoByWorkgroupId').and.callFake((workgroupId: number) => {
-      return this.workgroupIdToUserInfo[workgroupId];
-    });
-    spyOn(this.configService, 'getRunId').and.returnValue(this.runId);
-    spyOn(this.configService, 'getProjectId').and.returnValue(this.projectId);
-    spyOn(this.configService, 'getRunName').and.returnValue(this.projectTitle);
+    vi.spyOn(this.configService, 'getUserInfoByWorkgroupId').mockImplementation(
+      (workgroupId: number) => this.workgroupIdToUserInfo[workgroupId]
+    );
+    vi.spyOn(this.configService, 'getRunId').mockReturnValue(this.runId);
+    vi.spyOn(this.configService, 'getProjectId').mockReturnValue(this.projectId);
+    vi.spyOn(this.configService, 'getRunName').mockReturnValue(this.projectTitle);
     this.configService.config = {
       startTime: this.startTimeMilliseconds,
       endTime: this.endTimeMilliseconds
@@ -101,19 +101,19 @@ export class ExportStrategyTester {
 
   setUpDataExportService(): void {
     this.dataExportService = new DataExportService(null, null, null);
-    spyOn(this.dataExportService, 'retrieveStudentData').and.returnValue(of({}));
+    vi.spyOn(this.dataExportService, 'retrieveStudentData').mockReturnValue(of({}));
   }
 
   setUpTeacherProjectService(): void {
     this.teacherProjectService = new TeacherProjectService(null, null, null, null, null);
-    spyOn(this.teacherProjectService, 'getNodePositionById').and.returnValue(this.stepNumber);
-    spyOn(this.teacherProjectService, 'getNodePositionAndTitle').and.returnValue(
+    vi.spyOn(this.teacherProjectService, 'getNodePositionById').mockReturnValue(this.stepNumber);
+    vi.spyOn(this.teacherProjectService, 'getNodePositionAndTitle').mockReturnValue(
       this.nodePositionAndTitle
     );
     const node = new Node();
     node.components = [{ id: this.componentId }];
-    spyOn(this.teacherProjectService, 'getNode').and.returnValue(node);
-    spyOn(this.teacherProjectService, 'getProjectTitle').and.returnValue(this.projectTitle);
+    vi.spyOn(this.teacherProjectService, 'getNode').mockReturnValue(node);
+    vi.spyOn(this.teacherProjectService, 'getProjectTitle').mockReturnValue(this.projectTitle);
   }
 
   setUpTeacherDataService(): void {
@@ -152,9 +152,7 @@ export class ExportStrategyTester {
       null,
       null
     );
-    this.generateCSVFileSpy = spyOn(this.componentExportStrategy, 'generateCSVFile').and.callFake(
-      () => {}
-    );
+    vi.spyOn(this.componentExportStrategy, 'generateCSVFile').mockImplementation(() => {});
     return controller;
   }
 

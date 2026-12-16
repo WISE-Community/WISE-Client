@@ -50,7 +50,7 @@ function usernameVisible() {
 }
 
 function spyOnCanViewStudentNames(canView: boolean) {
-  spyOn(configService, 'getPermissions').and.returnValue({
+  vi.spyOn(configService, 'getPermissions').mockReturnValue({
     canGradeStudentWork: true,
     canViewStudentNames: canView,
     canAuthorProject: true

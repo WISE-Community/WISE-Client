@@ -39,15 +39,15 @@ describe('SubmitSurveyComponent', () => {
 function submitSurvey_UnitIncomplete_ShowIncompleteSubmitWarning() {
   describe('Unit is incomplete', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isApplicationNode').and.returnValue(true);
-      spyOn(nodeStatusService, 'getNodeStatusByNodeId').and.returnValue({
+      vi.spyOn(projectService, 'isApplicationNode').mockReturnValue(true);
+      vi.spyOn(nodeStatusService, 'getNodeStatusByNodeId').mockReturnValue({
         isCompleted: false
       });
-      spyOn(projectService, 'getNodePositionById').and.returnValue('1.1');
+      vi.spyOn(projectService, 'getNodePositionById').mockReturnValue('1.1');
     });
 
     it('submitSurvey() should show incomplete message', async () => {
-      spyOn(window, 'confirm');
+      vi.spyOn(window, 'confirm');
       await (await loader.getHarness(MatButtonHarness)).click();
       expect(window.confirm).toHaveBeenCalledWith(
         'You have not completed the following steps:  1.1\n\nAre you sure you want to submit your final responses?'
@@ -59,14 +59,14 @@ function submitSurvey_UnitIncomplete_ShowIncompleteSubmitWarning() {
 function submitSurvey_UnitComplete_ShowGenericSubmitWarning() {
   describe('Unit is complete', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isApplicationNode').and.returnValue(true);
-      spyOn(nodeStatusService, 'getNodeStatusByNodeId').and.returnValue({
+      vi.spyOn(projectService, 'isApplicationNode').mockReturnValue(true);
+      vi.spyOn(nodeStatusService, 'getNodeStatusByNodeId').mockReturnValue({
         isCompleted: true
       });
     });
 
     it('submitSurvey() should show generic message', async () => {
-      spyOn(window, 'confirm');
+      vi.spyOn(window, 'confirm');
       await (await loader.getHarness(MatButtonHarness)).click();
       expect(window.confirm).toHaveBeenCalledWith(
         'Are you sure you want to submit your final responses?'

@@ -34,8 +34,8 @@ function getNextNodeId() {
   describe('getNextNodeId()', () => {
     describe('the next node id is a step node', () => {
       it('gets the next node id in the unit', async () => {
-        spyOn(dataService, 'getCurrentNodeId').and.returnValue(nodeId1);
-        spyOn(projectService, 'isApplicationNode').and.returnValue(true);
+        vi.spyOn(dataService, 'getCurrentNodeId').mockReturnValue(nodeId1);
+        vi.spyOn(projectService, 'isApplicationNode').mockReturnValue(true);
         projectService.idToOrder = {};
         projectService.idToOrder[nodeId1] = { order: 1 };
         projectService.idToOrder[nodeId2] = { order: 2 };

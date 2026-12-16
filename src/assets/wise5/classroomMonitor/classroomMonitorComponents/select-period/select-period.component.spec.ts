@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatSelectHarness } from '@angular/material/select/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -12,9 +13,9 @@ describe('SelectPeriodComponent', () => {
   let component: SelectPeriodComponent;
   let fixture: ComponentFixture<SelectPeriodComponent>;
   let loader: HarnessLoader;
-  let configService: jasmine.SpyObj<ConfigService>;
-  let dataService: jasmine.SpyObj<TeacherDataService>;
-  let workgroupService: jasmine.SpyObj<WorkgroupService>;
+  let configService: MockedObject<ConfigService>;
+  let dataService: MockedObject<TeacherDataService>;
+  let workgroupService: MockedObject<WorkgroupService>;
   let workgroupsInPeriod: Map<number, number>;
 
   const mockPeriods = [
@@ -24,17 +25,19 @@ describe('SelectPeriodComponent', () => {
   ];
 
   beforeEach(async () => {
-    const configServiceSpy = jasmine.createSpyObj('ConfigService', [
-      'configRetrieved$',
-      'isClassroomMonitor'
-    ]);
-    const dataServiceSpy = jasmine.createSpyObj('TeacherDataService', [
-      'getCurrentPeriod',
-      'getPeriods',
-      'currentPeriodChanged$',
-      'setCurrentPeriod'
-    ]);
-    const workgroupServiceSpy = jasmine.createSpyObj('WorkgroupService', ['getWorkgroupsInPeriod']);
+    const configServiceSpy = {
+      configRetrieved$: vi.fn().mockName('ConfigService.configRetrieved$'),
+      isClassroomMonitor: vi.fn().mockName('ConfigService.isClassroomMonitor')
+    };
+    const dataServiceSpy = {
+      getCurrentPeriod: vi.fn().mockName('TeacherDataService.getCurrentPeriod'),
+      getPeriods: vi.fn().mockName('TeacherDataService.getPeriods'),
+      currentPeriodChanged$: vi.fn().mockName('TeacherDataService.currentPeriodChanged$'),
+      setCurrentPeriod: vi.fn().mockName('TeacherDataService.setCurrentPeriod')
+    };
+    const workgroupServiceSpy = {
+      getWorkgroupsInPeriod: vi.fn().mockName('WorkgroupService.getWorkgroupsInPeriod')
+    };
 
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, SelectPeriodComponent],
@@ -45,14 +48,14 @@ describe('SelectPeriodComponent', () => {
       ]
     }).compileComponents();
 
-    configService = TestBed.inject(ConfigService) as jasmine.SpyObj<ConfigService>;
-    dataService = TestBed.inject(TeacherDataService) as jasmine.SpyObj<TeacherDataService>;
-    workgroupService = TestBed.inject(WorkgroupService) as jasmine.SpyObj<WorkgroupService>;
+    configService = TestBed.inject(ConfigService) as MockedObject<ConfigService>;
+    dataService = TestBed.inject(TeacherDataService) as MockedObject<TeacherDataService>;
+    workgroupService = TestBed.inject(WorkgroupService) as MockedObject<WorkgroupService>;
 
-    configService.isClassroomMonitor.and.returnValue(true);
+    configService.isClassroomMonitor.mockReturnValue(true);
     configService.configRetrieved$ = of({});
-    dataService.getCurrentPeriod.and.returnValue({ periodId: 1, periodName: 'Period 1' });
-    dataService.getPeriods.and.returnValue(mockPeriods);
+    dataService.getCurrentPeriod.mockReturnValue({ periodId: 1, periodName: 'Period 1' });
+    dataService.getPeriods.mockReturnValue(mockPeriods);
     dataService.currentPeriodChanged$ = of({
       currentPeriod: { periodId: 1, periodName: 'Period 1' }
     });
@@ -60,7 +63,7 @@ describe('SelectPeriodComponent', () => {
     workgroupsInPeriod.set(1, 1);
     workgroupsInPeriod.set(2, 2);
     workgroupsInPeriod.set(3, 3);
-    workgroupService.getWorkgroupsInPeriod.and.returnValue(workgroupsInPeriod);
+    workgroupService.getWorkgroupsInPeriod.mockReturnValue(workgroupsInPeriod);
 
     fixture = TestBed.createComponent(SelectPeriodComponent);
     loader = TestbedHarnessEnvironment.loader(fixture);
@@ -86,7 +89,7 @@ describe('SelectPeriodComponent', () => {
   });
 
   it('should hide All Periods option when only one period exists', () => {
-    dataService.getPeriods.and.returnValue([
+    dataService.getPeriods.mockReturnValue([
       { periodId: -1, periodName: 'All Periods' },
       { periodId: 1, periodName: 'Period 1' }
     ]);

@@ -81,7 +81,7 @@ function moveDefaultFeedbackDown() {
 function deleteDefaultFeedback() {
   describe('deleteDefaultFeedback', () => {
     it('should delete a default feedback', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteDefaultFeedback(1);
       expectArrayEquals(component.componentContent.defaultFeedback, [feedback1, feedback3]);
     });

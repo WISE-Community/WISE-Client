@@ -1,10 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, forwardRef, Input, OnInit } from '@angular/core';
 import { ProjectService } from '../../../services/projectService';
 import { TeacherDataService } from '../../../services/teacherDataService';
 import { ShowWorkStudentComponent } from '../../showWork/show-work-student/show-work-student.component';
 
 @Component({
-  imports: [ShowWorkStudentComponent],
+  imports: [forwardRef(() => ShowWorkStudentComponent)],
   template: `
     @if (componentState != null) {
       <show-work-student

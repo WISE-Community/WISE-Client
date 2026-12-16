@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,7 +10,7 @@ import { NotificationsMenuComponent } from './notifications-menu.component';
 import { provideRouter } from '@angular/router';
 
 let component: NotificationsMenuComponent;
-let dismissNotificationSpy: jasmine.Spy;
+let dismissNotificationSpy: Mock;
 let fixture: ComponentFixture<NotificationsMenuComponent>;
 const NODE_ID_1: string = 'node1';
 const NODE_ID_2: string = 'node1';
@@ -31,7 +32,7 @@ describe('NotificationsMenuComponent', () => {
     fixture = TestBed.createComponent(NotificationsMenuComponent);
     component = fixture.componentInstance;
     component.state = { go: () => {} };
-    dismissNotificationSpy = spyOn(TestBed.inject(NotificationService), 'dismissNotification');
+    dismissNotificationSpy = vi.spyOn(TestBed.inject(NotificationService), 'dismissNotification');
     fixture.detectChanges();
   });
 
@@ -43,8 +44,8 @@ describe('NotificationsMenuComponent', () => {
 function confirmDismissAllNotifications() {
   describe('confirmDismissAllNotifications', () => {
     it('should open the confirm dismiss all notifications dialog and answer yes', () => {
-      const dialogOpenSpy = spyOn(TestBed.inject(MatDialog), 'open');
-      dialogOpenSpy.and.returnValue({
+      const dialogOpenSpy = vi.spyOn(TestBed.inject(MatDialog), 'open');
+      dialogOpenSpy.mockReturnValue({
         afterClosed: () => {
           return of(true);
         }
@@ -69,7 +70,7 @@ function dismissNotification() {
 function visitNode() {
   describe('visitNode', () => {
     it('should visit node', () => {
-      const routerSpy = spyOn(component['router'], 'navigate');
+      const routerSpy = vi.spyOn(component['router'], 'navigate');
       component['visitNode'](notification1);
       expect(routerSpy).toHaveBeenCalled();
     });

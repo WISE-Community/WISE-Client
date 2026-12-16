@@ -74,18 +74,17 @@ function ngOnInit_displayedQuestionBankRulesSet_SetQuestions() {
 function ngOnInit_displayedQuestionBankRulesNotSet_EvaluatePeerGroupDataAndSetQuestions() {
   describe('displayedQuestionBankRules is not set', () => {
     it('should evaluate PeerGroup data and set questions', () => {
-      const getComponentSpy = spyOn(projectService, 'getReferenceComponent').and.returnValue({
+      const getComponentSpy = vi.spyOn(projectService, 'getReferenceComponent').mockReturnValue({
         content: {
           type: 'OpenResponse'
         }
       } as Component);
-      const retrievePeerGroupSpy = spyOn(peerGroupService, 'retrievePeerGroup').and.returnValue(
-        of({ id: 1 } as PeerGroup)
-      );
-      const retrieveStudentDataSpy = spyOn(
-        peerGroupService,
-        'retrieveQuestionBankStudentData'
-      ).and.returnValue(of([]));
+      const retrievePeerGroupSpy = vi
+        .spyOn(peerGroupService, 'retrievePeerGroup')
+        .mockReturnValue(of({ id: 1 } as PeerGroup));
+      const retrieveStudentDataSpy = vi
+        .spyOn(peerGroupService, 'retrieveQuestionBankStudentData')
+        .mockReturnValue(of([]));
       component.ngOnInit();
       expect(getComponentSpy).toHaveBeenCalled();
       expect(retrievePeerGroupSpy).toHaveBeenCalledWith('tag1');

@@ -13,11 +13,13 @@ describe('AdminLatestNewsComponent', () => {
   let fixture: ComponentFixture<AdminLatestNewsComponent>;
 
   beforeEach(async () => {
-    const newsServiceSpy = jasmine.createSpyObj<NewsService>([
-      'getNewsPageNews',
-      'getHomePageNews'
-    ]);
-    const userServiceSpy = jasmine.createSpyObj<UserService>(['isSignedIn']);
+    const newsServiceSpy = {
+      getNewsPageNews: vi.fn(),
+      getHomePageNews: vi.fn()
+    };
+    const userServiceSpy = {
+      isSignedIn: vi.fn()
+    };
     const news1 = new News({
       id: 1,
       date: '2026-02-01 19:14:23.0',
@@ -43,9 +45,9 @@ describe('AdminLatestNewsComponent', () => {
       owner: undefined
     });
 
-    newsServiceSpy.getNewsPageNews.and.callFake(() => of<News[]>([news1, news2, news3]));
-    newsServiceSpy.getHomePageNews.and.callFake(() => of<News[]>([news1, news2, news3]));
-    userServiceSpy.isSignedIn.and.callFake(() => true);
+    newsServiceSpy.getNewsPageNews.mockImplementation(() => of<News[]>([news1, news2, news3]));
+    newsServiceSpy.getHomePageNews.mockImplementation(() => of<News[]>([news1, news2, news3]));
+    userServiceSpy.isSignedIn.mockImplementation(() => true);
 
     await TestBed.configureTestingModule({
       imports: [AdminLatestNewsComponent],

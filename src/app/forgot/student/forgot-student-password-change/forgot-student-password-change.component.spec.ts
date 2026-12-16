@@ -76,7 +76,7 @@ describe('ForgotStudentPasswordChangeComponent', () => {
     fixture.detectChanges();
     expect(getSubmitButton().disabled).toBe(false);
     const studentService = TestBed.inject(StudentService);
-    spyOn(studentService, 'changePassword').and.returnValue(
+    vi.spyOn(studentService, 'changePassword').mockReturnValue(
       throwError(() => ({ error: { messageCode: 'tooManyFailedAnswerAttempts' } }))
     );
     component.submit();
@@ -93,7 +93,7 @@ describe('ForgotStudentPasswordChangeComponent', () => {
     component.changePasswordFormGroup.controls['confirmNewPassword'].setValue(password);
     fixture.detectChanges();
     const studentService = TestBed.inject(StudentService);
-    spyOn(studentService, 'changePassword').and.returnValue(
+    vi.spyOn(studentService, 'changePassword').mockReturnValue(
       throwError(() => ({ error: { messageCode: 'incorrectAnswer' } }))
     );
     component.submit();
@@ -114,7 +114,7 @@ describe('ForgotStudentPasswordChangeComponent', () => {
 
   it('should submit and navigate to the complete page', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate');
     const username = 'SpongebobS0101';
     component.username = username;
     component.submit();

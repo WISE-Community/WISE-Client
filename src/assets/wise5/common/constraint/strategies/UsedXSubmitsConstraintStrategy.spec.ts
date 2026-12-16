@@ -11,9 +11,9 @@ let strategy: UsedXSubmitsConstraintStrategy;
 describe('UsedXSubmitsConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new UsedXSubmitsConstraintStrategy();
     strategy.dataService = dataService;
@@ -40,6 +40,8 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, componentStates: any[], expected: boolean): void {
-  spyOn(dataService, 'getComponentStatesByNodeIdAndComponentId').and.returnValue(componentStates);
+  vi.spyOn(dataService, 'getComponentStatesByNodeIdAndComponentId').mockReturnValue(
+    componentStates
+  );
   expect(strategy.evaluate(criteria)).toEqual(expected);
 }

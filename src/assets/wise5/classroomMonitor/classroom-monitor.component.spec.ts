@@ -30,26 +30,26 @@ describe('ClassroomMonitorComponent', () => {
       ]
     }).compileComponents();
     const notebookService = TestBed.inject(NotebookService);
-    spyOn(notebookService, 'isNotebookEnabled').and.returnValue(true);
-    spyOn(notebookService, 'getTeacherNotebookConfig').and.returnValue({});
+    vi.spyOn(notebookService, 'isNotebookEnabled').mockReturnValue(true);
+    vi.spyOn(notebookService, 'getTeacherNotebookConfig').mockReturnValue({});
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getAchievements').and.returnValue({});
+    vi.spyOn(projectService, 'getAchievements').mockReturnValue({});
     const configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getPermissions').and.returnValue({
+    vi.spyOn(configService, 'getPermissions').mockReturnValue({
       canViewStudentNames: true,
       canGradeStudentWork: true,
       canAuthorProject: true
     });
-    spyOn(configService, 'getMyUserInfo').and.returnValue({
+    vi.spyOn(configService, 'getMyUserInfo').mockReturnValue({
       userIds: [1],
       firstName: 'wise',
       lastName: 'panda',
       username: 'wisepanda'
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
       periodId: 1
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getPeriods').and.returnValue([{ periodId: 1 }]);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getPeriods').mockReturnValue([{ periodId: 1 }]);
     fixture = TestBed.createComponent(ClassroomMonitorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

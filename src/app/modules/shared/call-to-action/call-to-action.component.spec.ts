@@ -55,7 +55,7 @@ describe('CallToActionComponent', () => {
     expect(headlineEl.textContent).toContain('Student');
     expect(contentEl.textContent).toContain('Reset password for student account');
     expect(iconEl.textContent.trim()).toBe('school');
-    expect(iconEl.classList.contains('accent')).toBeTrue();
+    expect(iconEl.classList.contains('accent')).toBe(true);
   });
 
   it('should render svgIcon when isSvgIcon is true', () => {

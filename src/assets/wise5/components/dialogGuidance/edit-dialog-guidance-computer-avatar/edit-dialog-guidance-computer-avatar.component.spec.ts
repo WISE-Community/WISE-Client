@@ -35,8 +35,10 @@ describe('EditDialogGuidanceComputerAvatarComponent', () => {
       new ComputerAvatar('monkey', 'Monkey', 'Monkey.png'),
       new ComputerAvatar('girl', 'Girl', 'girl.png')
     ];
-    spyOn(TestBed.inject(ComputerAvatarService), 'getAvatars').and.returnValue(allComputerAvatars);
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponent').and.returnValue(
+    vi.spyOn(TestBed.inject(ComputerAvatarService), 'getAvatars').mockReturnValue(
+      allComputerAvatars
+    );
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponent').mockReturnValue(
       copy(componentContent)
     );
     component.computerAvatarSettings = {
@@ -52,7 +54,7 @@ describe('EditDialogGuidanceComputerAvatarComponent', () => {
     component.computerAvatarSettings.ids = ['robot', 'monkey', 'girl'];
     component.ngOnInit();
     expect(component.allComputerAvatars).toEqual(allComputerAvatars);
-    expect(isAllComputerAvatarsSelected(component.allComputerAvatars)).toBeTrue();
+    expect(isAllComputerAvatarsSelected(component.allComputerAvatars)).toBe(true);
   });
 
   it('should select all computer avatars', () => {

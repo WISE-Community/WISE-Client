@@ -20,7 +20,7 @@ describe('AiChatGradingComponent', () => {
         messages: []
       }
     };
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue({
       id: 'component1',
       type: 'aiChat'
     });

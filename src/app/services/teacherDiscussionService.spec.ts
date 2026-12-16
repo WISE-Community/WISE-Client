@@ -58,11 +58,13 @@ describe('TeacherDiscussionService', () => {
 
 function getPostAndAllRepliesWithComponentIdAndComponentStateId() {
   it('should get post and all replies with component id and component state id', () => {
-    spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').and.returnValue([
-      new ComponentState(1, nodeId, componentId, null, 'Hello', []),
-      new ComponentState(2, nodeId, componentId, 1, 'World', []),
-      new ComponentState(3, nodeId, componentId, null, 'OK', [])
-    ]);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').mockReturnValue(
+      [
+        new ComponentState(1, nodeId, componentId, null, 'Hello', []),
+        new ComponentState(2, nodeId, componentId, 1, 'World', []),
+        new ComponentState(3, nodeId, componentId, null, 'OK', [])
+      ]
+    );
     const postAndAllReplies = service.getPostAndAllRepliesByComponentIds([componentId], 1);
     expect(postAndAllReplies.length).toEqual(2);
   });

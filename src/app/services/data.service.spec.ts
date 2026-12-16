@@ -31,7 +31,7 @@ function setCurrentNode() {
     const node2 = { id: 'node2' };
     service.setCurrentNode(node1);
     expect(service.currentNode).toEqual(node1);
-    spyOn(projectService, 'isGroupNode').and.callFake(() => {
+    vi.spyOn(projectService, 'isGroupNode').mockImplementation(() => {
       return false;
     });
     service.setCurrentNode(node2);

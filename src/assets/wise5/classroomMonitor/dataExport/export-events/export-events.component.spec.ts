@@ -31,7 +31,7 @@ describe('ExportEventsComponent', () => {
       ]
     });
     teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getNodeOrderOfProject').and.returnValue({
+    vi.spyOn(teacherProjectService, 'getNodeOrderOfProject').mockReturnValue({
       idToOrder: {},
       nodes: [group0]
     });
@@ -45,7 +45,7 @@ describe('ExportEventsComponent', () => {
     };
     teacherProjectService.idToNode['group0'] = group0;
     configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'getPermissions').and.returnValue({
+    vi.spyOn(configService, 'getPermissions').mockReturnValue({
       canGradeStudentWork: true,
       canViewStudentNames: true,
       canAuthorProject: true

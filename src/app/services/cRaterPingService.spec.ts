@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { HttpClient } from '@angular/common/http';
 import { CRaterPingService } from '../../assets/wise5/services/cRaterPingService';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
@@ -5,7 +6,7 @@ import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 
 let cRaterPingService: CRaterPingService;
-let httpClientMock: jasmine.Spy;
+let httpClientMock: Mock;
 const testId = 'berkeley_test_id';
 
 describe('CRaterPingService', () => {
@@ -14,7 +15,7 @@ describe('CRaterPingService', () => {
       providers: [MockProvider(HttpClient), CRaterPingService]
     });
     cRaterPingService = TestBed.inject(CRaterPingService);
-    httpClientMock = spyOn(TestBed.inject(HttpClient), 'post').and.returnValue(of({}));
+    httpClientMock = vi.spyOn(TestBed.inject(HttpClient), 'post').mockReturnValue(of({}));
   });
 
   it('should send ping to endpoint when startPinging() is called', () => {

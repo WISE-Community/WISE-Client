@@ -30,11 +30,11 @@ describe('ShowGroupWorkAuthoringComponent', () => {
 
   beforeEach(() => {
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
     fixture = TestBed.createComponent(ShowGroupWorkAuthoringComponent);
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([nodeId1]);
-    spyOn(projectService, 'getPeerGroupings').and.returnValue([]);
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([nodeId1]);
+    vi.spyOn(projectService, 'getPeerGroupings').mockReturnValue([]);
     component = fixture.componentInstance;
     component.componentContent = {};
     fixture.detectChanges();

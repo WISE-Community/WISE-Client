@@ -10,9 +10,9 @@ let service: NodeProgressService;
 describe('NodeProgressService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     projectService = TestBed.inject(ProjectService);
     service = TestBed.inject(NodeProgressService);
   });
@@ -22,10 +22,10 @@ describe('NodeProgressService', () => {
 function getNodeProgress() {
   describe('getNodeProgress()', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isGroupNode').and.callFake((nodeId) => {
+      vi.spyOn(projectService, 'isGroupNode').mockImplementation((nodeId) => {
         return nodeId.startsWith('group');
       });
-      spyOn(projectService, 'nodeHasWork').and.returnValue(true);
+      vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(true);
     });
     getNodeProgress_childStepNodes_returnProgress();
     getNodeProgress_childGroupNodes_returnProgress();
@@ -38,7 +38,7 @@ function getNodeProgress_childStepNodes_returnProgress() {
       node1: { nodeId: 'node1', isVisible: true, isCompleted: true },
       node2: { nodeId: 'node2', isVisible: true, isCompleted: false }
     };
-    spyOn(projectService, 'getChildNodeIdsById').and.returnValue(['node1', 'node2']);
+    vi.spyOn(projectService, 'getChildNodeIdsById').mockReturnValue(['node1', 'node2']);
     expect(service.getNodeProgress('group1', nodeStatuses)).toEqual({
       completedItems: 1,
       completedItemsWithWork: 1,
@@ -72,7 +72,7 @@ function getNodeProgress_childGroupNodes_returnProgress() {
         }
       }
     };
-    spyOn(projectService, 'getChildNodeIdsById').and.returnValue(['group1', 'group2']);
+    vi.spyOn(projectService, 'getChildNodeIdsById').mockReturnValue(['group1', 'group2']);
     expect(service.getNodeProgress('group0', nodeStatuses)).toEqual({
       completedItems: 3,
       completedItemsWithWork: 3,

@@ -25,12 +25,12 @@ describe('ProjectLocationComponent', () => {
   describe('ngOnChanges()', () => {
     describe('when project has multiple group nodes', () => {
       beforeEach(() => {
-        spyOn(projectService, 'getOrderedGroupNodes').and.returnValue([
+        vi.spyOn(projectService, 'getOrderedGroupNodes').mockReturnValue([
           { id: 'group1', title: 'Segment 1' },
           { id: 'group2', title: 'Segment 2' },
           { id: 'group3', title: 'Segment 3' }
         ]);
-        spyOn(projectService, 'getParentGroup').and.returnValue({
+        vi.spyOn(projectService, 'getParentGroup').mockReturnValue({
           id: 'group2',
           title: 'Segment 2'
         });
@@ -61,10 +61,10 @@ describe('ProjectLocationComponent', () => {
 
     describe('when project has single or no group nodes', () => {
       beforeEach(() => {
-        spyOn(projectService, 'getOrderedGroupNodes').and.returnValue([
+        vi.spyOn(projectService, 'getOrderedGroupNodes').mockReturnValue([
           { id: 'group1', title: 'Main Group' }
         ]);
-        spyOn(projectService, 'getNode').and.returnValue({
+        vi.spyOn(projectService, 'getNode').mockReturnValue({
           id: 'node2',
           title: 'Step 2',
           type: 'node'
@@ -75,7 +75,7 @@ describe('ProjectLocationComponent', () => {
           node3: { order: 3 },
           group1: { order: 0 }
         };
-        spyOn(projectService, 'getNodes').and.returnValue([
+        vi.spyOn(projectService, 'getNodes').mockReturnValue([
           { id: 'group1', type: 'group' },
           { id: 'node1', type: 'node' },
           { id: 'node2', type: 'node' },
@@ -115,7 +115,7 @@ describe('ProjectLocationComponent', () => {
         });
         component.ngOnChanges();
         const hasGroupNode = component['segments'].some((segment) => segment.type === 'group');
-        expect(hasGroupNode).toBeFalse();
+        expect(hasGroupNode).toBe(false);
       });
 
       it('should sort nodes by order', () => {
@@ -140,12 +140,15 @@ describe('ProjectLocationComponent', () => {
 
   describe('template rendering', () => {
     beforeEach(() => {
-      spyOn(projectService, 'getOrderedGroupNodes').and.returnValue([
+      vi.spyOn(projectService, 'getOrderedGroupNodes').mockReturnValue([
         { id: 'group1', title: 'Segment 1' },
         { id: 'group2', title: 'Segment 2' },
         { id: 'group3', title: 'Segment 3' }
       ]);
-      spyOn(projectService, 'getParentGroup').and.returnValue({ id: 'group2', title: 'Segment 2' });
+      vi.spyOn(projectService, 'getParentGroup').mockReturnValue({
+        id: 'group2',
+        title: 'Segment 2'
+      });
     });
 
     it('should display tooltip with position and title', () => {
@@ -196,7 +199,7 @@ describe('ProjectLocationComponent', () => {
       fixture.detectChanges();
       const segments = fixture.nativeElement.querySelectorAll('.segment');
       const activeSegmentBar = segments[1].querySelector('.segment-bar');
-      expect(activeSegmentBar.classList.contains('primary-bg')).toBeTrue();
+      expect(activeSegmentBar.classList.contains('primary-bg')).toBe(true);
     });
 
     it('should not display node position or icon for non-current segments', () => {
@@ -223,7 +226,7 @@ describe('ProjectLocationComponent', () => {
       fixture.detectChanges();
       const segments = fixture.nativeElement.querySelectorAll('.segment');
       const inactiveSegmentBar = segments[0].querySelector('.segment-bar');
-      expect(inactiveSegmentBar.classList.contains('primary-bg')).toBeFalse();
+      expect(inactiveSegmentBar.classList.contains('primary-bg')).toBe(false);
     });
   });
 });

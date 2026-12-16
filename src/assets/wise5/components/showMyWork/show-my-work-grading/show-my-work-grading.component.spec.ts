@@ -30,15 +30,15 @@ describe('ShowMyWorkGradingComponent', () => {
       ]
     });
     projectService = TestBed.inject(ProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       id: componentId,
       type: 'OpenResponse'
     });
     teacherDataService = TestBed.inject(TeacherDataService);
-    spyOn(
+    vi.spyOn(
       teacherDataService,
       'getLatestComponentStateByWorkgroupIdNodeIdAndComponentId'
-    ).and.returnValue({
+    ).mockReturnValue({
       componentId: componentId,
       nodeId: nodeId,
       studentData: {

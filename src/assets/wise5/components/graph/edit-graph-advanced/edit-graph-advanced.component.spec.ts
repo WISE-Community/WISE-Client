@@ -26,18 +26,18 @@ describe('EditGraphAdvancedComponent', () => {
 
   beforeEach(() => {
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       xAxis: {},
       yAxis: {}
     } as GraphContent);
-    spyOn(TestBed.inject(TeacherProjectService), 'getProject').and.returnValue({});
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').and.returnValue(true);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getProject').mockReturnValue({});
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(NotebookService), 'isNotebookEnabled').mockReturnValue(true);
     fixture = TestBed.createComponent(EditGraphAdvancedComponent);
     component = fixture.componentInstance;
-    spyOn(component, 'setShowSubmitButtonValue').and.callFake(() => {});
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(component, 'setShowSubmitButtonValue').mockImplementation(() => {});
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

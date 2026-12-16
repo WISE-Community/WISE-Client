@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { RegisterStudentFormComponent } from './register-student-form.component';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
@@ -123,9 +124,9 @@ function createAccount() {
       );
       const username = 'PatrickS0101';
       const response: any = helpers.createAccountSuccessResponse(username);
-      spyOn(recaptchaV3Service, 'execute').and.returnValue(of('token'));
-      spyOn(studentService, 'registerStudentAccount').and.returnValue(of(response));
-      const routerNavigateSpy = spyOn(router, 'navigate');
+      vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of('token'));
+      vi.spyOn(studentService, 'registerStudentAccount').mockReturnValue(of(response));
+      const routerNavigateSpy = vi.spyOn(router, 'navigate');
       await component.createAccount();
       expect(routerNavigateSpy).toHaveBeenCalledWith([
         'join/student/complete',
@@ -145,15 +146,14 @@ function createAccount() {
         lastName: 'Star',
         gender: 'MALE'
       });
-      spyOn(studentService, 'registerStudentAccount').and.returnValue(
+      vi.spyOn(studentService, 'registerStudentAccount').mockReturnValue(
         of(helpers.createAccountSuccessResponse('PatrickS'))
       );
 
       await component.createAccount();
 
-      const studentPayload = (
-        studentService.registerStudentAccount as jasmine.Spy
-      ).calls.mostRecent().args[0];
+      const studentPayload = vi.mocked(studentService.registerStudentAccount as Mock).mock
+        .lastCall[0];
       expect(studentPayload.googleUserId).toBe('google-user-id');
     });
 
@@ -171,15 +171,17 @@ function createAccount() {
         )
       );
       component.user.isRecaptchaInvalid = true;
-      spyOn(recaptchaV3Service, 'execute').and.returnValue(of(''));
+      vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of(''));
       const response: any = helpers.createAccountErrorResponse('recaptchaResponseInvalid');
-      spyOn(studentService, 'registerStudentAccount').and.returnValue(throwError(() => response));
+      vi.spyOn(studentService, 'registerStudentAccount').mockReturnValue(
+        throwError(() => response)
+      );
 
       await component.createAccount();
       fixture.detectChanges();
 
       const recaptchaError = fixture.debugElement.queryAll(By.css('.recaptchaError'));
-      expect(recaptchaError).not.toHaveSize(0);
+      expect(recaptchaError).not.toHaveLength(0);
     });
 
     it('should show error when invalid first name is sent to server', async () => {
@@ -221,9 +223,9 @@ async function expectCreateAccountWithInvalidNameToShowError(
     )
   );
   const response: any = helpers.createAccountErrorResponse(errorCode);
-  spyOn(recaptchaV3Service, 'execute').and.returnValue(of('token'));
-  spyOn(studentService, 'registerStudentAccount').and.returnValue(throwError(() => response));
-  const snackBarSpy = spyOn(snackBar, 'open');
+  vi.spyOn(recaptchaV3Service, 'execute').mockReturnValue(of('token'));
+  vi.spyOn(studentService, 'registerStudentAccount').mockReturnValue(throwError(() => response));
+  const snackBarSpy = vi.spyOn(snackBar, 'open');
   await component.createAccount();
   expect(snackBarSpy).toHaveBeenCalledWith(errorMessage);
 }

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { Annotation } from '../../../common/Annotation';
 import { AnnotationService } from '../../../services/annotationService';
 import { SimpleChange } from '@angular/core';
@@ -52,11 +53,11 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
   beforeEach(() => {
     const configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'isAuthoring').and.returnValue(false);
-    spyOn(configService, 'isStudentRun').and.returnValue(false);
-    spyOn(configService, 'getNumberOfWorkgroupsInPeriod').and.returnValue(1);
-    spyOn(configService, 'getClassmateUserInfos').and.returnValue([
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'isAuthoring').mockReturnValue(false);
+    vi.spyOn(configService, 'isStudentRun').mockReturnValue(false);
+    vi.spyOn(configService, 'getNumberOfWorkgroupsInPeriod').mockReturnValue(1);
+    vi.spyOn(configService, 'getClassmateUserInfos').mockReturnValue([
       { workgroupId: 1, displayNames: 'Student 1' }
     ]);
   });
@@ -114,7 +115,7 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
       const rows = fixture.nativeElement.querySelectorAll('tr.idea-row');
       const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
-      spyOn(enterEvent, 'preventDefault').and.callThrough();
+      vi.spyOn(enterEvent, 'preventDefault');
 
       rows[0].dispatchEvent(enterEvent);
       fixture.detectChanges();
@@ -130,7 +131,7 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
       const rows = fixture.nativeElement.querySelectorAll('tr.idea-row');
       const spaceEvent = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
-      spyOn(spaceEvent, 'preventDefault').and.callThrough();
+      vi.spyOn(spaceEvent, 'preventDefault');
 
       rows[0].dispatchEvent(spaceEvent);
       fixture.detectChanges();
@@ -219,9 +220,9 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
     it('logs IdeasSummaryRowToggled when row is expanded and collapsed', () => {
       const teacherDataService = TestBed.inject(TeacherDataService);
-      const saveEventSpy = spyOn(teacherDataService, 'saveEvent').and.callFake(() =>
-        Promise.resolve([])
-      );
+      const saveEventSpy = vi
+        .spyOn(teacherDataService, 'saveEvent')
+        .mockImplementation(() => Promise.resolve([]));
       component.nodeId = 'node1';
       component.componentId = 'comp1';
       component.componentType = 'DialogGuidance';
@@ -264,9 +265,9 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
     it('logs IdeasSummarySortChanged when sort changes', () => {
       const teacherDataService = TestBed.inject(TeacherDataService);
-      const saveEventSpy = spyOn(teacherDataService, 'saveEvent').and.callFake(() =>
-        Promise.resolve([])
-      );
+      const saveEventSpy = vi
+        .spyOn(teacherDataService, 'saveEvent')
+        .mockImplementation(() => Promise.resolve([]));
       component.nodeId = 'node1';
       component.componentId = 'comp1';
       component.componentType = 'DialogGuidance';
@@ -289,9 +290,9 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
 
     it('logs IdeasSummaryFilterChanged after debounce when filter is applied', fakeAsync(() => {
       const teacherDataService = TestBed.inject(TeacherDataService);
-      const saveEventSpy = spyOn(teacherDataService, 'saveEvent').and.callFake(() =>
-        Promise.resolve([])
-      );
+      const saveEventSpy = vi
+        .spyOn(teacherDataService, 'saveEvent')
+        .mockImplementation(() => Promise.resolve([]));
       component.nodeId = 'node1';
       component.componentId = 'comp1';
       component.componentType = 'DialogGuidance';
@@ -307,9 +308,9 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
         'DialogGuidance',
         'TeacherSummary',
         'IdeasSummaryFilterChanged',
-        jasmine.objectContaining({
+        expect.objectContaining({
           query: 'radiation',
-          resultCount: jasmine.any(Number)
+          resultCount: expect.any(Number)
         })
       );
     }));
@@ -506,7 +507,7 @@ describe('IdeasSummaryComponent for Dialog Guidance component', () => {
           ]
         }
       });
-      (TestBed.inject(SummaryService).getLatestClassmateStudentWork as jasmine.Spy).and.returnValue(
+      (TestBed.inject(SummaryService).getLatestClassmateStudentWork as Mock).mockReturnValue(
         of([longState])
       );
       component.ngOnInit();
@@ -753,11 +754,11 @@ describe('IdeasSummaryComponent for Open Response component', () => {
 
   beforeEach(() => {
     const configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'isAuthoring').and.returnValue(false);
-    spyOn(configService, 'isStudentRun').and.returnValue(false);
-    spyOn(configService, 'getNumberOfWorkgroupsInPeriod').and.returnValue(1);
-    spyOn(configService, 'getClassmateUserInfos').and.returnValue([
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'isAuthoring').mockReturnValue(false);
+    vi.spyOn(configService, 'isStudentRun').mockReturnValue(false);
+    vi.spyOn(configService, 'getNumberOfWorkgroupsInPeriod').mockReturnValue(1);
+    vi.spyOn(configService, 'getClassmateUserInfos').mockReturnValue([
       { workgroupId: 1, displayNames: 'Student 1' }
     ]);
   });
@@ -774,7 +775,7 @@ describe('IdeasSummaryComponent for Open Response component', () => {
     beforeEach(() => {
       store = fixture.debugElement.injector.get(TeacherPresentationSelectionStore);
       const configService = TestBed.inject(ConfigService);
-      spyOn(configService, 'getRunId').and.returnValue(1);
+      vi.spyOn(configService, 'getRunId').mockReturnValue(1);
       component.periodId = 1;
       component.nodeId = 'node1';
       component.componentId = 'comp1';
@@ -785,7 +786,7 @@ describe('IdeasSummaryComponent for Open Response component', () => {
     });
 
     it('includes select column in displayedColumns when presentation is available', () => {
-      expect(component['isPresentationAvailable']).toBeTrue();
+      expect(component['isPresentationAvailable']).toBe(true);
       expect(component['displayedColumns']).toEqual(['select', 'text', 'sampleResponse', 'count']);
     });
 
@@ -796,33 +797,33 @@ describe('IdeasSummaryComponent for Open Response component', () => {
     });
 
     it('toggles idea category selection via store', () => {
-      expect(store.isIdeaSelected('idea 1')).toBeFalse();
+      expect(store.isIdeaSelected('idea 1')).toBe(false);
 
       store.toggleIdea('idea 1');
-      expect(store.isIdeaSelected('idea 1')).toBeTrue();
+      expect(store.isIdeaSelected('idea 1')).toBe(true);
 
       store.toggleIdea('idea 1');
-      expect(store.isIdeaSelected('idea 1')).toBeFalse();
+      expect(store.isIdeaSelected('idea 1')).toBe(false);
     });
 
     it('toggles idea category with candidate student work ids via component toggleIdea(row)', () => {
       const row = component['dataSource'].data[0];
       expect(row).toBeTruthy();
-      spyOn(store, 'toggleIdea').and.callThrough();
+      vi.spyOn(store, 'toggleIdea');
 
       component['toggleIdea'](row);
-      expect(store.toggleIdea).toHaveBeenCalledWith(row.id, jasmine.any(Array));
-      expect(store.isIdeaSelected(row.id)).toBeTrue();
+      expect(store.toggleIdea).toHaveBeenCalledWith(row.id, expect.any(Array));
+      expect(store.isIdeaSelected(row.id)).toBe(true);
     });
 
     it('toggles response selection and automatically selects idea category', () => {
       const selection = { studentWorkId: 101, workgroupId: 1, responseTimestamp: null, text: 'a' };
-      expect(store.isIdeaSelected('idea 1')).toBeFalse();
-      expect(store.isIdeaResponseSelected('idea 1', selection)).toBeFalse();
+      expect(store.isIdeaSelected('idea 1')).toBe(false);
+      expect(store.isIdeaResponseSelected('idea 1', selection)).toBe(false);
 
       store.toggleIdeaResponse('idea 1', selection);
-      expect(store.isIdeaSelected('idea 1')).toBeTrue();
-      expect(store.isIdeaResponseSelected('idea 1', selection)).toBeTrue();
+      expect(store.isIdeaSelected('idea 1')).toBe(true);
+      expect(store.isIdeaResponseSelected('idea 1', selection)).toBe(true);
     });
 
     it('only includes the latest revision for a workgroup with multiple revisions', () => {
@@ -855,12 +856,13 @@ describe('IdeasSummaryComponent for Open Response component', () => {
           studentData: { response: 'Second response with idea 1' }
         } as any)
       ];
-      (
-        TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as jasmine.Spy
-      ).and.returnValue(annotations);
-      spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').and.returnValue(
-        states
+      (TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as Mock).mockReturnValue(
+        annotations
       );
+      vi.spyOn(
+        TestBed.inject(TeacherDataService),
+        'getComponentStatesByComponentId'
+      ).mockReturnValue(states);
 
       component['generateIdeasSummary']();
 
@@ -872,8 +874,8 @@ describe('IdeasSummaryComponent for Open Response component', () => {
       expect(row.studentGroups[0].responses.length).toBe(1);
 
       component['toggleResponse'](row, row.responses[0]);
-      expect(store.isIdeaSelected(row.id)).toBeTrue();
-      expect(component['isResponseSelected'](row, row.responses[0])).toBeTrue();
+      expect(store.isIdeaSelected(row.id)).toBe(true);
+      expect(component['isResponseSelected'](row, row.responses[0])).toBe(true);
     });
 
     it('sets idea checkbox to indeterminate when idea is not selected but responses for that idea are selected', () => {
@@ -894,12 +896,13 @@ describe('IdeasSummaryComponent for Open Response component', () => {
           studentData: { response: 'Response with idea 1' }
         } as any)
       ];
-      (
-        TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as jasmine.Spy
-      ).and.returnValue(annotations);
-      spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').and.returnValue(
-        states
+      (TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as Mock).mockReturnValue(
+        annotations
       );
+      vi.spyOn(
+        TestBed.inject(TeacherDataService),
+        'getComponentStatesByComponentId'
+      ).mockReturnValue(states);
 
       component['generateIdeasSummary']();
       fixture.detectChanges();
@@ -912,43 +915,43 @@ describe('IdeasSummaryComponent for Open Response component', () => {
         .query(By.css('td.mat-column-select mat-checkbox'))
         .injector.get(MatTooltip);
 
-      expect(component['isIdeaIndeterminate'](row)).toBeFalse();
-      expect(checkboxInput.checked).toBeFalse();
-      expect(checkboxInput.indeterminate).toBeFalse();
-      expect(tooltip.disabled).toBeTrue();
+      expect(component['isIdeaIndeterminate'](row)).toBe(false);
+      expect(checkboxInput.checked).toBe(false);
+      expect(checkboxInput.indeterminate).toBe(false);
+      expect(tooltip.disabled).toBe(true);
 
       // Select a response (auto-selects idea category)
       component['toggleResponse'](row, row.responses[0]);
       fixture.detectChanges();
-      expect(store.isIdeaSelected(row.id)).toBeTrue();
-      expect(component['isIdeaIndeterminate'](row)).toBeFalse();
-      expect(checkboxInput.checked).toBeTrue();
-      expect(checkboxInput.indeterminate).toBeFalse();
-      expect(tooltip.disabled).toBeTrue();
+      expect(store.isIdeaSelected(row.id)).toBe(true);
+      expect(component['isIdeaIndeterminate'](row)).toBe(false);
+      expect(checkboxInput.checked).toBe(true);
+      expect(checkboxInput.indeterminate).toBe(false);
+      expect(tooltip.disabled).toBe(true);
 
       // Unselect the idea category while the response remains selected
       component['toggleIdea'](row);
       fixture.detectChanges();
-      expect(store.isIdeaSelected(row.id)).toBeFalse();
-      expect(component['isResponseSelected'](row, row.responses[0])).toBeTrue();
-      expect(component['isIdeaIndeterminate'](row)).toBeTrue();
-      expect(checkboxInput.checked).toBeFalse();
-      expect(checkboxInput.indeterminate).toBeTrue();
-      expect(tooltip.disabled).toBeFalse();
+      expect(store.isIdeaSelected(row.id)).toBe(false);
+      expect(component['isResponseSelected'](row, row.responses[0])).toBe(true);
+      expect(component['isIdeaIndeterminate'](row)).toBe(true);
+      expect(checkboxInput.checked).toBe(false);
+      expect(checkboxInput.indeterminate).toBe(true);
+      expect(tooltip.disabled).toBe(false);
       expect(tooltip.message).toBe('Some responses for this idea are selected');
 
       // Deselect the response -> idea checkbox returns to unchecked and not indeterminate
       component['toggleResponse'](row, row.responses[0]);
       fixture.detectChanges();
-      expect(store.isIdeaSelected(row.id)).toBeFalse();
-      expect(component['isIdeaIndeterminate'](row)).toBeFalse();
-      expect(checkboxInput.checked).toBeFalse();
-      expect(checkboxInput.indeterminate).toBeFalse();
-      expect(tooltip.disabled).toBeTrue();
+      expect(store.isIdeaSelected(row.id)).toBe(false);
+      expect(component['isIdeaIndeterminate'](row)).toBe(false);
+      expect(checkboxInput.checked).toBe(false);
+      expect(checkboxInput.indeterminate).toBe(false);
+      expect(tooltip.disabled).toBe(true);
     });
 
     it('unchecking an idea does not select the same response in another idea row', () => {
-      (TestBed.inject(CRaterService).getCRaterRubric as jasmine.Spy).and.returnValue(
+      (TestBed.inject(CRaterService).getCRaterRubric as Mock).mockReturnValue(
         new CRaterRubric({
           ideas: [
             new CRaterIdea('idea 1', true, 'idea 1'),
@@ -973,12 +976,13 @@ describe('IdeasSummaryComponent for Open Response component', () => {
           studentData: { response: 'Response with idea 1 and idea 2' }
         } as any)
       ];
-      (
-        TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as jasmine.Spy
-      ).and.returnValue(annotations);
-      spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').and.returnValue(
-        states
+      (TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as Mock).mockReturnValue(
+        annotations
       );
+      vi.spyOn(
+        TestBed.inject(TeacherDataService),
+        'getComponentStatesByComponentId'
+      ).mockReturnValue(states);
 
       component['generateIdeasSummary']();
       fixture.detectChanges();
@@ -989,23 +993,23 @@ describe('IdeasSummaryComponent for Open Response component', () => {
       // Select response in row 1
       component['toggleResponse'](row1, row1.responses[0]);
       fixture.detectChanges();
-      expect(store.isIdeaSelected(row1.id)).toBeTrue();
-      expect(component['isResponseSelected'](row1, row1.responses[0])).toBeTrue();
-      expect(store.isIdeaSelected(row2.id)).toBeFalse();
-      expect(component['isResponseSelected'](row2, row2.responses[0])).toBeFalse();
-      expect(component['isIdeaIndeterminate'](row2)).toBeFalse();
+      expect(store.isIdeaSelected(row1.id)).toBe(true);
+      expect(component['isResponseSelected'](row1, row1.responses[0])).toBe(true);
+      expect(store.isIdeaSelected(row2.id)).toBe(false);
+      expect(component['isResponseSelected'](row2, row2.responses[0])).toBe(false);
+      expect(component['isIdeaIndeterminate'](row2)).toBe(false);
 
       // Uncheck idea 1
       component['toggleIdea'](row1);
       fixture.detectChanges();
-      expect(store.isIdeaSelected(row1.id)).toBeFalse();
-      expect(component['isResponseSelected'](row1, row1.responses[0])).toBeTrue();
-      expect(component['isIdeaIndeterminate'](row1)).toBeTrue();
+      expect(store.isIdeaSelected(row1.id)).toBe(false);
+      expect(component['isResponseSelected'](row1, row1.responses[0])).toBe(true);
+      expect(component['isIdeaIndeterminate'](row1)).toBe(true);
 
       // Row 2 and its shared response should remain unselected
-      expect(store.isIdeaSelected(row2.id)).toBeFalse();
-      expect(component['isResponseSelected'](row2, row2.responses[0])).toBeFalse();
-      expect(component['isIdeaIndeterminate'](row2)).toBeFalse();
+      expect(store.isIdeaSelected(row2.id)).toBe(false);
+      expect(component['isResponseSelected'](row2, row2.responses[0])).toBe(false);
+      expect(component['isIdeaIndeterminate'](row2)).toBe(false);
     });
 
     it('excludes a workgroup when an idea was only detected in an earlier revision', () => {
@@ -1049,12 +1053,13 @@ describe('IdeasSummaryComponent for Open Response component', () => {
           studentData: { response: 'Workgroup 2 response with idea 1' }
         } as any)
       ];
-      (
-        TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as jasmine.Spy
-      ).and.returnValue(annotations);
-      spyOn(TestBed.inject(TeacherDataService), 'getComponentStatesByComponentId').and.returnValue(
-        states
+      (TestBed.inject(AnnotationService).getAnnotationsByNodeIdComponentId as Mock).mockReturnValue(
+        annotations
       );
+      vi.spyOn(
+        TestBed.inject(TeacherDataService),
+        'getComponentStatesByComponentId'
+      ).mockReturnValue(states);
 
       component['generateIdeasSummary']();
 
@@ -1157,7 +1162,7 @@ function generateMockRubric(numIdeas: number, numDetected: number): void {
     ideas.push(idea);
     numDetected--;
   }
-  spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').and.returnValue(
+  vi.spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').mockReturnValue(
     new CRaterRubric({ ideas: ideas })
   );
 }
@@ -1168,14 +1173,14 @@ function generateMockRubricForTable(): void {
     new CRaterIdea('idea 2', true, 'Car is warmer than outside'),
     new CRaterIdea('idea 3', true, 'Heat is trapped in car')
   ];
-  spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').and.returnValue(
+  vi.spyOn(TestBed.inject(CRaterService), 'getCRaterRubric').mockReturnValue(
     new CRaterRubric({ ideas: ideas })
   );
 }
 
 function generateMockStudentWorkDialogGuidance(numIdeasDetected: number): void {
   const ideas = generateIdeas(numIdeasDetected);
-  spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').and.returnValue(
+  vi.spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').mockReturnValue(
     of([
       new ComponentState({
         workgroupId: 1,
@@ -1186,7 +1191,7 @@ function generateMockStudentWorkDialogGuidance(numIdeasDetected: number): void {
 }
 
 function generateMockStudentWorkDialogGuidanceWithResponses(): void {
-  spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').and.returnValue(
+  vi.spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').mockReturnValue(
     of([
       new ComponentState({
         workgroupId: 1,
@@ -1205,7 +1210,7 @@ function generateMockStudentWorkDialogGuidanceWithResponses(): void {
 
 function generateMockStudentWorkOpenResponse(numIdeasDetected: number, periodId?: number): void {
   const ideas = generateIdeas(numIdeasDetected);
-  spyOn(TestBed.inject(AnnotationService), 'getAnnotationsByNodeIdComponentId').and.returnValue([
+  vi.spyOn(TestBed.inject(AnnotationService), 'getAnnotationsByNodeIdComponentId').mockReturnValue([
     new Annotation({
       periodId: periodId !== undefined ? periodId : (component?.periodId ?? 1),
       toWorkgroupId: 1,
@@ -1227,28 +1232,29 @@ function ngInit_OR_FilterByPeriod() {
     beforeEach(() => {
       generateMockRubric(1, 1);
       const ideas = generateIdeas(1);
-      spyOn(TestBed.inject(AnnotationService), 'getAnnotationsByNodeIdComponentId').and.returnValue(
-        [
-          new Annotation({ periodId: 1, data: { ideas: ideas }, toWorkgroupId: 1 } as any),
-          new Annotation({ periodId: 1, data: { ideas: ideas }, toWorkgroupId: 1 } as any),
-          new Annotation({ periodId: 2, data: { ideas: ideas }, toWorkgroupId: 2 } as any)
-        ]
-      );
+      vi.spyOn(
+        TestBed.inject(AnnotationService),
+        'getAnnotationsByNodeIdComponentId'
+      ).mockReturnValue([
+        new Annotation({ periodId: 1, data: { ideas: ideas }, toWorkgroupId: 1 } as any),
+        new Annotation({ periodId: 1, data: { ideas: ideas }, toWorkgroupId: 1 } as any),
+        new Annotation({ periodId: 2, data: { ideas: ideas }, toWorkgroupId: 2 } as any)
+      ]);
     });
 
     it('includes all latest annotations for workgroups when period is "All Periods" (-1)', () => {
       component.periodId = -1;
-      spyOn<any>(component, 'groupIdeas');
+      vi.spyOn<any, 'groupIdeas'>(component, 'groupIdeas');
       component.ngOnInit();
-      const summaryData = (component as any).groupIdeas.calls.mostRecent().args[0];
+      const summaryData = vi.mocked((component as any).groupIdeas).mock.lastCall[0];
       expect(summaryData.dataPoints.length).toEqual(2);
     });
 
     it('includes only annotations for the selected period', () => {
       component.periodId = 1;
-      spyOn<any>(component, 'groupIdeas');
+      vi.spyOn<any, 'groupIdeas'>(component, 'groupIdeas');
       component.ngOnInit();
-      const summaryData = (component as any).groupIdeas.calls.mostRecent().args[0];
+      const summaryData = vi.mocked((component as any).groupIdeas).mock.lastCall[0];
       expect(summaryData.dataPoints.length).toEqual(1);
     });
   });

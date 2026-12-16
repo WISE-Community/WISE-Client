@@ -19,7 +19,7 @@ describe('NodeAdvancedPathAuthoringComponent', () => {
     fixture = TestBed.createComponent(NodeAdvancedPathAuthoringComponent);
     component = fixture.componentInstance;
     const teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getFlattenedProjectAsNodeIds').and.returnValue([]);
+    vi.spyOn(teacherProjectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([]);
     const transitionLogic = {
       transitions: []
     };
@@ -28,7 +28,7 @@ describe('NodeAdvancedPathAuthoringComponent', () => {
     };
     const node = new Node();
     node.transitionLogic = transitionLogic;
-    spyOn(teacherProjectService, 'getNode').and.returnValue(node);
+    vi.spyOn(teacherProjectService, 'getNode').mockReturnValue(node);
     fixture.detectChanges();
   });
 
@@ -45,7 +45,7 @@ describe('NodeAdvancedPathAuthoringComponent', () => {
       component.addNewTransition();
       expect(component.node.transitionLogic.transitions.length).toEqual(1);
       const transition = component.node.transitionLogic.transitions[0];
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteTransition(transition);
     });
   }
@@ -68,7 +68,7 @@ describe('NodeAdvancedPathAuthoringComponent', () => {
       const transition = component.node.transitionLogic.transitions[0];
       component.addNewTransitionCriteria(transition);
       expect(transition.criteria.length).toEqual(1);
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteTransitionCriteria(transition, 0);
       expect(transition.criteria.length).toEqual(0);
     });

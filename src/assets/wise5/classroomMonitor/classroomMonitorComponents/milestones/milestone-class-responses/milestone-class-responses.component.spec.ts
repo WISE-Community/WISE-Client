@@ -26,21 +26,25 @@ describe('MilestoneClassResponsesComponent', () => {
         locations: []
       }
     };
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canViewStudentNames: true,
       canGradeStudentWork: true,
       canAuthorProject: true
     });
     testHelper = new NodeGradingViewComponentTestHelper();
     initializeWorkgroups(component);
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').and.returnValue(1);
-    spyOn(TestBed.inject(TeacherDataService), 'isWorkgroupShown').and.returnValue(false);
-    spyOn(TestBed.inject(ClassroomStatusService), 'hasStudentStatus').and.returnValue(true);
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').and.returnValue({ periodId: 1 });
-    spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').mockReturnValue(1);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'isWorkgroupShown').mockReturnValue(false);
+    vi.spyOn(TestBed.inject(ClassroomStatusService), 'hasStudentStatus').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriod').mockReturnValue({
+      periodId: 1
+    });
+    vi.spyOn(TestBed.inject(ConfigService), 'getClassmateUserInfos').mockReturnValue(
       component['workgroups']
     );
-    spyOn(TestBed.inject(TeacherDataService), 'retrieveStudentDataForNode').and.returnValue(of([]));
+    vi.spyOn(TestBed.inject(TeacherDataService), 'retrieveStudentDataForNode').mockReturnValue(
+      of([])
+    );
     fixture.detectChanges();
   });
 

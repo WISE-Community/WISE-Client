@@ -57,13 +57,13 @@ describe('AnimationStudent', () => {
     componentContent.prompt = 'Play the animation.';
     componentContent.objects = [object1];
     component.component = new Component(componentContent, nodeId);
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'subscribeToNotebookItemChosen').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToNotebookItemChosen').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -430,17 +430,17 @@ function setStudentWork() {
 function confirmSubmit() {
   describe('confirmSubmit', () => {
     it('should confirm submit when there are no submits left', () => {
-      const alertSpy = spyOn(window, 'alert');
+      const alertSpy = vi.spyOn(window, 'alert');
       expect(component.confirmSubmit(0)).toEqual(false);
       expect(alertSpy).toHaveBeenCalled();
     });
     it('should confirm submit when there is one submit left', () => {
-      const confirmSpy = spyOn(window, 'confirm').and.returnValue(true);
+      const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.confirmSubmit(1)).toEqual(true);
       expect(confirmSpy).toHaveBeenCalled();
     });
     it('should confirm submit when there is more than one submit left', () => {
-      const confirmSpy = spyOn(window, 'confirm').and.returnValue(true);
+      const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.confirmSubmit(2)).toEqual(true);
       expect(confirmSpy).toHaveBeenCalled();
     });

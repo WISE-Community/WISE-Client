@@ -24,13 +24,13 @@ describe('GraphAuthoringComponent', () => {
       ]
     });
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
     fixture = TestBed.createComponent(GraphAuthoring);
     component = fixture.componentInstance;
     const componentContent = createComponentContent();
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getComponent').and.returnValue(copy(componentContent));
-    spyOn(component, 'componentChanged').and.callFake(() => {});
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getComponent').mockReturnValue(copy(componentContent));
+    vi.spyOn(component, 'componentChanged').mockImplementation(() => {});
     component.componentContent = copy(componentContent);
     fixture.detectChanges();
   });
@@ -354,7 +354,7 @@ function turnOffMultipleYAxes() {
     component.componentContent.yAxis = [createYAxis('black')];
     component.enableMultipleYAxes = false;
     component.componentContent.series = [{}];
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     component.enableMultipleYAxesChanged();
     expect(Array.isArray(component.componentContent.yAxis)).toEqual(false);
     expect(component.componentContent.series[0].yAxis).toBeUndefined();
@@ -383,7 +383,7 @@ function decreaseNumYAxes() {
       createYAxis('orange')
     ];
     component.componentContent.series = [];
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     component.numYAxesChanged(2, 4);
     const yAxis = component.componentContent.yAxis;
     expect(yAxis.length).toEqual(2);
@@ -405,7 +405,7 @@ function updateSeriesYAxisAndColorWhenYAxisIsRemoved() {
         color: 'green'
       }
     ];
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     component.numYAxesChanged(2, 3);
     const singleSeries = component.componentContent.series[0];
     expect(singleSeries.yAxis).toEqual(0);

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NodeGradingComponent } from './node-grading.component';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
@@ -104,16 +105,18 @@ describe('NodeGradingComponent', () => {
     }).compileComponents();
     const projectService = TestBed.inject(TeacherProjectService);
     classroomStatusService = TestBed.inject(ClassroomStatusService);
-    spyOn(projectService, 'nodeHasWork').and.returnValue(false);
+    vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(false);
     const node = new Node();
     node.components = [{ id: 'component1' }];
-    spyOn(projectService, 'getNode').and.returnValue(node);
-    spyOn(projectService, 'getComponents').and.returnValue([{ id: 'abc', type: 'MultipleChoice' }]);
-    spyOn(projectService, 'componentHasWork').and.returnValue(true);
-    spyOn(projectService, 'getMaxScoreForNode').and.returnValue(5);
+    vi.spyOn(projectService, 'getNode').mockReturnValue(node);
+    vi.spyOn(projectService, 'getComponents').mockReturnValue([
+      { id: 'abc', type: 'MultipleChoice' }
+    ]);
+    vi.spyOn(projectService, 'componentHasWork').mockReturnValue(true);
+    vi.spyOn(projectService, 'getMaxScoreForNode').mockReturnValue(5);
     dataService = TestBed.inject(TeacherDataService);
-    spyOn(dataService, 'getCurrentPeriodId').and.returnValue(1);
-    nodeCompletionSpy = spyOn(classroomStatusService, 'getNodeCompletion').and.returnValue({
+    vi.spyOn(dataService, 'getCurrentPeriodId').mockReturnValue(1);
+    nodeCompletionSpy = vi.spyOn(classroomStatusService, 'getNodeCompletion').mockReturnValue({
       completionPct: 50
     });
     fixture = TestBed.createComponent(NodeGradingComponent);
@@ -132,7 +135,7 @@ function componentTags_importantTag() {
   describe('component tags', () => {
     it('shows a bookmark icon in the tab if the component has the !important tag', async () => {
       const projectService = TestBed.inject(TeacherProjectService);
-      (projectService.getComponents as jasmine.Spy).and.returnValue([
+      (projectService.getComponents as Mock).mockReturnValue([
         { id: 'component1', type: 'MultipleChoice', tags: ['!important'] }
       ]);
 
@@ -154,7 +157,7 @@ function componentTags_importantTag() {
 
     it('does not show a bookmark icon in the tab if the component does not have the !important tag', async () => {
       const projectService = TestBed.inject(TeacherProjectService);
-      (projectService.getComponents as jasmine.Spy).and.returnValue([
+      (projectService.getComponents as Mock).mockReturnValue([
         { id: 'component1', type: 'MultipleChoice', tags: ['other'] }
       ]);
 
@@ -179,7 +182,7 @@ function componentTags_importantTag() {
 function periodChanged_RecalculateNodeCompletion() {
   describe('period changed', () => {
     it('recalculates node completion', () => {
-      nodeCompletionSpy.calls.reset();
+      nodeCompletionSpy.mockClear();
       dataService.setCurrentPeriod({ periodId: 1 });
       expect(nodeCompletionSpy).toHaveBeenCalledTimes(1);
     });
@@ -189,7 +192,7 @@ function periodChanged_RecalculateNodeCompletion() {
 function annotationReceived_RecalculateNodeCompletion() {
   describe('annotation received', () => {
     it('recalculates node completion', () => {
-      nodeCompletionSpy.calls.reset();
+      nodeCompletionSpy.mockClear();
       const annotationService = TestBed.inject(AnnotationService);
       annotationService.broadcastAnnotationReceived({} as Annotation);
       expect(nodeCompletionSpy).toHaveBeenCalledTimes(1);
@@ -200,7 +203,7 @@ function annotationReceived_RecalculateNodeCompletion() {
 function projectSaved_RecalculateNodeCompletion() {
   describe('project saved', () => {
     it('recalculates node completion', () => {
-      nodeCompletionSpy.calls.reset();
+      nodeCompletionSpy.mockClear();
       const projectService = TestBed.inject(TeacherProjectService);
       projectService.broadcastProjectSaved();
       expect(nodeCompletionSpy).toHaveBeenCalledTimes(1);

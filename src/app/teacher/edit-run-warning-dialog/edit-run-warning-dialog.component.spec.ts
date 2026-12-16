@@ -12,7 +12,7 @@ export class MockConfigService {
 }
 
 const mockDialogRef = {
-  close: jasmine.createSpy('close')
+  close: vi.fn()
 };
 
 describe('EditRunWarningDialogComponent', () => {

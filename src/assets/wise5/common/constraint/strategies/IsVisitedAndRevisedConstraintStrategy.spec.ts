@@ -11,9 +11,9 @@ let strategy: IsVisitedAndRevisedAfterConstraintStrategy;
 describe('IsVisitedAndRevisedAfterConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new IsVisitedAndRevisedAfterConstraintStrategy();
     strategy.dataService = dataService;
@@ -69,8 +69,8 @@ function evaluate() {
 }
 
 function isVisitedAndRevisedAfterCriteriaSpies(events: any[], componentState: any): void {
-  spyOn(dataService, 'getEvents').and.returnValue(events);
-  spyOn(dataService, 'getLatestComponentStateByNodeIdAndComponentId').and.returnValue(
+  vi.spyOn(dataService, 'getEvents').mockReturnValue(events);
+  vi.spyOn(dataService, 'getLatestComponentStateByNodeIdAndComponentId').mockReturnValue(
     componentState
   );
 }

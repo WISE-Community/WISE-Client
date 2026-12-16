@@ -85,9 +85,9 @@ function chooseKIIcon() {
 function save() {
   describe('save()', () => {
     it('should update node content and save', () => {
-      spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').and.callThrough();
-      spyOn(TestBed.inject(TeacherProjectService), 'saveProject').and.callThrough();
-      spyOn(component.dialogRef, 'close').and.callThrough();
+      vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeById');
+      vi.spyOn(TestBed.inject(TeacherProjectService), 'saveProject');
+      vi.spyOn(component.dialogRef, 'close');
       component.save();
       expect(TestBed.inject(TeacherProjectService).getNodeById).toHaveBeenCalledWith('node1');
       expect(TestBed.inject(TeacherProjectService).saveProject).toHaveBeenCalled();

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CRaterIdea } from '../CRaterIdea';
 import { EditCRaterIdeaDescriptionsComponent } from './edit-crater-idea-descriptions.component';
@@ -10,14 +11,14 @@ class MockTeacherProjectService {
 describe('EditCRaterIdeaDescriptionsComponent', () => {
   let component: EditCRaterIdeaDescriptionsComponent;
   let fixture: ComponentFixture<EditCRaterIdeaDescriptionsComponent>;
-  let nodeChangedSpy: jasmine.Spy;
+  let nodeChangedSpy: Mock;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditCRaterIdeaDescriptionsComponent],
       providers: [{ provide: TeacherProjectService, useClass: MockTeacherProjectService }]
     }).compileComponents();
-    nodeChangedSpy = spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
+    nodeChangedSpy = vi.spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
     fixture = TestBed.createComponent(EditCRaterIdeaDescriptionsComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('ideaDescriptions', [new CRaterIdea('1', false, 'Idea 1')]);
@@ -53,7 +54,7 @@ describe('EditCRaterIdeaDescriptionsComponent', () => {
   });
 
   it('should delete sample response when confirmed', () => {
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const idea = new CRaterIdea('1', false, 'Idea 1', [], '', ['Sample 1', 'Sample 2']);
     component.ideaDescriptions = [idea];
     fixture.detectChanges();

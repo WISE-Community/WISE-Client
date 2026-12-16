@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MockProvider } from 'ng-mocks';
 import { Question } from '../../../assets/wise5/components/peerChat/peer-chat-question-bank/Question';
@@ -8,7 +9,7 @@ import { EditQuestionBankRulesComponent } from './edit-question-bank-rules.compo
 let component: EditQuestionBankRulesComponent;
 let fixture: ComponentFixture<EditQuestionBankRulesComponent>;
 let projectService: TeacherProjectService;
-let nodeChangedSpy: jasmine.Spy;
+let nodeChangedSpy: Mock;
 describe('EditQuestionBankRulesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -16,7 +17,7 @@ describe('EditQuestionBankRulesComponent', () => {
       providers: [MockProvider(TeacherProjectService)]
     }).compileComponents();
     projectService = TestBed.inject(TeacherProjectService);
-    nodeChangedSpy = spyOn(projectService, 'nodeChanged');
+    nodeChangedSpy = vi.spyOn(projectService, 'nodeChanged');
   });
 
   beforeEach(() => {
@@ -68,7 +69,7 @@ function deleteFeedbackInRule() {
   describe('deleteFeedbackInRule()', () => {
     it('deletes specified feedback', () => {
       const rule = new QuestionBankRule({ questions: ['Q1', 'Q2'] });
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteFeedbackInRule(rule, 0);
       expect(nodeChangedSpy).toHaveBeenCalled();
       expect(rule.questions.length).toEqual(1);

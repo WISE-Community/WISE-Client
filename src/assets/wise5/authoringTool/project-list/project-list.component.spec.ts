@@ -18,7 +18,7 @@ describe('ProjectListComponent', () => {
         provideRouter([])
       ]
     }).compileComponents();
-    spyOn(TestBed.inject(ConfigService), 'getConfigParam').and.returnValue([]);
+    vi.spyOn(TestBed.inject(ConfigService), 'getConfigParam').mockReturnValue([]);
     fixture = TestBed.createComponent(ProjectListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

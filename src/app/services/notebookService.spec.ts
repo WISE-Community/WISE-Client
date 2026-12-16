@@ -72,9 +72,9 @@ describe('NotebookService', () => {
 
 function shouldUpdateNote() {
   it('should update a note', () => {
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
-    spyOn(configService, 'getNotebookURL').and.returnValue(studentNotebookURL);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
+    vi.spyOn(configService, 'getNotebookURL').mockReturnValue(studentNotebookURL);
     const note = service.getLatestNotebookItemByLocalNotebookItemId(localNotebookItemId, 2);
     service.updateNote(note).then(() => {
       http.expectOne(studentNotebookURL).flush({});
@@ -85,39 +85,37 @@ function shouldUpdateNote() {
 }
 
 function shouldDeleteNote() {
-  it('should delete a note in preview mode', (done) => {
-    spyOn(configService, 'isPreview').and.returnValue(true);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
-    spyOn(service, 'broadcastNotebookUpdated');
+  it('should delete a note in preview mode', async () => {
+    vi.spyOn(configService, 'isPreview').mockReturnValue(true);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
+    vi.spyOn(service, 'broadcastNotebookUpdated');
     let note = service.getLatestNotebookItemByLocalNotebookItemId(localNotebookItemId, 2);
     expect(note.serverDeleteTime).toBeNull();
-    service.deleteNote(note).then(() => {
+    await service.deleteNote(note).then(() => {
       note = service.getLatestNotebookItemByLocalNotebookItemId(localNotebookItemId, 2);
       expect(note.serverDeleteTime).not.toBeNull();
       expect(service.broadcastNotebookUpdated).toHaveBeenCalled();
-      done();
     });
   });
 }
 
 function shouldReviveNote() {
-  it('should revive a note in preview mode', (done) => {
-    spyOn(configService, 'isPreview').and.returnValue(true);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
-    spyOn(service, 'broadcastNotebookUpdated');
+  it('should revive a note in preview mode', async () => {
+    vi.spyOn(configService, 'isPreview').mockReturnValue(true);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
+    vi.spyOn(service, 'broadcastNotebookUpdated');
     let note = service.getLatestNotebookItemByLocalNotebookItemId('stb6er46ad', 2);
-    service.reviveNote(note).then(() => {
+    await service.reviveNote(note).then(() => {
       note = service.getLatestNotebookItemByLocalNotebookItemId('stb6er46ad', 2);
       expect(note.serverDeleteTime).toBeNull();
       expect(service.broadcastNotebookUpdated).toHaveBeenCalled();
-      done();
     });
   });
 }
 
 function shouldGetLatestNotebookReportItemByReportId() {
   it('should get the latest notebook report item by report id', () => {
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
     let report = service.getLatestNotebookReportItemByReportId('finalReport');
     expect(report.content.title).toBe('Final Report');
     report = service.getLatestNotebookReportItemByReportId('report');
@@ -148,8 +146,8 @@ function shouldGetMaxScoreByReportId() {
 
 function shouldRetrieveNotebookItems() {
   it('should retrieve all notebook items for a run', () => {
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'getNotebookURL').and.returnValue(teacherNotebookURL);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'getNotebookURL').mockReturnValue(teacherNotebookURL);
     service.retrieveNotebookItems().then(() => {
       expect(service.handleRetrieveNotebookItems).toHaveBeenCalled();
       http.expectOne(teacherNotebookURL).flush([]);
@@ -157,9 +155,9 @@ function shouldRetrieveNotebookItems() {
   });
 
   it('should retrieve notebook items for a workgroup in a run', () => {
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
-    spyOn(configService, 'getNotebookURL').and.returnValue(studentNotebookURL);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
+    vi.spyOn(configService, 'getNotebookURL').mockReturnValue(studentNotebookURL);
     service.retrieveNotebookItems().then(() => {
       expect(service.handleRetrieveNotebookItems).toHaveBeenCalled();
       http.expectOne(`${studentNotebookURL}/workgroup/2`).flush([]);
@@ -167,8 +165,8 @@ function shouldRetrieveNotebookItems() {
   });
 
   it('should retrieve notebook items for a workgroup in preview mode', () => {
-    spyOn(configService, 'isPreview').and.returnValue(true);
-    spyOn(configService, 'getWorkgroupId').and.returnValue(1);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(true);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(1);
     service.retrieveNotebookItems();
     const notebook = service.getNotebookByWorkgroup(1);
     expect(notebook.allItems).toEqual([]);
@@ -230,7 +228,7 @@ function shouldGroupNotebookItems() {
 
 function shouldGetPrivateNotebookItems() {
   it('should get private notebook items for a workgroup', () => {
-    spyOn(configService, 'getWorkgroupId').and.returnValue(2);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
     let privateNotebookItems = service.getPrivateNotebookItems();
     expect(privateNotebookItems.length).toBe(3);
     expect(service.getLatestNotebookReportItemByReportId('finalReport').content.content).toContain(
@@ -243,7 +241,7 @@ function shouldGetPrivateNotebookItems() {
 
 function shouldGetNotebookByWorkgroup() {
   it('should get notebook for a workgroup', () => {
-    spyOn(configService, 'getWorkgroupId').and.returnValue(3);
+    vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(3);
     let notebook = service.getNotebookByWorkgroup();
     expect(notebook.allItems.length).toBe(2);
     expect(notebook.deletedItems).toEqual({});
@@ -254,8 +252,8 @@ function shouldGetNotebookByWorkgroup() {
 
 function shouldRetrievePublicNotebookItems() {
   it('should retrieve all public notebook items for a run', () => {
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(configService, 'getNotebookURL').and.returnValue(studentNotebookURL);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(configService, 'getNotebookURL').mockReturnValue(studentNotebookURL);
     service.retrievePublicNotebookItems('public').then(() => {
       http.expectOne(`${studentNotebookURL}/group/public`).flush({});
       expect(service.handleRetrievePublicNotebookItems).toHaveBeenCalled();
@@ -263,7 +261,7 @@ function shouldRetrievePublicNotebookItems() {
   });
 
   it('should retrieve all public notebook items in preview mode', () => {
-    spyOn(configService, 'isPreview').and.returnValue(true);
+    vi.spyOn(configService, 'isPreview').mockReturnValue(true);
     service.retrievePublicNotebookItems('public').then((result) => {
       expect(result).toEqual({});
     });
@@ -295,30 +293,29 @@ function saveNotebookItem(noteData) {
 function shouldSaveNotebookItem() {
   describe('shouldSaveNotebookItem()', () => {
     beforeEach(() => {
-      spyOn(configService, 'getWorkgroupId').and.returnValue(2);
+      vi.spyOn(configService, 'getWorkgroupId').mockReturnValue(2);
     });
 
     it('should save a notebook item', () => {
-      spyOn(configService, 'isPreview').and.returnValue(false);
-      spyOn(configService, 'getNotebookURL').and.returnValue(studentNotebookURL);
+      vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+      vi.spyOn(configService, 'getNotebookURL').mockReturnValue(studentNotebookURL);
       saveNotebookItem(editNoteData).then(() => {
         http.expectOne(studentNotebookURL).flush({});
         expect(service.handleSaveNotebookItem).toHaveBeenCalled();
       });
     });
 
-    it('should save a notebook item in preview mode', (done) => {
-      spyOn(configService, 'isPreview').and.returnValue(true);
-      spyOn(service, 'broadcastNotebookUpdated');
+    it('should save a notebook item in preview mode', async () => {
+      vi.spyOn(configService, 'isPreview').mockReturnValue(true);
+      vi.spyOn(service, 'broadcastNotebookUpdated');
       let note = service.getLatestNotebookItemByLocalNotebookItemId(localNotebookItemId, 2);
       expect(note.content.text).toBe('test');
       expect(note.clientSaveTime).toBe(1500000000000);
-      saveNotebookItem(editNoteData).then(() => {
+      await saveNotebookItem(editNoteData).then(() => {
         note = service.getLatestNotebookItemByLocalNotebookItemId(localNotebookItemId, 2);
         expect(note.content.text).toBe('some new text');
         expect(note.clientSaveTime).toBe(1500000100000);
         expect(service.broadcastNotebookUpdated).toHaveBeenCalled();
-        done();
       });
     });
   });
@@ -326,8 +323,8 @@ function shouldSaveNotebookItem() {
 
 function shouldHandleSaveNotebookItem() {
   it('should handle saving a private notebook item', () => {
-    spyOn(service, 'broadcastNotebookUpdated');
-    spyOn(service, 'updatePrivateNotebookItem');
+    vi.spyOn(service, 'broadcastNotebookUpdated');
+    vi.spyOn(service, 'updatePrivateNotebookItem');
     const savedNotebookItem = { ...editNoteData };
     savedNotebookItem.content = JSON.stringify(savedNotebookItem.content);
     service.handleSaveNotebookItem(savedNotebookItem);
@@ -336,8 +333,8 @@ function shouldHandleSaveNotebookItem() {
   });
 
   it('should handle saving a public notebook item', () => {
-    spyOn(service, 'broadcastNotebookUpdated');
-    spyOn(service, 'updatePrivateNotebookItem');
+    vi.spyOn(service, 'broadcastNotebookUpdated');
+    vi.spyOn(service, 'updatePrivateNotebookItem');
     const savedNotebookItem = { ...editNoteData };
     savedNotebookItem.content = JSON.stringify(savedNotebookItem.content);
     savedNotebookItem.groups = ['public'];
@@ -349,8 +346,8 @@ function shouldHandleSaveNotebookItem() {
 
 function shouldCopyNotebookItem() {
   it('should copy a notebook item', () => {
-    spyOn(configService, 'isPreview').and.returnValue(false);
-    spyOn(service, 'handleNewNotebookItem');
+    vi.spyOn(configService, 'isPreview').mockReturnValue(false);
+    vi.spyOn(service, 'handleNewNotebookItem');
     service.copyNotebookItem(1).then(() => {
       http.expectOne(`${studentNotebookURL}/parent/1`).flush({});
       expect(service.handleNewNotebookItem).toHaveBeenCalled();
@@ -360,7 +357,7 @@ function shouldCopyNotebookItem() {
 
 function shouldHandleNewNotebookItem() {
   it('should add new notebook item after successful copy', () => {
-    spyOn(service, 'broadcastNotebookUpdated');
+    vi.spyOn(service, 'broadcastNotebookUpdated');
     service.handleRetrievePublicNotebookItems(demoPublicNotebookItems, 'public');
     const newLocalNotebookItemId = 'tr46ba89tq';
     const copiedNote = { ...service.publicNotebookItems['public'][0] };

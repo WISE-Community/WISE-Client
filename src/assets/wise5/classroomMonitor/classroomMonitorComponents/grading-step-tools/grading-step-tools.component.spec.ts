@@ -32,7 +32,7 @@ describe('GradingStepToolsComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(GradingStepToolsComponent);
-    spyOn(TestBed.inject(Router), 'navigate');
+    vi.spyOn(TestBed.inject(Router), 'navigate');
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -55,13 +55,13 @@ describe('ComponentConstraintAuthoringComponent', () => {
         }
       ]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue([
-      nodeId1
-    ]);
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
+      [nodeId1]
+    );
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').mockReturnValue({
       id: nodeId1
     });
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentNodeId').and.returnValue(nodeId1);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentNodeId').mockReturnValue(nodeId1);
     fixture.detectChanges();
   });
 

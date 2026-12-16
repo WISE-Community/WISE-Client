@@ -53,9 +53,9 @@ describe('NodeConstraintAuthoringComponent', () => {
         }
       ]
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue([
-      nodeId1
-    ]);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
+      [nodeId1]
+    );
     fixture.detectChanges();
   });
 

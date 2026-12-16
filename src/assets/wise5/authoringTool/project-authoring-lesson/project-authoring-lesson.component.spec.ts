@@ -68,9 +68,9 @@ describe('ProjectAuthoringLessonComponent', () => {
       node2: node2
     };
     teacherProjectService.project = { nodes: [group1, node1, node2], startNodeId: nodeId1 };
-    spyOn(teacherProjectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(teacherProjectService, 'getNode').and.returnValue(new Node());
-    spyOn(TestBed.inject(ProjectService), 'getNode').and.returnValue(new Node());
+    vi.spyOn(teacherProjectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(teacherProjectService, 'getNode').mockReturnValue(new Node());
+    vi.spyOn(TestBed.inject(ProjectService), 'getNode').mockReturnValue(new Node());
     fixture = TestBed.createComponent(ProjectAuthoringLessonComponent);
     component = fixture.componentInstance;
     component.lesson = group1;

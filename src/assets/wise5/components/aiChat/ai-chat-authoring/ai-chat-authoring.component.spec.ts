@@ -24,8 +24,8 @@ describe('AiChatAuthoringComponent', () => {
       ]
     });
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
     fixture = TestBed.createComponent(AiChatAuthoringComponent);
     component = fixture.componentInstance;
     component.componentContent = {

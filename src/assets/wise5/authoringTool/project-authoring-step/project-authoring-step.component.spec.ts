@@ -45,8 +45,8 @@ describe('ProjectAuthoringStepComponent', () => {
     idToNode[nodeId1] = node;
     const projectService = TestBed.inject(TeacherProjectService);
     projectService.idToNode = idToNode;
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getNode').and.returnValue(new Node());
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getNode').mockReturnValue(new Node());
     fixture.detectChanges();
   });
 

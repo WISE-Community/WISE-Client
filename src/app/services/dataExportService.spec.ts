@@ -20,8 +20,8 @@ const teacherWorkgroupId = 100;
 describe('DataExportService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [MatDialogModule, StudentTeacherCommonServicesModule],
-    providers: [
+      imports: [MatDialogModule, StudentTeacherCommonServicesModule],
+      providers: [
         ClassroomStatusService,
         CopyNodesService,
         DataExportService,
@@ -30,14 +30,14 @@ describe('DataExportService', () => {
         TeacherWebSocketService,
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
-    ]
-});
+      ]
+    });
     service = TestBed.inject(DataExportService);
     configService = TestBed.inject(ConfigService);
-    spyOn(configService, 'isTeacherWorkgroupId').and.callFake((workgroupId: number) => {
+    vi.spyOn(configService, 'isTeacherWorkgroupId').mockImplementation((workgroupId: number) => {
       return workgroupId === teacherWorkgroupId;
     });
-    spyOn(configService, 'isTeacherUserId').and.callFake((userId: number) => {
+    vi.spyOn(configService, 'isTeacherUserId').mockImplementation((userId: number) => {
       return userId === teacherUserId;
     });
   });

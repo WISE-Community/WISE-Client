@@ -52,7 +52,7 @@ describe('OpenResponseShowWorkComponent', () => {
     component.componentState = mockComponentState;
     component.nodeId = 'node1';
     component.componentId = 'component1';
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       id: 'component1',
       type: 'OpenResponse',
       cRater: {
@@ -61,7 +61,7 @@ describe('OpenResponseShowWorkComponent', () => {
         }
       }
     } as any);
-    spyOn(projectService, 'injectAssetPaths').and.callFake((arg) => arg);
+    vi.spyOn(projectService, 'injectAssetPaths').mockImplementation((arg) => arg);
   });
 
   it('should create', () => {
@@ -71,7 +71,7 @@ describe('OpenResponseShowWorkComponent', () => {
 
   describe('ngOnInit', () => {
     it('should initialize student response and process attachments', () => {
-      spyOn(annotationService, 'getAnnotationsByStudentWorkId').and.returnValue([]);
+      vi.spyOn(annotationService, 'getAnnotationsByStudentWorkId').mockReturnValue([]);
       fixture.detectChanges();
       expect(component['studentResponse']).toBe('Student answer');
       expect(component['audioAttachments'].length).toBe(2);
@@ -79,35 +79,35 @@ describe('OpenResponseShowWorkComponent', () => {
     });
 
     it('should set up CRater rubric and annotations when CRater is configured', () => {
-      spyOn(annotationService, 'getAnnotationsByStudentWorkId').and.returnValue([
+      vi.spyOn(annotationService, 'getAnnotationsByStudentWorkId').mockReturnValue([
         mockCRaterAnnotation
       ] as any);
-      spyOn(userService, 'isTeacher').and.returnValue(true);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(true);
       fixture.detectChanges();
       expect(annotationService.getAnnotationsByStudentWorkId).toHaveBeenCalledWith(1);
     });
 
     it('should show detected ideas when user is teacher and CRater annotation exists', () => {
-      spyOn(annotationService, 'getAnnotationsByStudentWorkId').and.returnValue([
+      vi.spyOn(annotationService, 'getAnnotationsByStudentWorkId').mockReturnValue([
         mockCRaterAnnotation
       ] as any);
-      spyOn(userService, 'isTeacher').and.returnValue(true);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(true);
       fixture.detectChanges();
       expect(component['showDetectedIdeas']).toBe(true);
     });
 
     it('should not show detected ideas when user is not a teacher and there is no additional settings', () => {
-      spyOn(annotationService, 'getAnnotationsByStudentWorkId').and.returnValue([]);
-      spyOn(userService, 'isTeacher').and.returnValue(false);
+      vi.spyOn(annotationService, 'getAnnotationsByStudentWorkId').mockReturnValue([]);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(false);
       fixture.detectChanges();
       expect(component['showDetectedIdeas']).toBe(undefined);
     });
 
     it('should show detected ideas when user is not a teacher but there is additional settings', () => {
-      spyOn(annotationService, 'getAnnotationsByStudentWorkId').and.returnValue([
+      vi.spyOn(annotationService, 'getAnnotationsByStudentWorkId').mockReturnValue([
         mockCRaterAnnotation
       ] as any);
-      spyOn(userService, 'isTeacher').and.returnValue(false);
+      vi.spyOn(userService, 'isTeacher').mockReturnValue(false);
       component.additionalSettings = { showDetectedIdeas: true };
       fixture.detectChanges();
       expect(component['showDetectedIdeas']).toBe(true);

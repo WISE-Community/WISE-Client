@@ -33,7 +33,7 @@ describe('DialogGuidanceStudentComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
     initializeComponent(true);
   });
 
@@ -54,7 +54,7 @@ describe('DialogGuidanceStudentComponent', () => {
   });
 
   it('should handle crater success response', () => {
-    const broadcastComponentSubmitTriggeredSpy = spyOn(
+    const broadcastComponentSubmitTriggeredSpy = vi.spyOn(
       TestBed.inject(StudentDataService),
       'broadcastComponentSubmitTriggered'
     );
@@ -76,7 +76,7 @@ describe('DialogGuidanceStudentComponent', () => {
   });
 
   it('should handle crater error response', () => {
-    const broadcastComponentSaveTriggeredSpy = spyOn(
+    const broadcastComponentSaveTriggeredSpy = vi.spyOn(
       TestBed.inject(StudentDataService),
       'broadcastComponentSaveTriggered'
     );
@@ -149,11 +149,13 @@ describe('DialogGuidanceStudentComponent', () => {
   it('should set computer avatar to global computer avatar', () => {
     clearComputerAvatar(component);
     component.componentContent.computerAvatarSettings.useGlobalComputerAvatar = true;
-    spyOn(TestBed.inject(StudentStatusService), 'getComputerAvatarId').and.returnValue('robot1');
-    spyOn(TestBed.inject(StudentStatusService), 'setComputerAvatarId').and.callFake(() => {});
+    vi.spyOn(TestBed.inject(StudentStatusService), 'getComputerAvatarId').mockReturnValue('robot1');
+    vi.spyOn(TestBed.inject(StudentStatusService), 'setComputerAvatarId').mockImplementation(
+      () => {}
+    );
     const computerAvatarService = TestBed.inject(ComputerAvatarService);
     const defaultComputerAvatar = computerAvatarService.getDefaultAvatar();
-    spyOn(computerAvatarService, 'getAvatar').and.returnValue(defaultComputerAvatar);
+    vi.spyOn(computerAvatarService, 'getAvatar').mockReturnValue(defaultComputerAvatar);
     component.initializeComputerAvatar();
     expect(component['computerAvatar']).toEqual(defaultComputerAvatar);
   });
@@ -168,7 +170,7 @@ describe('DialogGuidanceStudentComponent', () => {
   });
 
   it('should call super.ngOnDestroy() when ngOnDestroy() is called', () => {
-    const spy = spyOn(Object.getPrototypeOf(Object.getPrototypeOf(component)), 'ngOnDestroy');
+    const spy = vi.spyOn(Object.getPrototypeOf(Object.getPrototypeOf(component)), 'ngOnDestroy');
     component.ngOnDestroy();
     expect(spy).toHaveBeenCalled();
   });
@@ -178,8 +180,8 @@ function initializeComponent(isComputerAvatarEnabled: boolean): void {
   fixture = TestBed.createComponent(DialogGuidanceStudentComponent);
   component = fixture.componentInstance;
   component.component = createDialogGuidanceComponent(isComputerAvatarEnabled);
-  spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-  spyOn(component, 'isNotebookEnabled').and.returnValue(false);
+  vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+  vi.spyOn(component, 'isNotebookEnabled').mockReturnValue(false);
   fixture.detectChanges();
 }
 

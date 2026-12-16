@@ -14,6 +14,7 @@ describe('ChooseAutomatedAssessmentComponent', () => {
       providers: [
         MockProvider(TeacherProjectService, {
           getAutomatedAssessmentProjectId: () => 1,
+          getNodeOrderOfProject: () => ({ idToOrder: {} }),
           retrieveProjectById: () =>
             Promise.resolve({
               id: 1,
@@ -27,6 +28,7 @@ describe('ChooseAutomatedAssessmentComponent', () => {
     fixture = TestBed.createComponent(ChooseAutomatedAssessmentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

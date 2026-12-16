@@ -50,11 +50,11 @@ function userLoggedOut() {
 function expectUserLoggedIn() {
   const teacher: User = new User();
   teacher.roles = ['teacher'];
-  spyOn(userService, 'getUser').and.returnValue(of(teacher));
+  vi.spyOn(userService, 'getUser').mockReturnValue(of(teacher));
 }
 
 function expectUserLoggedOut() {
-  spyOn(userService, 'getUser').and.returnValue(of(null));
+  vi.spyOn(userService, 'getUser').mockReturnValue(of(null));
 }
 
 function expectMobileAccountLinksShown(isShown: boolean) {

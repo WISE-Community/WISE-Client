@@ -29,11 +29,11 @@ describe('DeleteTranslationsService', () => {
 function tryDeleteComponents() {
   describe('tryDeleteComponents()', () => {
     it('fetches all supported translations', () => {
-      spyOn(projectService, 'getLocale').and.returnValue(
+      vi.spyOn(projectService, 'getLocale').mockReturnValue(
         new ProjectLocale({ default: 'en_us', supported: ['es', 'ja'] })
       );
-      spyOn(configService, 'getProjectId').and.returnValue('123');
-      spyOn(configService, 'getConfigParam').and.returnValue('/123/project.json');
+      vi.spyOn(configService, 'getProjectId').mockReturnValue('123');
+      vi.spyOn(configService, 'getConfigParam').mockReturnValue('/123/project.json');
       service.tryDeleteComponents([
         {
           id: 'abc',

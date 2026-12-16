@@ -42,14 +42,13 @@ describe('ManagePeriodComponent', () => {
 function initTeams() {
   describe('initTeams', () => {
     it('should initialize teams that are in this period including empty teams', () => {
-      spyOn(workgroupService, 'getWorkgroupsInPeriod').and.returnValue(workgroupsInPeriod);
-      spyOn(configService, 'getUsersNotInWorkgroupInPeriod').and.returnValue([]);
-      const allWorkgroupsInPeriodSpy = spyOn(
-        TestBed.inject(GetWorkgroupService),
-        'getAllWorkgroupsInPeriod'
-      ).and.callFake((periodId: number) => {
-        return of([{ id: 5 }, { id: 7 }, { id: 8 }]);
-      });
+      vi.spyOn(workgroupService, 'getWorkgroupsInPeriod').mockReturnValue(workgroupsInPeriod);
+      vi.spyOn(configService, 'getUsersNotInWorkgroupInPeriod').mockReturnValue([]);
+      const allWorkgroupsInPeriodSpy = vi
+        .spyOn(TestBed.inject(GetWorkgroupService), 'getAllWorkgroupsInPeriod')
+        .mockImplementation((periodId: number) => {
+          return of([{ id: 5 }, { id: 7 }, { id: 8 }]);
+        });
       component.initTeams();
       expect(component.teams.size).toEqual(2);
       const teamsArray = Array.from(component.teams.values());
@@ -66,7 +65,7 @@ function initTeams() {
 function initStudents() {
   describe('initStudents', () => {
     it('should initialize students that are in this period', () => {
-      spyOn(configService, 'getClassmateUserInfos').and.returnValue(classmateUserInfos);
+      vi.spyOn(configService, 'getClassmateUserInfos').mockReturnValue(classmateUserInfos);
       component.initStudents();
       expect(component.students.size).toEqual(3);
     });

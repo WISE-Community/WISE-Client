@@ -32,7 +32,7 @@ describe('NodeAdvancedAuthoringComponent', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(NodeAdvancedAuthoringComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').and.returnValue({
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getNodeById').mockReturnValue({
       id: 'node1',
       type: 'node',
       constraints: []

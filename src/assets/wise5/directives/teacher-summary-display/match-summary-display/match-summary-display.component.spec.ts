@@ -29,17 +29,19 @@ describe('MatchSummaryDisplayComponent', () => {
       ]
     }).compileComponents();
 
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue({
       id: 'cId',
       type: 'Match',
       choiceReuseEnabled: false
     } as MatchContent);
-    spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').and.returnValue(
+    vi.spyOn(TestBed.inject(SummaryService), 'getLatestClassmateStudentWork').mockReturnValue(
       of(getComponentStates())
     );
-    spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').and.callFake((componentStates) => {
-      return componentStates;
-    });
+    vi.spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').mockImplementation(
+      (componentStates) => {
+        return componentStates;
+      }
+    );
     fixture = TestBed.createComponent(MatchSummaryDisplayComponent);
     component = fixture.componentInstance;
     component.nodeId = 'nId';

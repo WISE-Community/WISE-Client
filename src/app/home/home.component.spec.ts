@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HomeComponent } from './home.component';
 import { ConfigService } from '../services/config.service';
 import { provideHttpClient } from '@angular/common/http';
@@ -12,19 +12,21 @@ describe('HomeComponent', () => {
   let component: HomeComponent;
   let fixture: ComponentFixture<HomeComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [HomeComponent, MockComponent(CallToActionComponent)],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [HomeComponent],
       providers: [
         ConfigService,
         provideAnimations(),
         provideHttpClient(),
         MockProviders(ActivatedRoute, UserService)
       ]
-    }).compileComponents();
-  }));
-
-  beforeEach(() => {
+    })
+      .overrideComponent(HomeComponent, {
+        remove: { imports: [CallToActionComponent] },
+        add: { imports: [MockComponent(CallToActionComponent)] }
+      })
+      .compileComponents();
     fixture = TestBed.createComponent(HomeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

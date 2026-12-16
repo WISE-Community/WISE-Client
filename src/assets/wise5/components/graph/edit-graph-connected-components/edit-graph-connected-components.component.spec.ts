@@ -1,6 +1,6 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/edit-connected-components.component.spec';
+import { createConnectedComponentObject } from '../../../../../app/authoring-tool/edit-connected-components/connected-component-test-helper';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { EditGraphConnectedComponentsComponent } from './edit-graph-connected-components.component';
 
@@ -35,7 +35,7 @@ function afterComponentIdChanged() {
       connectedComponent.highlightLatestPoint = true;
       connectedComponent.showXPlotLineOnLatestPoint = true;
       connectedComponent.seriesNumbers = [1, 2];
-      spyOn(component, 'getConnectedComponentType').and.returnValue('ConceptMap');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('ConceptMap');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.highlightLatestPoint).toBeUndefined();
       expect(connectedComponent.showXPlotLineOnLatestPoint).toBeUndefined();
@@ -45,7 +45,7 @@ function afterComponentIdChanged() {
       connectedComponent.skipFirstRow = true;
       connectedComponent.xColumn = 1;
       connectedComponent.yColumn = 2;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('ConceptMap');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('ConceptMap');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.skipFirstRow).toBeUndefined();
       expect(connectedComponent.xColumn).toBeUndefined();
@@ -54,19 +54,19 @@ function afterComponentIdChanged() {
     it('should delete Graph connected component fields', () => {
       connectedComponent.importGraphSettings = true;
       connectedComponent.showClassmateWorkSource = true;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('ConceptMap');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('ConceptMap');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.importGraphSettings).toBeUndefined();
       expect(connectedComponent.showClassmateWorkSource).toBeUndefined();
     });
     it('should delete import work as background connected component field', () => {
       connectedComponent.importWorkAsBackground = true;
-      spyOn(component, 'getConnectedComponentType').and.returnValue('Table');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('Table');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.importWorkAsBackground).toBeUndefined();
     });
     it('should set Table connected component fields', () => {
-      spyOn(component, 'getConnectedComponentType').and.returnValue('Table');
+      vi.spyOn(component, 'getConnectedComponentType').mockReturnValue('Table');
       component.afterComponentIdChanged(connectedComponent);
       expect(connectedComponent.skipFirstRow).toBeDefined();
       expect(connectedComponent.xColumn).toBeDefined();

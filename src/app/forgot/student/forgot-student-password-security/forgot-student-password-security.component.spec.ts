@@ -38,7 +38,7 @@ describe('ForgotStudentPasswordSecurityComponent', () => {
         {
           provide: ReCaptchaV3Service,
           useValue: {
-            execute: jasmine.createSpy('execute').and.returnValue(of('mock-token'))
+            execute: vi.fn().mockReturnValue(of('mock-token'))
           }
         },
         provideRouter([])
@@ -117,7 +117,7 @@ async function changePassword() {
 
     it('should navigate to change password page', () => {
       const router = TestBed.inject(Router);
-      const navigateSpy = spyOn(router, 'navigate');
+      const navigateSpy = vi.spyOn(router, 'navigate');
       const username = 'SpongebobS0101';
       const questionKey = 'QUESTION_ONE';
       const answer = 'cookie';
@@ -140,7 +140,7 @@ async function changePassword() {
       component.isRecaptchaEnabled = true;
       studentService = TestBed.inject(StudentService);
       const observableResponse = createObservableResponse('failed', 'recaptchaResponseInvalid');
-      spyOn(studentService, 'checkSecurityAnswer').and.returnValue(observableResponse);
+      vi.spyOn(studentService, 'checkSecurityAnswer').mockReturnValue(observableResponse);
       await component.submit();
       fixture.detectChanges();
       expect(getErrorMessage()).toContain('Recaptcha failed.');
@@ -151,7 +151,7 @@ async function changePassword() {
 async function submitAndReceiveResponse(studentServiceFunctionName, status, messageCode) {
   studentService = TestBed.inject(StudentService);
   const observableResponse = createObservableResponse(status, messageCode);
-  spyOn(studentService, studentServiceFunctionName).and.returnValue(observableResponse);
+  vi.spyOn(studentService, studentServiceFunctionName).mockReturnValue(observableResponse);
   component.submit();
   fixture.detectChanges();
 }

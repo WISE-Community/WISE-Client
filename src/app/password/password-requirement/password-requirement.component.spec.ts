@@ -32,7 +32,7 @@ describe('PasswordRequirementComponent', () => {
 function requirementIsPristine(): void {
   describe('form control is pristine', () => {
     it('shows no icon', async () => {
-      expect(await passwordRequirementHarness.isPristine()).toBeTrue();
+      expect(await passwordRequirementHarness.isPristine()).toBe(true);
     });
   });
 }
@@ -46,7 +46,7 @@ function requirementIsFailed(): void {
       component.passwordFormControl.markAsDirty();
     });
     it('shows error icon', async () => {
-      expect(await passwordRequirementHarness.isFail()).toBeTrue();
+      expect(await passwordRequirementHarness.isFail()).toBe(true);
     });
   });
 }
@@ -57,7 +57,7 @@ function requirementIsPassed(): void {
       component.passwordFormControl.markAsDirty();
     });
     it('shows success icon', async () => {
-      expect(await passwordRequirementHarness.isPass()).toBeTrue();
+      expect(await passwordRequirementHarness.isPass()).toBe(true);
     });
   });
 }

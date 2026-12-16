@@ -39,10 +39,10 @@ describe('ShowMyWorkAuthoringComponent', () => {
 
   beforeEach(() => {
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
     fixture = TestBed.createComponent(ShowMyWorkAuthoringComponent);
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    spyOn(projectService, 'getFlattenedProjectAsNodeIds').and.returnValue([nodeId1]);
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    vi.spyOn(projectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([nodeId1]);
     component1 = createComponent(componentId1, OPEN_RESPONSE_TYPE);
     component2 = createComponent(componentId2, OPEN_RESPONSE_TYPE);
     component3 = createComponent(componentId3, OPEN_RESPONSE_TYPE);
@@ -63,7 +63,7 @@ describe('ShowMyWorkAuthoringComponent', () => {
     component.componentContent.showWorkNodeId = nodeId1;
     component.componentContent.showWorkComponentId = componentId3;
     const components = [component1, component2];
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponents').and.returnValue(components);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponents').mockReturnValue(components);
     component.showWorkNodeIdChanged();
     expect(component.componentContent.showWorkNodeId).toEqual(nodeId1);
     expect(component.componentContent.showWorkComponentId).toEqual('');
@@ -73,7 +73,7 @@ describe('ShowMyWorkAuthoringComponent', () => {
     component.componentContent.showWorkNodeId = nodeId1;
     component.componentContent.showWorkComponentId = componentId3;
     const components = [component1];
-    spyOn(TestBed.inject(TeacherProjectService), 'getComponents').and.returnValue(components);
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getComponents').mockReturnValue(components);
     component.showWorkNodeIdChanged();
     expect(component.componentContent.showWorkNodeId).toEqual(nodeId1);
     expect(component.componentContent.showWorkComponentId).toEqual(componentId1);
@@ -81,16 +81,16 @@ describe('ShowMyWorkAuthoringComponent', () => {
 
   it('should check if allowed to show work for a component when it is this component', () => {
     component.componentId = componentId3;
-    expect(component.isAllowedShowWorkComponent(component3)).toBeFalse();
+    expect(component.isAllowedShowWorkComponent(component3)).toBe(false);
   });
 
   it('should check if allowed to show work for a component when type is not allowed', () => {
     component.componentId = componentId3;
-    expect(component.isAllowedShowWorkComponent(component4)).toBeFalse();
+    expect(component.isAllowedShowWorkComponent(component4)).toBe(false);
   });
 
   it('should check if allowed to show work for a component when it is allowed', () => {
     component.componentId = componentId3;
-    expect(component.isAllowedShowWorkComponent(component2)).toBeTrue();
+    expect(component.isAllowedShowWorkComponent(component2)).toBe(true);
   });
 });

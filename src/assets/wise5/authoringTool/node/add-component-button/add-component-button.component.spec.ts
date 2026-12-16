@@ -41,12 +41,12 @@ describe('AddComponentButtonComponent', () => {
 
   describe('clicking on the button', () => {
     it('shows add component dialog, create selected component, and save project', async () => {
-      const dialogSpy = spyOn(TestBed.inject(MatDialog), 'open').and.returnValue({
+      const dialogSpy = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({
         afterClosed: () => of({ action: 'create', componentType: 'OpenResponse' })
       } as any);
       const projectService = TestBed.inject(TeacherProjectService);
-      const createComponentSpy = spyOn(TestBed.inject(CreateComponentService), 'create');
-      const saveProjectSpy = spyOn(projectService, 'saveProject');
+      const createComponentSpy = vi.spyOn(TestBed.inject(CreateComponentService), 'create');
+      const saveProjectSpy = vi.spyOn(projectService, 'saveProject');
       await (await loader.getHarness(MatButtonHarness)).click();
       expect(dialogSpy).toHaveBeenCalledWith(ChooseNewComponent, {
         data: null,

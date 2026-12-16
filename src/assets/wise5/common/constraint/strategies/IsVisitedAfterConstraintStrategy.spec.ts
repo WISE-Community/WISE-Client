@@ -11,9 +11,9 @@ let strategy: IsVisitedAfterConstraintStrategy;
 describe('IsVisitedAfterConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new IsVisitedAfterConstraintStrategy();
     strategy.dataService = dataService;
@@ -47,6 +47,6 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, events: any[], expected: boolean): void {
-  spyOn(dataService, 'getEvents').and.returnValue(events);
+  vi.spyOn(dataService, 'getEvents').mockReturnValue(events);
   expect(strategy.evaluate(criteria)).toEqual(expected);
 }

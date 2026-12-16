@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MockComponent, MockProvider } from 'ng-mocks';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -11,7 +12,7 @@ import { of } from 'rxjs';
 import { RunInfo } from '../../../../../../app/student/run-info';
 
 const nodeId1 = 'node1';
-let getCurrentNodeIdSpy: jasmine.Spy;
+let getCurrentNodeIdSpy: Mock;
 
 describe('StepToolsComponent', () => {
   let component: StepToolsComponent;
@@ -30,16 +31,16 @@ describe('StepToolsComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(StepToolsComponent);
-    getCurrentNodeIdSpy = spyOn(TestBed.inject(StudentDataService), 'getCurrentNodeId');
-    getCurrentNodeIdSpy.and.returnValue(nodeId1);
+    getCurrentNodeIdSpy = vi.spyOn(TestBed.inject(StudentDataService), 'getCurrentNodeId');
+    getCurrentNodeIdSpy.mockReturnValue(nodeId1);
     const projectService = TestBed.inject(VLEProjectService);
-    spyOn(projectService, 'nodeHasWork').and.returnValue(true);
-    spyOn(projectService, 'getNodesByToNodeId').and.returnValue([]);
-    spyOn(TestBed.inject(StudentDataService), 'getRunStatus').and.returnValue({
+    vi.spyOn(projectService, 'nodeHasWork').mockReturnValue(true);
+    vi.spyOn(projectService, 'getNodesByToNodeId').mockReturnValue([]);
+    vi.spyOn(TestBed.inject(StudentDataService), 'getRunStatus').mockReturnValue({
       runId: '1',
       periods: []
     });
-    spyOn(TestBed.inject(StudentService), 'getRunInfoById').and.returnValue(
+    vi.spyOn(TestBed.inject(StudentService), 'getRunInfoById').mockReturnValue(
       of({ isSurvey: false } as RunInfo)
     );
     component = fixture.componentInstance;

@@ -36,17 +36,19 @@ describe('DiscussionShowWorkComponent', () => {
         }
       ]
     });
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue({
       id: 'c1',
       type: 'Discussion'
-    });
-    spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').and.callFake((value) => value);
-    spyOn(
+    } as any);
+    vi.spyOn(TestBed.inject(ProjectService), 'injectAssetPaths').mockImplementation(
+      (value) => value
+    );
+    vi.spyOn(
       TestBed.inject(AnnotationService),
       'getLatestAnnotationByStudentWorkIdAndType'
-    ).and.returnValue(null);
-    spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').and.returnValue(['A']);
-    spyOn(TestBed.inject(ConfigService), 'getUsernamesStringByWorkgroupId').and.returnValue('A');
+    ).mockReturnValue(null);
+    vi.spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').mockReturnValue(['A']);
+    vi.spyOn(TestBed.inject(ConfigService), 'getUsernamesStringByWorkgroupId').mockReturnValue('A');
   });
 
   function threadsOf(workgroupId: number): any[] {

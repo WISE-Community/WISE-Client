@@ -38,7 +38,7 @@ describe('ForgotTeacherPasswordComponent', () => {
         {
           provide: ReCaptchaV3Service,
           useValue: {
-            execute: jasmine.createSpy('execute').and.returnValue(of('mock-token'))
+            execute: vi.fn().mockReturnValue(of('mock-token'))
           }
         },
         provideRouter([])
@@ -96,7 +96,7 @@ async function changePassword() {
       component.isRecaptchaEnabled = true;
       teacherService = TestBed.inject(TeacherService);
       const observableResponse = createObservableResponse('failed', 'recaptchaResponseInvalid');
-      spyOn(teacherService, 'getVerificationCodeEmail').and.returnValue(observableResponse);
+      vi.spyOn(teacherService, 'getVerificationCodeEmail').mockReturnValue(observableResponse);
       await component.submit();
       fixture.detectChanges();
       expect(getErrorMessage()).toContain('Recaptcha failed.');
@@ -104,7 +104,7 @@ async function changePassword() {
 
     it('should navigate to the verify code page', () => {
       const router = TestBed.inject(Router);
-      const navigateSpy = spyOn(router, 'navigate');
+      const navigateSpy = vi.spyOn(router, 'navigate');
       component.verificationCodeEmailSuccess();
       const params = {
         username: ''
@@ -117,7 +117,7 @@ async function changePassword() {
 
     it('should navigate to the verify code page after successfully sending a valid username', waitForAsync(async () => {
       const router = TestBed.inject(Router);
-      const navigateSpy = spyOn(router, 'navigate');
+      const navigateSpy = vi.spyOn(router, 'navigate');
       component.setControlFieldValue('username', 'SpongebobSquarepants');
       await component.submit();
       fixture.detectChanges();
@@ -135,7 +135,7 @@ async function changePassword() {
 function submitAndReceiveResponse(teacherServiceFunctionName, status, messageCode) {
   teacherService = TestBed.inject(TeacherService);
   const observableResponse = createObservableResponse(status, messageCode);
-  spyOn(teacherService, teacherServiceFunctionName).and.returnValue(observableResponse);
+  vi.spyOn(teacherService, teacherServiceFunctionName).mockReturnValue(observableResponse);
   component.submit();
   fixture.detectChanges();
 }

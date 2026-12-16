@@ -52,7 +52,7 @@ describe('OpenResponseAiSummaryComponent', () => {
     dataService = TestBed.inject(TeacherDataService);
     projectService = TestBed.inject(TeacherProjectService);
 
-    spyOn(projectService, 'getComponent').and.returnValue({
+    vi.spyOn(projectService, 'getComponent').mockReturnValue({
       id: 'component1',
       type: 'OpenResponse',
       prompt: 'What is your opinion on climate change?',
@@ -70,27 +70,35 @@ describe('OpenResponseAiSummaryComponent', () => {
 
   describe('ngOnInit', () => {
     it('should load summary from localStorage if it exists', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       const savedSummary = 'This is a saved summary';
-      spyOn(localStorageService, 'getItem').and.returnValues(savedSummary, 1000);
+      vi.spyOn(localStorageService, 'getItem')
+        .mockReturnValueOnce(savedSummary)
+        .mockReturnValueOnce(1000);
       fixture.detectChanges();
       expect(component['summary']).toBe(savedSummary);
     });
 
     it('should set newSummaryAvailable to true when responses are newer than summary', () => {
       const componentStates = getComponentStates();
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(componentStates);
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(componentStates);
       const oldTimestamp = 1000;
-      spyOn(localStorageService, 'getItem').and.returnValues('Old summary', oldTimestamp);
+      vi.spyOn(localStorageService, 'getItem')
+        .mockReturnValueOnce('Old summary')
+        .mockReturnValueOnce(oldTimestamp);
       fixture.detectChanges();
       expect(component['newSummaryAvailable']).toBe(true);
     });
 
     it('should set newSummaryAvailable to false when summary is newer than responses', () => {
       const componentStates = getComponentStates();
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(componentStates);
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(componentStates);
       const futureTimestamp = Date.now() + 100000;
-      spyOn(localStorageService, 'getItem').and.returnValues('Recent summary', futureTimestamp);
+      vi.spyOn(localStorageService, 'getItem')
+        .mockReturnValueOnce('Recent summary')
+        .mockReturnValueOnce(futureTimestamp);
       component.ngOnInit();
       fixture.detectChanges();
       expect(component['newSummaryAvailable']).toBe(false);
@@ -100,7 +108,7 @@ describe('OpenResponseAiSummaryComponent', () => {
   describe('getLatestComponentStates', () => {
     it('should filter component states by period ID', () => {
       const componentStates = getComponentStates();
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(componentStates);
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(componentStates);
       component.periodId = 1;
       const result = component['getLatestComponentStates']();
       expect(result.every((state) => state.periodId === 1)).toBe(true);
@@ -120,7 +128,7 @@ describe('OpenResponseAiSummaryComponent', () => {
           workgroupId: 4
         }
       ];
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(componentStates);
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(componentStates);
       component.periodId = -1;
       const result = component['getLatestComponentStates']();
       expect(result.length).toBe(4);
@@ -140,7 +148,7 @@ describe('OpenResponseAiSummaryComponent', () => {
           workgroupId: 1
         }
       ];
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(componentStates);
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(componentStates);
       component.periodId = 1;
       const result = component['getLatestComponentStates']();
       const workgroup1States = result.filter((state) => state.workgroupId === 1);
@@ -151,27 +159,29 @@ describe('OpenResponseAiSummaryComponent', () => {
 
   describe('generateSummary', () => {
     beforeEach(() => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       fixture.detectChanges();
     });
 
     it('should call chatService with correct system prompt', async () => {
-      const sendMessageSpy = spyOn(chatService, 'sendMessage').and.returnValue(
-        Promise.resolve('Generated summary')
-      );
+      const sendMessageSpy = vi
+        .spyOn(chatService, 'sendMessage')
+        .mockReturnValue(Promise.resolve('Generated summary'));
       await component['generateSummary']();
-      const messages = sendMessageSpy.calls.mostRecent().args[0];
+      const messages = vi.mocked(sendMessageSpy).mock.lastCall[0];
       expect(messages[0].role).toBe('system');
       expect(messages[0].content).toContain('You are a teacher summarizing student responses.');
     });
 
     it('should call chatService with student responses', async () => {
-      const sendMessageSpy = spyOn(chatService, 'sendMessage').and.returnValue(
-        Promise.resolve('Generated summary')
-      );
+      const sendMessageSpy = vi
+        .spyOn(chatService, 'sendMessage')
+        .mockReturnValue(Promise.resolve('Generated summary'));
       await component['generateSummary']();
-      const messages = sendMessageSpy.calls.mostRecent().args[0];
+      const messages = vi.mocked(sendMessageSpy).mock.lastCall[0];
       expect(messages[1].role).toBe('user');
       expect(messages[1].content).toContain('<response>');
       expect(messages[1].content).toContain('Climate change is real');
@@ -179,8 +189,8 @@ describe('OpenResponseAiSummaryComponent', () => {
 
     it('should save summary to localStorage', async () => {
       const generatedSummary = 'This is a generated summary';
-      spyOn(chatService, 'sendMessage').and.returnValue(Promise.resolve(generatedSummary));
-      const setItemSpy = spyOn(localStorageService, 'setItem');
+      vi.spyOn(chatService, 'sendMessage').mockReturnValue(Promise.resolve(generatedSummary));
+      const setItemSpy = vi.spyOn(localStorageService, 'setItem');
       await component['generateSummary']();
       expect(setItemSpy).toHaveBeenCalledWith(
         'component-summary-1-node1-component1',
@@ -189,33 +199,36 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should save timestamp to localStorage', async () => {
-      spyOn(chatService, 'sendMessage').and.returnValue(Promise.resolve('Generated summary'));
-      const setItemSpy = spyOn(localStorageService, 'setItem');
+      vi.spyOn(chatService, 'sendMessage').mockReturnValue(Promise.resolve('Generated summary'));
+      const setItemSpy = vi.spyOn(localStorageService, 'setItem');
       const beforeTime = new Date().getTime();
       await component['generateSummary']();
       const afterTime = new Date().getTime();
-      const timestampCall = setItemSpy.calls.all().find((call) => call.args[0].includes('time'));
+      const timestampCall = vi
+        .mocked(setItemSpy)
+        .mock.calls.find((call) => call[0].includes('time'));
       expect(timestampCall).toBeDefined();
-      expect(timestampCall.args[1]).toBeGreaterThanOrEqual(beforeTime);
-      expect(timestampCall.args[1]).toBeLessThanOrEqual(afterTime);
+      if (!timestampCall) throw new Error('Timestamp was not saved');
+      expect(timestampCall[1]).toBeGreaterThanOrEqual(beforeTime);
+      expect(timestampCall[1]).toBeLessThanOrEqual(afterTime);
     });
 
     it('should set generatingSummary to false after completion', async () => {
-      spyOn(chatService, 'sendMessage').and.returnValue(Promise.resolve('Generated summary'));
+      vi.spyOn(chatService, 'sendMessage').mockReturnValue(Promise.resolve('Generated summary'));
       await component['generateSummary']();
       expect(component['generatingSummary']).toBe(false);
     });
 
     it('should set newSummaryAvailable to false after generation', async () => {
       component['newSummaryAvailable'] = true;
-      spyOn(chatService, 'sendMessage').and.returnValue(Promise.resolve('Generated summary'));
+      vi.spyOn(chatService, 'sendMessage').mockReturnValue(Promise.resolve('Generated summary'));
       await component['generateSummary']();
       expect(component['newSummaryAvailable']).toBe(false);
     });
 
     it('should update summary property', async () => {
       const generatedSummary = 'This is a generated summary';
-      spyOn(chatService, 'sendMessage').and.returnValue(Promise.resolve(generatedSummary));
+      vi.spyOn(chatService, 'sendMessage').mockReturnValue(Promise.resolve(generatedSummary));
       await component['generateSummary']();
       expect(component['summary']).toBe(generatedSummary);
     });
@@ -223,7 +236,9 @@ describe('OpenResponseAiSummaryComponent', () => {
 
   describe('getStudentResponses', () => {
     it('should format student responses with XML tags', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       const responses = component['getStudentResponses']();
       expect(responses).toContain('<response>Climate change is real</response>');
@@ -232,7 +247,9 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should concatenate all responses', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       const responses = component['getStudentResponses']();
       const responseCount = (responses.match(/<response>/g) || []).length;
@@ -242,7 +259,9 @@ describe('OpenResponseAiSummaryComponent', () => {
 
   describe('template rendering', () => {
     it('should display generate button when hasStudentResponses is true', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       fixture.detectChanges();
       const button = fixture.nativeElement.querySelector('button');
@@ -251,7 +270,9 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should disable generate button when generatingSummary is true', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       component['generatingSummary'] = true;
       fixture.detectChanges();
@@ -260,20 +281,24 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should display "New responses since last summary" when newSummaryAvailable is true', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       const oldTimestamp = 1000;
-      spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .and.returnValue('Old summary')
-        .withArgs('component-summary-time-1-node1-component1')
-        .and.returnValue(oldTimestamp);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return 'Old summary';
+        if (key === 'component-summary-time-1-node1-component1') return oldTimestamp;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('New responses since last summary');
     });
 
     it('should display spinner when generatingSummary is true', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       component.ngOnInit();
       component['generatingSummary'] = true;
       fixture.detectChanges();
@@ -282,13 +307,15 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should display summary when summary exists', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       const savedSummary = 'This is a saved summary';
-      spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .and.returnValue(savedSummary)
-        .withArgs('component-summary-time-1-node1-component1')
-        .and.returnValue(Date.now() + 100000);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return savedSummary;
+        if (key === 'component-summary-time-1-node1-component1') return Date.now() + 100000;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       const markdown = fixture.nativeElement.querySelector('markdown');
@@ -296,13 +323,15 @@ describe('OpenResponseAiSummaryComponent', () => {
     });
 
     it('should display response count when summary exists', () => {
-      spyOn(dataService, 'getComponentStatesByComponentId').and.returnValue(getComponentStates());
+      vi.spyOn(dataService, 'getComponentStatesByComponentId').mockReturnValue(
+        getComponentStates()
+      );
       const savedSummary = 'This is a saved summary';
-      spyOn(localStorageService, 'getItem')
-        .withArgs('component-summary-1-node1-component1')
-        .and.returnValue(savedSummary)
-        .withArgs('component-summary-time-1-node1-component1')
-        .and.returnValue(Date.now() + 100000);
+      vi.spyOn(localStorageService, 'getItem').mockImplementation((key) => {
+        if (key === 'component-summary-1-node1-component1') return savedSummary;
+        if (key === 'component-summary-time-1-node1-component1') return Date.now() + 100000;
+        throw new Error(`Unexpected localStorage key: ${key}`);
+      });
       component.ngOnInit();
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('3 responses');

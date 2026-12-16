@@ -24,7 +24,7 @@ describe('StudentAssetsComponent', () => {
   });
 
   beforeEach(() => {
-    spyOn(TestBed.inject(StudentAssetService), 'retrieveAssets').and.returnValue(
+    vi.spyOn(TestBed.inject(StudentAssetService), 'retrieveAssets').mockReturnValue(
       Promise.resolve([])
     );
     fixture = TestBed.createComponent(StudentAssetsComponent);
@@ -64,14 +64,14 @@ describe('StudentAssetsComponent', () => {
   });
 
   function spyOnUploadAsset() {
-    return spyOn(TestBed.inject(StudentAssetService), 'uploadAsset').and.returnValue(
-      Promise.resolve({})
-    );
+    return vi
+      .spyOn(TestBed.inject(StudentAssetService), 'uploadAsset')
+      .mockReturnValue(Promise.resolve({}));
   }
 
   function spyOnBroadcastAttachStudentAsset() {
-    return spyOn(TestBed.inject(StudentAssetService), 'broadcastAttachStudentAsset').and.callFake(
-      () => {}
-    );
+    return vi
+      .spyOn(TestBed.inject(StudentAssetService), 'broadcastAttachStudentAsset')
+      .mockImplementation(() => {});
   }
 });

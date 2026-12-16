@@ -30,9 +30,9 @@ describe('ChooseMoveNodeLocationComponent', () => {
     fixture = TestBed.createComponent(ChooseMoveNodeLocationComponent);
     component = fixture.componentInstance;
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getNode').and.returnValue(new Node());
-    spyOn(projectService, 'getInactiveGroupNodes').and.returnValue([]);
-    spyOn(projectService, 'getInactiveStepNodes').and.returnValue([]);
+    vi.spyOn(projectService, 'getNode').mockReturnValue(new Node());
+    vi.spyOn(projectService, 'getInactiveGroupNodes').mockReturnValue([]);
+    vi.spyOn(projectService, 'getInactiveStepNodes').mockReturnValue([]);
     fixture.detectChanges();
   });
   it('should create', () => {

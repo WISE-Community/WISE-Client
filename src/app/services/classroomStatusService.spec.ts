@@ -33,9 +33,13 @@ const workgroupId2 = 2;
 describe('ClassroomStatusService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [ClassroomStatusService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [
+        ClassroomStatusService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+      ]
+    });
     http = TestBed.inject(HttpTestingController);
     service = TestBed.inject(ClassroomStatusService);
     configService = TestBed.inject(ConfigService);
@@ -65,8 +69,8 @@ function retrieveStudentStatuses_SetStudentStatuses() {
     const workgroup2Id = 2;
     const statusPostTimestamp = 12345;
     const workgroupsInRun = [{ workgroupId: workgroup2Id }];
-    spyOn(configService, 'getRunId').and.returnValue(runId);
-    spyOn(configService, 'getClassmateUserInfos').and.returnValue(workgroupsInRun);
+    vi.spyOn(configService, 'getRunId').mockReturnValue(runId);
+    vi.spyOn(configService, 'getClassmateUserInfos').mockReturnValue(workgroupsInRun);
     service.retrieveStudentStatuses().subscribe();
     http.expectOne(`/api/teacher/run/${runId}/student-status`).flush([
       {

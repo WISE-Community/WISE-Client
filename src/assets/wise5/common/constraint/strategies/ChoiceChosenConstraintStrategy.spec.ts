@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { StudentDataService } from '../../../services/studentDataService';
 import { ChoiceChosenConstraintStrategy } from './ChoiceChosenConstraintStrategy';
@@ -13,7 +14,7 @@ const choiceId2 = 'choice2';
 const choiceId3 = 'choice3';
 let componentServiceLookupService: ComponentServiceLookupService;
 let dataService: StudentDataService;
-let getLatestComponentStateSpy: jasmine.Spy;
+let getLatestComponentStateSpy: Mock;
 let strategy: ChoiceChosenConstraintStrategy;
 
 const choice1 = { id: choiceId1 };
@@ -37,13 +38,13 @@ describe('ChoiceChosenConstraintStrategy', () => {
     });
     strategy = new ChoiceChosenConstraintStrategy();
     componentServiceLookupService = TestBed.inject(ComponentServiceLookupService);
-    spyOn(componentServiceLookupService, 'getService').and.returnValue(
+    vi.spyOn(componentServiceLookupService, 'getService').mockReturnValue(
       TestBed.inject(MultipleChoiceService)
     );
     strategy.componentServiceLookupService = componentServiceLookupService;
     dataService = TestBed.inject(StudentDataService);
     strategy.dataService = dataService;
-    getLatestComponentStateSpy = spyOn(
+    getLatestComponentStateSpy = vi.spyOn(
       dataService,
       'getLatestComponentStateByNodeIdAndComponentId'
     );
@@ -108,5 +109,5 @@ function setStudentChoices(studentChoices: any[]): void {
       studentChoices: studentChoices
     }
   };
-  getLatestComponentStateSpy.and.returnValue(componentState);
+  getLatestComponentStateSpy.mockReturnValue(componentState);
 }

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 export function getDialogOpenSpy(returnValue: any) {
-  return spyOn(TestBed.inject(MatDialog), 'open').and.returnValue({
+  return vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({
     afterClosed: () => {
       return of(returnValue);
     }

@@ -22,7 +22,7 @@ describe('SelectMergeStepComponent', () => {
       providers: [TeacherProjectService]
     }).compileComponents();
     teacherProjectService = TestBed.inject(TeacherProjectService);
-    spyOn(teacherProjectService, 'getFlattenedProjectAsNodeIds').and.returnValue([]);
+    vi.spyOn(teacherProjectService, 'getFlattenedProjectAsNodeIds').mockReturnValue([]);
     fixture = TestBed.createComponent(SelectMergeStepComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -12,7 +12,8 @@ const nodeId1 = 'node1';
 
 @Component({
   selector: 'constraints-authoring-component',
-  imports: [StudentTeacherCommonServicesModule]
+  imports: [StudentTeacherCommonServicesModule],
+  template: ''
 })
 class ConstraintsAuthoringComponentImpl extends ConstraintsAuthoringComponent {}
 
@@ -48,7 +49,7 @@ function addConstraint() {
 function deleteConstraint() {
   describe('deleteConstraint', () => {
     it('should delete a constraint', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.addConstraint();
       expect(component.content.constraints.length).toEqual(1);
       component.deleteConstraint(0);

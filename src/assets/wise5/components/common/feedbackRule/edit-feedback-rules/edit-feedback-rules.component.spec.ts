@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { EditFeedbackRulesComponent } from './edit-feedback-rules.component';
@@ -17,8 +18,8 @@ class MockMatDialog {
 let component: EditFeedbackRulesComponent;
 const feedbackString1: string = 'you hit idea1';
 const feedbackString2: string = 'you hit idea2';
-let dialogOpenSpy: jasmine.Spy;
-let nodeChangedSpy: jasmine.Spy;
+let dialogOpenSpy: Mock;
+let nodeChangedSpy: Mock;
 
 describe('EditFeedbackRulesComponent', () => {
   let fixture: ComponentFixture<EditFeedbackRulesComponent>;
@@ -39,8 +40,8 @@ describe('EditFeedbackRulesComponent', () => {
       new FeedbackRule({ id: '1111111111', expression: 'idea1', feedback: [feedbackString1] }),
       new FeedbackRule({ id: '2222222222', expression: 'idea2', feedback: [feedbackString2] })
     ];
-    dialogOpenSpy = spyOn(TestBed.inject(MatDialog), 'open');
-    nodeChangedSpy = spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
+    dialogOpenSpy = vi.spyOn(TestBed.inject(MatDialog), 'open');
+    nodeChangedSpy = vi.spyOn(TestBed.inject(TeacherProjectService), 'nodeChanged');
     fixture.detectChanges();
   });
 
@@ -101,7 +102,7 @@ function addNewRule() {
 function deleteRule() {
   describe('deleteRule()', () => {
     it('should delete rule at specified index', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       component.deleteRule(0);
       expectFeedbackExpressions(['idea2']);
       expect(nodeChangedSpy).toHaveBeenCalled();
@@ -148,7 +149,7 @@ function addNewFeedbackToRule() {
 function deleteFeedbackInRule() {
   describe('deleteFeedbackInRule', () => {
     it('should delete feedback in rule', () => {
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       const feedbackRule = new FeedbackRule({
         expression: '',
         feedback: ['Hello', 'World'],
@@ -164,7 +165,8 @@ function showHelp() {
   describe('showHelp()', () => {
     it('should show FeedbackRuleHelpComponent in a dialog', () => {
       component.showHelp();
-      expect(dialogOpenSpy).toHaveBeenCalledOnceWith(FeedbackRuleHelpComponent);
+      expect(dialogOpenSpy).toHaveBeenCalledTimes(1);
+      expect(dialogOpenSpy).toHaveBeenCalledWith(FeedbackRuleHelpComponent);
     });
   });
 }

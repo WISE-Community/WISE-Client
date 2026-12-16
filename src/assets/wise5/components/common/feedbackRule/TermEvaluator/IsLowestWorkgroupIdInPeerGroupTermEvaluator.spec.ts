@@ -35,7 +35,7 @@ describe('IsLowestWorkgroupIdInPeerGroupTermEvaluator', () => {
     ].forEach(({ description, myWorkgroupId, expected }) => {
       describe(description, () => {
         beforeEach(() => {
-          spyOn(mockConfigService, 'getWorkgroupId').and.returnValue(myWorkgroupId);
+          vi.spyOn(mockConfigService, 'getWorkgroupId').mockReturnValue(myWorkgroupId);
         });
         it(`returns ${expected}`, () => {
           expect(evaluator.evaluate(new CRaterResponse())).toEqual(expected);

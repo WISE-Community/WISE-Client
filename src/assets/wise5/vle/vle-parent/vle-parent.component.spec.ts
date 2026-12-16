@@ -64,7 +64,7 @@ function initialize() {
 }
 
 function expectInitialize(functionName: any, runId: string): void {
-  const initPreviewSpy = spyOn(initializeVLEService, functionName);
+  const initPreviewSpy = vi.spyOn(initializeVLEService, functionName);
   fixture.detectChanges();
   expect(initPreviewSpy).toHaveBeenCalledWith(runId);
 }
@@ -72,8 +72,8 @@ function expectInitialize(functionName: any, runId: string): void {
 function previewConstraints() {
   describe('previewConstraints', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isNodeActive').and.returnValue(true);
-      spyOn(projectService, 'isGroupNode').and.returnValue(false);
+      vi.spyOn(projectService, 'isNodeActive').mockReturnValue(true);
+      vi.spyOn(projectService, 'isGroupNode').mockReturnValue(false);
     });
     it('should set the starting node id when constraints are enabled', () => {
       setRouterUrl(`/preview/unit/${runId1}/${nodeId1}`);
@@ -89,18 +89,18 @@ function previewConstraints() {
 function groupNode() {
   describe('when requested url is a group node', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isNodeActive').and.returnValue(true);
-      spyOn(projectService, 'isGroupNode').and.returnValue(true);
+      vi.spyOn(projectService, 'isNodeActive').mockReturnValue(true);
+      vi.spyOn(projectService, 'isGroupNode').mockReturnValue(true);
     });
     it('should set the starting node id to group start id', () => {
       setRouterUrl(`/preview/unit/${runId1}/${groupId1}`);
-      spyOn(projectService, 'getGroupStartId').and.returnValue(nodeId1);
+      vi.spyOn(projectService, 'getGroupStartId').mockReturnValue(nodeId1);
       expectSetCurrentNode(nodeId1, true);
     });
     it('should set the starting node id to project start node id when group has no start id', () => {
       setRouterUrl(`/preview/unit/${runId1}/${groupId1}`);
-      spyOn(projectService, 'getGroupStartId').and.returnValue('');
-      spyOn(projectService, 'getStartNodeId').and.returnValue('node2');
+      vi.spyOn(projectService, 'getGroupStartId').mockReturnValue('');
+      vi.spyOn(projectService, 'getStartNodeId').mockReturnValue('node2');
       expectSetCurrentNode('node2', true);
     });
   });
@@ -109,19 +109,21 @@ function groupNode() {
 function inactiveNode() {
   describe('when requested url is not an active node', () => {
     beforeEach(() => {
-      spyOn(projectService, 'isNodeActive').and.returnValue(false);
+      vi.spyOn(projectService, 'isNodeActive').mockReturnValue(false);
     });
     it('should set the starting node id when there is no last NodeEntered event', () => {
       setRouterUrl(`/preview/unit/${runId1}/${nodeId1}`);
-      spyOn(dataService, 'getEvents').and.returnValue([]);
-      spyOn(projectService, 'getStartNodeId').and.returnValue('node2');
+      vi.spyOn(dataService, 'getEvents').mockReturnValue([]);
+      vi.spyOn(projectService, 'getStartNodeId').mockReturnValue('node2');
       expectSetCurrentNode('node2', true);
     });
     it('should set the starting node id when there is last NodeEntered event', () => {
       setRouterUrl(`/preview/unit/${runId1}/${nodeId1}`);
-      spyOn(dataService, 'getEvents').and.returnValue([{ event: 'nodeEntered', nodeId: 'node32' }]);
-      spyOn(projectService, 'getNodeById').and.returnValue({});
-      spyOn(projectService, 'isActive').and.returnValue(true);
+      vi.spyOn(dataService, 'getEvents').mockReturnValue([
+        { event: 'nodeEntered', nodeId: 'node32' }
+      ]);
+      vi.spyOn(projectService, 'getNodeById').mockReturnValue({});
+      vi.spyOn(projectService, 'isActive').mockReturnValue(true);
       expectSetCurrentNode('node32', true);
     });
   });
@@ -130,33 +132,39 @@ function inactiveNode() {
 function initializeStudent() {
   it('should set the starting node id when there is no last NodeEntered event', () => {
     setRouterUrl(`/unit/${runId1}`);
-    spyOn(dataService, 'getEvents').and.returnValue([]);
-    spyOn(projectService, 'getStartNodeId').and.returnValue('node2');
+    vi.spyOn(dataService, 'getEvents').mockReturnValue([]);
+    vi.spyOn(projectService, 'getStartNodeId').mockReturnValue('node2');
     expectSetCurrentNode('node2', false);
   });
   it('should set the starting node id when there is last NodeEntered event', () => {
     setRouterUrl(`/unit/${runId1}`);
-    spyOn(dataService, 'getEvents').and.returnValue([{ event: 'nodeEntered', nodeId: 'node32' }]);
-    spyOn(projectService, 'getNodeById').and.returnValue({});
-    spyOn(projectService, 'isActive').and.returnValue(true);
+    vi.spyOn(dataService, 'getEvents').mockReturnValue([
+      { event: 'nodeEntered', nodeId: 'node32' }
+    ]);
+    vi.spyOn(projectService, 'getNodeById').mockReturnValue({});
+    vi.spyOn(projectService, 'isActive').mockReturnValue(true);
     expectSetCurrentNode('node32', false);
   });
 }
 
 function setRouterUrl(url: string): void {
-  spyOnProperty(router, 'url', 'get').and.returnValue(url);
+  vi.spyOn(router, 'url', 'get').mockReturnValue(url);
 }
 
 function expectSetCurrentNode(nodeId: string, isPreview: boolean) {
-  spyOn(initializeVLEService, isPreview ? 'initializePreview' : 'initializeStudent').and.callFake(
-    () => {
-      setInitialized(true);
-      return Promise.resolve();
-    }
-  );
+  vi.spyOn(
+    initializeVLEService,
+    isPreview ? 'initializePreview' : 'initializeStudent'
+  ).mockImplementation(() => {
+    setInitialized(true);
+    return Promise.resolve();
+  });
 
-  const setCurrentNodeIdSpy = spyOn(TestBed.inject(StudentDataService), 'setCurrentNodeByNodeId');
-  spyOn(router, 'navigate').and.callFake(() => {
+  const setCurrentNodeIdSpy = vi.spyOn(
+    TestBed.inject(StudentDataService),
+    'setCurrentNodeByNodeId'
+  );
+  vi.spyOn(router, 'navigate').mockImplementation(() => {
     return Promise.resolve(true);
   });
   component.ngOnInit();

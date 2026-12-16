@@ -28,21 +28,21 @@ let createNodeAfterSpy, createNodeInsideSpy, getUnusedComponentIdSpy, parseProje
 describe('CopyNodesService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [
+      imports: [],
+      providers: [
         CopyNodesService,
         { provide: ConfigService, useClass: ConfigServiceStub },
         { provide: TeacherProjectService, useClass: ProjectServiceStub },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
-    ]
-});
+      ]
+    });
     service = TestBed.inject(CopyNodesService);
     projectService = TestBed.inject(TeacherProjectService);
-    createNodeAfterSpy = spyOn(projectService, 'createNodeAfter');
-    createNodeInsideSpy = spyOn(projectService, 'createNodeInside');
-    getUnusedComponentIdSpy = spyOn(projectService, 'getUnusedComponentId');
-    parseProjectSpy = spyOn(projectService, 'parseProject');
+    createNodeAfterSpy = vi.spyOn(projectService, 'createNodeAfter');
+    createNodeInsideSpy = vi.spyOn(projectService, 'createNodeInside');
+    getUnusedComponentIdSpy = vi.spyOn(projectService, 'getUnusedComponentId');
+    parseProjectSpy = vi.spyOn(projectService, 'parseProject');
   });
   copyNodeInside();
   copyNodesAfter();

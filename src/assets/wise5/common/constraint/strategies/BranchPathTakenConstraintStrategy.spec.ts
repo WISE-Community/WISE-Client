@@ -11,9 +11,9 @@ let strategy: BranchPathTakenConstraintStrategy;
 describe('BranchPathTakenConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new BranchPathTakenConstraintStrategy();
     strategy.dataService = dataService;
@@ -42,6 +42,6 @@ function evaluate() {
 }
 
 function expectEvaluate(criteria: any, branchPathTaken: any[], expected: boolean): void {
-  spyOn(dataService, 'getBranchPathTakenEventsByNodeId').and.returnValue(branchPathTaken);
+  vi.spyOn(dataService, 'getBranchPathTakenEventsByNodeId').mockReturnValue(branchPathTaken);
   expect(strategy.evaluate(criteria)).toEqual(expected);
 }

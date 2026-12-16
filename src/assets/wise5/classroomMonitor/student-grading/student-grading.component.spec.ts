@@ -10,7 +10,7 @@ let component: StudentGradingComponent;
 let fixture: ComponentFixture<StudentGradingComponent>;
 const nodeIds = ['node1', 'node2'];
 
-xdescribe('StudentGradingComponent', () => {
+describe.skip('StudentGradingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [StudentGradingComponent],
@@ -21,12 +21,12 @@ xdescribe('StudentGradingComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(StudentGradingComponent);
     component = fixture.componentInstance;
-    spyOn(TestBed.inject(ConfigService), 'getPermissions').and.returnValue({
+    vi.spyOn(TestBed.inject(ConfigService), 'getPermissions').mockReturnValue({
       canViewStudentNames: true,
       canGradeStudentWork: true,
       canAuthorProject: true
     });
-    spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').and.returnValue(
+    vi.spyOn(TestBed.inject(TeacherProjectService), 'getFlattenedProjectAsNodeIds').mockReturnValue(
       nodeIds
     );
     fixture.detectChanges();

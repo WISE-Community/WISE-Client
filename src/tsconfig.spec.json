@@ -3,7 +3,7 @@
   "compilerOptions": {
     "outDir": "../out-tsc/spec",
     "types": [
-      "jasmine",
+      "vitest/globals",
       "jquery",
       "node",
       "dom-mediacapture-record"
@@ -11,10 +11,11 @@
   },
   "target": "ES2016",
   "files": [
-    "polyfills.ts"
+    "polyfills.ts",
+    "happy-dom-polyfills.ts"
   ],
   "include": [
-    "test.ts",
+    "setup-vitest.ts",
     "**/*.spec.ts",
     "**/*.d.ts"
   ]

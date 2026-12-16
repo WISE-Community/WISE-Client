@@ -1,3 +1,4 @@
+import type { MockedObject } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChatbotComponent } from './chatbot.component';
 import { ChatbotService } from './chatbot.service';
@@ -13,12 +14,12 @@ import { OpenAiChatService } from '../services/chat/openAiChat.service';
 describe('ChatbotComponent', () => {
   let component: ChatbotComponent;
   let fixture: ComponentFixture<ChatbotComponent>;
-  let chatbotService: jasmine.SpyObj<ChatbotService>;
-  let chatService: jasmine.SpyObj<OpenAiChatService>;
-  let configService: jasmine.SpyObj<ConfigService>;
-  let dataService: jasmine.SpyObj<DataService>;
-  let projectService: jasmine.SpyObj<ProjectService>;
-  let breakpointObserver: jasmine.SpyObj<BreakpointObserver>;
+  let chatbotService: MockedObject<ChatbotService>;
+  let chatService: MockedObject<OpenAiChatService>;
+  let configService: MockedObject<ConfigService>;
+  let dataService: MockedObject<DataService>;
+  let projectService: MockedObject<ProjectService>;
+  let breakpointObserver: MockedObject<BreakpointObserver>;
 
   const runId = 123;
   const workgroupId = 456;
@@ -35,32 +36,39 @@ describe('ChatbotComponent', () => {
   });
 
   beforeEach(async () => {
-    const chatbotServiceSpy = jasmine.createSpyObj('ChatbotService', [
-      'getChats',
-      'createChat',
-      'updateChat',
-      'deleteChat'
-    ]);
-    const chatServiceSpy = jasmine.createSpyObj('OpenAiChatService', [
-      'sendMessage',
-      'generateChatTitle'
-    ]);
-    const configServiceSpy = jasmine.createSpyObj('ConfigService', ['getRunId', 'getWorkgroupId']);
-    const dataServiceSpy = jasmine.createSpyObj('DataService', ['getCurrentNode']);
-    const projectServiceSpy = jasmine.createSpyObj('ProjectService', ['getProject']);
-    const breakpointObserverSpy = jasmine.createSpyObj('BreakpointObserver', [
-      'observe',
-      'isMatched'
-    ]);
+    const chatbotServiceSpy = {
+      getChats: vi.fn().mockName('ChatbotService.getChats'),
+      createChat: vi.fn().mockName('ChatbotService.createChat'),
+      updateChat: vi.fn().mockName('ChatbotService.updateChat'),
+      deleteChat: vi.fn().mockName('ChatbotService.deleteChat')
+    };
+    const chatServiceSpy = {
+      sendMessage: vi.fn().mockName('OpenAiChatService.sendMessage'),
+      generateChatTitle: vi.fn().mockName('OpenAiChatService.generateChatTitle')
+    };
+    const configServiceSpy = {
+      getRunId: vi.fn().mockName('ConfigService.getRunId'),
+      getWorkgroupId: vi.fn().mockName('ConfigService.getWorkgroupId')
+    };
+    const dataServiceSpy = {
+      getCurrentNode: vi.fn().mockName('DataService.getCurrentNode')
+    };
+    const projectServiceSpy = {
+      getProject: vi.fn().mockName('ProjectService.getProject')
+    };
+    const breakpointObserverSpy = {
+      observe: vi.fn().mockName('BreakpointObserver.observe'),
+      isMatched: vi.fn().mockName('BreakpointObserver.isMatched')
+    };
 
-    configServiceSpy.getRunId.and.returnValue(runId);
-    configServiceSpy.getWorkgroupId.and.returnValue(workgroupId);
-    dataServiceSpy.getCurrentNode.and.returnValue({ id: nodeId });
-    projectServiceSpy.getProject.and.returnValue({
+    configServiceSpy.getRunId.mockReturnValue(runId);
+    configServiceSpy.getWorkgroupId.mockReturnValue(workgroupId);
+    dataServiceSpy.getCurrentNode.mockReturnValue({ id: nodeId });
+    projectServiceSpy.getProject.mockReturnValue({
       chatbot: { systemPrompt: systemPrompt }
     });
-    breakpointObserverSpy.observe.and.returnValue(of({ matches: false, breakpoints: {} }));
-    breakpointObserverSpy.isMatched.and.returnValue(false);
+    breakpointObserverSpy.observe.mockReturnValue(of({ matches: false, breakpoints: {} }));
+    breakpointObserverSpy.isMatched.mockReturnValue(false);
 
     await TestBed.configureTestingModule({
       imports: [ChatbotComponent],
@@ -75,20 +83,20 @@ describe('ChatbotComponent', () => {
       ]
     }).compileComponents();
 
-    chatbotService = TestBed.inject(ChatbotService) as jasmine.SpyObj<ChatbotService>;
-    chatService = TestBed.inject(OpenAiChatService) as jasmine.SpyObj<OpenAiChatService>;
-    configService = TestBed.inject(ConfigService) as jasmine.SpyObj<ConfigService>;
-    dataService = TestBed.inject(DataService) as jasmine.SpyObj<DataService>;
-    projectService = TestBed.inject(ProjectService) as jasmine.SpyObj<ProjectService>;
-    breakpointObserver = TestBed.inject(BreakpointObserver) as jasmine.SpyObj<BreakpointObserver>;
+    chatbotService = TestBed.inject(ChatbotService) as MockedObject<ChatbotService>;
+    chatService = TestBed.inject(OpenAiChatService) as MockedObject<OpenAiChatService>;
+    configService = TestBed.inject(ConfigService) as MockedObject<ConfigService>;
+    dataService = TestBed.inject(DataService) as MockedObject<DataService>;
+    projectService = TestBed.inject(ProjectService) as MockedObject<ProjectService>;
+    breakpointObserver = TestBed.inject(BreakpointObserver) as MockedObject<BreakpointObserver>;
 
     fixture = TestBed.createComponent(ChatbotComponent);
     component = fixture.componentInstance;
   });
 
   it('should create', () => {
-    chatbotService.getChats.and.returnValue(of([]));
-    chatbotService.createChat.and.returnValue(Promise.resolve(createMockChat('1')));
+    chatbotService.getChats.mockReturnValue(of([]));
+    chatbotService.createChat.mockReturnValue(Promise.resolve(createMockChat('1')));
     fixture.detectChanges();
     expect(component).toBeTruthy();
   });
@@ -101,7 +109,7 @@ describe('ChatbotComponent', () => {
       chat2.lastUpdated = new Date('2026-01-02');
       const chats = [chat1, chat2];
 
-      chatbotService.getChats.and.returnValue(of(chats));
+      chatbotService.getChats.mockReturnValue(of(chats));
       fixture.detectChanges();
 
       expect(chatbotService.getChats).toHaveBeenCalledWith(runId, workgroupId);
@@ -111,20 +119,20 @@ describe('ChatbotComponent', () => {
     });
 
     it('should handle error when loading chats', () => {
-      spyOn(console, 'error');
-      chatbotService.getChats.and.returnValue(throwError(() => new Error('Load error')));
+      vi.spyOn(console, 'error');
+      chatbotService.getChats.mockReturnValue(throwError(() => new Error('Load error')));
 
       fixture.detectChanges();
 
-      expect(console.error).toHaveBeenCalledWith('Error loading chats:', jasmine.any(Error));
+      expect(console.error).toHaveBeenCalledWith('Error loading chats:', expect.any(Error));
     });
   });
 
   describe('sendMessage', () => {
     beforeEach(() => {
       const chat = createMockChat('1');
-      chatbotService.getChats.and.returnValue(of([chat]));
-      chatbotService.updateChat.and.returnValue(Promise.resolve(chat));
+      chatbotService.getChats.mockReturnValue(of([chat]));
+      chatbotService.updateChat.mockReturnValue(Promise.resolve(chat));
       fixture.detectChanges();
       component['currentChat'] = chat;
     });
@@ -134,8 +142,8 @@ describe('ChatbotComponent', () => {
       const assistantResponse = 'Hi there!';
       component['userInput'] = userMessage;
 
-      chatService.sendMessage.and.returnValue(Promise.resolve(assistantResponse));
-      spyOn(component, 'generateChatTitle').and.returnValue(Promise.resolve('New Title'));
+      chatService.sendMessage.mockReturnValue(Promise.resolve(assistantResponse));
+      vi.spyOn(component, 'generateChatTitle').mockReturnValue(Promise.resolve('New Title'));
       await component['sendMessage']();
 
       expect(component['messages'].length).toBe(2);
@@ -156,8 +164,8 @@ describe('ChatbotComponent', () => {
 
       // First user message (only system message exists initially)
       component['messages'] = [];
-      chatService.sendMessage.and.returnValue(Promise.resolve(assistantResponse));
-      spyOn(component, 'generateChatTitle').and.returnValue(Promise.resolve(newTitle));
+      chatService.sendMessage.mockReturnValue(Promise.resolve(assistantResponse));
+      vi.spyOn(component, 'generateChatTitle').mockReturnValue(Promise.resolve(newTitle));
 
       await component['sendMessage']();
 
@@ -195,7 +203,7 @@ describe('ChatbotComponent', () => {
 
     it('should handle errors when sending messages', async () => {
       component['userInput'] = 'Hello';
-      chatService.sendMessage.and.returnValue(Promise.reject(new Error('API error')));
+      chatService.sendMessage.mockReturnValue(Promise.reject(new Error('API error')));
 
       await component['sendMessage']();
 
@@ -211,8 +219,8 @@ describe('ChatbotComponent', () => {
       const existingChats = [createMockChat('1'), createMockChat('2')];
       const newChat = createMockChat('3');
 
-      chatbotService.getChats.and.returnValue(of(existingChats));
-      chatbotService.createChat.and.returnValue(Promise.resolve(newChat));
+      chatbotService.getChats.mockReturnValue(of(existingChats));
+      chatbotService.createChat.mockReturnValue(Promise.resolve(newChat));
       fixture.detectChanges();
 
       component['chats'] = existingChats;
@@ -228,8 +236,8 @@ describe('ChatbotComponent', () => {
 
     it('should switch to the newly created chat', async () => {
       const newChat = createMockChat('1');
-      chatbotService.getChats.and.returnValue(of([newChat]));
-      chatbotService.createChat.and.returnValue(Promise.resolve(newChat));
+      chatbotService.getChats.mockReturnValue(of([newChat]));
+      chatbotService.createChat.mockReturnValue(Promise.resolve(newChat));
       fixture.detectChanges();
 
       await component['createNewChat']();
@@ -250,7 +258,7 @@ describe('ChatbotComponent', () => {
       const chat1 = createMockChat('1');
       const chat2 = createMockChat('2', [new ChatMessage('user', 'Hello', nodeId)]);
 
-      chatbotService.getChats.and.returnValue(of([chat1, chat2]));
+      chatbotService.getChats.mockReturnValue(of([chat1, chat2]));
       fixture.detectChanges();
 
       component['currentChat'] = chat1;
@@ -261,10 +269,10 @@ describe('ChatbotComponent', () => {
     });
   });
 
-  xdescribe('toggleCollapse', () => {
+  describe.skip('toggleCollapse', () => {
     beforeEach(() => {
-      chatbotService.getChats.and.returnValue(of([]));
-      chatbotService.createChat.and.returnValue(Promise.resolve(createMockChat('1')));
+      chatbotService.getChats.mockReturnValue(of([]));
+      chatbotService.createChat.mockReturnValue(Promise.resolve(createMockChat('1')));
       fixture.detectChanges();
     });
 
@@ -279,7 +287,7 @@ describe('ChatbotComponent', () => {
 
     it('should open fullscreen on small screens when collapsed', () => {
       component['collapsed'] = true;
-      breakpointObserver.isMatched.and.returnValue(true);
+      breakpointObserver.isMatched.mockReturnValue(true);
 
       component['toggleCollapse']();
 
@@ -298,10 +306,10 @@ describe('ChatbotComponent', () => {
     });
   });
 
-  xdescribe('fullscreen', () => {
+  describe.skip('fullscreen', () => {
     beforeEach(() => {
-      chatbotService.getChats.and.returnValue(of([]));
-      chatbotService.createChat.and.returnValue(Promise.resolve(createMockChat('1')));
+      chatbotService.getChats.mockReturnValue(of([]));
+      chatbotService.createChat.mockReturnValue(Promise.resolve(createMockChat('1')));
       fixture.detectChanges();
     });
 
@@ -328,19 +336,19 @@ describe('ChatbotComponent', () => {
   describe('handleKeyPress', () => {
     beforeEach(() => {
       const chat = createMockChat('1');
-      chatbotService.getChats.and.returnValue(of([chat]));
-      chatbotService.updateChat.and.returnValue(Promise.resolve(chat));
+      chatbotService.getChats.mockReturnValue(of([chat]));
+      chatbotService.updateChat.mockReturnValue(Promise.resolve(chat));
       fixture.detectChanges();
       component['currentChat'] = chat;
     });
 
     it('should send message on Enter key press', () => {
       component['userInput'] = 'Hello';
-      chatService.sendMessage.and.returnValue(Promise.resolve('Response'));
-      spyOn(component, 'generateChatTitle').and.returnValue(Promise.resolve('New Title'));
+      chatService.sendMessage.mockReturnValue(Promise.resolve('Response'));
+      vi.spyOn(component, 'generateChatTitle').mockReturnValue(Promise.resolve('New Title'));
 
       const event = new KeyboardEvent('keypress', { key: 'Enter' });
-      spyOn(event, 'preventDefault');
+      vi.spyOn(event, 'preventDefault');
 
       component['handleKeyPress'](event);
 
@@ -351,7 +359,7 @@ describe('ChatbotComponent', () => {
       component['userInput'] = 'Hello';
 
       const event = new KeyboardEvent('keypress', { key: 'Enter', shiftKey: true });
-      spyOn(event, 'preventDefault');
+      vi.spyOn(event, 'preventDefault');
 
       component['handleKeyPress'](event);
 
@@ -362,11 +370,11 @@ describe('ChatbotComponent', () => {
 
   describe('ngOnDestroy', () => {
     it('should unsubscribe from subscriptions', () => {
-      chatbotService.getChats.and.returnValue(of([]));
-      chatbotService.createChat.and.returnValue(Promise.resolve(createMockChat('1')));
+      chatbotService.getChats.mockReturnValue(of([]));
+      chatbotService.createChat.mockReturnValue(Promise.resolve(createMockChat('1')));
       fixture.detectChanges();
 
-      spyOn(component['subscriptions'], 'unsubscribe');
+      vi.spyOn(component['subscriptions'], 'unsubscribe');
 
       component.ngOnDestroy();
 

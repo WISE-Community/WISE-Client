@@ -11,9 +11,9 @@ let strategy: IsVisitedConstraintStrategy;
 describe('IsVisitedConstraintStrategy', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [StudentTeacherCommonServicesModule],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    });
     dataService = TestBed.inject(StudentDataService);
     strategy = new IsVisitedConstraintStrategy();
     strategy.dataService = dataService;
@@ -37,16 +37,16 @@ function evaluate() {
       };
     });
     it('should return false when there are no events', () => {
-      spyOn(dataService, 'getEvents').and.returnValue([]);
+      vi.spyOn(dataService, 'getEvents').mockReturnValue([]);
       criteria.params.nodeId = 'node1';
       expect(strategy.evaluate(criteria)).toEqual(false);
     });
     it('should return false when criteria node has not been visited', () => {
-      spyOn(dataService, 'getEvents').and.returnValue(isVisitedEvents);
+      vi.spyOn(dataService, 'getEvents').mockReturnValue(isVisitedEvents);
       expect(strategy.evaluate(criteria)).toEqual(false);
     });
     it('should return true when criteria node has been visited', () => {
-      spyOn(dataService, 'getEvents').and.returnValue(isVisitedEvents);
+      vi.spyOn(dataService, 'getEvents').mockReturnValue(isVisitedEvents);
       criteria.params.nodeId = 'node2';
       expect(strategy.evaluate(criteria)).toEqual(true);
     });

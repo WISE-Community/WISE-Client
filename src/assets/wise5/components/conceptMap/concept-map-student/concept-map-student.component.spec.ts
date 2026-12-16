@@ -24,8 +24,75 @@ let nodeInstance1;
 let nodeInstance2;
 let nodeInstanceId1 = 'studentNode1';
 let nodeInstanceId2 = 'studentNode2';
+// jsdom has no SVGMatrix. svg.js only needs these 2D affine operations from it.
+class SvgMatrixStub {
+  constructor(
+    public a = 1,
+    public b = 0,
+    public c = 0,
+    public d = 1,
+    public e = 0,
+    public f = 0
+  ) {}
+
+  multiply(m: SvgMatrixStub): SvgMatrixStub {
+    return new SvgMatrixStub(
+      this.a * m.a + this.c * m.b,
+      this.b * m.a + this.d * m.b,
+      this.a * m.c + this.c * m.d,
+      this.b * m.c + this.d * m.d,
+      this.a * m.e + this.c * m.f + this.e,
+      this.b * m.e + this.d * m.f + this.f
+    );
+  }
+
+  inverse(): SvgMatrixStub {
+    const det = this.a * this.d - this.b * this.c;
+    return new SvgMatrixStub(
+      this.d / det,
+      -this.b / det,
+      -this.c / det,
+      this.a / det,
+      (this.c * this.f - this.d * this.e) / det,
+      (this.b * this.e - this.a * this.f) / det
+    );
+  }
+
+  translate(x: number, y: number): SvgMatrixStub {
+    return this.multiply(new SvgMatrixStub(1, 0, 0, 1, x, y));
+  }
+}
+
 describe('ConceptMapStudent', () => {
+  // Tests only check component data (not SVG geometry), so SVG methods are stubbed
+  const svgStubs = [
+    { prototype: SVGElement.prototype, name: 'getBBox', value: () => new DOMRect() },
+    { prototype: SVGElement.prototype, name: 'getTotalLength', value: () => 0 },
+    { prototype: SVGElement.prototype, name: 'getPointAtLength', value: () => ({ x: 0, y: 0 }) },
+    { prototype: SVGSVGElement.prototype, name: 'createSVGMatrix', value: () => new SvgMatrixStub() }
+  ];
+  const addedStubs: typeof svgStubs = [];
+
+  beforeAll(() => {
+    for (const stub of svgStubs) {
+      if (!Object.getOwnPropertyDescriptor(stub.prototype, stub.name)) {
+        Object.defineProperty(stub.prototype, stub.name, {
+          configurable: true,
+          value: stub.value
+        });
+        addedStubs.push(stub);
+      }
+    }
+  });
+
+  afterAll(() => {
+    for (const stub of addedStubs) {
+      Reflect.deleteProperty(stub.prototype, stub.name);
+    }
+  });
+
   beforeEach(() => {
+    vi.useFakeTimers();
     TestBed.configureTestingModule({
       imports: [StudentTeacherCommonServicesModule, ConceptMapStudent],
       providers: [provideHttpClient()]
@@ -36,14 +103,14 @@ describe('ConceptMapStudent', () => {
     componentContent.id = componentId;
     componentContent.prompt = 'Create nodes and links.';
     component.component = new Component(componentContent, nodeId);
-    spyOn(TestBed.inject(ProjectService), 'getThemeSettings').and.returnValue({});
-    spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
-    spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
-    spyOn(component, 'isAddToNotebookEnabled').and.callFake(() => {
+    vi.spyOn(TestBed.inject(ProjectService), 'getThemeSettings').mockReturnValue({});
+    vi.spyOn(component, 'subscribeToSubscriptions').mockImplementation(() => {});
+    vi.spyOn(component, 'broadcastDoneRenderingComponent').mockImplementation(() => {});
+    vi.spyOn(component, 'isAddToNotebookEnabled').mockImplementation(() => {
       return true;
     });
-    spyOn(component, 'subscribeToNotebookItemChosen').and.callFake(() => {});
-    spyOn(component, 'studentDataChanged').and.callFake(() => {});
+    vi.spyOn(component, 'subscribeToNotebookItemChosen').mockImplementation(() => {});
+    vi.spyOn(component, 'studentDataChanged').mockImplementation(() => {});
     nodeInstance1 = createNodeInstance(nodeInstanceId1);
     nodeInstance2 = createNodeInstance(nodeInstanceId2);
     linkInstance1 = createLinkInstance(linkInstanceId1, linkId1, nodeInstanceId1, nodeInstanceId2);
@@ -54,6 +121,11 @@ describe('ConceptMapStudent', () => {
       links: [linkInstance1]
     };
     component.populateConceptMapData(conceptMapData);
+  });
+
+  afterEach(() => {
+    vi.clearAllTimers();
+    vi.useRealTimers();
   });
 
   addCommentAnnotation();
@@ -255,7 +327,7 @@ function checkIfShouldPerformSubmit() {
     it('should check if should perform submit when there are no more submit chances', () => {
       component.componentContent.maxSubmitCount = 1;
       component.submitCounter = 1;
-      spyOn(window, 'alert');
+      vi.spyOn(window, 'alert');
       expect(component.checkIfShouldPerformSubmit()).toEqual(false);
       expect(window.alert).toHaveBeenCalledWith(
         'You have no more chances to receive feedback on your answer.'
@@ -264,7 +336,7 @@ function checkIfShouldPerformSubmit() {
     it('should check if should perform submit when there is one more submit chance', () => {
       component.componentContent.maxSubmitCount = 2;
       component.submitCounter = 1;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.checkIfShouldPerformSubmit()).toEqual(true);
       expect(window.confirm).toHaveBeenCalledWith(
         'You have 1 chance to receive feedback on your answer so this should be your best work.' +
@@ -275,7 +347,7 @@ function checkIfShouldPerformSubmit() {
         left`, () => {
       component.componentContent.maxSubmitCount = 3;
       component.submitCounter = 1;
-      spyOn(window, 'confirm').and.returnValue(true);
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
       expect(component.checkIfShouldPerformSubmit()).toEqual(true);
       expect(window.confirm).toHaveBeenCalledWith(
         'You have 2 chances to receive feedback on your answer so this this ' +
@@ -605,10 +677,10 @@ function populateTheStudentWork() {
       nodeId: 'node1',
       componentId: 'ut00qpig10'
     };
-    const setNodeMouseEventsSpy = spyOn(component, 'setNodeMouseEvents');
-    const setLinkMouseEventsSpy = spyOn(component, 'setLinkMouseEvents');
-    const moveLinkTextToFrontSpy = spyOn(component, 'moveLinkTextToFront');
-    const moveNodesToFrontSpy = spyOn(component, 'moveNodesToFront');
+    const setNodeMouseEventsSpy = vi.spyOn(component, 'setNodeMouseEvents');
+    const setLinkMouseEventsSpy = vi.spyOn(component, 'setLinkMouseEvents');
+    const moveLinkTextToFrontSpy = vi.spyOn(component, 'moveLinkTextToFront');
+    const moveNodesToFrontSpy = vi.spyOn(component, 'moveNodesToFront');
     component.setStudentWork(componentState);
     expect(setNodeMouseEventsSpy).toHaveBeenCalled();
     expect(setLinkMouseEventsSpy).toHaveBeenCalled();

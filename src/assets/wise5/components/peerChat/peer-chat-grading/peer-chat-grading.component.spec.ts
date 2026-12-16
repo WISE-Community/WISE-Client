@@ -38,8 +38,8 @@ const peerGroup = new PeerGroup(
 describe('PeerChatGradingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [StudentTeacherCommonServicesModule, PeerChatGradingComponent],
-    providers: [
+      imports: [StudentTeacherCommonServicesModule, PeerChatGradingComponent],
+      providers: [
         ClassroomStatusService,
         PeerGroupService,
         TeacherDataService,
@@ -47,30 +47,34 @@ describe('PeerChatGradingComponent', () => {
         TeacherWebSocketService,
         TeacherWorkService,
         provideHttpClient()
-    ]
-}).compileComponents();
+      ]
+    }).compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PeerChatGradingComponent);
-    spyOn(TestBed.inject(ProjectService), 'getComponent').and.returnValue({} as ComponentContent);
-    spyOn(TestBed.inject(ConfigService), 'getRunId').and.returnValue(1);
-    spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(100);
-    spyOn(TestBed.inject(ConfigService), 'getTeacherWorkgroupIds').and.returnValue([
+    vi.spyOn(TestBed.inject(ProjectService), 'getComponent').mockReturnValue(
+      {} as ComponentContent
+    );
+    vi.spyOn(TestBed.inject(ConfigService), 'getRunId').mockReturnValue(1);
+    vi.spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').mockReturnValue(100);
+    vi.spyOn(TestBed.inject(ConfigService), 'getTeacherWorkgroupIds').mockReturnValue([
       teacherWorkgroupId
     ]);
-    spyOn(TestBed.inject(ConfigService), 'isTeacherWorkgroupId').and.callFake(
+    vi.spyOn(TestBed.inject(ConfigService), 'isTeacherWorkgroupId').mockImplementation(
       (workgroupId: number) => {
         return workgroupId === teacherWorkgroupId;
       }
     );
-    spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').and.returnValue(10);
-    spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').and.callFake(() => {
+    vi.spyOn(TestBed.inject(TeacherDataService), 'getCurrentPeriodId').mockReturnValue(10);
+    vi.spyOn(TestBed.inject(PeerGroupService), 'retrievePeerGroup').mockImplementation(() => {
       return of(peerGroup);
     });
-    spyOn(TestBed.inject(NotificationService), 'saveNotificationToServer').and.callFake(() => {
-      return Promise.resolve();
-    });
+    vi.spyOn(TestBed.inject(NotificationService), 'saveNotificationToServer').mockImplementation(
+      () => {
+        return Promise.resolve();
+      }
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -80,10 +84,12 @@ describe('PeerChatGradingComponent', () => {
 
 function submitTeacherResponse() {
   it('submit teacher response', () => {
-    const saveWorkSpy = spyOn(TestBed.inject(TeacherWorkService), 'saveWork').and.returnValue(of());
+    const saveWorkSpy = vi
+      .spyOn(TestBed.inject(TeacherWorkService), 'saveWork')
+      .mockReturnValue(of());
     component.submitTeacherResponse(response);
     expect(saveWorkSpy).toHaveBeenCalledWith(
-      jasmine.objectContaining({ studentData: { response: response } })
+      expect.objectContaining({ studentData: { response: response } })
     );
   });
 }

@@ -26,15 +26,15 @@ describe('SummaryAuthoringComponent', () => {
       ]
     });
     const projectService = TestBed.inject(TeacherProjectService);
-    spyOn(projectService, 'getLocale').and.returnValue(new ProjectLocale({ default: 'en-US' }));
+    vi.spyOn(projectService, 'getLocale').mockReturnValue(new ProjectLocale({ default: 'en-US' }));
     fixture = TestBed.createComponent(SummaryAuthoring);
     component = fixture.componentInstance;
     const componentContent = createComponentContent();
     component.componentContent = copy(componentContent);
-    spyOn(projectService, 'isDefaultLocale').and.returnValue(true);
-    getComponentSpy = spyOn(projectService, 'getComponent');
-    getComponentSpy.and.returnValue(componentContent);
-    spyOn(component, 'componentChanged');
+    vi.spyOn(projectService, 'isDefaultLocale').mockReturnValue(true);
+    getComponentSpy = vi.spyOn(projectService, 'getComponent');
+    getComponentSpy.mockReturnValue(componentContent);
+    vi.spyOn(component, 'componentChanged');
     fixture.detectChanges();
   });
 
@@ -91,7 +91,7 @@ function checkThatTheComponentIdIsNotAutomaticallySetWhenNoComponents() {
   there are no allowed components`, () => {
     const components = [{ id: '4ty89q3hj0', type: 'HTML' }];
     expect(component.componentContent.summaryComponentId).toEqual('zptq1ndv4h');
-    spyOn(component, 'getComponents').and.returnValue(components);
+    vi.spyOn(component, 'getComponents').mockReturnValue(components);
     component.summaryNodeIdChanged();
     expect(component.componentContent.summaryComponentId).toBe(null);
   });
@@ -105,7 +105,7 @@ function checkThatTheComponentIdIsNotAutomaticallySetWhenMultipleComponents() {
       { id: 'dghm45su45', type: 'MultipleChoice' }
     ];
     expect(component.componentContent.summaryComponentId).toEqual('zptq1ndv4h');
-    spyOn(component, 'getComponents').and.returnValue(components);
+    vi.spyOn(component, 'getComponents').mockReturnValue(components);
     component.summaryNodeIdChanged();
     expect(component.componentContent.summaryComponentId).toBe(null);
   });
@@ -119,7 +119,7 @@ function checkThatTheComponentIdIsAutomaticallySet() {
       { id: 'dghm45su45', type: 'MultipleChoice' }
     ];
     expect(component.componentContent.summaryComponentId).toEqual('zptq1ndv4h');
-    spyOn(component, 'getComponents').and.returnValue(components);
+    vi.spyOn(component, 'getComponents').mockReturnValue(components);
     component.summaryNodeIdChanged();
     expect(component.componentContent.summaryComponentId).toBe('dghm45su45');
   });
@@ -132,7 +132,7 @@ function checkIfStudentDataTypeIsAvailableForAComponentWhenTrue() {
       prompt: 'This is hxh43zj46j',
       type: 'Embedded'
     };
-    getComponentSpy.and.returnValue(componentContent);
+    getComponentSpy.mockReturnValue(componentContent);
     const isAvailable = component.isStudentDataTypeAvailableForComponent(
       'node1',
       'hxh43zj46j',
@@ -149,7 +149,7 @@ function checkIfStudentDataTypeIsAvailableForAComponentWhenFalse() {
       prompt: 'This is hxh43zj46j',
       type: 'Embedded'
     };
-    getComponentSpy.and.returnValue(componentContent);
+    getComponentSpy.mockReturnValue(componentContent);
     const isAvailable = component.isStudentDataTypeAvailableForComponent(
       'node1',
       'hxh43zj46j',

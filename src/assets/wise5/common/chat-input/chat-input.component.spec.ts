@@ -1,16 +1,17 @@
+import type { Mock } from 'vitest';
 import { ChatInputComponent } from './chat-input.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 describe('ChatInputComponent', () => {
   let component: ChatInputComponent;
   let fixture: ComponentFixture<ChatInputComponent>;
-  let focusSpy: jasmine.Spy;
+  let focusSpy: Mock;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [ChatInputComponent]
     });
-    focusSpy = spyOn(HTMLTextAreaElement.prototype, 'focus').and.callThrough();
+    focusSpy = vi.spyOn(HTMLTextAreaElement.prototype, 'focus');
     fixture = TestBed.createComponent(ChatInputComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

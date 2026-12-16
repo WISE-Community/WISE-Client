@@ -13,7 +13,7 @@ import * as process from 'process';
 import { ConfigService } from './configService';
 import { ProjectService } from './projectService';
 
-window.process = process;
+window.process ??= process;
 // @ts-ignore
 window.Buffer = Buffer;
 
@@ -48,7 +48,10 @@ export class TranscribeService {
   readonly selectedLanguage = this.selectedLanguageSignal.asReadonly();
   private transcribeClient: TranscribeStreamingClient = undefined;
 
-  constructor(private configService: ConfigService, private projectService: ProjectService) {
+  constructor(
+    private configService: ConfigService,
+    private projectService: ProjectService
+  ) {
     const { defaultLanguage, supportedLanguages } = this.projectService.project.speechToText;
     this.selectedLanguageSignal.set({
       code: defaultLanguage,
