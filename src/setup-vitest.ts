@@ -25,36 +25,3 @@ ngMocks.defaultMock(TitleStrategy, () => MockService(DefaultTitleStrategy));
 ngMocks.globalKeep(ApplicationModule, true);
 ngMocks.globalKeep(CommonModule, true);
 ngMocks.globalKeep(BrowserModule, true);
-
-// Provide browser APIs missing from the test environment
-if (!window.matchMedia) {
-  window.matchMedia = (query: string): MediaQueryList => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: () => {},
-    removeListener: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    dispatchEvent: () => false
-  });
-}
-
-if (!globalThis.CSS) {
-  Object.defineProperty(globalThis, 'CSS', {
-    configurable: true,
-    value: { supports: () => false }
-  });
-}
-
-if (!globalThis.ResizeObserver) {
-  globalThis.ResizeObserver = class implements ResizeObserver {
-    observe(): void {}
-    unobserve(): void {}
-    disconnect(): void {}
-  };
-}
-
-if (!Element.prototype.scrollIntoView) {
-  Element.prototype.scrollIntoView = () => {};
-}
