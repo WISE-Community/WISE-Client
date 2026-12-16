@@ -239,6 +239,16 @@ function injectAssetPaths() {
         `<img src="${projectBaseURL}assets/細胞（核）【卵】.png">`
       );
     });
+    it('should inject a src with non-Latin scripts such as Greek, Korean, Cyrillic, combining marks, or ideographic spaces', () => {
+      expectHtmlInjected(
+        '<img src="Εικόνα1.jpg"><img src="한국어_파일(1).png"><img src="рисунок-1.png"><img src="e\u0301.jpg"><img src="いぬた\u3099よ\u3000ね.jpeg">',
+        `<img src="${projectBaseURL}assets/Εικόνα1.jpg">` +
+          `<img src="${projectBaseURL}assets/한국어_파일(1).png">` +
+          `<img src="${projectBaseURL}assets/рисунок-1.png">` +
+          `<img src="${projectBaseURL}assets/e\u0301.jpg">` +
+          `<img src="${projectBaseURL}assets/いぬた\u3099よ\u3000ね.jpeg">`
+      );
+    });
     it('should not change absolute URLs, data URIs or other attributes in HTML', () => {
       const html =
         '<img src="/curriculum/1/assets/a (1).png"><a href="https://example.com/a (1).pdf">a</a>' +

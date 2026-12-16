@@ -27,11 +27,10 @@ import { ThemeSettings } from '../common/ThemeSettings';
 // value can be swallowed. Sentence punctuation is excluded so prose ending in a file name is not
 // mistaken for one.
 const RELATIVE_ASSET_FILE_NAME = new RegExp(
-  '^(?!/)[a-zA-Z0-9@%&;()._/ \\-' +
-    '\\u3008-\\u3011\\u3014-\\u301b\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af' +
-    '\\uff08\\uff09\\uff10-\\uff19\\uff21-\\uff3a\\uff3b\\uff3d\\uff41-\\uff5a]+' +
+  '^(?!/)[\\p{L}\\p{N}\\p{M}\\p{Zs}@%&;()._/\\-' +
+    '\\u3008-\\u3011\\u3014-\\u301b\\uff08\\uff09\\uff3b\\uff3d]+' +
     '\\.(png|jpe?g|pdf|gif|mov|mp4|mp3|wav|swf|css|txt|json|xlsx?|doc|html?|js)$',
-  'i'
+  'iu'
 );
 
 // A quoted URL attribute or CSS url() value. The matching closing quote bounds the value, so a
