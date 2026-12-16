@@ -37,9 +37,9 @@ describe('LibraryProjectDisciplinesComponent', () => {
     const badges = fixture.nativeElement.querySelectorAll('.library-project-disciplines__icon');
     expect(badges.length).toBe(2);
     expect(badges[0].textContent.trim()).toBe('LS');
-    expect(badges[0].style.backgroundColor).toBe('rgb(216, 27, 96)'); // #D81B60
+    expect(badges[0].style.backgroundColor).toBe('#D81B60');
     expect(badges[1].textContent.trim()).toBe('ESS');
-    expect(badges[1].style.backgroundColor).toBe('rgb(46, 125, 50)'); // #2E7D32
+    expect(badges[1].style.backgroundColor).toBe('#2E7D32');
   });
 
   it('should render nothing when disciplines list is empty', () => {

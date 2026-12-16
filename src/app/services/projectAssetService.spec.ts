@@ -82,7 +82,7 @@ function uploadAssets() {
 
 function downloadAssetItem() {
   it('should make a request to download an asset item', () => {
-    vi.spyOn(window, 'open');
+    vi.spyOn(window, 'open').mockReturnValue(null);
     service.downloadAssetItem({ fileName: 'spongebob.png' });
     expect(window.open).toHaveBeenCalledWith(
       '/author/project/asset/1/download?assetFileName=spongebob.png'

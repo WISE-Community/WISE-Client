@@ -8,9 +8,14 @@ import { BrowserModule } from '@angular/platform-browser'; // eslint-disable-lin
 import { CommonModule } from '@angular/common'; // eslint-disable-line import-x/order
 import { DefaultTitleStrategy, TitleStrategy } from '@angular/router'; // eslint-disable-line import-x/order
 import { MockService, ngMocks } from 'ng-mocks'; // eslint-disable-line import-x/order
+import { CanvasAdapter } from '@happy-dom/node-canvas-adapter';
+import type { Window as HappyDOMWindow } from 'happy-dom';
 
 globalThis.process ??= process;
 globalThis.global ??= globalThis;
+
+const happyDOM: HappyDOMWindow['happyDOM'] = Reflect.get(window, 'happyDOM');
+happyDOM.settings.canvasAdapter = new CanvasAdapter();
 
 ngMocks.autoSpy('vitest');
 ngMocks.defaultMock(TitleStrategy, () => MockService(DefaultTitleStrategy));
@@ -18,7 +23,7 @@ ngMocks.globalKeep(ApplicationModule, true);
 ngMocks.globalKeep(CommonModule, true);
 ngMocks.globalKeep(BrowserModule, true);
 
-// jsdom does not implement these browser layout and media-query APIs.
+// Provide browser APIs missing from the test environment
 if (!window.matchMedia) {
   window.matchMedia = (query: string): MediaQueryList => ({
     matches: false,

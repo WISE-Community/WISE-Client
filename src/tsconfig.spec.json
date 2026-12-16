@@ -11,7 +11,8 @@
   },
   "target": "ES2016",
   "files": [
-    "polyfills.ts"
+    "polyfills.ts",
+    "happy-dom-polyfills.ts"
   ],
   "include": [
     "setup-vitest.ts",

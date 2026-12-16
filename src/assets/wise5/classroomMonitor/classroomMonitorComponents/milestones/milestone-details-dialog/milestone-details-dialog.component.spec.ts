@@ -37,6 +37,7 @@ describe('MilestoneDetailsDialogComponent', () => {
       periodId: 1
     });
     vi.spyOn(TestBed.inject(TeacherDataService), 'getPeriods').mockReturnValue([{ periodId: 1 }]);
+    vi.spyOn(TestBed.inject(TeacherDataService), 'saveEvent').mockResolvedValue([]);
     vi.spyOn(TestBed.inject(WorkgroupService), 'getWorkgroupsInPeriod').mockReturnValue(new Map());
     fixture.detectChanges();
   });

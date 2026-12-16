@@ -161,7 +161,7 @@ function sendLatestWorkToApplication() {
       const sendMessageToApplicationSpy = vi.spyOn(
         TestBed.inject(EmbeddedService),
         'sendMessageToApplication'
-      );
+      ).mockImplementation(() => {});
       component.sendLatestWorkToApplication();
       const message = {
         messageType: 'componentState',
@@ -307,7 +307,7 @@ function sendMessageToApplication() {
       const sendMessageToApplicationSpy = vi.spyOn(
         TestBed.inject(EmbeddedService),
         'sendMessageToApplication'
-      );
+      ).mockImplementation(() => {});
       const message = {
         componentState: createComponentStateWithNameAndAge(spongebobName, spongebobAge),
         messageType: 'componentState'

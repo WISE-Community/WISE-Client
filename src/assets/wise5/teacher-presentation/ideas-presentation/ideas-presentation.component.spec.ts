@@ -10,6 +10,7 @@ import { CRaterService } from '../../services/cRaterService';
 import { CRaterRubric } from '../../components/common/cRater/CRaterRubric';
 import { CRaterIdea } from '../../components/common/cRater/CRaterIdea';
 import { branchPathBackgroundColors } from '../../common/color/color';
+import { Renderer2 } from '@angular/core';
 
 describe('IdeasPresentationComponent', () => {
   let component: IdeasPresentationComponent;
@@ -209,6 +210,7 @@ describe('IdeasPresentationComponent', () => {
   });
 
   it('should apply distinct pastel background colors from branchPathBackgroundColors to each card before repeating', () => {
+    const setStyle = vi.spyOn(fixture.componentRef.injector.get(Renderer2), 'setStyle');
     store.selectedIdeaIds.set(new Set(['idea_1', 'idea_2']));
     store.standaloneResponses.set(
       new Map([
@@ -221,13 +223,23 @@ describe('IdeasPresentationComponent', () => {
     const sections = fixture.nativeElement.querySelectorAll('.idea-section');
     expect(sections.length).toBe(4);
 
-    const card0Bg = sections[0].querySelector('.idea-category-card').style.backgroundColor;
-    const card1Bg = sections[1].querySelector('.idea-category-card').style.backgroundColor;
-    const card2Bg = sections[2].querySelector('.response-card').style.backgroundColor;
-    const card3Bg = sections[3].querySelector('.response-card').style.backgroundColor;
-
-    expect(card0Bg).toBeTruthy();
-    expect(new Set([card0Bg, card1Bg, card2Bg, card3Bg]).size).toBe(4);
+    const cards: HTMLElement[] = [
+      sections[0].querySelector('.idea-category-card'),
+      sections[1].querySelector('.idea-category-card'),
+      sections[2].querySelector('.response-card'),
+      sections[3].querySelector('.response-card')
+    ];
+    const colors = cards.map((card, index) => {
+      const callIndex = setStyle.mock.calls.findIndex(
+        (call) =>
+          call[0] === card &&
+          call[1] === 'background-color' &&
+          call[2] === component['getCardBackgroundColor'](index)
+      );
+      expect(callIndex).toBeGreaterThanOrEqual(0);
+      return setStyle.mock.calls[callIndex][2];
+    });
+    expect(new Set(colors).size).toBe(4);
     expect(component['getCardBackgroundColor'](0)).toBe(
       component['getCardBackgroundColor'](branchPathBackgroundColors.length)
     );
