@@ -5,7 +5,6 @@ import { ConceptMapService } from '../conceptMapService';
 import { ConceptMapStudent } from './concept-map-student.component';
 import { provideHttpClient } from '@angular/common/http';
 import { ProjectService } from '../../../services/projectService';
-import { DOMMatrix } from 'canvas';
 
 let background1 = 'background1.png';
 let background2 = 'background2.png';
@@ -25,13 +24,52 @@ let nodeInstance1;
 let nodeInstance2;
 let nodeInstanceId1 = 'studentNode1';
 let nodeInstanceId2 = 'studentNode2';
+// jsdom has no SVGMatrix. svg.js only needs these 2D affine operations from it.
+class SvgMatrixStub {
+  constructor(
+    public a = 1,
+    public b = 0,
+    public c = 0,
+    public d = 1,
+    public e = 0,
+    public f = 0
+  ) {}
+
+  multiply(m: SvgMatrixStub): SvgMatrixStub {
+    return new SvgMatrixStub(
+      this.a * m.a + this.c * m.b,
+      this.b * m.a + this.d * m.b,
+      this.a * m.c + this.c * m.d,
+      this.b * m.c + this.d * m.d,
+      this.a * m.e + this.c * m.f + this.e,
+      this.b * m.e + this.d * m.f + this.f
+    );
+  }
+
+  inverse(): SvgMatrixStub {
+    const det = this.a * this.d - this.b * this.c;
+    return new SvgMatrixStub(
+      this.d / det,
+      -this.b / det,
+      -this.c / det,
+      this.a / det,
+      (this.c * this.f - this.d * this.e) / det,
+      (this.b * this.e - this.a * this.f) / det
+    );
+  }
+
+  translate(x: number, y: number): SvgMatrixStub {
+    return this.multiply(new SvgMatrixStub(1, 0, 0, 1, x, y));
+  }
+}
+
 describe('ConceptMapStudent', () => {
   // Tests only check component data (not SVG geometry), so SVG methods are stubbed
   const svgStubs = [
     { prototype: SVGElement.prototype, name: 'getBBox', value: () => new DOMRect() },
     { prototype: SVGElement.prototype, name: 'getTotalLength', value: () => 0 },
     { prototype: SVGElement.prototype, name: 'getPointAtLength', value: () => ({ x: 0, y: 0 }) },
-    { prototype: SVGSVGElement.prototype, name: 'createSVGMatrix', value: () => new DOMMatrix() }
+    { prototype: SVGSVGElement.prototype, name: 'createSVGMatrix', value: () => new SvgMatrixStub() }
   ];
   const addedStubs: typeof svgStubs = [];
 

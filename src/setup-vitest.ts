@@ -1,6 +1,9 @@
 // Shared test setup for ng-mocks.
 
 import 'zone.js/plugins/vitest-patch';
+// jsdom has no canvas implementation. This mock provides a 2D context (used by fabric and
+// the drawing tool) and DOMMatrix, so tests don't need the native `canvas` package.
+import 'vitest-canvas-mock';
 import './assets/wise5/lib/jquery/jquery-global';
 import process from 'process/browser';
 import { ApplicationModule } from '@angular/core'; // eslint-disable-line import-x/order

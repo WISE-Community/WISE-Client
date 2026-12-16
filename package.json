@@ -129,7 +129,8 @@
     "tslint": "~6.1.0",
     "typescript": "^5.5.0",
     "url-loader": "^4.1.1",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "vitest-canvas-mock": "^1.2.0"
   },
   "overrides": {
     "form-data": "^2.5.5",
