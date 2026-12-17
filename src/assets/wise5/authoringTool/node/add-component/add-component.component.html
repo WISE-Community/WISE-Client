@@ -1,12 +1,37 @@
-<div class="flex flex-row justify-end items-center">
-  <mat-divider class="component-divider" [ngClass]="{ active: focus }" />
-  <add-component-button
-    [insertAfterComponentId]="afterComponentId"
-    [node]="node"
-    (newComponentsEvent)="newComponentsEvent.emit($event)"
-    (mouseover)="focus = true"
-    (mouseleave)="focus = false"
-    (focusin)="focus = true"
-    (focusout)="focus = false"
-  />
-</div>
+@if (vertical) {
+  <div class="flex flex-col items-center h-full">
+    <mat-divider
+      [vertical]="true"
+      class="component-divider--vertical grow"
+      [ngClass]="{ active: focus }"
+    />
+    <add-component-button
+      [insertAfterComponentId]="afterComponentId"
+      [node]="node"
+      (newComponentsEvent)="newComponentsEvent.emit($event)"
+      (mouseover)="focus = true"
+      (mouseleave)="focus = false"
+      (focusin)="focus = true"
+      (focusout)="focus = false"
+    />
+    <mat-divider
+      [vertical]="true"
+      class="component-divider--vertical grow"
+      [ngClass]="{ active: focus }"
+    />
+  </div>
+} @else {
+  <div class="flex flex-row items-center">
+    <mat-divider class="component-divider grow" [ngClass]="{ active: focus }" />
+    <add-component-button
+      [insertAfterComponentId]="afterComponentId"
+      [node]="node"
+      (newComponentsEvent)="newComponentsEvent.emit($event)"
+      (mouseover)="focus = true"
+      (mouseleave)="focus = false"
+      (focusin)="focus = true"
+      (focusout)="focus = false"
+    />
+    <mat-divider class="component-divider grow" [ngClass]="{ active: focus }" />
+  </div>
+}

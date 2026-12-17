@@ -258,6 +258,22 @@ export class NodeAuthoringComponent implements OnInit {
       .forEach((component) => (component.showSaveButton = showSaveButton));
   }
 
+  /**
+   * Whether the activity after this one sits beside it in the same row (instead of wrapping below),
+   * using the same wrapping as the layout: a row holds activities until their widths pass 100%.
+   */
+  protected isNextActivityBeside(index: number): boolean {
+    if (index >= this.components.length - 1) {
+      return false;
+    }
+    let rowWidth = 0;
+    for (let i = 0; i <= index; i++) {
+      const width = this.components[i].componentWidth ?? 100;
+      rowWidth = rowWidth + width > 100 ? width : rowWidth + width;
+    }
+    return rowWidth + (this.components[index + 1].componentWidth ?? 100) <= 100;
+  }
+
   protected onDragMoved(event: CdkDragMove, draggedIndex: number): void {
     this.dropTarget = this.getDropTarget(
       event.pointerPosition,
