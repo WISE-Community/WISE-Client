@@ -47,28 +47,65 @@
                 {{ getComponentTypeLabel(component.type) }}
               </span>
             </div>
-            <toggle-component-tag [component]="component" />
+            @if (hasBookmark(component)) {
+              <mat-icon
+                color="primary"
+                class="mat-18"
+                matTooltip="Bookmarked"
+                matTooltipPosition="above"
+                i18n-matTooltip
+                >bookmark</mat-icon
+              >
+            }
             @if (hasVisibilityConstraint(component)) {
               <visibility-constraint-icon [componentContent]="component" [nodeId]="nodeId" />
             }
             <span class="flex grow"></span>
-            <div class="text flex justify-end items-center">
-              <copy-component-button
-                [node]="node"
-                [componentId]="component.id"
-                (newComponentEvent)="highlightComponents($event)"
-              />
-              <button
-                mat-icon-button
-                (click)="$event.stopPropagation(); deleteComponent($event, i + 1, component)"
-                (keydown)="$event.stopPropagation()"
-                matTooltip="Delete activity"
-                matTooltipPosition="above"
-                i18n-matTooltip
-              >
-                <mat-icon>delete</mat-icon>
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="activityMenu"
+              (click)="$event.stopPropagation()"
+              (keydown)="$event.stopPropagation()"
+              matTooltip="Activity options"
+              matTooltipPosition="above"
+              i18n-matTooltip
+              aria-label="Activity options"
+              i18n-aria-label
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #activityMenu="matMenu">
+              <button mat-menu-item (click)="toggleBookmark(component)">
+                @if (hasBookmark(component)) {
+                  <mat-icon>bookmark_remove</mat-icon>
+                  <span i18n>Remove bookmark</span>
+                } @else {
+                  <mat-icon>bookmark_border</mat-icon>
+                  <span i18n>Bookmark</span>
+                }
               </button>
-            </div>
+              <button mat-menu-item (click)="copyComponent(component)">
+                <mat-icon>content_copy</mat-icon>
+                <span i18n>Copy</span>
+              </button>
+              @if (i > 0) {
+                <button mat-menu-item (click)="moveComponent(i, i - 1, true)">
+                  <mat-icon>arrow_upward</mat-icon>
+                  <span i18n>Move up</span>
+                </button>
+              }
+              @if (!last) {
+                <button mat-menu-item (click)="moveComponent(i, i + 1, true)">
+                  <mat-icon>arrow_downward</mat-icon>
+                  <span i18n>Move down</span>
+                </button>
+              }
+              <mat-divider />
+              <button mat-menu-item (click)="deleteComponent($event, i + 1, component)">
+                <mat-icon>delete</mat-icon>
+                <span i18n>Delete</span>
+              </button>
+            </mat-menu>
           </div>
           <mat-divider />
           <div>
@@ -88,32 +125,6 @@
           <span class="width-handle__grip"></span>
           @if (resizingComponentId === component.id) {
             <span class="width-handle__label">{{ component.componentWidth ?? 100 }}%</span>
-          }
-        </div>
-        <div class="flex flex-col">
-          @if (i > 0) {
-            <button
-              mat-icon-button
-              color="primary"
-              matTooltip="Move up"
-              matTooltipPosition="after"
-              i18n-matTooltip
-              (click)="moveComponent(i, i - 1, true)"
-            >
-              <mat-icon>arrow_upward</mat-icon>
-            </button>
-          }
-          @if (!last) {
-            <button
-              mat-icon-button
-              color="primary"
-              matTooltip="Move down"
-              matTooltipPosition="after"
-              i18n-matTooltip
-              (click)="moveComponent(i, i + 1, true)"
-            >
-              <mat-icon>arrow_downward</mat-icon>
-            </button>
           }
         </div>
         @if (isNextActivityBeside(i)) {
