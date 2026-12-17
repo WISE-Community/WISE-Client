@@ -7996,13 +7996,13 @@
         </context-group>
         <target state="final"> Estos Términos de uso y Política de privacidad constituyen un acuerdo entre usted y el equipo de Inquiry Science Environment basado en la web que rige su uso de Wise.berkeley.edu y todos los servicios y sitios web asociados (colectivamente "WISE"). El equipo WISE es un grupo de investigación financiado con fondos federales con sede en la Universidad de California, Berkeley, y es una organización sin fines de lucro. </target>
       </trans-unit>
-      <trans-unit id="5306999961061772811" datatype="html" approved="yes">
-        <source> Please read this document carefully. By using WISE you affirm that you have read, understood, and accepted the terms and conditions outlined here. If you do not agree with any of these conditions, please do not use WISE. If you have questions about this policy, please feel free to contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+      <trans-unit id="5306999961061772811" datatype="html">
+        <source> Please read this document carefully. By using WISE you affirm that you have read, understood, and accepted the terms and conditions outlined here. If you do not agree with any of these conditions, please do not use WISE. If you have questions about this policy, please feel free to contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">29,34</context>
         </context-group>
-        <target state="final"> Por favor lea cuidadosamente este documento. Al utilizar WISE, usted afirma que ha leído, comprendido y aceptado los términos y condiciones aquí descriptos. Si no está de acuerdo con alguna de estas condiciones, no utilice WISE. Si tiene preguntas sobre esta política, no dude en comunicarse con nosotros mediante nuestro <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Formulario de contacto <x id="CLOSE_LINK" ctype="xa" equiv-text="&lt;/a&gt;"/>. </target>
+        <target state="needs-translation"> Please read this document carefully. By using WISE you affirm that you have read, understood, and accepted the terms and conditions outlined here. If you do not agree with any of these conditions, please do not use WISE. If you have questions about this policy, please feel free to contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
       </trans-unit>
       <trans-unit id="8090114861164306936" datatype="html" approved="yes">
         <source>This policy was last updated on February 24, 2023.</source>
@@ -8052,13 +8052,13 @@
         </context-group>
         <target state="final"> Para ayudar a garantizar el uso no autorizado de su cuenta, mantenga su contraseña en secreto. Usted es el único responsable de cualquier uso de su cuenta, incluso si su cuenta es utilizada por otra persona. Si algún uso de su cuenta viola los Términos de uso, su cuenta puede ser suspendida o eliminada. </target>
       </trans-unit>
-      <trans-unit id="44032267276697685" datatype="html" approved="yes">
-        <source> If you believe that your account is no longer secure for any reason, please change your password. If you cannot access your account to change your password, contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+      <trans-unit id="44032267276697685" datatype="html">
+        <source> If you believe that your account is no longer secure for any reason, please change your password. If you cannot access your account to change your password, contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
           <context context-type="linenumber">57,62</context>
         </context-group>
-        <target state="final"> Si cree que su cuenta ya no es segura por algún motivo, cambie su contraseña. Si no puede acceder a su cuenta para cambiar su contraseña, contáctenos usando nuestro <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Formulario de contacto<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
+        <target state="needs-translation"> If you believe that your account is no longer secure for any reason, please change your password. If you cannot access your account to change your password, contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
       </trans-unit>
       <trans-unit id="8251269639679685840" datatype="html" approved="yes">
         <source>User-Generated Content</source>
@@ -8268,19 +8268,19 @@
         </context-group>
         <target state="final"> Todo el contenido generado por el usuario se proporciona tal cual. El equipo de WISE no es responsable de la exactitud o confiabilidad de ningún contenido generado por el usuario disponible a través de WISE. El equipo de WISE no respalda ningún punto de vista, opinión o consejo expresado en el contenido generado por el usuario. Usted acepta eximir al equipo de WISE de toda responsabilidad que surja de contenido generado por los usuarios. </target>
       </trans-unit>
-      <trans-unit id="871295214701802033" datatype="html" approved="yes">
-        <source> If you notice any offensive material or user-generated content that are in violation with the rules above, please report it to the WISE Team using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+      <trans-unit id="871295214701802033" datatype="html">
+        <source> If you notice any offensive material or user-generated content that are in violation with the rules above, please report it to the WISE Team using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">197,200</context>
+          <context context-type="linenumber">197,201</context>
         </context-group>
-        <target state="final"> Si nota algún material ofensivo o contenido generado por el usuario que viole las reglas anteriores, infórmelo al equipo de WISE utilizando nuestro <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Formulario de contacto<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
+        <target state="needs-translation"> If you notice any offensive material or user-generated content that are in violation with the rules above, please report it to the WISE Team using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </target>
       </trans-unit>
       <trans-unit id="8290478462373172153" datatype="html" approved="yes">
         <source>5. Information Security</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">200,202</context>
+          <context context-type="linenumber">201,203</context>
         </context-group>
         <target state="final">5. Información de Seguridad</target>
       </trans-unit>
@@ -8288,7 +8288,7 @@
         <source> The security of your information is important to us and we try to maintain a high standard for security by using technical safeguards. We will try our best to keep your data safe. However, no system can ever be 100% secure so we can not guarantee your personal information will be 100% safe from unauthorized access, either while stored on our site or our databases or while being transmitted to WISE over the internet. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">202,209</context>
+          <context context-type="linenumber">203,210</context>
         </context-group>
         <target state="final"> La seguridad de su información es importante para nosotros e intentamos mantener un alto estándar de seguridad mediante el uso de medidas de seguridad técnicas. Haremos todo lo posible para mantener sus datos seguros. Sin embargo, ningún sistema puede ser 100 % seguro, por lo que no podemos garantizar que su información personal esté 100 % segura contra el acceso no autorizado, ya sea mientras esté almacenada en nuestro sitio o en nuestras bases de datos o mientras se transmita a WISE a través de Internet. </target>
       </trans-unit>
@@ -8296,7 +8296,7 @@
         <source> You can help us protect against unauthorized access to your account by choosing a strong password and keeping your password secret at all times. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">209,212</context>
+          <context context-type="linenumber">210,213</context>
         </context-group>
         <target state="final"> Usted puede ayudarnos a proteger el acceso no autorizado a su cuenta elegiendo una contraseña segura y manteniendo en secreto su contraseña todo el tiempo. </target>
       </trans-unit>
@@ -8304,7 +8304,7 @@
         <source>6. State &amp; Federal Laws</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">212,213</context>
+          <context context-type="linenumber">213,214</context>
         </context-group>
         <target state="final">6. Leyes Estatales &amp; Federales</target>
       </trans-unit>
@@ -8312,23 +8312,23 @@
         <source>California Privacy Rights for Minors</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">213,215</context>
+          <context context-type="linenumber">214,216</context>
         </context-group>
         <target state="final">Derechos sobre privacidad para menores de California</target>
       </trans-unit>
-      <trans-unit id="459866238814046632" datatype="html" approved="yes">
-        <source> If you live in California and are under the age of 18 or the parent or legal guardian of a student under the age of 18, you may request the removal of your information from our site. When you request removal of your information, we will remove all your personal information to the best of our ability. Please note that we may not be able to remove all de-identified information or pieces of content stored in our databases and we may not remove content that we are required to retain under applicable federal and state laws. If you would like to request removal of your or your child&apos;s content or information, please <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contect&quot;&gt;"/>contact<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> us for assistance or you can delete specific information from you or your child&apos;s account. </source>
+      <trans-unit id="459866238814046632" datatype="html">
+        <source> If you live in California and are under the age of 18 or the parent or legal guardian of a student under the age of 18, you may request the removal of your information from our site. When you request removal of your information, we will remove all your personal information to the best of our ability. Please note that we may not be able to remove all de-identified information or pieces of content stored in our databases and we may not remove content that we are required to retain under applicable federal and state laws. If you would like to request removal of your or your child&apos;s content or information, please <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>contact<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> us for assistance or you can delete specific information from you or your child&apos;s account. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">215,224</context>
+          <context context-type="linenumber">216,225</context>
         </context-group>
-        <target state="final"> Si vive en California y es menor de 18 años o es padre o tutor legal de un estudiante menor de 18 años, puede solicitar la eliminación de su información de nuestro sitio. Cuando solicite la eliminación de su información, eliminaremos toda su información personal lo mejor que podamos. Tenga en cuenta que es posible que no podamos eliminar toda la información no identificada o los contenidos almacenados en nuestras bases de datos y es posible que no eliminemos el contenido que estamos obligados a conservar según las leyes federales y estatales aplicables. Si desea solicitar la eliminación de su contenido o información o de su hijo/a, por favor <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contect&quot;&gt;"/>contactáctenos<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> para ayudarle o puede usted mismo/a eliminar información específica desde la cuenta de su hijo/a. </target>
+        <target state="needs-translation"> If you live in California and are under the age of 18 or the parent or legal guardian of a student under the age of 18, you may request the removal of your information from our site. When you request removal of your information, we will remove all your personal information to the best of our ability. Please note that we may not be able to remove all de-identified information or pieces of content stored in our databases and we may not remove content that we are required to retain under applicable federal and state laws. If you would like to request removal of your or your child's content or information, please <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>contact<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> us for assistance or you can delete specific information from you or your child's account. </target>
       </trans-unit>
       <trans-unit id="2850704197406102611" datatype="html" approved="yes">
         <source>Children&apos;s Online Privacy Protection Act (COPPA)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">225,227</context>
+          <context context-type="linenumber">226,228</context>
         </context-group>
         <target state="final">Ley de protección de la privacidad infantil en línea (COPPA)</target>
       </trans-unit>
@@ -8336,7 +8336,7 @@
         <source> Our collection of personal information for children under 13 is intended to follow the principles of the Children&apos;s Online Privacy Protection Act (COPPA), a U.S. law designed to protect the online privacy of children under the age of 13. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">227,233</context>
+          <context context-type="linenumber">228,234</context>
         </context-group>
         <target state="final"> Nuestra recopilación de información personal de niños menores de 13 años tiene como objetivo seguir los principios de la Ley de Protección de la Privacidad Infantil en Línea (COPPA), una ley de los Estados Unidos diseñada para proteger la privacidad en línea de niños menores de 13 años. </target>
       </trans-unit>
@@ -8344,7 +8344,7 @@
         <source> Please note that it is the responsibility of any teacher, school, school district, or any other entity or institution that intends to use WISE with any child under the age of 13 to obtain consent from the child&apos;s parent(s) or legal guardian(s) before having the child create a WISE account, utilizing the WISE platform to collect personal information from the child, or having the child generate stored content on the platform. WISE does not obtain and is not responsible for obtaining this consent. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">233,241</context>
+          <context context-type="linenumber">234,242</context>
         </context-group>
         <target state="final"> Por favor tener en cuenta que es responsabilidad de todos los docentes, escuelas, distritos escolares y cualquier otra entidad o institución que pretenda utilizar WISE con cualquier niño/a menor de 13 años obtener el consentimiento de los padres o tutores legales del menor.) antes de que el niño cree una cuenta WISE, utilice la plataforma WISE para recopilar información personal del niño o haga que el niño genere contenido almacenado en la plataforma. WISE no obtiene ni es responsable de obtener este consentimiento. </target>
       </trans-unit>
@@ -8352,7 +8352,7 @@
         <source>Family Educational Rights and Privacy Act (FERPA)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">254,256</context>
+          <context context-type="linenumber">255,257</context>
         </context-group>
         <target state="final">Ley de Privacidad y Derechos Educativos de la Familia (FERPA)</target>
       </trans-unit>
@@ -8360,7 +8360,7 @@
         <source> We take care to be familiar with FERPA legislation and we take all possible measures to ensure compliance with FERPA&apos;s requirements when you use WISE. We are confident that the protection of data outlined in this document satisfies its requirements. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">256,261</context>
+          <context context-type="linenumber">257,262</context>
         </context-group>
         <target state="final"> Nos preocupamos de estar familiarizados con la legislación FERPA y tomamos todas las medidas posibles para garantizar el cumplimiento de los requisitos de FERPA cuando se utiliza WISE. Estamos seguros de que la protección de datos descripta en este documento satisface sus requerimientos. </target>
       </trans-unit>
@@ -8368,7 +8368,7 @@
         <source> 7. Changes and Updates to the Terms of Use &amp; Privacy Policy </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">261,264</context>
+          <context context-type="linenumber">262,265</context>
         </context-group>
         <target state="final"> 7. Cambios y actualizaciones en los Términos de Uso &amp; y la Política de Privacidad </target>
       </trans-unit>
@@ -8376,23 +8376,23 @@
         <source> We may occasionally update or modify our Terms of Use and Privacy Policy. We will always display the date this document was last updated. If we make significant changes to these terms, we will display a prominent notice on the WISE home page and may notify users via registered email. We encourage you to review this document periodically. By continuing to use WISE after any changes to this document, you acknowledge that you agree to the current version of these terms. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">264,272</context>
+          <context context-type="linenumber">265,273</context>
         </context-group>
         <target state="final"> Ocasionalmente podríamos actualizar o modificar nuestros Términos de uso y Política de privacidad. Siempre mostraremos la fecha de la última actualización de este documento. Si realizamos cambios significativos en estos términos, mostraremos un aviso destacado en la página de inicio de WISE y podremos notificar a los usuarios a través del correo electrónico registrado. Le recomendamos que revise este documento periódicamente. Al continuar usando WISE después de cualquier cambio en este documento, usted reconoce que acepta la versión actual de estos términos. </target>
       </trans-unit>
-      <trans-unit id="456873450373870149" datatype="html" approved="yes">
-        <source> If you have any questions or concerns about this document or the WISE site, please contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. We can also be reached by mail at: </source>
+      <trans-unit id="456873450373870149" datatype="html">
+        <source> If you have any questions or concerns about this document or the WISE site, please contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. We can also be reached by mail at: </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">272,275</context>
+          <context context-type="linenumber">273,276</context>
         </context-group>
-        <target state="final"> Si tiene cualquier pregunta o duda sobre este documento o sobre el sitio WISE, por favor contáctenos usando nuestro <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;/contact&quot;&gt;"/>Formulario de contacto<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. También nos puede contactar vía correo electrónico a: </target>
+        <target state="needs-translation"> If you have any questions or concerns about this document or the WISE site, please contact us using our <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/contact&quot;&gt;"/>Contact Form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. We can also be reached by mail at: </target>
       </trans-unit>
       <trans-unit id="5285234945273639747" datatype="html" approved="yes">
         <source>UC Berkeley School of Education</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">276,277</context>
+          <context context-type="linenumber">277,278</context>
         </context-group>
         <target state="final">UC Berkeley School of Education</target>
       </trans-unit>
@@ -8400,7 +8400,7 @@
         <source>Web-based Inquiry Science Environment (WISE)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">277,279</context>
+          <context context-type="linenumber">278,280</context>
         </context-group>
         <target state="final">Entorno basado en web para la Indagación en Ciencias (WISE)</target>
       </trans-unit>
@@ -8408,7 +8408,7 @@
         <source>2121 Berkeley Way, Room 4203</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">278,281</context>
+          <context context-type="linenumber">279,282</context>
         </context-group>
         <target state="final">2121 Berkeley Way, Room 4203</target>
       </trans-unit>
@@ -8416,7 +8416,7 @@
         <source>Berkeley, CA 94720-1670</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy.component.html</context>
-          <context context-type="linenumber">279,283</context>
+          <context context-type="linenumber">280,284</context>
         </context-group>
         <target state="final">Berkeley, CA 94720-1670</target>
       </trans-unit>
@@ -12308,7 +12308,7 @@ Hacer clic en "Cancelar" para mantener abierto el JSON no válido y solucionarlo
         <source>ID: <x id="PH" equiv-text="this.projectId"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/top-bar/top-bar.component.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">100</context>
         </context-group>
         <target state="final">ID: <x id="PH" equiv-text="this.projectId"/></target>
       </trans-unit>
@@ -12316,11 +12316,11 @@ Hacer clic en "Cancelar" para mantener abierto el JSON no válido y solucionarlo
         <source>Run ID: <x id="PH" equiv-text="this.runId"/> | Access Code: <x id="PH_1" equiv-text="this.runCode"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/top-bar/top-bar.component.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">102</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/shared/top-bar/top-bar.component.ts</context>
-          <context context-type="linenumber">73</context>
+          <context context-type="linenumber">76</context>
         </context-group>
         <target state="final">Ejecutar ID: <x id="PH" equiv-text="this.runId"/> | Código de acceso: <x id="PH_1" equiv-text="this.runCode"/></target>
       </trans-unit>
@@ -15266,7 +15266,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>Copying Unit...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">64</context>
         </context-group>
         <target state="final">Copiando unidad...</target>
       </trans-unit>
@@ -15274,7 +15274,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>There was an error copying this unit. Please contact WISE staff.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">71</context>
         </context-group>
         <target state="final">Se ha producido un error al crear esta unidad. Por favor, contacte con el personal WISE.</target>
       </trans-unit>
@@ -15282,7 +15282,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source> (Run ID: <x id="PH" equiv-text="project.runId"/>)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">85</context>
+          <context context-type="linenumber">86</context>
         </context-group>
         <target state="final"> (Ejecutar ID: <x id="PH" equiv-text="project.runId"/>)</target>
       </trans-unit>
@@ -15292,7 +15292,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
 <x id="PH" equiv-text="projectInfo"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">88</context>
         </context-group>
         <target state="final">¿Seguro que quiere copiar esta unidad?</target>
       </trans-unit>
@@ -15300,7 +15300,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>Loading Unit...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="linenumber">111</context>
         </context-group>
         <target state="final">Cargando unidad...</target>
       </trans-unit>
@@ -15308,7 +15308,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>Trouble Loading Unit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">135</context>
         </context-group>
         <target state="final">Hubo un problema al cargar la unidad</target>
       </trans-unit>
@@ -15316,7 +15316,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>The unit is taking longer than expected to load.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">136</context>
         </context-group>
         <target state="final">La unidad está tardando en cargar más de lo esperado.</target>
       </trans-unit>
@@ -15324,7 +15324,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         <source>Click here to contact WISE staff.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <target state="final">Clic acá para contactar a WISE.</target>
       </trans-unit>
@@ -16280,7 +16280,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/directives/teacher-summary-display/ideas-summary/ideas-summary.component.ts</context>
-          <context context-type="linenumber">499</context>
+          <context context-type="linenumber">502</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/services/configService.ts</context>
@@ -17150,7 +17150,7 @@ Las ramas se eliminarán pero los pasos permanecerán en la unidad.</target>
 Are you sure you want to proceed?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/shared/top-bar/top-bar.component.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">109</context>
         </context-group>
         <target state="final">¡Advertencia! Estarás editando el contenido de una unidad de clase. Si los estudiantes ya comenzaron a trabajar, esto puede provocar la pérdida de datos u otros problemas.
 
@@ -17432,7 +17432,7 @@ Are you sure you want to proceed?</source>
         <source>Downloading export</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/dataExport/export-item/export-item.component.ts</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">164</context>
         </context-group>
         <target state="final">Descargando exportaciones</target>
       </trans-unit>
@@ -19829,6 +19829,10 @@ Are you sure you want to proceed?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/label/label-student/label-student.component.html</context>
           <context context-type="linenumber">93,96</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/table/table-student/table-student.component.html</context>
+          <context context-type="linenumber">6,10</context>
         </context-group>
         <target state="final">Resetear</target>
       </trans-unit>
@@ -27097,7 +27101,7 @@ Si este problema continúa, informale a tu docente y continuá con la siguiente 
         <source>Are you sure you want to submit your final responses?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/vle/submit-survey/submit-survey.component.ts</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">15</context>
         </context-group>
         <target state="final">¿Estás seguro de que quieres enviar tus respuestas finales?</target>
       </trans-unit>
@@ -27105,7 +27109,7 @@ Si este problema continúa, informale a tu docente y continuá con la siguiente 
         <source>You have not completed the following steps: </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/vle/submit-survey/submit-survey.component.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">51</context>
         </context-group>
         <target state="final">No ha completado los siguientes pasos: </target>
       </trans-unit>
