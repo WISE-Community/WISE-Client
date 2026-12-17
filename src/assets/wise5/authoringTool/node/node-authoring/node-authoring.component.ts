@@ -10,7 +10,6 @@ import { CdkDragDrop, CdkDragMove, DragDropModule, moveItemInArray } from '@angu
 import { TeacherNodeService } from '../../../services/teacherNodeService';
 import { DeleteTranslationsService } from '../../../services/deleteTranslationsService';
 import { AddComponentComponent } from '../add-component/add-component.component';
-import { CopyComponentButtonComponent } from '../copy-component-button/copy-component-button.component';
 import { EditNodeTitleComponent } from '../edit-node-title/edit-node-title.component';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -21,9 +20,10 @@ import { TeacherNodeIconComponent } from '../../teacher-node-icon/teacher-node-i
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatMenuModule } from '@angular/material/menu';
+import { CopyTranslationsService } from '../../../services/copyTranslationsService';
 import { CommonModule } from '@angular/common';
 import { ComponentAuthoringComponent } from '../../components/component-authoring.component';
-import { ToggleComponentTagComponent } from '../../components/toggle-component-tag/toggle-component-tag.component';
 import { VisibilityConstraintIconComponent } from '../../components/visibility-constraint-icon/visibility-constraint-icon.component';
 import { EditNodeAdvancedButtonComponent } from '../../components/edit-node-advanced-button/edit-node-advanced-button.component';
 import { ComponentInfoService } from '../../../services/componentInfoService';
@@ -44,7 +44,6 @@ interface DropTarget {
     AddComponentComponent,
     CommonModule,
     ComponentAuthoringComponent,
-    CopyComponentButtonComponent,
     DragDropModule,
     EditNodeAdvancedButtonComponent,
     EditNodeTitleComponent,
@@ -55,9 +54,9 @@ interface DropTarget {
     MatDividerModule,
     MatIconModule,
     MatInputModule,
+    MatMenuModule,
     MatTooltipModule,
     TeacherNodeIconComponent,
-    ToggleComponentTagComponent,
     VisibilityConstraintIconComponent
   ],
   styleUrl: './node-authoring.component.scss',
@@ -65,6 +64,7 @@ interface DropTarget {
 })
 export class NodeAuthoringComponent implements OnInit {
   private readonly allowedWidths = [25, 33, 50, 67, 75, 100];
+  private readonly bookmarkTag = '!important';
   @ViewChildren('column') private columnElements: QueryList<ElementRef<HTMLElement>>;
   components: ComponentContent[] = [];
   protected dropTarget: DropTarget = null;
@@ -80,6 +80,7 @@ export class NodeAuthoringComponent implements OnInit {
   constructor(
     private componentInfoService: ComponentInfoService,
     private componentServiceLookupService: ComponentServiceLookupService,
+    private copyTranslationsService: CopyTranslationsService,
     private nodeService: TeacherNodeService,
     private projectService: TeacherProjectService,
     private dataService: TeacherDataService,
@@ -170,6 +171,26 @@ export class NodeAuthoringComponent implements OnInit {
       this.projectService.parseProject();
     }
     return this.projectService.saveProject();
+  }
+
+  protected hasBookmark(component: ComponentContent): boolean {
+    return component.tags?.includes(this.bookmarkTag) ?? false;
+  }
+
+  protected toggleBookmark(component: ComponentContent): void {
+    if (this.hasBookmark(component)) {
+      component.tags = component.tags.filter((tag) => tag !== this.bookmarkTag);
+    } else {
+      component.tags = [...(component.tags ?? []), this.bookmarkTag];
+    }
+    this.projectService.saveProject();
+  }
+
+  protected copyComponent(component: ComponentContent): void {
+    const newComponents = this.node.copyComponents([component.id], component.id);
+    this.projectService.saveProject();
+    this.copyTranslationsService.tryCopyComponents(this.node, newComponents);
+    this.highlightComponents(newComponents);
   }
 
   protected deleteComponent(
