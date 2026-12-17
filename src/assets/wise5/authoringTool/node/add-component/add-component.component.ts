@@ -13,6 +13,7 @@ import { CommonModule } from '@angular/common';
 export class AddComponentComponent {
   @Input() afterComponentId: string;
   protected focus: boolean;
+  @Input() vertical: boolean = false;
   @Output() newComponentsEvent: EventEmitter<any> = new EventEmitter<any>();
   @Input() node: Node;
 }

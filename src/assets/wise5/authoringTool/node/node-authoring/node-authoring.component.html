@@ -116,17 +116,28 @@
             </button>
           }
         </div>
+        @if (isNextActivityBeside(i)) {
+          <add-component
+            class="self-stretch @max-4xl:!hidden"
+            [vertical]="true"
+            [node]="node"
+            [afterComponentId]="component.id"
+            (newComponentsEvent)="highlightComponents($event)"
+          />
+        }
         <mat-card *cdkDragPreview>
           <mat-card-content
             >{{ i + 1 }}. {{ getComponentTypeLabel(component.type) }}</mat-card-content
           >
         </mat-card>
       </div>
-      <add-component
-        [node]="node"
-        [afterComponentId]="component.id"
-        (newComponentsEvent)="highlightComponents($event)"
-      />
     </div>
+    <add-component
+      class="w-full"
+      [ngClass]="isNextActivityBeside(i) ? 'hidden @max-4xl:block' : ''"
+      [node]="node"
+      [afterComponentId]="component.id"
+      (newComponentsEvent)="highlightComponents($event)"
+    />
   }
 </div>
