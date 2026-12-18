@@ -7,6 +7,7 @@ import { RECAPTCHA_V3_SITE_KEY, ReCaptchaV3Service } from 'ng-recaptcha-2';
 import { By } from '@angular/platform-browser';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { provideRouter, Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { getErrorMessage } from '../../common/test-helper';
 
 let component: LoginHomeComponent;
@@ -58,6 +59,13 @@ function getRedirectUrl() {
     it('should add redirectUrl to Google login url', () => {
       expect(component.getRedirectUrl('google')).toEqual(
         `/oauth2/authorization/google?redirectUrl=/wise/api/j_acegi_security_check`
+      );
+    });
+
+    it('should keep the locale base href in the Google login redirectUrl', () => {
+      spyOn(TestBed.inject(Location), 'prepareExternalUrl').and.callFake((url) => `/es${url}`);
+      expect(component.getRedirectUrl('google')).toEqual(
+        `/oauth2/authorization/google?redirectUrl=/es/wise/api/j_acegi_security_check`
       );
     });
   });
