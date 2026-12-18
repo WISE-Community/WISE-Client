@@ -3669,7 +3669,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-change/forgot-student-password-change.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">The answer to your security question was not accepted. Please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">セキュリティの質問に対する回答が受け付けられませんでした。「学生パスワードを忘れた場合」のページに戻って再度試すか、先生にパスワードの変更を依頼してください。</target>
       </trans-unit>
       <trans-unit id="5980951580505110609" datatype="html">
         <source>Answer Security Question</source>
@@ -3781,7 +3781,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">We could not find that username. Please make sure you are typing it correctly and try again. If you have forgotten your username, please use the forgot username option below.</target>
+        <target state="translated">そのユーザー名は見つかりませんでした。正しく入力されているか確認のうえ、もう一度お試しください。ユーザー名を忘れてしまった場合は、下の「ユーザー名を忘れた場合」のオプションをご利用ください。</target>
       </trans-unit>
       <trans-unit id="6028371114637047813" datatype="html">
         <source>First Name</source>
@@ -3929,7 +3929,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">81</context>
         </context-group>
-        <target state="needs-translation">We did not find any usernames that match the information you provided. Please make sure you entered your information correctly. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">ご提供いただいた情報に一致するユーザー名は見つかりませんでした。入力内容が正しいかどうかご確認ください。アカウントが見つからない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="2728844381564590456" datatype="html">
         <source>We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</source>
@@ -3937,7 +3937,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">84</context>
         </context-group>
-        <target state="needs-translation">We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">一致するユーザー名が見つかりました。これを選択してログインしてください。もしこのユーザー名があなたのものでない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="5966595713291556325" datatype="html">
         <source>We found multiple usernames that match. If one of these is yours, select it to log in. If you can&apos;t find your account, ask a teacher for help or contact us for assistance.</source>
@@ -3945,7 +3945,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">87</context>
         </context-group>
-        <target state="needs-translation">We found multiple usernames that match. If one of these is yours, select it to log in. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">一致するユーザー名が複数見つかりました。ご自身のものがあれば、それを選択してログインしてください。アカウントが見つからない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="69465984867529300" datatype="html">
         <source>Student Forgot Username or Password</source>
