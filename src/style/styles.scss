@@ -56,6 +56,19 @@ a {
   z-index: 2000;
 }
 
+mat-tab-group .mat-mdc-tab.json-invalid-tab {
+  cursor: default;
+  pointer-events: auto;
+
+  &:hover .mdc-tab__ripple::before {
+    opacity: 0;
+  }
+
+  &:hover .mdc-tab__text-label {
+    color: var(--mat-tab-inactive-label-text-color, var(--mat-sys-on-surface));
+  }
+}
+
 $filled-input-bg: rgba(0, 0, 0, 0.04);
 
 // specify custom theme classes eg: <body class="common-styles default-theme"> ... </body>

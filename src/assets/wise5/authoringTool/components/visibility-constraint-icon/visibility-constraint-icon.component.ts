@@ -30,6 +30,8 @@ export class VisibilityConstraintIconComponent {
   protected openVisibilityConstraintAuthoring(): void {
     this.dialog.open(EditComponentAdvancedComponent, {
       data: { component: new WiseComponent(this.componentContent, this.nodeId), tab: 'visibility' },
+      disableClose: true,
+      closeOnNavigation: false,
       width: '80%'
     });
   }
