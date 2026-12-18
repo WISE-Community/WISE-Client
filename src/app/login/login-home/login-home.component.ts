@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Location } from '@angular/common';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { ConfigService } from '../../services/config.service';
@@ -47,6 +48,7 @@ export class LoginHomeComponent implements OnInit {
 
   constructor(
     private configService: ConfigService,
+    private location: Location,
     private router: Router,
     private route: ActivatedRoute,
     private recaptchaV3Service: ReCaptchaV3Service,
@@ -126,9 +128,9 @@ export class LoginHomeComponent implements OnInit {
   getRedirectUrl(social: string): string {
     let redirectUrl = '';
     if (social === 'google') {
-      redirectUrl = `/oauth2/authorization/google?redirectUrl=${this.userService.getRedirectUrl()}`;
+      redirectUrl = `/oauth2/authorization/google?redirectUrl=${this.getSocialRedirectUrl()}`;
     } else if (social === 'microsoft') {
-      redirectUrl = `/oauth2/authorization/microsoft?redirectUrl=${this.userService.getRedirectUrl()}`;
+      redirectUrl = `/oauth2/authorization/microsoft?redirectUrl=${this.getSocialRedirectUrl()}`;
     } else {
       redirectUrl = this.userService.getRedirectUrl();
     }
@@ -136,6 +138,11 @@ export class LoginHomeComponent implements OnInit {
       redirectUrl = this.appendAccessCodeParameter(redirectUrl);
     }
     return redirectUrl;
+  }
+
+  // the server redirects after social sign-in, so send it the locale base href (e.g. /es)
+  private getSocialRedirectUrl(): string {
+    return this.location.prepareExternalUrl(this.userService.getRedirectUrl());
   }
 
   private appendAccessCodeParameter(url: string): string {
