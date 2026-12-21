@@ -35,4 +35,30 @@ describe('AiChatStudentComponent', () => {
     await (await loader.getHarness(MatButtonHarness)).click();
     expect(studentMessages.length).toBe(1); // no new message should be added
   });
+
+  describe('focus', () => {
+    function renderChatInput(mode: string): HTMLTextAreaElement {
+      const fixture = TestBed.createComponent(AiChatStudentComponent);
+      fixture.componentInstance.component = new AiChatComponent(
+        { id: 'component1', type: 'aiChat' },
+        'node1'
+      );
+      fixture.componentInstance.componentState = { studentData: { messages: [{ role: 'user' }] } };
+      fixture.componentInstance.mode = mode;
+      spyOn(fixture.componentInstance, 'isNotebookEnabled').and.returnValue(false);
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('textarea');
+    }
+
+    it('should focus the chat input for a student', () => {
+      const textarea = renderChatInput('student');
+      expect(document.activeElement).toBe(textarea);
+    });
+
+    it('should not focus the chat input in preview mode', () => {
+      const textarea = renderChatInput('preview');
+      expect(textarea).not.toBeNull();
+      expect(document.activeElement).not.toBe(textarea);
+    });
+  });
 });
