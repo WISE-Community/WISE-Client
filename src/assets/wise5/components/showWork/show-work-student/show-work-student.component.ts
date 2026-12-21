@@ -21,6 +21,7 @@ export class ShowWorkStudentComponent {
   @Input() componentId: string;
   @ViewChild('component') private componentElementRef: ElementRef;
   private componentRef: ComponentRef<ComponentShowWorkDirective>;
+  private hostElement: HTMLElement;
   @Input() nodeId: string;
   @Input() studentWork: any;
 
@@ -40,13 +41,25 @@ export class ShowWorkStudentComponent {
   }
 
   ngOnDestroy(): void {
-    this.componentRef.destroy();
+    this.componentRef?.destroy();
   }
 
   private render(): void {
+    try {
+      this.componentRef?.destroy();
+    } finally {
+      this.createComponentRef();
+    }
+  }
+
+  private createComponentRef(): void {
+    // Destroying a component removes its host element from the document, so each render needs its own.
+    this.hostElement?.remove();
     if (components[this.studentWork.componentType].showWork) {
+      this.hostElement = document.createElement('div');
+      this.componentElementRef.nativeElement.appendChild(this.hostElement);
       this.componentRef = createComponent(components[this.studentWork.componentType].showWork, {
-        hostElement: this.componentElementRef.nativeElement,
+        hostElement: this.hostElement,
         environmentInjector: this.injector
       });
       Object.assign(this.componentRef.instance, {
