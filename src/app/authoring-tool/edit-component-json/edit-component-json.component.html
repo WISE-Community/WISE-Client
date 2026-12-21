@@ -1,4 +1,8 @@
 <div class="pt-4">
+  <button mat-button class="mb-2" [disabled]="!hasUnsavedChanges()" (click)="undoChanges()">
+    <mat-icon>undo</mat-icon>
+    <span i18n>Undo Changes</span>
+  </button>
   <div class="mb-2">
     <mat-icon color="warn" class="align-bottom">warning</mat-icon>
     <span i18n class="warn">
@@ -12,8 +16,9 @@
       class="mat-body-2"
       matInput
       cdkTextareaAutosize
-      [(ngModel)]="componentContentJSONString"
-      (ngModelChange)="jsonChanged.next($event)"
+      #componentJSONEditor
+      [ngModel]="componentContentJSONString"
+      (ngModelChange)="updateJSON($event)"
     ></textarea>
   </mat-form-field>
 </div>

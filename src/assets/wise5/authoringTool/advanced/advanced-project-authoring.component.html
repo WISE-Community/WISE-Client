@@ -1,5 +1,10 @@
-<mat-tab-group dynamicHeight (selectedTabChange)="tabChanged($event)" [selectedIndex]="selectedTab">
-  <mat-tab>
+<mat-tab-group
+  dynamicHeight
+  (selectedTabChange)="tabChanged($event)"
+  [selectedIndex]="selectedTab"
+  [jsonInvalidTabsTooltip]="!isProjectJSONValid"
+>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>settings</mat-icon>&nbsp;<span i18n>General settings</span>
     </ng-template>
@@ -37,7 +42,7 @@
       </div>
     </div>
   </mat-tab>
-  <mat-tab>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>message</mat-icon>&nbsp;<span i18n>Rubric</span>
     </ng-template>
@@ -46,7 +51,7 @@
       <rubric-authoring />
     </ng-template>
   </mat-tab>
-  <mat-tab>
+  <mat-tab [disabled]="!isProjectJSONValid">
     <ng-template mat-tab-label>
       <mat-icon>flag</mat-icon>&nbsp;<span i18n>Milestones</span>
     </ng-template>
@@ -57,23 +62,35 @@
   <mat-tab>
     <ng-template mat-tab-label><mat-icon>code</mat-icon>&nbsp;<span i18n>JSON</span></ng-template>
     <div class="pt-4">
-      <div class="mb-2">
-        <mat-icon color="warn" class="align-bottom">warning</mat-icon>
-        <span i18n class="warn">
-          Editing the JSON directly is generally not recommended, as errors can break the unit. If
-          you need assistance, please contact WISE staff.
-        </span>
+      <div class="unit-json-editor" (focusout)="projectJSONStringFocusOut($event)">
+        <button
+          mat-button
+          class="mb-2"
+          [disabled]="!hasUnsavedProjectJSONChanges()"
+          (click)="undoProjectJSONStringChanges()"
+        >
+          <mat-icon>undo</mat-icon>
+          <span i18n>Undo Changes</span>
+        </button>
+        <div class="mb-2">
+          <mat-icon color="warn" class="align-bottom">warning</mat-icon>
+          <span i18n class="warn">
+            Editing the JSON directly is generally not recommended, as errors can break the unit. If
+            you need assistance, please contact WISE staff.
+          </span>
+        </div>
+        <mat-form-field class="w-full" appearance="outline" style="margin-top: 10px">
+          <mat-label i18n>Edit Unit JSON</mat-label>
+          <textarea
+            #projectJSONEditor
+            class="mat-body-2"
+            matInput
+            cdkTextareaAutosize
+            [ngModel]="projectJSONString"
+            (ngModelChange)="projectJSONStringEdited($event)"
+          ></textarea>
+        </mat-form-field>
       </div>
-      <mat-form-field class="w-full" appearance="outline" style="margin-top: 10px">
-        <mat-label i18n>Edit Unit JSON</mat-label>
-        <textarea
-          class="mat-body-2"
-          matInput
-          cdkTextareaAutosize
-          [(ngModel)]="projectJSONString"
-          (change)="saveProjectJSONString()"
-        ></textarea>
-      </mat-form-field>
     </div>
   </mat-tab>
 </mat-tab-group>

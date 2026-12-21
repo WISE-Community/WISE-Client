@@ -8,8 +8,18 @@
   </div>
 }
 <mat-dialog-actions align="end">
-  <button mat-button [mat-dialog-close]="false" i18n>No</button>
-  <button mat-flat-button color="primary" [mat-dialog-close]="true" cdkFocusInitial i18n>
-    Yes
+  <button mat-button [mat-dialog-close]="false">
+    @if (dialogData.cancelButtonText) {
+      {{ dialogData.cancelButtonText }}
+    } @else {
+      <span i18n>No</span>
+    }
+  </button>
+  <button mat-flat-button color="primary" [mat-dialog-close]="true" cdkFocusInitial>
+    @if (dialogData.confirmButtonText) {
+      {{ dialogData.confirmButtonText }}
+    } @else {
+      <span i18n>Yes</span>
+    }
   </button>
 </mat-dialog-actions>
