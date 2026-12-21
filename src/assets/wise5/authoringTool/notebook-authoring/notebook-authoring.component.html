@@ -1,19 +1,21 @@
-<mat-tab-group animationDuration="0ms">
-  <mat-tab>
-    <ng-template mat-tab-label>
-      <span i18n>Student</span>
-    </ng-template>
-    <mat-slide-toggle
-      color="primary"
-      class="toggle"
-      [(ngModel)]="project.notebook.enabled"
-      (ngModelChange)="contentChanged()"
-      i18n
-    >
-      Enable Student Notebook
-    </mat-slide-toggle>
-    @if (project.notebook.enabled) {
-      <div class="notebook-div">
+<div class="notebook-authoring">
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span i18n>Student</span>
+      </ng-template>
+      <p>
+        <mat-slide-toggle
+          color="primary"
+          class="toggle"
+          [(ngModel)]="project.notebook.enabled"
+          (ngModelChange)="contentChanged()"
+          i18n
+        >
+          Enable Student Notebook
+        </mat-slide-toggle>
+      </p>
+      @if (project.notebook.enabled) {
         <div class="notebook-input">
           <translatable-input
             [content]="project.notebook"
@@ -182,113 +184,118 @@
             }
           </div>
         }
-      </div>
-    }
-  </mat-tab>
-  <mat-tab>
-    <ng-template mat-tab-label>
-      <span i18n>Teacher</span>
-    </ng-template>
-    <mat-slide-toggle
-      color="primary"
-      class="toggle"
-      [(ngModel)]="project.teacherNotebook.enabled"
-      (ngModelChange)="contentChanged()"
-      i18n
-    >
-      Enable Teacher Notebook
-    </mat-slide-toggle>
-    @if (project.teacherNotebook.enabled) {
-      <div class="notebook-div">
-        <div>
-          <mat-form-field>
-            <mat-label i18n>Notebook Label</mat-label>
-            <input
-              matInput
-              [(ngModel)]="project.teacherNotebook.label"
-              (ngModelChange)="contentChanged()"
-            />
-          </mat-form-field>
-        </div>
+      }
+    </mat-tab>
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <span i18n>Teacher</span>
+      </ng-template>
+      <p>
         <mat-slide-toggle
           color="primary"
           class="toggle"
-          [(ngModel)]="project.teacherNotebook.itemTypes.report.enabled"
+          [(ngModel)]="project.teacherNotebook.enabled"
           (ngModelChange)="contentChanged()"
           i18n
         >
-          Enable Report
+          Enable Teacher Notebook
         </mat-slide-toggle>
-        @if (project.teacherNotebook.itemTypes.report.enabled) {
-          <div class="notebook-child-div">
-            <div class="flex gap-5">
-              <mat-form-field>
-                <mat-label i18n>Label (Singular)</mat-label>
-                <input
-                  matInput
-                  [(ngModel)]="project.teacherNotebook.itemTypes.report.label.singular"
-                  (ngModelChange)="contentChanged()"
-                />
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label i18n>Label (Plural)</mat-label>
-                <input
-                  matInput
-                  [(ngModel)]="project.teacherNotebook.itemTypes.report.label.plural"
-                  (ngModelChange)="contentChanged()"
-                />
-              </mat-form-field>
-              <mat-form-field>
-                <mat-label i18n>Label (Link)</mat-label>
-                <input
-                  matInput
-                  [(ngModel)]="project.teacherNotebook.itemTypes.report.label.link"
-                  (ngModelChange)="contentChanged()"
-                />
-              </mat-form-field>
-            </div>
-            @for (reportNote of project.teacherNotebook.itemTypes.report.notes; track reportNote) {
-              <div>
+      </p>
+      @if (project.teacherNotebook.enabled) {
+        <div class="notebook-div">
+          <div>
+            <mat-form-field>
+              <mat-label i18n>Notebook Label</mat-label>
+              <input
+                matInput
+                [(ngModel)]="project.teacherNotebook.label"
+                (ngModelChange)="contentChanged()"
+              />
+            </mat-form-field>
+          </div>
+          <mat-slide-toggle
+            color="primary"
+            class="toggle"
+            [(ngModel)]="project.teacherNotebook.itemTypes.report.enabled"
+            (ngModelChange)="contentChanged()"
+            i18n
+          >
+            Enable Report
+          </mat-slide-toggle>
+          @if (project.teacherNotebook.itemTypes.report.enabled) {
+            <div class="notebook-child-div">
+              <div class="flex gap-5">
                 <mat-form-field>
-                  <mat-label i18n>Title</mat-label>
+                  <mat-label i18n>Label (Singular)</mat-label>
                   <input
                     matInput
-                    [(ngModel)]="reportNote.title"
+                    [(ngModel)]="project.teacherNotebook.itemTypes.report.label.singular"
                     (ngModelChange)="contentChanged()"
                   />
                 </mat-form-field>
-                <br />
-                <mat-form-field class="textarea">
-                  <mat-label i18n>Description</mat-label>
-                  <textarea
+                <mat-form-field>
+                  <mat-label i18n>Label (Plural)</mat-label>
+                  <input
                     matInput
-                    cdkTextareaAutosize
-                    [(ngModel)]="reportNote.description"
+                    [(ngModel)]="project.teacherNotebook.itemTypes.report.label.plural"
                     (ngModelChange)="contentChanged()"
-                  ></textarea>
+                  />
                 </mat-form-field>
-                <br />
-                <mat-form-field class="textarea">
-                  <mat-label i18n>Prompt</mat-label>
-                  <textarea
+                <mat-form-field>
+                  <mat-label i18n>Label (Link)</mat-label>
+                  <input
                     matInput
-                    cdkTextareaAutosize
-                    [(ngModel)]="reportNote.prompt"
+                    [(ngModel)]="project.teacherNotebook.itemTypes.report.label.link"
                     (ngModelChange)="contentChanged()"
-                  ></textarea>
+                  />
                 </mat-form-field>
-                <br />
-                <mat-label i18n>Starter Text</mat-label>
-                <wise-authoring-tinymce-editor
-                  [(model)]="reportIdToAuthoringNote[reportNote.reportId].html"
-                  (modelChange)="reportStarterTextChanged(reportNote.reportId)"
-                  [disabled]="reportStarterTextDisabled()"
-                />
               </div>
-            }
-          </div>
-        }
-      </div>
-    }
-  </mat-tab>
-</mat-tab-group>
+              @for (
+                reportNote of project.teacherNotebook.itemTypes.report.notes;
+                track reportNote
+              ) {
+                <div>
+                  <mat-form-field>
+                    <mat-label i18n>Title</mat-label>
+                    <input
+                      matInput
+                      [(ngModel)]="reportNote.title"
+                      (ngModelChange)="contentChanged()"
+                    />
+                  </mat-form-field>
+                  <br />
+                  <mat-form-field class="textarea">
+                    <mat-label i18n>Description</mat-label>
+                    <textarea
+                      matInput
+                      cdkTextareaAutosize
+                      [(ngModel)]="reportNote.description"
+                      (ngModelChange)="contentChanged()"
+                    ></textarea>
+                  </mat-form-field>
+                  <br />
+                  <mat-form-field class="textarea">
+                    <mat-label i18n>Prompt</mat-label>
+                    <textarea
+                      matInput
+                      cdkTextareaAutosize
+                      [(ngModel)]="reportNote.prompt"
+                      (ngModelChange)="contentChanged()"
+                    ></textarea>
+                  </mat-form-field>
+                  <br />
+                  <mat-label i18n>Starter Text</mat-label>
+                  <wise-authoring-tinymce-editor
+                    [(model)]="reportIdToAuthoringNote[reportNote.reportId].html"
+                    (modelChange)="reportStarterTextChanged(reportNote.reportId)"
+                    [disabled]="reportStarterTextDisabled()"
+                  />
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </mat-tab>
+  </mat-tab-group>
+</div>

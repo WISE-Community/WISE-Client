@@ -37,7 +37,7 @@ class SimulationNode {
     RouterModule
   ],
   templateUrl: './choose-simulation.component.html',
-  styleUrls: ['./choose-simulation.component.scss', '../../add-content.scss']
+  styleUrl: './choose-simulation.component.scss'
 })
 export class ChooseSimulationComponent extends AbstractImportStepComponent {
   private allNodes: SimulationNode[] = [];

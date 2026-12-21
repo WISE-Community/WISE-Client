@@ -7,7 +7,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 @Component({
   imports: [MatButtonModule, MatCardModule, MatDividerModule, MatIconModule, RouterModule],
-  styleUrls: ['./add-lesson-choose-template.component.scss', '../../add-content.scss'],
   templateUrl: './add-lesson-choose-template.component.html'
 })
 export class AddLessonChooseTemplateComponent {

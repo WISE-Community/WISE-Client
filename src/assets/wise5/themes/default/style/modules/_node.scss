@@ -32,29 +32,6 @@ $input-action-vertical-offset-richtext: -7px;
 
 // TODO: use BEM conventions
 
-.node-content {
-    padding: 0 0 48px;
-    background-color: #ffffff;
-    border-radius: $button-border-radius;
-    overflow: visible;
-
-    @media only screen and (max-width: $layout-breakpoint-xs - 1) {
-        box-shadow: none;
-    }
-
-    @media only screen and (min-width: $layout-breakpoint-xs) {
-        padding: 0;
-        border-top: 2px solid;
-        border-bottom: 2px solid;
-    }
-}
-
-md-content {
-    &.node-content {
-        background-color: #ffffff;
-    }
-}
-
 .node-content__rubric {
     position: absolute;
     top: -22px;

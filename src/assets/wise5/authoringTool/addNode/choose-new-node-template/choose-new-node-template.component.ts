@@ -8,7 +8,6 @@ import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   imports: [MatButtonModule, MatCardModule, MatDividerModule, MatIconModule, RouterModule],
-  styleUrls: ['choose-new-node-template.component.scss', '../../add-content.scss'],
   templateUrl: 'choose-new-node-template.component.html'
 })
 export class ChooseNewNodeTemplateComponent {

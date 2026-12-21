@@ -24,7 +24,7 @@ import { AbstractImportStepComponent } from '../abstract-import-step/abstract-im
   ],
   selector: 'configure-automated-assessment',
   templateUrl: './configure-automated-assessment.component.html',
-  styleUrls: ['./configure-automated-assessment.component.scss', '../../add-content.scss']
+  styleUrl: './configure-automated-assessment.component.scss'
 })
 export class ConfigureAutomatedAssessmentComponent extends AbstractImportStepComponent {
   protected hasCustomization: boolean;

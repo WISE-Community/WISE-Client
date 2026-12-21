@@ -47,26 +47,24 @@
       </div>
     </div>
   </div>
-  <div class="nav-controls">
-    <mat-divider />
-    <div class="flex">
-      <button mat-button class="mat-primary" routerLink="../choose-template" [state]="target" i18n>
-        Back
-      </button>
-      <span class="flex-grow"></span>
-      <button mat-button class="mat-primary" routerLink="../.." i18n>Cancel</button>
-      <button
-        mat-raised-button
-        color="primary"
-        [disabled]="!addNodeFormGroup.valid || submitting"
-        (click)="submit()"
-        class="button--progress"
-      >
-        @if (submitting) {
-          <mat-progress-bar mode="indeterminate" />
-        }
-        <ng-container i18n>Submit</ng-container>
-      </button>
-    </div>
+  <mat-divider />
+  <div class="flex">
+    <button mat-button class="mat-primary" routerLink="../choose-template" [state]="target" i18n>
+      Back
+    </button>
+    <span class="flex-grow"></span>
+    <button mat-button class="mat-primary" routerLink="../.." i18n>Cancel</button>
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!addNodeFormGroup.valid || submitting"
+      (click)="submit()"
+      class="button--progress"
+    >
+      @if (submitting) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+      <ng-container i18n>Submit</ng-container>
+    </button>
   </div>
 </form>

@@ -21,12 +21,16 @@ import { copy } from '../../common/object/object';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { CdkDrag, CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { MoveNodesService } from '../../services/moveNodesService';
+import { MatCardModule } from '@angular/material/card';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 @Component({
   imports: [
     DragDropModule,
     FormsModule,
     MatButtonModule,
+    MatCardModule,
+    MatExpansionModule,
     MatTooltipModule,
     MatIconModule,
     MatSlideToggle,

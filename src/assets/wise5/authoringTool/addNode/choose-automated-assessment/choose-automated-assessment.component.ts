@@ -21,7 +21,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatTooltipModule,
     RouterModule
   ],
-  styleUrls: ['./choose-automated-assessment.component.scss', '../../add-content.scss'],
+  styleUrl: './choose-automated-assessment.component.scss',
   templateUrl: './choose-automated-assessment.component.html'
 })
 export class ChooseAutomatedAssessmentComponent {

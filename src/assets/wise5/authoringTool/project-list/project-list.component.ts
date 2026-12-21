@@ -13,11 +13,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { scrollToTopOfPage, temporarilyHighlightElement } from '../../common/dom/dom';
 import { SessionService } from '../../services/sessionService';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   imports: [
     CommonModule,
     MatButtonModule,
+    MatCardModule,
     MatDialogModule,
     MatIconModule,
     MatListModule,

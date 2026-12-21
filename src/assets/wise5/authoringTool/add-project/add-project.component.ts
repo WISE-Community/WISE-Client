@@ -18,11 +18,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   imports: [
     FormsModule,
     MatButtonModule,
+    MatCardModule,
     MatDividerModule,
     MatFormFieldModule,
     MatInputModule,

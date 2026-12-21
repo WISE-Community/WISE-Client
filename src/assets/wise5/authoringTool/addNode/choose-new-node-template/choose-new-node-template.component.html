@@ -1,7 +1,7 @@
 <h5 i18n>Start from scratch, import from another unit, or choose a step template:</h5>
 <div class="flex flex-wrap justify-center md:justify-start">
   @for (template of templates; track template.route) {
-    <mat-card appearance="outlined">
+    <mat-card appearance="outlined" class="w-72 m-2">
       <mat-card-title>
         <h6 class="center">{{ template.label }}</h6>
       </mat-card-title>
@@ -22,9 +22,7 @@
     </mat-card>
   }
 </div>
-<div class="nav-controls">
-  <mat-divider />
-  <div>
-    <button mat-button class="mat-primary" routerLink="../.." i18n>Cancel</button>
-  </div>
+<mat-divider />
+<div>
+  <button mat-button class="mat-primary" routerLink="../.." i18n>Cancel</button>
 </div>

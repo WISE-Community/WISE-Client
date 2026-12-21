@@ -25,7 +25,7 @@ import { MatInputModule } from '@angular/material/input';
     ReactiveFormsModule,
     RouterModule
   ],
-  styleUrls: ['./add-lesson-configure.component.scss', '../../add-content.scss'],
+  styleUrl: './add-lesson-configure.component.scss',
   templateUrl: './add-lesson-configure.component.html'
 })
 export class AddLessonConfigureComponent {
