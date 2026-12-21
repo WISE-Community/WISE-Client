@@ -1,3 +1,5 @@
+import { components } from '../../Components';
+import { ApplicationRef, Component, OnDestroy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ShowWorkStudentComponent } from './show-work-student.component';
 import { MockComponent, MockProviders } from 'ng-mocks';
@@ -30,5 +32,52 @@ describe('ShowWorkStudentComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+});
+
+let destroyed = 0;
+
+@Component({
+  selector: 'stub-show-work',
+  template: '<span class="stub">{{ componentState.id }}</span>'
+})
+class StubShowWorkComponent implements OnDestroy {
+  componentState: any;
+  ngOnDestroy(): void {
+    destroyed++;
+  }
+}
+
+describe('ShowWorkStudentComponent when the student work changes', () => {
+  let fixture: ComponentFixture<ShowWorkStudentComponent>;
+
+  beforeEach(() => {
+    destroyed = 0;
+    (components as any).Stub = { showWork: StubShowWorkComponent };
+    TestBed.configureTestingModule({ imports: [ShowWorkStudentComponent] });
+    fixture = TestBed.createComponent(ShowWorkStudentComponent);
+    fixture.componentRef.setInput('studentWork', { componentType: 'Stub', id: 'a' });
+    fixture.detectChanges();
+  });
+
+  afterEach(() => delete (components as any).Stub);
+
+  it('destroys the previous component', () => {
+    const destroyedBefore = destroyed;
+    fixture.componentRef.setInput('studentWork', { componentType: 'Stub', id: 'b' });
+    fixture.detectChanges();
+    expect(destroyed).toBe(destroyedBefore + 1);
+  });
+
+  it('renders the latest work without accumulating application views', () => {
+    const appRef = TestBed.inject(ApplicationRef);
+    const viewCount = appRef.viewCount;
+    for (const id of ['b', 'c', 'd']) {
+      fixture.componentRef.setInput('studentWork', { componentType: 'Stub', id });
+      fixture.detectChanges();
+      appRef.tick();
+      expect(fixture.nativeElement.querySelector('.stub').textContent).toBe(id);
+      expect(appRef.viewCount).toBe(viewCount);
+    }
   });
 });
