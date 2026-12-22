@@ -1,0 +1,375 @@
+<ng-template #na><ng-container i18n>n/a</ng-container></ng-template>
+<h4 class="mat-subtitle-2" i18n>Whole network</h4>
+<table class="figures mat-body-2">
+  <tbody>
+    <tr>
+      <th i18n>Nodes and edges</th>
+      <td>{{ whole().nodes }} / {{ whole().edges }}</td>
+    </tr>
+    <tr>
+      @if (whole().undirected) {
+        <th
+          i18n
+          i18n-title
+          title="Ties divided by n(n - 1) / 2, the pairs of the n nodes; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period"
+        >
+          Density
+        </th>
+      } @else {
+        <th
+          i18n
+          i18n-title
+          title="Edges divided by n(n - 1), the ordered pairs of the n nodes; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period"
+        >
+          Density
+        </th>
+      }
+      <td>
+        @if (whole().density != null) {
+          {{ whole().density | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    @if (!whole().undirected) {
+      <tr>
+        <th i18n i18n-title title="Mutual pairs divided by pairs with any tie">
+          Reciprocity (pairs)
+        </th>
+        <td>
+          @if (whole().dyadReciprocity != null) {
+            {{ whole().dyadReciprocity | number: '1.3-3' }}
+          } @else {
+            <ng-container *ngTemplateOutlet="na" />
+          }
+        </td>
+      </tr>
+      <tr>
+        <th i18n i18n-title title="Edges that are returned, divided by all edges">
+          Reciprocity (edges)
+        </th>
+        <td>
+          @if (whole().edgeReciprocity != null) {
+            {{ whole().edgeReciprocity | number: '1.3-3' }}
+          } @else {
+            <ng-container *ngTemplateOutlet="na" />
+          }
+        </td>
+      </tr>
+    }
+    <tr>
+      @if (whole().undirected) {
+        <th
+          i18n
+          i18n-title
+          title="Freeman's centralization of degree with direction ignored, against a star's (n - 1)(n - 2); not given when the nodes are in more than one period, or a team or student wrote posts in more than one"
+        >
+          Degree centralization
+        </th>
+      } @else {
+        <th
+          i18n
+          i18n-title
+          title="Freeman's centralization of binary in-degree; not given when the nodes are in more than one period, or a team or student wrote posts in more than one"
+        >
+          In-degree centralization
+        </th>
+      }
+      <td>
+        @if (whole().inCentralization != null) {
+          {{ whole().inCentralization | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    @if (!whole().undirected) {
+      <tr>
+        <th
+          i18n
+          i18n-title
+          title="Freeman's centralization of binary out-degree; not given when the nodes are in more than one period, or a team or student wrote posts in more than one"
+        >
+          Out-degree centralization
+        </th>
+        <td>
+          @if (whole().outCentralization != null) {
+            {{ whole().outCentralization | number: '1.3-3' }}
+          } @else {
+            <ng-container *ngTemplateOutlet="na" />
+          }
+        </td>
+      </tr>
+    }
+    @if (whole().undirected) {
+      <tr>
+        <th i18n i18n-title title="Each node can reach every other in it along the lines">
+          Connected components (size of largest)
+        </th>
+        <td>{{ whole().weakComponents }} ({{ whole().largestWeakComponent }})</td>
+      </tr>
+    } @else {
+      <tr>
+        <th i18n i18n-title title="Connected when direction is ignored">
+          Weakly connected components (size of largest)
+        </th>
+        <td>{{ whole().weakComponents }} ({{ whole().largestWeakComponent }})</td>
+      </tr>
+      <tr>
+        <th i18n i18n-title title="Each node can reach every other in it along the arrows">
+          Strongly connected components (size of largest)
+        </th>
+        <td>{{ whole().strongComponents }} ({{ whole().largestStrongComponent }})</td>
+      </tr>
+    }
+    <tr>
+      <th i18n i18n-title title="Isolates: nodes with no edge in or out under the current filters">
+        Nodes with no counted ties
+      </th>
+      <td>{{ whole().isolates }}</td>
+    </tr>
+    <tr>
+      <th
+        i18n
+        i18n-title
+        title="Global clustering coefficient: the share of connected triples that are closed, ignoring direction"
+      >
+        Transitivity
+      </th>
+      <td>
+        @if (whole().transitivity != null) {
+          {{ whole().transitivity | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    <tr>
+      @if (whole().undirected) {
+        <th
+          i18n
+          i18n-title
+          title="Gini coefficient of how many different nodes each node exchanged replies with"
+        >
+          Degree inequality (Gini)
+        </th>
+      } @else {
+        <th
+          i18n
+          i18n-title
+          title="Gini coefficient of how many different nodes replied to each node"
+        >
+          In-degree inequality (Gini)
+        </th>
+      }
+      <td>
+        @if (whole().inDegreeGini != null) {
+          {{ whole().inDegreeGini | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    @if (!whole().undirected) {
+      <tr>
+        <th
+          i18n
+          i18n-title
+          title="Gini coefficient of how many different nodes each node replied to"
+        >
+          Out-degree inequality (Gini)
+        </th>
+        <td>
+          @if (whole().outDegreeGini != null) {
+            {{ whole().outDegreeGini | number: '1.3-3' }}
+          } @else {
+            <ng-container *ngTemplateOutlet="na" />
+          }
+        </td>
+      </tr>
+    }
+    <tr>
+      @if (whole().undirected) {
+        <th
+          i18n
+          i18n-title
+          title="Undirected modularity of the Louvain communities in the table, with the edge weights; not given when the nodes are in more than one period, since no reply crosses periods"
+        >
+          Modularity Q
+        </th>
+      } @else {
+        <th
+          i18n
+          i18n-title
+          title="Directed modularity of the Louvain communities in the table, with the edge weights; not given when the nodes are in more than one period, since no reply crosses periods"
+        >
+          Modularity Q
+        </th>
+      }
+      <td>
+        @if (whole().modularity != null) {
+          {{ whole().modularity | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    <tr>
+      @if (whole().undirected) {
+        <th
+          i18n
+          i18n-title
+          title="Average of 1 / distance over every pair with direction ignored, an unreachable pair counting 0; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period"
+        >
+          Global efficiency
+        </th>
+      } @else {
+        <th
+          i18n
+          i18n-title
+          title="Average of 1 / distance over every ordered pair, an unreachable pair counting 0; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period"
+        >
+          Global efficiency
+        </th>
+      }
+      <td>
+        @if (whole().globalEfficiency != null) {
+          {{ whole().globalEfficiency | number: '1.3-3' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+    <tr>
+      @if (whole().undirected) {
+        <th i18n i18n-title title="Longest shortest path inside the largest connected component">
+          Diameter of the largest component
+        </th>
+      } @else {
+        <th i18n i18n-title title="Longest shortest path inside the largest strong component">
+          Diameter of the largest strong component
+        </th>
+      }
+      <td>
+        @if (whole().diameter != null) {
+          {{ whole().diameter }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </td>
+    </tr>
+  </tbody>
+</table>
+<h4 class="mat-subtitle-2" i18n>Pairs (dyad census)</h4>
+@if (dyads(); as dyads) {
+  @if (whole().undirected) {
+    <p class="mat-body-2 dyads" i18n>
+      {{ dyads.mutual }} replied to each other in at least one direction and {{ dyads.null }} not at
+      all, counting only pairs in the same period.
+    </p>
+  } @else {
+    <p class="mat-body-2 dyads" i18n>
+      {{ dyads.mutual }} replied both ways, {{ dyads.asymmetric }} one way only, and
+      {{ dyads.null }} not at all, counting only pairs in the same period.
+    </p>
+  }
+} @else {
+  <p class="mat-body-2 secondary-text census-withheld" i18n>
+    Not given: some teams or students wrote posts in more than one period.
+  </p>
+}
+<h4 class="mat-subtitle-2" i18n>Triads (triad census)</h4>
+@if (whole().undirected) {
+  <p class="mat-body-2 secondary-text" i18n>
+    Every set of three, by how many of its three pairs have a tie, with direction ignored. Only sets
+    within one period are counted.
+  </p>
+} @else {
+  <p class="mat-body-2 secondary-text" i18n>
+    Every set of three, by its numbers of mutual, asymmetric (one-way) and null (absent) pairs, in
+    Holland and Leinhardt's MAN notation; a letter tells apart types with the same numbers: D down,
+    U up, C cyclic, T transitive. For example 030T is three one-way ties forming a transitive
+    triple. Only sets within one period are counted.
+  </p>
+}
+@if (triads(); as triads) {
+  @if (whole().undirected) {
+    <table class="triads mat-body-2">
+      <tr>
+        <th i18n>No tie</th>
+        <th i18n>1 tie</th>
+        <th i18n>2 ties</th>
+        <th i18n>3 ties</th>
+      </tr>
+      <tr>
+        <td>{{ triads['003'] }}</td>
+        <td>{{ triads['102'] }}</td>
+        <td>{{ triads['201'] }}</td>
+        <td>{{ triads['300'] }}</td>
+      </tr>
+    </table>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="triads mat-body-2">
+        <tr>
+          @for (type of triadTypes; track type) {
+            <th>{{ type }}</th>
+          }
+        </tr>
+        <tr>
+          @for (type of triadTypes; track type) {
+            <td>{{ triads[type] }}</td>
+          }
+        </tr>
+      </table>
+    </div>
+  }
+} @else {
+  <p class="mat-body-2 secondary-text census-withheld" i18n>
+    Not given: some teams or students wrote posts in more than one period.
+  </p>
+}
+<h4 class="mat-subtitle-2" i18n>E-I index by peer group</h4>
+@if (peerGroupings().length === 0) {
+  <p class="mat-body-2 secondary-text" i18n>This unit has no peer grouping activity.</p>
+} @else {
+  <label class="mat-body-2">
+    <ng-container i18n>Peer grouping</ng-container>
+    <select class="grouping" (change)="chooseGrouping($any($event.target).value)">
+      <option value="" i18n>Choose an activity</option>
+      @for (option of peerGroupings(); track option.tag) {
+        <option [value]="option.tag">{{ option.name || option.tag }}</option>
+      }
+    </select>
+  </label>
+  @if (peerGroupsFailed()) {
+    <p class="mat-body-2 warn" role="alert" i18n>Could not load the peer groups.</p>
+  } @else if (ei(); as ei) {
+    <p class="mat-body-2 ei">
+      <ng-container i18n>E-I index</ng-container>&ngsp;
+      @if (ei.index != null) {
+        {{ ei.index | number: '1.3-3' }}
+      } @else {
+        <ng-container *ngTemplateOutlet="na" />
+      }
+      <ng-container i18n>, weighted by edge weight</ng-container>&ngsp;
+      @if (ei.weightedIndex != null) {
+        {{ ei.weightedIndex | number: '1.3-3' }}
+      } @else {
+        <ng-container *ngTemplateOutlet="na" />
+      }
+    </p>
+    <p class="mat-body-2 ei-counts" i18n>
+      {{ ei.external }} ties across groups, {{ ei.internal }} within a group, and
+      {{ ei.excluded }} left out because a node at one end has no known group.
+    </p>
+    <p class="mat-body-2 secondary-text" i18n>
+      Krackhardt and Stern's E-I (external-internal) index: ties across groups minus ties within,
+      over both. -1 means every tie is within a group and 1 that every tie crosses groups. These are
+      the activity's peer groups today, which may not be the groups when the posts were written.
+    </p>
+  } @else if (grouping() != null) {
+    <p class="mat-body-2 secondary-text" i18n>Loading the peer groups...</p>
+  }
+}

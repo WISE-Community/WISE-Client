@@ -1,0 +1,62 @@
+@if (showDirection()) {
+  <p class="mat-body-2 direction" i18n>
+    {{ names(item().replyAuthors) }} replying to {{ names(item().answeredAuthors) }}
+  </p>
+}
+<div class="post answered">
+  <div class="meta mat-caption">
+    <span class="author">{{ byline(item().answered, item().answeredAuthors) }}</span>
+    @if (item().answered?.time) {
+      <span class="time">{{ item().answered.time | date: 'medium' }}</span>
+    }
+    @if (item().answered?.hidden === 'post') {
+      <span class="hidden-post" i18n>Hidden from students</span>
+    } @else if (item().answered?.hidden === 'thread') {
+      <span class="hidden-post" i18n>Hidden from students with its thread</span>
+    }
+  </div>
+  @if (item().answered == null) {
+    <p class="mat-body-2 secondary-text" i18n>The answered post is not loaded.</p>
+  } @else {
+    @if (item().answered.text) {
+      <p class="text mat-body-2">{{ item().answered.text }}</p>
+    } @else {
+      <p class="mat-body-2 secondary-text" i18n>No text.</p>
+    }
+    @if (item().answered.attachments === 1) {
+      <p class="mat-caption secondary-text" i18n>1 attachment, not shown here</p>
+    } @else if (item().answered.attachments > 1) {
+      <p class="mat-caption secondary-text" i18n>
+        {{ item().answered.attachments }} attachments, not shown here
+      </p>
+    }
+  }
+</div>
+<div class="post reply">
+  <div class="meta mat-caption">
+    <span class="author">{{ byline(item().reply, item().replyAuthors) }}</span>
+    @if (item().time) {
+      <span class="time">{{ item().time | date: 'medium' }}</span>
+    }
+    @if (item().reply.hidden === 'post') {
+      <span class="hidden-post" i18n>Hidden from students</span>
+    } @else if (item().reply.hidden === 'thread') {
+      <span class="hidden-post" i18n>Hidden from students with its thread</span>
+    }
+    @if (showShare() && item().share !== 1) {
+      <span class="share" i18n>weight {{ item().share.toFixed(2) }}</span>
+    }
+  </div>
+  @if (item().reply.text) {
+    <p class="text mat-body-2">{{ item().reply.text }}</p>
+  } @else {
+    <p class="mat-body-2 secondary-text" i18n>No text.</p>
+  }
+  @if (item().reply.attachments === 1) {
+    <p class="mat-caption secondary-text" i18n>1 attachment, not shown here</p>
+  } @else if (item().reply.attachments > 1) {
+    <p class="mat-caption secondary-text" i18n>
+      {{ item().reply.attachments }} attachments, not shown here
+    </p>
+  }
+</div>

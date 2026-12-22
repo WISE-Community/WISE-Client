@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.metrics {
+  border-collapse: collapse;
+  width: 100%;
+
+  th,
+  td {
+    padding: 4px 8px;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: start;
+  }
+
+  tbody tr {
+    border-top: 1px solid #eeeeee;
+  }
+
+  tr.selected {
+    background-color: #e3f2fd;
+  }
+}
+
+.team {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: start;
+  text-decoration: underline;
+}
+
+.th-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.col-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: rgba(0, 0, 0, 0.54);
+  cursor: help;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,85 @@
+.dialog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline-end: 24px;
+
+  h2 {
+    flex: 1 1 auto;
+  }
+}
+
+.grouping {
+  flex: none;
+}
+
+.dialog-body {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.groups {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: rgba(0, 0, 0, 0.87);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  &.chosen {
+    background: #e3f2fd;
+    font-weight: 500;
+  }
+}
+
+.group-label {
+  overflow-wrap: anywhere;
+}
+
+.group-count {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.exchange {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+// On a phone the choices run across the top, above the replies.
+@media (max-width: 599px) {
+  .dialog-body {
+    grid-template-columns: 1fr;
+  }
+
+  .groups {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

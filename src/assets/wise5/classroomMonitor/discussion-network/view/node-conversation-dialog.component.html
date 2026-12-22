@@ -1,0 +1,56 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title i18n>Conversations of {{ data.label }}</h2>
+  <p class="mat-body-2 secondary-text" i18n="@@snaParticipantConversationScope">
+    Counted replies for this participant across the full filtered network.
+  </p>
+  <mat-button-toggle-group
+    class="grouping"
+    hideSingleSelectionIndicator
+    aria-label="Group the replies"
+    i18n-aria-label
+    [value]="grouping()"
+    (change)="setGrouping($event.value)"
+  >
+    <mat-button-toggle value="direction" i18n>Replied or replied by</mat-button-toggle>
+    <mat-button-toggle value="other">
+      @if (data.unit === 'student') {
+        <ng-container i18n>By student</ng-container>
+      } @else {
+        <ng-container i18n>By team</ng-container>
+      }
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+<mat-dialog-content class="dialog-body">
+  <nav class="groups" aria-label="Which replies to show" i18n-aria-label>
+    @for (option of options(); track option.key) {
+      <button
+        type="button"
+        class="group"
+        [class.chosen]="option.key === chosen()"
+        [attr.aria-pressed]="option.key === chosen()"
+        (click)="chosen.set(option.key)"
+      >
+        <span class="group-label">{{ option.label }}</span>
+        <span class="group-count">{{ option.count }}</span>
+      </button>
+    }
+  </nav>
+  <section class="replies" aria-live="polite">
+    @for (item of shown(); track item.replyId) {
+      <conversation-exchange
+        class="exchange"
+        [item]="item"
+        [labels]="data.labels"
+        [authorLabels]="data.authorLabels"
+        [showDirection]="true"
+        [showShare]="false"
+      />
+    } @empty {
+      <p class="mat-body-2 secondary-text" i18n>No replies here.</p>
+    }
+  </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close cdkFocusInitial i18n>Close</button>
+</mat-dialog-actions>

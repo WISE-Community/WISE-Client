@@ -1,0 +1,248 @@
+<ng-template #na><ng-container i18n>n/a</ng-container></ng-template>
+<div class="figures">
+  <div class="figure density">
+    <div class="value">
+      @if (metrics().density != null) {
+        {{ metrics().density | percent: '1.0-1' }}
+      } @else {
+        <ng-container *ngTemplateOutlet="na" />
+      }
+    </div>
+    <div class="name">
+      <span i18n>Density</span>
+      @if (metrics().undirected) {
+        @if (unit() === 'team') {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Of all the pairs of teams, the share that replied to each other in either direction."
+            i18n-matTooltip
+            aria-label="Definition of density"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Of all the pairs of students, the share that replied to each other in either direction."
+            i18n-matTooltip
+            aria-label="Definition of density"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        }
+      } @else if (unit() === 'team') {
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Of all the reply ties possible between teams, counting each direction separately, the share that exist."
+          i18n-matTooltip
+          aria-label="Definition of density"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Of all the reply ties possible between students, counting each direction separately, the share that exist."
+          i18n-matTooltip
+          aria-label="Definition of density"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+  @if (!metrics().undirected) {
+    <div class="figure reciprocity">
+      <div class="value">
+        @if (metrics().dyadReciprocity != null) {
+          {{ metrics().dyadReciprocity | percent: '1.0-1' }}
+        } @else {
+          <ng-container *ngTemplateOutlet="na" />
+        }
+      </div>
+      <div class="name">
+        <span i18n>Reciprocity (pairs)</span>
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Of the pairs who interacted, the share who replied in both directions."
+          i18n-matTooltip
+          aria-label="Definition of reciprocity (pairs)"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+  <div class="figure isolates">
+    <div class="value">{{ metrics().isolates }}</div>
+    <div class="name">
+      @if (unit() === 'team') {
+        <span i18n>Teams with no counted ties</span>
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Teams with no reply drawn in or out under these filters. This does not mean they took no part."
+          i18n-matTooltip
+          aria-label="Definition of teams with no counted ties"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      } @else {
+        <span i18n>Students with no counted ties</span>
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Students with no reply drawn in or out under these filters. This does not mean they took no part."
+          i18n-matTooltip
+          aria-label="Definition of students with no counted ties"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+  <div class="figure gini">
+    <div class="value">
+      @if (metrics().inDegreeGini != null) {
+        {{ metrics().inDegreeGini | number: '1.2-2' }}
+      } @else {
+        <ng-container *ngTemplateOutlet="na" />
+      }
+    </div>
+    <div class="name">
+      @if (metrics().undirected) {
+        <span i18n>Inequality in number of contacts (Gini)</span>
+        @if (unit() === 'team') {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Whether ties are concentrated on a few teams: the Gini coefficient of how many different teams each team exchanged replies with. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote."
+            i18n-matTooltip
+            aria-label="Definition of inequality in number of contacts"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Whether ties are concentrated on a few students: the Gini coefficient of how many different students each student exchanged replies with. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote."
+            i18n-matTooltip
+            aria-label="Definition of inequality in number of contacts"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        }
+      } @else {
+        <span i18n>Inequality in number of repliers (Gini)</span>
+        @if (unit() === 'team') {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Whether being replied to by different teams is concentrated on a few. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote."
+            i18n-matTooltip
+            aria-label="Definition of inequality in number of repliers"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="info"
+            tapTooltip
+            matTooltip="Whether being replied to by different students is concentrated on a few. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote."
+            i18n-matTooltip
+            aria-label="Definition of inequality in number of repliers"
+            i18n-aria-label
+          >
+            <mat-icon>info_outline</mat-icon>
+          </button>
+        }
+      }
+    </div>
+  </div>
+  <div class="figure centralization">
+    <div class="value">
+      @if (metrics().inCentralization != null) {
+        {{ metrics().inCentralization | number: '1.2-2' }}
+      } @else {
+        <ng-container *ngTemplateOutlet="na" />
+      }
+    </div>
+    <div class="name">
+      @if (metrics().undirected) {
+        <span i18n>Centralization of contacts (degree)</span>
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Freeman's degree centralization with direction ignored: how close the network is to a star, in which one team or student is tied to all the others and no one else has a tie. 0 when all have equally many contacts, 1 for a star."
+          i18n-matTooltip
+          aria-label="Definition of centralization of contacts"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      } @else {
+        <span i18n>Centralization of repliers (in-degree)</span>
+        <button
+          type="button"
+          class="info"
+          tapTooltip
+          matTooltip="Freeman's in-degree centralization: how close the network is to everyone replying to one team or student and no one else being replied to. 0 when all are replied to by equally many, 1 for a star."
+          i18n-matTooltip
+          aria-label="Definition of centralization of repliers"
+          i18n-aria-label
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+</div>
+@if (metrics().periodConflicts > 0) {
+  <p class="mat-body-2 warn period-conflicts" i18n>
+    {{ metrics().periodConflicts }} of them wrote posts in more than one period, usually after
+    moving during the discussion, so they belong to no single period; hidden posts count here even
+    when they are left out. Density, efficiency, centralization and the censuses are not given;
+    choose one period to see them.
+  </p>
+}
+@if (small()) {
+  @if (unit() === 'team') {
+    <p class="mat-body-2 small-network">
+      <mat-icon aria-hidden="true">info_outline</mat-icon>
+      <span i18n>Fewer than {{ threshold }} teams: treat these figures as indicative only.</span>
+    </p>
+  } @else {
+    <p class="mat-body-2 small-network">
+      <mat-icon aria-hidden="true">info_outline</mat-icon>
+      <span i18n>Fewer than {{ threshold }} students: treat these figures as indicative only.</span>
+    </p>
+  }
+}

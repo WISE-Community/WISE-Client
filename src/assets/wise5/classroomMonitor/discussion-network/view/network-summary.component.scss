@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  margin: 8px 0;
+}
+
+.figures {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.figure {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.name {
+  align-items: center;
+  display: flex;
+  font-weight: 500;
+  gap: 2px;
+}
+
+.info {
+  background: none;
+  border: none;
+  color: rgba(0, 0, 0, 0.54);
+  cursor: help;
+  display: inline-flex;
+  flex: none;
+  padding: 0;
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+  }
+}
+
+.warn {
+  color: #b71c1c;
+}
+
+.small-network {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0;
+  color: rgba(0, 0, 0, 0.6);
+
+  mat-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}

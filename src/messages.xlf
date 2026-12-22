@@ -334,6 +334,18 @@
           <context context-type="linenumber">57,59</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/common/feedbackRule/feedback-rule-help/feedback-rule-help.component.html</context>
           <context context-type="linenumber">205,207</context>
         </context-group>
@@ -3269,6 +3281,14 @@
           <context context-type="linenumber">4,8</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-progress/student-progress.component.ts</context>
           <context context-type="linenumber">45</context>
         </context-group>
@@ -6028,6 +6048,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/library/library-filters/library-filters.component.html</context>
           <context context-type="linenumber">27,29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">39,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2303489635985691360" datatype="html">
@@ -9342,6 +9366,10 @@
           <context context-type="sourcefile">src/app/teacher/milestone/milestone-report-graph/milestone-report-graph.component.ts</context>
           <context context-type="linenumber">73</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="819750642673322683" datatype="html">
         <source>Run Menu</source>
@@ -10095,6 +10123,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/conceptMap/concept-map-student/concept-map-student.component.html</context>
           <context context-type="linenumber">110,113</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
+          <context context-type="linenumber">106,109</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/themes/default/notebook/edit-notebook-item-dialog/edit-notebook-item-dialog.component.html</context>
@@ -14150,6 +14182,10 @@ The branches will be removed but the steps will remain in the unit.</source>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/wise-link-authoring-dialog/wise-link-authoring-dialog.component.html</context>
           <context context-type="linenumber">25,29</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">340,342</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="5017867584458162728" datatype="html">
         <source>Link Text</source>
@@ -14800,6 +14836,14 @@ The branches will be removed but the steps will remain in the unit.</source>
           <context context-type="linenumber">37,38</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">28,32</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/notebook-grading/notebook-grading.component.html</context>
           <context context-type="linenumber">45,47</context>
         </context-group>
@@ -15079,7 +15123,7 @@ The branches will be removed but the steps will remain in the unit.</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">54,56</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeProgress/nav-item/nav-item.component.html</context>
@@ -15153,18 +15197,18 @@ The branches will be removed but the steps will remain in the unit.</source>
         <source>Question Summaries</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">30,32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8461609631969932886" datatype="html">
         <source>Hide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">32,33</context>
+          <context context-type="linenumber">33,34</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">85,86</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/teacher-presentation/teacher-presentation-dialog/teacher-presentation-dialog.component.html</context>
@@ -15179,11 +15223,11 @@ The branches will be removed but the steps will remain in the unit.</source>
         <source>Show</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">80,83</context>
+          <context context-type="linenumber">87,90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/teacher-presentation/teacher-presentation-dialog/teacher-presentation-dialog.component.html</context>
@@ -15198,7 +15242,44 @@ The branches will be removed but the steps will remain in the unit.</source>
         <source>Class Responses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
-          <context context-type="linenumber">70,73</context>
+          <context context-type="linenumber">77,80</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
+          <context context-type="linenumber">104,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="socialNetworkAnalysisTab" datatype="html">
+        <source>Social Network Analysis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
+          <context context-type="linenumber">107,109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6160972322896689559" datatype="html">
+        <source>Discussion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/DiscussionInfo.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/DiscussionInfo.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaLoading" datatype="html">
+        <source> Loading the social network analysis... </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/nodeGrading/node-grading/node-grading.component.html</context>
+          <context context-type="linenumber">138,142</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">154,159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7564665875993875304" datatype="html">
@@ -15900,6 +15981,14 @@ Are you sure you want to proceed?</source>
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/dataExport/export-student-work/export-student-work.component.html</context>
           <context context-type="linenumber">35,40</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6559411860777314278" datatype="html">
         <source>Export Raw Data</source>
@@ -16256,6 +16345,2302 @@ Are you sure you want to proceed?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/directives/teacher-summary-display/match-summary-display/match-summary-display.component.html</context>
           <context context-type="linenumber">97,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5406196286429764999" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ names(item().replyAuthors) }}"/> replying to <x id="INTERPOLATION_1" equiv-text="{{ names(item().answeredAuthors) }}"/> </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">3,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6886056122309764519" datatype="html">
+        <source>Hidden from students</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">13,15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">42,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
+          <context context-type="linenumber">164,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1707500094530022067" datatype="html">
+        <source>Hidden from students with its thread</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">15,19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">44,47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
+          <context context-type="linenumber">167,171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4240555820592657427" datatype="html">
+        <source>The answered post is not loaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">19,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4875116919369575580" datatype="html">
+        <source>No text.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">24,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">53,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5611191327390723611" datatype="html">
+        <source>1 attachment, not shown here</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6155502623437343847" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ item().answered.attachments }}"/> attachments, not shown here </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">59,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2818949455885127061" datatype="html">
+        <source>weight <x id="INTERPOLATION" equiv-text="{{ item().share.toFixed(2) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/conversation-exchange.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9108517559045973678" datatype="html">
+        <source>Direction of ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="489675603982647236" datatype="html">
+        <source>Show reply direction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2175485353720030992" datatype="html">
+        <source>Ignore direction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5156468519661862424" datatype="html">
+        <source>Unit of analysis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">18,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2562531496877210322" datatype="html">
+        <source>Students</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">24,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5279119461312763023" datatype="html">
+        <source>How to read these figures</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">51,54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">53,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8715454300049816337" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ network.coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network.coverage.replies }}"/> replies drawn </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">82,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2395723725871903415" datatype="html">
+        <source> The start of the time range must be before its end. The range above is still the one applied. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">90,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5040216254672229462" datatype="html">
+        <source> Loading the posts of the chosen discussions. Until they arrive, the network below is the one from before the change and cannot be exported. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">95,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2105516299643335777" datatype="html">
+        <source> This network combines <x id="INTERPOLATION" equiv-text="{{ loadedDiscussions().length }}"/> discussions. Every figure, the drawing and the exports count the posts of all of them. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">100,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8988882150895166894" datatype="html">
+        <source> Could not load the latest posts. This network is from <x id="INTERPOLATION" equiv-text="{{ loadedAt().toLocaleTimeString() }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">108,109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="360442571233918486" datatype="html">
+        <source>Could not load the posts of this discussion.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">111,116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5717355661357017349" datatype="html">
+        <source> Try again </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">121,126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaSummaryScope" datatype="html">
+        <source> Summary for the full filtered network (<x id="INTERPOLATION" equiv-text="{{ network.nodes.length }}"/> nodes). </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">142,145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaFocusRemoved" datatype="html">
+        <source> The focused participant is outside the current filters. Showing the full filtered network. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">160,165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaFocusScope" datatype="html">
+        <source> Focus limits the graph and the displayed rows. Their metrics use the full filtered network. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">170,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6811939509746435552" datatype="html">
+        <source>Focused on <x id="INTERPOLATION" equiv-text="{{ focusedLabel() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">189,190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5340997539159976876" datatype="html">
+        <source>Clear focus</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">194,197</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">196,200</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">348,351</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1112328978098428194" datatype="html">
+        <source> The export could not be built from this data, so nothing was saved. The browser console says why. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">215,221</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6993807424733746736" datatype="html">
+        <source>Team or student</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">241,244</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7449023760657244142" datatype="html">
+        <source>Choose one...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">248,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaParticipantActions" datatype="html">
+        <source> Participant actions </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">266,269</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaTiesFor" datatype="html">
+        <source>Ties for <x id="INTERPOLATION" equiv-text="{{ label }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">283,284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaTies" datatype="html">
+        <source>Ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">285,288</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaCloseTies" datatype="html">
+        <source> Close ties </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">289,293</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaNoDisplayedTies" datatype="html">
+        <source> No ties for this participant in the displayed network. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">294,298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaOutgoingTie" datatype="html">
+        <source>Outgoing to <x id="INTERPOLATION" equiv-text="{{ tie.counterpart }}"/> (weight <x id="INTERPOLATION_1" equiv-text="{{ formatWeight(tie.weight) }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">309,311</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaIncomingTie" datatype="html">
+        <source>Incoming from <x id="INTERPOLATION" equiv-text="{{ tie.counterpart }}"/> (weight <x id="INTERPOLATION_1" equiv-text="{{ formatWeight(tie.weight) }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">315,317</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaUndirectedTie" datatype="html">
+        <source>Undirected with <x id="INTERPOLATION" equiv-text="{{ tie.counterpart }}"/> (weight <x id="INTERPOLATION_1" equiv-text="{{ formatWeight(tie.weight) }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">321,323</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaConversationHint" datatype="html">
+        <source> Select a line to read the replies its number counts, or select a team or student to focus on them or read their conversations and ties. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">337,343</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1454365738147076673" datatype="html">
+        <source>Focus</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">353,356</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaViewTies" datatype="html">
+        <source>View ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">358,363</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3023269588756242640" datatype="html">
+        <source>View conversations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">367,371</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7626682059061676315" datatype="html">
+        <source>More figures and table columns</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">385,388</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3121343220869539301" datatype="html">
+        <source>Columns in the table</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">394,396</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8770749919242970819" datatype="html">
+        <source>Time: how soon replies came, threads and growth</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.html</context>
+          <context context-type="linenumber">410,412</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5406504384551717192" datatype="html">
+        <source>Team <x id="workgroupId" equiv-text="node.id"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.ts</context>
+          <context context-type="linenumber">702</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="483327258861320900" datatype="html">
+        <source><x id="name" equiv-text="name"/> (left the class)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.ts</context>
+          <context context-type="linenumber">704</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2739612696002365646" datatype="html">
+        <source>Student <x id="userId" equiv-text="userId"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/discussion-network.component.ts</context>
+          <context context-type="linenumber">709</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1529155245282201173" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ data.a }}"/> replying to <x id="INTERPOLATION_1" equiv-text="{{ data.b }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7673347133612988696" datatype="html">
+        <source>Replies between <x id="INTERPOLATION" equiv-text="{{ data.a }}"/> and <x id="INTERPOLATION_1" equiv-text="{{ data.b }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7902473319480467939" datatype="html">
+        <source> The number on the line, <x id="INTERPOLATION" equiv-text="{{ data.formattedWeight }}"/>, is a weight: a reply with several authors on either side shares its weight of 1 among its lines, so it can differ from the <x id="INTERPOLATION_1" equiv-text="{{ items.length }}"/> replies listed here. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">11,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2107129268613763968" datatype="html">
+        <source> The one reply the number on the line counts, below the post it answered. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">17,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6467711559856536870" datatype="html">
+        <source> The <x id="INTERPOLATION" equiv-text="{{ items.length }}"/> replies the number on the line counts, oldest first, each below the post it answered. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/edge-conversation-dialog.component.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7329683463736701292" datatype="html">
+        <source>n/a</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">1,3</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-table.component.html</context>
+          <context context-type="linenumber">95,97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8582975147870729424" datatype="html">
+        <source>Whole network</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">2,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4006172137850719634" datatype="html">
+        <source>Nodes and edges</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3205746714680750310" datatype="html">
+        <source>Ties divided by n(n - 1) / 2, the pairs of the n nodes; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">14,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6971539038587354423" datatype="html">
+        <source> Density </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">16,21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">24,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5888033228365042208" datatype="html">
+        <source>Edges divided by n(n - 1), the ordered pairs of the n nodes; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">22,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7164948555467579225" datatype="html">
+        <source>Mutual pairs divided by pairs with any tie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">37,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5242439016441341970" datatype="html">
+        <source> Reciprocity (pairs) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">38,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5749813625009830518" datatype="html">
+        <source>Edges that are returned, divided by all edges</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">49,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4039116298719626264" datatype="html">
+        <source> Reciprocity (edges) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">50,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6689231042132220785" datatype="html">
+        <source>Freeman&apos;s centralization of degree with direction ignored, against a star&apos;s (n - 1)(n - 2); not given when the nodes are in more than one period, or a team or student wrote posts in more than one</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">66,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7040260296049292675" datatype="html">
+        <source> Degree centralization </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">68,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1672899765036272107" datatype="html">
+        <source>Freeman&apos;s centralization of binary in-degree; not given when the nodes are in more than one period, or a team or student wrote posts in more than one</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">74,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4328400573540586129" datatype="html">
+        <source> In-degree centralization </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">76,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5623472753834760717" datatype="html">
+        <source>Freeman&apos;s centralization of binary out-degree; not given when the nodes are in more than one period, or a team or student wrote posts in more than one</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">92,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6327228997550230830" datatype="html">
+        <source> Out-degree centralization </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">94,97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4121050879676764622" datatype="html">
+        <source>Each node can reach every other in it along the lines</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">107,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5964059543684092362" datatype="html">
+        <source> Connected components (size of largest) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">108,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6039396194013794536" datatype="html">
+        <source>Connected when direction is ignored</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">114,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4905029720562869665" datatype="html">
+        <source> Weakly connected components (size of largest) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">115,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1652194955486612951" datatype="html">
+        <source>Each node can reach every other in it along the arrows</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">120,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2291936283689218677" datatype="html">
+        <source> Strongly connected components (size of largest) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7273688898694013439" datatype="html">
+        <source>Isolates: nodes with no edge in or out under the current filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">127,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2070705216826021543" datatype="html">
+        <source> Nodes with no counted ties </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">128,132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8508005580438738715" datatype="html">
+        <source>Global clustering coefficient: the share of connected triples that are closed, ignoring direction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">136,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8501375688095840467" datatype="html">
+        <source> Transitivity </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">138,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2499327499372378800" datatype="html">
+        <source>Gini coefficient of how many different nodes each node exchanged replies with</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">153,157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5754986979684595452" datatype="html">
+        <source> Degree inequality (Gini) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">155,160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7157558834303305870" datatype="html">
+        <source>Gini coefficient of how many different nodes replied to each node</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">161,166</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4887243675429744282" datatype="html">
+        <source> In-degree inequality (Gini) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">163,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1203392973204850026" datatype="html">
+        <source>Gini coefficient of how many different nodes each node replied to</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">179,183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3106900595162840990" datatype="html">
+        <source> Out-degree inequality (Gini) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">181,184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7001018762755781821" datatype="html">
+        <source>Undirected modularity of the Louvain communities in the table, with the edge weights; not given when the nodes are in more than one period, since no reply crosses periods</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">197,202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7142171295042968446" datatype="html">
+        <source> Modularity Q </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">199,204</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">207,211</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="96146260667777132" datatype="html">
+        <source>Directed modularity of the Louvain communities in the table, with the edge weights; not given when the nodes are in more than one period, since no reply crosses periods</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">205,211</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2322432646622617998" datatype="html">
+        <source>Average of 1 / distance over every pair with direction ignored, an unreachable pair counting 0; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">223,228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5928999531248790966" datatype="html">
+        <source> Global efficiency </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">225,230</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">233,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7539850290491163830" datatype="html">
+        <source>Average of 1 / distance over every ordered pair, an unreachable pair counting 0; when the nodes are in more than one period, only pairs in the same period; not given when a team or student wrote posts in more than one period</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">231,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3079161449687062667" datatype="html">
+        <source>Longest shortest path inside the largest connected component</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">246,249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5230550058564196381" datatype="html">
+        <source> Diameter of the largest component </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">247,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3517403469347617250" datatype="html">
+        <source>Longest shortest path inside the largest strong component</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">250,253</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4451168264667363825" datatype="html">
+        <source> Diameter of the largest strong component </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">251,255</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2696865541307180853" datatype="html">
+        <source>Pairs (dyad census)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">264,267</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1350345457691997436" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ dyads.mutual }}"/> replied to each other in at least one direction and <x id="INTERPOLATION_1" equiv-text="{{ dyads.null }}"/> not at all, counting only pairs in the same period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">268,271</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4645591017883306743" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ dyads.mutual }}"/> replied both ways, <x id="INTERPOLATION_1" equiv-text="{{ dyads.asymmetric }}"/> one way only, and <x id="INTERPOLATION_2" equiv-text="{{ dyads.null }}"/> not at all, counting only pairs in the same period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">273,277</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="892794699971224957" datatype="html">
+        <source> Not given: some teams or students wrote posts in more than one period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">279,283</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">330,334</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5398412026214361827" datatype="html">
+        <source>Triads (triad census)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">282,284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3373013125449181884" datatype="html">
+        <source> Every set of three, by how many of its three pairs have a tie, with direction ignored. Only sets within one period are counted. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">285,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="283790330882703860" datatype="html">
+        <source> Every set of three, by its numbers of mutual, asymmetric (one-way) and null (absent) pairs, in Holland and Leinhardt&apos;s MAN notation; a letter tells apart types with the same numbers: D down, U up, C cyclic, T transitive. For example 030T is three one-way ties forming a transitive triple. Only sets within one period are counted. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">290,297</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="691376874408821208" datatype="html">
+        <source>No tie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">300,303</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2016815413749369630" datatype="html">
+        <source>1 tie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">301,304</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4081721752027543562" datatype="html">
+        <source>2 ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">302,306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="670673425780566446" datatype="html">
+        <source>3 ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">303,307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="420835052258388257" datatype="html">
+        <source>E-I index by peer group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">333,335</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="252094512616794184" datatype="html">
+        <source>This unit has no peer grouping activity.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">335,338</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9217079541648563139" datatype="html">
+        <source>Peer grouping</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">338,339</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="187206537927658946" datatype="html">
+        <source>Could not load the peer groups.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">347,350</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4486354662229051002" datatype="html">
+        <source>E-I index</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">350,352</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2374021219634816569" datatype="html">
+        <source>, weighted by edge weight</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">356,358</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5057727753784288960" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ ei.external }}"/> ties across groups, <x id="INTERPOLATION_1" equiv-text="{{ ei.internal }}"/> within a group, and <x id="INTERPOLATION_2" equiv-text="{{ ei.excluded }}"/> left out because a node at one end has no known group. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">364,367</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1889246709001592482" datatype="html">
+        <source> Krackhardt and Stern&apos;s E-I (external-internal) index: ties across groups minus ties within, over both. -1 means every tie is within a group and 1 that every tie crosses groups. These are the activity&apos;s peer groups today, which may not be the groups when the posts were written. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">368,373</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2987412065707183265" datatype="html">
+        <source>Loading the peer groups...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-advanced.component.html</context>
+          <context context-type="linenumber">373,376</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4268040476202391201" datatype="html">
+        <source> This browser cannot draw the network. The figures below are still complete. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">3,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6500061599200357251" datatype="html">
+        <source>Zoom in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="944767796496567082" datatype="html">
+        <source>Zoom out</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">33,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8990949149277394983" datatype="html">
+        <source>Reset zoom and position</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">42,45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">44,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5145650614609531079" datatype="html">
+        <source> Hold Ctrl (Command on a Mac) and scroll to zoom the network. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.html</context>
+          <context context-type="linenumber">69,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="935797500101146847" datatype="html">
+        <source>Exit full screen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4088802997354529592" datatype="html">
+        <source>Full screen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-canvas.component.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaGexfStudentScope" datatype="html">
+        <source> Student network, full filtered scope (<x id="INTERPOLATION" equiv-text="{{ network.nodes.length }}"/> nodes). Keeps reply direction. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaGexfTeamScope" datatype="html">
+        <source> Team network, full filtered scope (<x id="INTERPOLATION" equiv-text="{{ network.nodes.length }}"/> nodes). Keeps reply direction. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3735047757774208687" datatype="html">
+        <source>Graph Exchange XML Format (GEXF) file for Gephi: one edge per ordered pair, with its total weight</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">35,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6281869999403596682" datatype="html">
+        <source>Gephi, static (GEXF)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">38,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3050628425804305427" datatype="html">
+        <source>Graph Exchange XML Format (GEXF) file for Gephi, with each edge&apos;s weight over time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">48,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3138042665842393020" datatype="html">
+        <source>Gephi, over time (GEXF)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">51,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="539390744988130886" datatype="html">
+        <source>Everything for analysis (ZIP)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">62,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaZipScope" datatype="html">
+        <source> Both units, full filtered network (<x id="INTERPOLATION" equiv-text="{{ units.teams.nodes.length }}"/> team nodes and <x id="INTERPOLATION_1" equiv-text="{{ units.students.nodes.length }}"/> student nodes). Keeps reply direction. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">65,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8418248283501106031" datatype="html">
+        <source>Include student names and user IDs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">82,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6887163243364544529" datatype="html">
+        <source>Include student names and workgroup IDs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">84,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8405697362825651325" datatype="html">
+        <source> The exports are unavailable while posts are loading or after they could not be loaded. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">92,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="374518860374476535" datatype="html">
+        <source> With names included, the full export also holds the names and the user, workgroup and post IDs of both units. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">97,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4769590492147576867" datatype="html">
+        <source> The dynamic file and the full export record when each reply was saved, so anyone who can see this discussion can match their nodes to teams or students. Treat them as identifying even with pseudonyms. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-export-menu.component.html</context>
+          <context context-type="linenumber">102,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7429658664069664876" datatype="html">
+        <source> Leave out hidden posts </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">9,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2250471954276402817" datatype="html">
+        <source> Only authors the students chose </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">18,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1928592809074703758" datatype="html">
+        <source>Combine with other discussions in this unit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3577943665450274463" datatype="html">
+        <source> The posts of the chosen discussions are pooled into one network. A post that more than one of them shows, because one discussion shows another&apos;s posts, counts once, and each reply keeps the discussion it was posted in. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">26,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1162488030216012560" datatype="html">
+        <source>This unit has no other discussion.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">41,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5495676136158732653" datatype="html">
+        <source>Time range</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9041916926429456356" datatype="html">
+        <source>Posts saved from</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">48,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3728790658220941003" datatype="html">
+        <source>until, not including,</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">59,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4517691647545108767" datatype="html">
+        <source> Apply </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">77,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="76916807006649934" datatype="html">
+        <source> Whole discussion </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">81,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2724617114800319276" datatype="html">
+        <source> Count only the teams or students active in this range </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">92,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2089664007511741031" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ untimed() }}"/> posts have no save time and are left out while a time range is set. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-filters.component.html</context>
+          <context context-type="linenumber">96,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8361734696663361125" datatype="html">
+        <source> How to read these figures </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">10,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6036193518908718030" datatype="html">
+        <source> Each circle is a team. An arrow from one team to another means the first replied to a post or comment by the second, and the line is thicker the more often it did. A circle is larger the more replies it received; with direction ignored, the more it sent and received. Circles of one color reply to each other more than to the rest of the class. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">25,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9208711117840805777" datatype="html">
+        <source> Each circle is a student. An arrow from one student to another means the first replied to a post or comment by the second, and the line is thicker the more often it did. A circle is larger the more replies it received; with direction ignored, the more it sent and received. Circles of one color reply to each other more than to the rest of the class. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">32,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaIsolateGuide" datatype="html">
+        <source> A circle without lines has no counted reply ties in the current scope. Check its post count and reply coverage before interpreting it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">39,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaReadingPatterns" datatype="html">
+        <source> A circle that many arrows point to represents a participant classmates respond to often. A few thick lines show that many replies occurred within a few pairs. Use Time to compare the start of the discussion with its end. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">43,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3047293816240224499" datatype="html">
+        <source> The figures describe who replied to whom, not the quality of what was written. Read the posts before drawing conclusions about a student. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">48,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2321135484853949852" datatype="html">
+        <source>More about these figures</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">53,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1749528378274096622" datatype="html">
+        <source> Every figure, the drawing and the exports count only posts saved in this range. A reply in it can answer a post from before it. Only the teams or students who posted in the range, or were answered in it by a reply drawn as a tie, are in the network, so density and the other figures describe those taking part and cannot be compared between ranges with different participants. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">57,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8822006061664131555" datatype="html">
+        <source> Every figure, the drawing and the exports count only posts saved in this range. A reply in it can answer a post from before it. Every team or student of the whole discussion stays in the network; one that neither posted nor was replied to in the range has zero posts, replies and ties. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">65,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7918419200563959019" datatype="html">
+        <source> Posts saved before students chose their authors are credited to no student, instead of to the only member of their team today. Compare with this unchecked to see how much the student network rests on that inference; the team network does not change. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">74,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2019920046980605040" datatype="html">
+        <source> In this data the team and student networks are the same, so only one is shown. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">81,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7651288527726731870" datatype="html">
+        <source> For <x id="INTERPOLATION" equiv-text="{{ studentAuthorship().studentsWithInferredPosts }}"/> of these students, some posts are credited to them only because they are the one member of their team today, not because the post recorded who wrote it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">85,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1734557058517200431" datatype="html">
+        <source> Each line joins two teams that replied to each other in either direction, and its number is their replies both ways. Drawn from <x id="INTERPOLATION" equiv-text="{{ network().coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.replies }}"/> replies. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">94,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7773708088373586160" datatype="html">
+        <source> Each line joins two students when either wrote a reply to a post the other wrote, and its number is their replies both ways. A reply with several authors on either side shares its weight of 1 among its lines. Drawn from <x id="INTERPOLATION" equiv-text="{{ network().coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.replies }}"/> replies. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">100,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3430693602557129711" datatype="html">
+        <source> With direction ignored, reciprocity, hub and authority scores and the out-degree figures do not apply, and every other figure on screen is computed on the undirected network. The exports still keep the direction of every reply. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">107,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7397365152747486516" datatype="html">
+        <source> Arrows point from the team that replied to the team it answered. Drawn from <x id="INTERPOLATION" equiv-text="{{ network().coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.replies }}"/> replies. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">115,118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2624842624228161534" datatype="html">
+        <source> Arrows point from each student who wrote a reply to each student, other than themselves, who wrote the post it answered. A reply with several authors on either side shares its weight of 1 among its arrows. Drawn from <x id="INTERPOLATION" equiv-text="{{ network().coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.replies }}"/> replies. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">122,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5930482236868905205" datatype="html">
+        <source> Who wrote the posts shown: <x id="INTERPOLATION" equiv-text="{{ network().authorship.postSources.recorded }}"/> chosen by the students when posting, <x id="INTERPOLATION_1" equiv-text="{{ network().authorship.postSources.inferred }}"/> saved before then and credited to no student, and <x id="INTERPOLATION_2" equiv-text="{{ network().authorship.postSources.invalid + network().authorship.postSources.unknown }}"/> not known. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">130,135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2263199566631115399" datatype="html">
+        <source> Who wrote the posts shown: <x id="INTERPOLATION" equiv-text="{{ network().authorship.postSources.recorded }}"/> chosen by the students when posting, <x id="INTERPOLATION_1" equiv-text="{{ network().authorship.postSources.inferred }}"/> taken from today&apos;s one-member teams, and <x id="INTERPOLATION_2" equiv-text="{{ network().authorship.postSources.invalid + network().authorship.postSources.unknown }}"/> not known. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">138,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2971487191129720525" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ network().authorship.withinTeam }}"/> of the drawn replies answer a post submitted by the same team, which the team network leaves out. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">147,149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6197988591823525936" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ network().coverage.replies - network().coverage.withDirectTarget }}"/> replies do not record which post they answer, such as those posted before the platform recorded it. Each is drawn as a reply to the top-level post of its thread. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">154,157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6808869681278215945" datatype="html">
+        <source> Also not drawn: <x id="INTERPOLATION" equiv-text="{{ network().coverage.selfReplies }}"/> replies to the team&apos;s own post, <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.unresolved }}"/> whose answered post is missing, malformed, unsubmitted, in another thread or period, or has no team, and <x id="INTERPOLATION_2" equiv-text="{{ network().coverage.hidden }}"/> left out as hidden. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">165,170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1813342028662860695" datatype="html">
+        <source> Also not drawn: <x id="INTERPOLATION" equiv-text="{{ network().coverage.selfReplies }}"/> replies written by one student alone to a post that student alone wrote, <x id="INTERPOLATION_1" equiv-text="{{ network().authorship.replierUnknown + network().authorship.targetUnknown }}"/> where who wrote the reply or the answered post is not known, <x id="INTERPOLATION_2" equiv-text="{{ network().coverage.unresolved }}"/> whose answered post is missing, malformed, unsubmitted, in another thread or period, or has no team, and <x id="INTERPOLATION_3" equiv-text="{{ network().coverage.hidden }}"/> left out as hidden. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">181,189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2974083687672413462" datatype="html">
+        <source> These figures rest on the <x id="INTERPOLATION" equiv-text="{{ network().coverage.counted }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ network().coverage.replies }}"/> replies drawn. A tie can be missing because a post is hidden, the post a reply answers cannot be found, or its authors are not known. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">192,195</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4245389068153245182" datatype="html">
+        <source> More than one period is shown. Each reply is counted within the period it was posted in, and each team or student in the period of its posts, so density counts only pairs in the same period, and centralization, modularity and the hub and authority scores are given only for one period at a time. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">199,206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8601616458815783613" datatype="html">
+        <source>What the full export holds</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">207,209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="431567368109172206" datatype="html">
+        <source> The full export holds both units, team and student, computed from the posts and filters shown now: every reply as an event, each reply&apos;s share of the student edges, a table of nodes for each unit, a table of whole-network figures, the E-I index and the peer groups for each peer grouping activity, metadata describing every column, and the static and dynamic GEXF files. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-reading-guide.component.html</context>
+          <context context-type="linenumber">209,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4583661526350417559" datatype="html">
+        <source>Density</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8675350889021849430" datatype="html">
+        <source>Of all the pairs of teams, the share that replied to each other in either direction.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8942018682954294846" datatype="html">
+        <source>Definition of density</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">33,36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">46,49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">58,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6110010766833971043" datatype="html">
+        <source>Of all the pairs of students, the share that replied to each other in either direction.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8235996323909788214" datatype="html">
+        <source>Of all the reply ties possible between teams, counting each direction separately, the share that exist.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">44,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6823547206951195434" datatype="html">
+        <source>Of all the reply ties possible between students, counting each direction separately, the share that exist.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">56,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8327182650290799745" datatype="html">
+        <source>Reciprocity (pairs)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">76,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6559123440316666135" datatype="html">
+        <source>Of the pairs who interacted, the share who replied in both directions.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">81,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="121090850120945229" datatype="html">
+        <source>Definition of reciprocity (pairs)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">83,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4164008069251069273" datatype="html">
+        <source>Teams with no counted ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">95,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5833435845452191589" datatype="html">
+        <source>Teams with no reply drawn in or out under these filters. This does not mean they took no part.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">100,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1481992815991542207" datatype="html">
+        <source>Definition of teams with no counted ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">102,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5127759839878749095" datatype="html">
+        <source>Students with no counted ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">108,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5515021231434008505" datatype="html">
+        <source>Students with no reply drawn in or out under these filters. This does not mean they took no part.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">113,115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8204245004929227543" datatype="html">
+        <source>Definition of students with no counted ties</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">115,118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="887309574051309225" datatype="html">
+        <source>Inequality in number of contacts (Gini)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">133,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7856731203542549386" datatype="html">
+        <source>Whether ties are concentrated on a few teams: the Gini coefficient of how many different teams each team exchanged replies with. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">139,141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1667578111463011716" datatype="html">
+        <source>Definition of inequality in number of contacts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">141,144</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">153,156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8679742484274088475" datatype="html">
+        <source>Whether ties are concentrated on a few students: the Gini coefficient of how many different students each student exchanged replies with. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">151,153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9110901843137025491" datatype="html">
+        <source>Inequality in number of repliers (Gini)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">160,163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2628540628906193312" datatype="html">
+        <source>Whether being replied to by different teams is concentrated on a few. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">166,168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8264613574225964500" datatype="html">
+        <source>Definition of inequality in number of repliers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">168,171</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">180,183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8820091663746317690" datatype="html">
+        <source>Whether being replied to by different students is concentrated on a few. 0 is even, and it rises toward 1 the more it is concentrated. It does not measure how much anyone wrote.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">178,180</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2030453426911272816" datatype="html">
+        <source>Centralization of contacts (degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">199,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3046889291351522027" datatype="html">
+        <source>Freeman&apos;s degree centralization with direction ignored: how close the network is to a star, in which one team or student is tied to all the others and no one else has a tie. 0 when all have equally many contacts, 1 for a star.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">204,206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6068542368152278369" datatype="html">
+        <source>Definition of centralization of contacts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">206,209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7997837957030909231" datatype="html">
+        <source>Centralization of repliers (in-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">212,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8414134274170815219" datatype="html">
+        <source>Freeman&apos;s in-degree centralization: how close the network is to everyone replying to one team or student and no one else being replied to. 0 when all are replied to by equally many, 1 for a star.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">217,219</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1390205229295914049" datatype="html">
+        <source>Definition of centralization of repliers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">219,222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="334038125957018591" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ metrics().periodConflicts }}"/> of them wrote posts in more than one period, usually after moving during the discussion, so they belong to no single period; hidden posts count here even when they are left out. Density, efficiency, centralization and the censuses are not given; choose one period to see them. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">230,234</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3417702651698917479" datatype="html">
+        <source>Fewer than <x id="INTERPOLATION" equiv-text="{{ threshold }}"/> teams: treat these figures as indicative only.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">240,242</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="958398594742794935" datatype="html">
+        <source>Fewer than <x id="INTERPOLATION" equiv-text="{{ threshold }}"/> students: treat these figures as indicative only.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-summary.component.html</context>
+          <context context-type="linenumber">245,247</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="538265820207704233" datatype="html">
+        <source> Hub and authority scores need at least one tie. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-table.component.html</context>
+          <context context-type="linenumber">5,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5695364759440618512" datatype="html">
+        <source> Hub and authority scores are not shown: for this network they are not unique, so any one set of values would be arbitrary. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-table.component.html</context>
+          <context context-type="linenumber">10,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8534827874640282927" datatype="html">
+        <source> Hub and authority scores are not shown: the calculation did not settle within its iteration limit, because the two largest eigenvalues are too close. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-table.component.html</context>
+          <context context-type="linenumber">16,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6138994860250312779" datatype="html">
+        <source> Hub and authority scores are not shown for more than one period: no reply crosses from one period to another, so they would rank only the period with the strongest ties. Choose one period to see them. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-table.component.html</context>
+          <context context-type="linenumber">22,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2855495459578238879" datatype="html">
+        <source>How soon replies came</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">1,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5531323402917258998" datatype="html">
+        <source> Of the <x id="INTERPOLATION" equiv-text="{{ overall.count }}"/> replies with a known target and save times, half came within <x id="INTERPOLATION_1" equiv-text="{{ duration(overall.median) }}"/> of the post they answer (the median), and the middle half between <x id="INTERPOLATION_2" equiv-text="{{ duration(overall.q1) }}"/> and <x id="INTERPOLATION_3" equiv-text="{{ duration(overall.q3) }}"/> (the first and third quartiles). </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">4,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1855320276705643196" datatype="html">
+        <source> This includes replies the network does not draw, such as a reply to a post by the same team. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">9,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8077698505107671275" datatype="html">
+        <source> No reply has a valid, non-negative reply latency under these filters. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">13,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8256773714677144984" datatype="html">
+        <source> Left out: <x id="INTERPOLATION" equiv-text="{{ latency().missingTime }}"/> with no save time, and <x id="INTERPOLATION_1" equiv-text="{{ latency().negative }}"/> saved before the post they answer, which a clock difference between devices can cause. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">18,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4087415243688428109" datatype="html">
+        <source>Replies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">32,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6723383211174802747" datatype="html">
+        <source>Median</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">33,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1270396521382422775" datatype="html">
+        <source>First to third quartile; the interquartile range is their difference. Linear interpolation (numpy default, R type 7)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">37,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5218754316299998695" datatype="html">
+        <source> Middle half </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">39,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7221448465561846145" datatype="html">
+        <source>Threads</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="384056595226770510" datatype="html">
+        <source> Threads: <x id="INTERPOLATION" equiv-text="{{ threads().threads }}"/>. Replies per thread: median <x id="INTERPOLATION_1" equiv-text="{{ size.median | number: &apos;1.0-1&apos; }}"/>, middle half <x id="INTERPOLATION_2" equiv-text="{{ size.q1 | number: &apos;1.0-1&apos; }}"/> to <x id="INTERPOLATION_3" equiv-text="{{ size.q3 | number: &apos;1.0-1&apos; }}"/>, largest <x id="INTERPOLATION_4" equiv-text="{{ size.max }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">59,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5261898771074224874" datatype="html">
+        <source>No post to show.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">64,67</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">105,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7548410915088085985" datatype="html">
+        <source> Reply depth, where 1 is a reply to the top-level post: median <x id="INTERPOLATION" equiv-text="{{ depth.median | number: &apos;1.0-1&apos; }}"/>, deepest <x id="INTERPOLATION_1" equiv-text="{{ depth.max }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">68,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8646880458645976239" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ threads().depthUnknown }}"/> replies have no depth because their chain up to the top-level post breaks: a post in it cannot be found, was not submitted, or is in another thread or period, or the chain loops. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">74,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5329910552780656877" datatype="html">
+        <source>How the network grew</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8050672808623169502" datatype="html">
+        <source> With direction ignored, a pair that replied either way is one tie. Density over the whole class divides by every pair of the network&apos;s teams or students in the same period, so moments and ranges can be compared. Density over those active so far divides only by pairs of those who had posted or had a tie by then, so it starts high for that reason alone. Neither is given when a team or student wrote posts in more than one period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">90,97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7617682202186063897" datatype="html">
+        <source> Density over the whole class divides by every ordered pair of the network&apos;s teams or students in the same period, so moments and ranges can be compared. Density over those active so far divides only by pairs of those who had posted or had a tie by then, so it starts high for that reason alone. Neither is given when a team or student wrote posts in more than one period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">98,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9174478967456296562" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ growth().untimed }}"/> posts have no save time and are not on the timeline. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.html</context>
+          <context context-type="linenumber">109,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5946091885353648817" datatype="html">
+        <source>Replies posted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4345305044530962982" datatype="html">
+        <source>Replies drawn</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9142580501115839012" datatype="html">
+        <source>Teams that posted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6515030986982561923" datatype="html">
+        <source>Students who posted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1074767574871704702" datatype="html">
+        <source>Teams with a tie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7054389167757159319" datatype="html">
+        <source>Students with a tie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3518155783822575687" datatype="html">
+        <source>Density over the whole class</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7950262755932174754" datatype="html">
+        <source>Density over those active so far</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8422802127330105764" datatype="html">
+        <source>under a minute</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">174</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1913550668122548665" datatype="html">
+        <source><x id="minutes" equiv-text="totalMinutes"/> min</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5386830330928988903" datatype="html">
+        <source><x id="hours" equiv-text="hours"/> h</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1479266778526359598" datatype="html">
+        <source><x id="hours" equiv-text="hours"/> h <x id="minutes" equiv-text="minutes"/> min</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="78841588764067393" datatype="html">
+        <source><x id="days" equiv-text="days"/> d</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2628409162065888126" datatype="html">
+        <source><x id="days" equiv-text="days"/> d <x id="hours" equiv-text="hours"/> h</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/network-time.component.ts</context>
+          <context context-type="linenumber">189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="469594243686314266" datatype="html">
+        <source>PageRank</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="256754240569781703" datatype="html">
+        <source>PageRank weighted by edge weight (replies for teams, shares of replies for students), damping factor 0.85</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4264902153698606902" datatype="html">
+        <source>Hub</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5752623489752588990" datatype="html">
+        <source>Hub score from HITS (hyperlink-induced topic search), weighted: high for those who reply to good authorities</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7742170938659151211" datatype="html">
+        <source>Authority</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6844935199290524659" datatype="html">
+        <source>Authority score from HITS (hyperlink-induced topic search), weighted: high for those replied to by good hubs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6625336799500497770" datatype="html">
+        <source>Closeness in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2743907578881992883" datatype="html">
+        <source>Harmonic closeness: sum of 1 / distance from every node that can reach this one</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4312072720161650497" datatype="html">
+        <source>Closeness</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2437107739111986326" datatype="html">
+        <source>Harmonic closeness ignoring direction: sum of 1 / distance to every node it can reach</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="376346222234711521" datatype="html">
+        <source>Closeness out</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5313337543168186201" datatype="html">
+        <source>Harmonic closeness: sum of 1 / distance to every node this one can reach</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discussionNetwork.column.constraint" datatype="html">
+        <source>Constraint</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1014535142072927378" datatype="html">
+        <source>Burt&apos;s constraint, ignoring direction: high when a node has few contacts or its contacts are tied to each other; 1 for a node with a single contact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3522203240577118640" datatype="html">
+        <source>Effective size</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2425589944288644777" datatype="html">
+        <source>Burt&apos;s effective size, ignoring direction: the number of contacts less the average number of ties each contact has to the others</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="399452750240383200" datatype="html">
+        <source>Coreness</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5697959610656152689" datatype="html">
+        <source>The largest k for which the node is in the k-core, the largest group in which everyone has at least k contacts inside it, ignoring direction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8703044834833617748" datatype="html">
+        <source>Clustering</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7928929452345173244" datatype="html">
+        <source>Local clustering coefficient: share of the node&apos;s pairs of contacts that are tied to each other, ignoring direction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4743123803348894145" datatype="html">
+        <source>Showing posts saved from <x id="start" equiv-text="at(window.start)"/> until <x id="end" equiv-text="at(window.end)"/>, not including the end.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4075102216311187147" datatype="html">
+        <source>Showing posts saved from <x id="start" equiv-text="at(window.start)"/> on.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8941602862099991954" datatype="html">
+        <source>Showing posts saved before <x id="end" equiv-text="at(window.end)"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6464217601347741685" datatype="html">
+        <source>Showing the whole discussion.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/networkView.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="262668079318322199" datatype="html">
+        <source>Conversations of <x id="INTERPOLATION" equiv-text="{{ data.label }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaParticipantConversationScope" datatype="html">
+        <source> Counted replies for this participant across the full filtered network. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">4,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6836797031091210152" datatype="html">
+        <source>Group the replies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">9,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1771179026866008250" datatype="html">
+        <source>Replied or replied by</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">14,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7296494602256908004" datatype="html">
+        <source>By student</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7133219900594763152" datatype="html">
+        <source>By team</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">19,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2635772480038090422" datatype="html">
+        <source>Which replies to show</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3508136742314700920" datatype="html">
+        <source>No replies here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.html</context>
+          <context context-type="linenumber">50,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8599932805412419468" datatype="html">
+        <source>All replies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1664220521671645462" datatype="html">
+        <source>Replies by <x id="name" equiv-text="this.data.label"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6636829287027914159" datatype="html">
+        <source>Replies to <x id="name" equiv-text="this.data.label"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/node-conversation-dialog.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaColumnDefinition" datatype="html">
+        <source>Definition of <x id="column" equiv-text="label"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaCommunityColumn" datatype="html">
+        <source>Community</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7136356901886626134" datatype="html">
+        <source>Community found by the Louvain method; not a peer group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="416784529257955329" datatype="html">
+        <source>Community found by the Louvain method with direction ignored; not a peer group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaTeamColumnHelp" datatype="html">
+        <source>A team of students. Select one to see only its replies in the network.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1199882264645870301" datatype="html">
+        <source>Posts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2850753839751729392" datatype="html">
+        <source>Posts and replies the team submitted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3399612327069693511" datatype="html">
+        <source>Replied to</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5606075243246779118" datatype="html">
+        <source>Number of different teams this team replied to (out-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3913856552026371153" datatype="html">
+        <source>Replied by</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3557659560582052988" datatype="html">
+        <source>Number of different teams that replied to this team (in-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5112219202332078084" datatype="html">
+        <source>Replies out</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7604167415911080455" datatype="html">
+        <source>Replies this team wrote to other teams (weighted out-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5138918467982027301" datatype="html">
+        <source>Replies in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4115516956319772772" datatype="html">
+        <source>Replies other teams wrote to this team (weighted in-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5332220930877962031" datatype="html">
+        <source>Betweenness</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2267606765422589202" datatype="html">
+        <source>Betweenness centrality: for each ordered pair (s, t) of other teams, the share of shortest directed reply paths from s to t that pass through this team, summed; unweighted, not normalized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5945986349492910662" datatype="html">
+        <source>Contacts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6600556097546192606" datatype="html">
+        <source>Number of different teams this team replied to or was replied to by (degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4139667500871829808" datatype="html">
+        <source>Replies exchanged</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6148607140464309230" datatype="html">
+        <source>Replies between this team and other teams, both ways (weighted degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2010743947431710609" datatype="html">
+        <source>Betweenness centrality ignoring direction: for each pair of other teams, the share of shortest paths between them that pass through this team, summed; unweighted, not normalized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snaStudentColumnHelp" datatype="html">
+        <source>A student. Select one to see only their replies in the network.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3200360164292081938" datatype="html">
+        <source>Posts and replies this student is recorded or inferred as an author of</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1275964168235546389" datatype="html">
+        <source>Number of different students this student replied to (out-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2244769721023615780" datatype="html">
+        <source>Number of different students who replied to this student (in-degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="801518845387794958" datatype="html">
+        <source>Replies this student wrote to other students (weighted out-degree); a reply with several authors on either side counts as a share</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7689132107812744588" datatype="html">
+        <source>Replies other students wrote to this student (weighted in-degree); a reply with several authors on either side counts as a share</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="320844193211190947" datatype="html">
+        <source>Betweenness centrality: for each ordered pair (s, t) of other students, the share of shortest directed reply paths from s to t that pass through this student, summed; unweighted, not normalized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="941293860476729159" datatype="html">
+        <source>Number of different students this student replied to or was replied to by (degree)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3453335554444865600" datatype="html">
+        <source>Replies between this student and other students, both ways (weighted degree); a reply with several authors on either side counts as a share</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8638521980295220512" datatype="html">
+        <source>Betweenness centrality ignoring direction: for each pair of other students, the share of shortest paths between them that pass through this student, summed; unweighted, not normalized</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/classroomMonitor/discussion-network/view/table-headers.ts</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8313145553257511938" datatype="html">
@@ -19346,15 +21731,25 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
           <context context-type="linenumber">4</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6160972322896689559" datatype="html">
-        <source>Discussion</source>
+      <trans-unit id="6193238841287195586" datatype="html">
+        <source>Written by</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/DiscussionInfo.ts</context>
-          <context context-type="linenumber">6</context>
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/author-picker/author-picker.component.ts</context>
+          <context context-type="linenumber">14,17</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="4546565282278928204" datatype="html">
+        <source>Who wrote this post</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/components/discussion/DiscussionInfo.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/author-picker/author-picker.component.ts</context>
+          <context context-type="linenumber">17,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6770082649088281453" datatype="html">
+        <source> Choose who wrote this before sending it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/author-picker/author-picker.component.ts</context>
+          <context context-type="linenumber">29,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1412436253746963115" datatype="html">
@@ -19372,7 +21767,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">117,118</context>
+          <context context-type="linenumber">123,124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3308519205068715103" datatype="html">
@@ -19383,7 +21778,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">124,126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6724243278406717774" datatype="html">
@@ -19394,7 +21789,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">123,125</context>
+          <context context-type="linenumber">129,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1369373375954052598" datatype="html">
@@ -19405,7 +21800,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">155,160</context>
+          <context context-type="linenumber">161,166</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6159543550097070213" datatype="html">
@@ -19416,7 +21811,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">181,185</context>
+          <context context-type="linenumber">187,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3681514094143393882" datatype="html">
@@ -19427,7 +21822,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
-          <context context-type="linenumber">23,26</context>
+          <context context-type="linenumber">24,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6729002202138071313" datatype="html">
@@ -19442,7 +21837,7 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
-          <context context-type="linenumber">33,34</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8396748173614828322" datatype="html">
@@ -19453,46 +21848,96 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
-          <context context-type="linenumber">37,38</context>
+          <context context-type="linenumber">38,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1410061077038345346" datatype="html">
         <source>Comment hidden because parent post is hidden.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">112,115</context>
+          <context context-type="linenumber">118,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3208793939943994267" datatype="html">
         <source>This comment is hidden from students.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1877738603549884080" datatype="html">
         <source>Are you sure you want to hide this content?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.ts</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8186667027058635380" datatype="html">
         <source>Are you sure you want to show this content?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response-teacher/class-response-teacher.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4502286564339177240" datatype="html">
+        <source>Reply</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
+          <context context-type="linenumber">89,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="189861158609674899" datatype="html">
         <source>Add Comment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
-          <context context-type="linenumber">75,78</context>
+          <context context-type="linenumber">129,132</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
-          <context context-type="linenumber">77,80</context>
+          <context context-type="linenumber">131,134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2739974825578387530" datatype="html">
+        <source> Your team&apos;s member list could not be loaded, so posts cannot be sent. Reload the page to try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.html</context>
+          <context context-type="linenumber">155,161</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.html</context>
+          <context context-type="linenumber">68,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3840039279425082668" datatype="html">
+        <source>Reply to <x id="name" equiv-text="reply.usernames"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.ts</context>
+          <context context-type="linenumber">222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4084262627125694462" datatype="html">
+        <source>Replying to @<x id="name" equiv-text="target.post.usernames"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.ts</context>
+          <context context-type="linenumber">292</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6353850078130102900" datatype="html">
+        <source>Replying to a comment not shown here</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.ts</context>
+          <context context-type="linenumber">293</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.ts</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6001028757283284163" datatype="html">
+        <source>The comment this replies to is no longer shown</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/class-response/class-response.component.ts</context>
+          <context context-type="linenumber">301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1890646438581310837" datatype="html">
@@ -19519,25 +21964,62 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
           <context context-type="linenumber">27,31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2238868477778318576" datatype="html">
+        <source> Students can reply to classmates&apos; comments, not only to posts
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
+          <context context-type="linenumber">36,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3109965817099925374" datatype="html">
+        <source>Most levels of replies (a reply to the post is level 1)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
+          <context context-type="linenumber">40,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1663405184469203191" datatype="html">
+        <source>From <x id="INTERPOLATION" equiv-text="{{ minMaxReplyDepth }}"/> to <x id="INTERPOLATION_1" equiv-text="{{ maxMaxReplyDepth }}"/>, default <x id="INTERPOLATION_2" equiv-text="{{ defaultMaxReplyDepth }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
+          <context context-type="linenumber">50,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3261923716272348038" datatype="html">
+        <source> When a team posts, it ticks the members who wrote it
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
+          <context context-type="linenumber">62,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="709290808173706385" datatype="html">
+        <source> A team of two or more cannot send a post or reply until it ticks at least one member. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
+          <context context-type="linenumber">66,71</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2457662137860481241" datatype="html">
         <source>Classroom Presentation Settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
-          <context context-type="linenumber">32,34</context>
+          <context context-type="linenumber">72,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6385981381258250921" datatype="html">
         <source>Default Presentation Prompt</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">76,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8294713557657174548" datatype="html">
         <source>Here are some of your classmates&apos; posts. Pick one to discuss with your partner.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-authoring/discussion-authoring.component.html</context>
-          <context context-type="linenumber">41,46</context>
+          <context context-type="linenumber">81,86</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/teacher-presentation/teacher-presentation-dialog/teacher-presentation-dialog.component.ts</context>
@@ -19562,21 +22044,21 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></source>
         <source>Add picture</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.html</context>
-          <context context-type="linenumber">70,73</context>
+          <context context-type="linenumber">84,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7138371398727152365" datatype="html">
         <source> Post </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.html</context>
-          <context context-type="linenumber">84,87</context>
+          <context context-type="linenumber">98,101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3210146777760299474" datatype="html">
         <source><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
-          <context context-type="linenumber">275</context>
+          <context context-type="linenumber">360</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3484984238852181071" datatype="html">

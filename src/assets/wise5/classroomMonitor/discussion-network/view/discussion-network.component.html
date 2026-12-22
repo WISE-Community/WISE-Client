@@ -1,0 +1,421 @@
+<div class="sna-toolbar">
+  <div class="flex flex-wrap items-center gap-2">
+    <mat-button-toggle-group
+      hideSingleSelectionIndicator
+      class="direction"
+      aria-label="Direction of ties"
+      i18n-aria-label
+      [value]="directed() ? 'directed' : 'undirected'"
+      (change)="setDirected($event.value === 'directed')"
+    >
+      <mat-button-toggle value="directed" i18n>Show reply direction</mat-button-toggle>
+      <mat-button-toggle value="undirected" i18n>Ignore direction</mat-button-toggle>
+    </mat-button-toggle-group>
+    @if (sameNetwork() === false && studentUnitOffered()) {
+      <mat-button-toggle-group
+        hideSingleSelectionIndicator
+        class="unit"
+        aria-label="Unit of analysis"
+        i18n-aria-label
+        [value]="unit()"
+        (change)="setUnit($event.value)"
+      >
+        <mat-button-toggle value="team" i18n>Teams</mat-button-toggle>
+        <mat-button-toggle value="student" i18n>Students</mat-button-toggle>
+      </mat-button-toggle-group>
+    }
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      matButton
+      class="filters-toggle"
+      [class.active]="filtersOpen()"
+      [attr.aria-expanded]="filtersOpen()"
+      [attr.aria-controls]="idPrefix + '-filters'"
+      (click)="filtersOpen.set(!filtersOpen())"
+      #filtersToggle
+    >
+      <mat-icon>filter_list</mat-icon>
+      <ng-container i18n>Filters</ng-container>
+      @if (activeFilters() > 0) {
+        <span class="filter-count">{{ activeFilters() }}</span>
+      }
+    </button>
+    <button
+      matIconButton
+      class="help-toggle"
+      [class.active]="helpOpen()"
+      [attr.aria-expanded]="helpOpen()"
+      [attr.aria-controls]="idPrefix + '-help'"
+      [disabled]="network() == null"
+      aria-label="How to read these figures"
+      i18n-aria-label
+      matTooltip="How to read these figures"
+      i18n-matTooltip
+      (click)="helpOpen.set(!helpOpen())"
+      #helpToggle
+    >
+      <mat-icon>help_outline</mat-icon>
+    </button>
+  </div>
+</div>
+<network-filters
+  #filters
+  [open]="filtersOpen()"
+  [idPrefix]="idPrefix"
+  [nodeId]="nodeId()"
+  [componentId]="componentId()"
+  [offerRecordedOnly]="offerRecordedOnly()"
+  [untimed]="untimed()"
+  [(excludeHidden)]="excludeHidden"
+  [(recordedAuthorsOnly)]="recordedAuthorsOnly"
+  [(activeOnly)]="activeOnly"
+  (activeOnlyChange)="revalidateFocus()"
+  [(timeWindow)]="timeWindow"
+  (timeWindowChange)="revalidateFocus()"
+  [(combined)]="combined"
+  (close)="closeFilters()"
+/>
+<div class="sna-status mat-body-2 secondary-text">
+  @if (network(); as network) {
+    <span class="drawn-count" i18n>
+      {{ network.coverage.counted }} of {{ network.coverage.replies }} replies drawn
+    </span>
+  }
+  <span class="applied-window">{{ appliedWindow() }}</span>
+</div>
+<!-- Outside the filter panel, so the teacher still sees it after closing the panel -->
+@if (filters.windowError()) {
+  <p class="warn mat-body-2 window-error" role="alert" i18n>
+    The start of the time range must be before its end. The range above is still the one applied.
+  </p>
+}
+@if (combining()) {
+  <p class="mat-body-2 secondary-text combining-note" role="status" i18n>
+    Loading the posts of the chosen discussions. Until they arrive, the network below is the one
+    from before the change and cannot be exported.
+  </p>
+} @else if (loadedDiscussions().length > 1) {
+  <p class="mat-body-2 secondary-text combined-note" i18n>
+    This network combines {{ loadedDiscussions().length }} discussions. Every figure, the drawing
+    and the exports count the posts of all of them.
+  </p>
+}
+@if (failed()) {
+  <p class="warn mat-body-2" role="alert">
+    @if (loadedAt()) {
+      <ng-container i18n>
+        Could not load the latest posts. This network is from {{ loadedAt().toLocaleTimeString() }}.
+      </ng-container>
+    } @else {
+      <ng-container i18n>Could not load the posts of this discussion.</ng-container>
+    }
+    <button
+      mat-button
+      type="button"
+      class="retry-load"
+      [disabled]="loading()"
+      (click)="retry()"
+      i18n
+    >
+      Try again
+    </button>
+  </p>
+}
+@if (network(); as network) {
+  <network-reading-guide
+    [network]="network"
+    [whole]="shownAnalysis()?.whole"
+    [directed]="directed()"
+    [timeWindow]="timeWindow()"
+    [activeOnly]="activeOnly()"
+    [recordedAuthorsOnly]="recordedAuthorsOnly()"
+    [sameNetwork]="sameNetwork()"
+    [studentAuthorship]="studentAuthorship()"
+    [open]="helpOpen()"
+    [idPrefix]="idPrefix"
+    (close)="closeHelp()"
+  />
+  @if (shownAnalysis(); as analysis) {
+    @if (selected() != null) {
+      <p class="mat-body-2 secondary-text summary-scope" i18n="@@snaSummaryScope">
+        Summary for the full filtered network ({{ network.nodes.length }} nodes).
+      </p>
+    }
+    <network-summary
+      [metrics]="analysis.whole"
+      [unit]="network.unit"
+      [counted]="network.coverage.counted"
+      [replies]="network.coverage.replies"
+    />
+  }
+} @else if (!failed()) {
+  <p class="mat-body-2 secondary-text" i18n="@@snaLoading">
+    Loading the social network analysis...
+  </p>
+}
+<div role="status" class="focus-status">
+  @if (focusRemoved()) {
+    <p class="mat-body-2" i18n="@@snaFocusRemoved">
+      The focused participant is outside the current filters. Showing the full filtered network.
+    </p>
+  }
+</div>
+@if (!fullscreen()) {
+  <ng-container [ngTemplateOutlet]="focusScope" />
+}
+<ng-template #focusScope>
+  @if (selected() != null) {
+    <p class="mat-body-2 secondary-text focus-scope" i18n="@@snaFocusScope">
+      Focus limits the graph and the displayed rows. Their metrics use the full filtered network.
+    </p>
+  }
+</ng-template>
+<network-canvas
+  #canvas
+  [network]="shown()"
+  [positions]="positions()"
+  [metrics]="metrics()"
+  [directed]="directed()"
+  [labels]="nodeLabels()"
+  [focused]="selected()"
+  (nodeClick)="openNodeMenu($event)"
+  (edgeClick)="openConversation($event.from, $event.to)"
+  (fullscreenChange)="closeConversation()"
+>
+  @if (selected() != null) {
+    <p class="focus-label mat-body-2">
+      <mat-icon aria-hidden="true">center_focus_strong</mat-icon>
+      <ng-container i18n>Focused on {{ focusedLabel() }}</ng-container>
+    </p>
+    <button
+      matIconButton
+      class="clear-focus"
+      aria-label="Clear focus"
+      i18n-aria-label
+      matTooltip="Clear focus"
+      i18n-matTooltip
+      (click)="clearFocus()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+  <!-- Where a click on a node opens its menu -->
+  <span
+    class="menu-anchor"
+    aria-hidden="true"
+    [style.left.px]="menuAnchor().x"
+    [style.top.px]="menuAnchor().y"
+    [matMenuTriggerFor]="nodeMenu"
+    #graphMenuTrigger
+  ></span>
+  <!-- Inside the frame, so an export started in full screen can still say it failed -->
+  @if (exporter.exportFailed()) {
+    <p class="warn mat-body-2 export-error" role="alert" i18n>
+      The export could not be built from this data, so nothing was saved. The browser console says
+      why.
+    </p>
+  }
+  <network-export-menu
+    #exporter
+    graphControl
+    [network]="network()"
+    [analysis]="analysis()"
+    [units]="units()"
+    [loaded]="loaded()"
+    [options]="unitsOptions()"
+    [context]="exportContext()"
+    [unavailable]="exportUnavailable()"
+    [componentId]="componentId()"
+    [canViewStudentNames]="canViewStudentNames()"
+    [allowIdentified]="allowIdentified"
+    [label]="labelOf"
+    [peerGroupings]="peerGroupings"
+    [idPrefix]="idPrefix"
+  />
+  @if (fullscreen()) {
+    <!-- The table's names sit outside the frame, so full screen brings its own way to a node -->
+    <div class="fullscreen-panel">
+      <ng-container [ngTemplateOutlet]="focusScope" />
+      <label class="mat-body-2">
+        <ng-container i18n>Team or student</ng-container>
+        <select
+          #participantPicker
+          class="node-picker"
+          [value]="pickerParticipant() ?? ''"
+          (change)="pickParticipant(participantPicker.value)"
+        >
+          <option value="" i18n>Choose one...</option>
+          @for (row of rows(); track row.id) {
+            <option [value]="row.id">{{ row.label }}</option>
+          }
+        </select>
+      </label>
+      <button
+        #pickerActions
+        mat-button
+        class="picker-actions"
+        [matMenuTriggerFor]="nodeMenu"
+        [matMenuTriggerData]="{
+          id: pickerParticipant(),
+          opener: pickerActionsElement()?.nativeElement
+        }"
+        [disabled]="!nodeLabels().has(pickerParticipant())"
+        i18n="@@snaParticipantActions"
+      >
+        Participant actions
+      </button>
+      <ng-container [ngTemplateOutlet]="tiePanel" />
+      <ng-container [ngTemplateOutlet]="nodeHint" />
+    </div>
+  }
+</network-canvas>
+@if (!fullscreen()) {
+  <ng-container [ngTemplateOutlet]="nodeHint" />
+  <ng-container [ngTemplateOutlet]="tiePanel" />
+}
+<ng-template #tiePanel>
+  @if (tieParticipant()) {
+    <section class="tie-panel" [attr.aria-labelledby]="idPrefix + '-tie-title'">
+      <div class="flex items-center flex-wrap">
+        <h3 class="tie-panel-title mat-body-2" tabindex="-1" [id]="idPrefix + '-tie-title'">
+          @if (tieParticipantLabel(); as label) {
+            <span i18n="@@snaTiesFor">Ties for {{ label }}</span>
+          } @else {
+            <span i18n="@@snaTies">Ties</span>
+          }
+        </h3>
+        <button mat-button class="tie-panel-close" (click)="closeTies()" i18n="@@snaCloseTies">
+          Close ties
+        </button>
+      </div>
+      @if (ties().length === 0) {
+        <p class="mat-body-2 secondary-text" i18n="@@snaNoDisplayedTies">
+          No ties for this participant in the displayed network.
+        </p>
+      } @else {
+        <ul>
+          @for (tie of ties(); track tie.source + '>' + tie.target) {
+            <li>
+              <button
+                mat-button
+                class="tie-entry"
+                aria-haspopup="dialog"
+                (click)="openConversation(tie.source, tie.target, $any($event.currentTarget))"
+              >
+                @switch (tie.direction) {
+                  @case ('outgoing') {
+                    <span i18n="@@snaOutgoingTie"
+                      >Outgoing to {{ tie.counterpart }} (weight
+                      {{ formatWeight(tie.weight) }})</span
+                    >
+                  }
+                  @case ('incoming') {
+                    <span i18n="@@snaIncomingTie"
+                      >Incoming from {{ tie.counterpart }} (weight
+                      {{ formatWeight(tie.weight) }})</span
+                    >
+                  }
+                  @default {
+                    <span i18n="@@snaUndirectedTie"
+                      >Undirected with {{ tie.counterpart }} (weight
+                      {{ formatWeight(tie.weight) }})</span
+                    >
+                  }
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</ng-template>
+<ng-template #nodeHint>
+  @if (network()?.edges.length > 0) {
+    <p class="mat-body-2 secondary-text conversation-hint" i18n="@@snaConversationHint">
+      Select a line to read the replies its number counts, or select a team or student to focus on
+      them or read their conversations and ties.
+    </p>
+  }
+</ng-template>
+<mat-menu #nodeMenu="matMenu" class="sna-node-menu">
+  <ng-template matMenuContent let-id="id" let-opener="opener">
+    <p class="node-menu-heading mat-body-2">{{ nodeLabels().get(id) }}</p>
+    @if (selected() === id) {
+      <button mat-menu-item class="node-clear-focus" (click)="clearFocus()">
+        <mat-icon>filter_center_focus</mat-icon>
+        <span i18n>Clear focus</span>
+      </button>
+    } @else {
+      <button mat-menu-item class="node-focus" (click)="focus(id)">
+        <mat-icon>center_focus_strong</mat-icon>
+        <span i18n>Focus</span>
+      </button>
+    }
+    <button mat-menu-item class="node-ties" (click)="showTies(id, opener)">
+      <mat-icon>timeline</mat-icon>
+      <span i18n="@@snaViewTies">View ties</span>
+    </button>
+    <button
+      mat-menu-item
+      class="node-conversations"
+      aria-haspopup="dialog"
+      (click)="openNodeConversation(id)"
+    >
+      <mat-icon>forum</mat-icon>
+      <span i18n>View conversations</span>
+    </button>
+  </ng-template>
+</mat-menu>
+@if (rows().length > 0) {
+  <network-table
+    [rows]="rows()"
+    [headers]="headers()"
+    [columns]="tableColumns()"
+    [directed]="directed()"
+    [hits]="shownAnalysis()?.hits"
+    [selected]="selected()"
+    [nodeMenu]="nodeMenu"
+  />
+}
+@if (network(); as network) {
+  @if (shownAnalysis(); as analysis) {
+    <details class="advanced" (toggle)="advancedOpen.set($any($event.target).open)">
+      <summary class="mat-body-2" i18n>More figures and table columns</summary>
+      @if (advancedOpen()) {
+        <network-advanced
+          [analysis]="analysis"
+          [unit]="network.unit"
+          [workgroupOfStudent]="workgroupOfStudent()"
+          [peerGroupings]="peerGroupings"
+          [loadedAt]="loadedAt()"
+        />
+        <h4 class="mat-subtitle-2" i18n>Columns in the table</h4>
+        <div class="flex flex-wrap gap-2 columns">
+          @for (column of availableColumns(); track column.key) {
+            <mat-checkbox
+              [checked]="shownColumns().includes(column)"
+              (change)="toggleColumn(column, $event.checked)"
+              [title]="columnTitle(column)"
+            >
+              {{ columnLabel(column) }}
+            </mat-checkbox>
+          }
+        </div>
+      }
+    </details>
+  }
+  <details class="time" (toggle)="timeOpen.set($any($event.target).open)">
+    <summary class="mat-body-2" i18n>Time: how soon replies came, threads and growth</summary>
+    @if (timeOpen() && scope(); as scope) {
+      <network-time
+        [scope]="scope"
+        [undirected]="!directed()"
+        [network]="network"
+        [unit]="network.unit"
+        [labels]="nodeLabels()"
+      />
+    }
+  </details>
+}

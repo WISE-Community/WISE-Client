@@ -24,63 +24,127 @@
         </div>
       </button>
     </div>
-    <div>
-      <div class="flex gap-2 items-center flex-wrap mb-2 mx-2 pt-2">
-        <h3 class="mat-body-1" i18n>Question Summaries</h3>
+    <ng-template #summaries>
+      <div>
+        <div class="flex gap-2 items-center flex-wrap mb-2 mx-2 pt-2">
+          <h3 class="mat-body-1" i18n>Question Summaries</h3>
+          @if (summariesVisible) {
+            <a href="#" class="mat-caption" (click)="toggleSummaries($event)" i18n>Hide</a>
+          } @else {
+            <a href="#" class="mat-caption" (click)="toggleSummaries($event)" i18n>Show</a>
+          }
+        </div>
         @if (summariesVisible) {
-          <a href="#" class="mat-caption" (click)="toggleSummaries($event)" i18n>Hide</a>
-        } @else {
-          <a href="#" class="mat-caption" (click)="toggleSummaries($event)" i18n>Show</a>
+          <div class="mat-elevation-z1 app-background rounded-md mt-4 mb-2">
+            <mat-tab-group
+              [selectedIndex]="selectedComponent.value"
+              (selectedIndexChange)="selectSummary($event)"
+              mat-stretch-tabs="false"
+              animationDuration="0"
+            >
+              @for (component of components; track component; let i = $index) {
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    {{ i + 1 }}.&nbsp;
+                    <mat-icon class="mat-18">{{ getComponentTypeIcon(component.type) }}</mat-icon>
+                    &nbsp;{{ getComponentTypeLabel(component.type) }}
+                    @if (component.tags?.includes('!important')) {
+                      &nbsp;<mat-icon
+                        color="primary"
+                        matTooltip="Bookmarked activity"
+                        matTooltipPosition="above"
+                        i18n-matTooltip
+                        >bookmark</mat-icon
+                      >
+                    }
+                  </ng-template>
+                  <ng-template matTabContent>
+                    <component-summary
+                      [component]="component"
+                      [node]="node"
+                      [periodId]="periodId"
+                    />
+                  </ng-template>
+                </mat-tab>
+              }
+            </mat-tab-group>
+          </div>
         }
       </div>
-      @if (summariesVisible) {
-        <div class="mat-elevation-z1 app-background rounded-md mt-4 mb-2">
-          <mat-tab-group
-            [selectedIndex]="selectedComponent.value"
-            (selectedIndexChange)="selectSummary($event)"
-            mat-stretch-tabs="false"
-            animationDuration="0"
-          >
-            @for (component of components; track component; let i = $index) {
-              <mat-tab>
-                <ng-template mat-tab-label>
-                  {{ i + 1 }}.&nbsp;
-                  <mat-icon class="mat-18">{{ getComponentTypeIcon(component.type) }}</mat-icon>
-                  &nbsp;{{ getComponentTypeLabel(component.type) }}
-                  @if (component.tags?.includes('!important')) {
-                    &nbsp;<mat-icon
-                      color="primary"
-                      matTooltip="Bookmarked activity"
-                      matTooltipPosition="above"
-                      i18n-matTooltip
-                      >bookmark</mat-icon
-                    >
-                  }
-                </ng-template>
-                <ng-template matTabContent>
-                  <component-summary [component]="component" [node]="node" [periodId]="periodId" />
-                </ng-template>
-              </mat-tab>
-            }
-          </mat-tab-group>
-        </div>
-      }
-    </div>
-    <div class="flex gap-2 items-center flex-wrap mt-4 mb-2 mx-2">
-      <h3 class="mat-body-1" i18n>Class Responses</h3>
+    </ng-template>
+    <ng-template #classResponses>
+      <div class="flex gap-2 items-center flex-wrap mt-4 mb-2 mx-2">
+        <h3 class="mat-body-1" i18n>Class Responses</h3>
+        @if (classResponsesVisible) {
+          <filter-components
+            [components]="components"
+            [selectedComponents]="visibleComponents"
+            (componentsChange)="setVisibleComponents($event)"
+          />
+          <a href="#" class="mat-caption" (click)="toggleClassResponses($event)" i18n>Hide</a>
+        } @else {
+          <a href="#" class="mat-caption" (click)="toggleClassResponses($event)" i18n>Show</a>
+        }
+      </div>
       @if (classResponsesVisible) {
-        <filter-components
-          [components]="components"
-          [selectedComponents]="visibleComponents"
-          (componentsChange)="setVisibleComponents($event)"
-        />
-        <a href="#" class="mat-caption" (click)="toggleClassResponses($event)" i18n>Hide</a>
-      } @else {
-        <a href="#" class="mat-caption" (click)="toggleClassResponses($event)" i18n>Show</a>
+        <node-class-responses class="block mb-16" [node]="node" [components]="visibleComponents" />
       }
-    </div>
-    @if (classResponsesVisible) {
-      <node-class-responses class="block mb-16" [node]="node" [components]="visibleComponents" />
+    </ng-template>
+    <!-- The summaries cover every component of the step, so switching to one Discussion's network
+         leaves them in place -->
+    <ng-container [ngTemplateOutlet]="summaries" />
+    @if (discussionComponents.length > 0) {
+      <mat-tab-group
+        class="mt-4"
+        mat-stretch-tabs="false"
+        animationDuration="0"
+        [preserveContent]="true"
+        [(selectedIndex)]="selectedView"
+      >
+        <mat-tab label="Class Responses" i18n-label>
+          <ng-container [ngTemplateOutlet]="classResponses" />
+        </mat-tab>
+        <mat-tab label="Social Network Analysis" i18n-label="@@socialNetworkAnalysisTab">
+          <ng-template matTabContent>
+            <div class="mat-elevation-z1 app-background rounded-md mt-4 mb-16 p-4">
+              @if (discussionComponents.length > 1) {
+                <mat-form-field appearance="outline" class="mb-2" subscriptSizing="dynamic">
+                  <mat-label i18n>Discussion</mat-label>
+                  <mat-select
+                    [value]="selectedDiscussion"
+                    (selectionChange)="selectedDiscussion = $event.value"
+                  >
+                    @for (discussion of discussionComponents; track discussion.id) {
+                      <mat-option [value]="discussion">
+                        {{ components.indexOf(discussion) + 1 }}.
+                        {{ getComponentTypeLabel(discussion.type) }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+              <!-- One instance per Discussion, so a reload never shows the previous one's network -->
+              @for (discussion of [selectedDiscussion]; track node.id + '/' + discussion.id) {
+                @defer (on immediate) {
+                  <discussion-network
+                    [nodeId]="node.id"
+                    [componentId]="discussion.id"
+                    [componentContent]="discussion"
+                    [periodId]="periodId"
+                    [active]="selectedView === 1"
+                  />
+                } @loading {
+                  <p class="mat-body-2 secondary-text" i18n="@@snaLoading">
+                    Loading the social network analysis...
+                  </p>
+                }
+              }
+            </div>
+          </ng-template>
+        </mat-tab>
+      </mat-tab-group>
+    } @else {
+      <ng-container [ngTemplateOutlet]="classResponses" />
     }
   </div>
 </div>

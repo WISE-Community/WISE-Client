@@ -19,7 +19,13 @@
               "rxjs/internal/BehaviorSubject",
               "canvg",
               "webfontloader",
-              "compute-covariance"
+              "compute-covariance",
+              "events",
+              "graphology-communities-louvain",
+              "graphology-layout-forceatlas2",
+              "graphology-metrics/centrality/betweenness",
+              "graphology-utils/is-graph",
+              "sigma/utils"
             ],
             "aot": true,
             "outputPath": {

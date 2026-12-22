@@ -1,0 +1,217 @@
+<section
+  [id]="idPrefix() + '-help'"
+  class="sna-panel reading-notes"
+  [hidden]="!open()"
+  [attr.aria-labelledby]="idPrefix() + '-help-heading'"
+  (keydown.escape)="close.emit()"
+>
+  <div class="panel-header">
+    <h4 [id]="idPrefix() + '-help-heading'" class="mat-subtitle-2 panel-heading" i18n>
+      How to read these figures
+    </h4>
+    <button
+      matIconButton
+      class="help-close"
+      aria-label="Close"
+      i18n-aria-label
+      (click)="close.emit()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="reading-guide mat-body-2">
+    @if (network().unit === 'team') {
+      <p i18n>
+        Each circle is a team. An arrow from one team to another means the first replied to a post
+        or comment by the second, and the line is thicker the more often it did. A circle is larger
+        the more replies it received; with direction ignored, the more it sent and received. Circles
+        of one color reply to each other more than to the rest of the class.
+      </p>
+    } @else {
+      <p i18n>
+        Each circle is a student. An arrow from one student to another means the first replied to a
+        post or comment by the second, and the line is thicker the more often it did. A circle is
+        larger the more replies it received; with direction ignored, the more it sent and received.
+        Circles of one color reply to each other more than to the rest of the class.
+      </p>
+    }
+    <p i18n="@@snaIsolateGuide">
+      A circle without lines has no counted reply ties in the current scope. Check its post count
+      and reply coverage before interpreting it.
+    </p>
+    <p i18n="@@snaReadingPatterns">
+      A circle that many arrows point to represents a participant classmates respond to often. A few
+      thick lines show that many replies occurred within a few pairs. Use Time to compare the start
+      of the discussion with its end.
+    </p>
+    <p class="secondary-text" i18n>
+      The figures describe who replied to whom, not the quality of what was written. Read the posts
+      before drawing conclusions about a student.
+    </p>
+  </div>
+  <details class="more-notes">
+    <summary class="mat-body-2" i18n>More about these figures</summary>
+    @if (!wholeDiscussion()) {
+      @if (activeOnly()) {
+        <p class="mat-body-2 secondary-text window-note" i18n>
+          Every figure, the drawing and the exports count only posts saved in this range. A reply in
+          it can answer a post from before it. Only the teams or students who posted in the range,
+          or were answered in it by a reply drawn as a tie, are in the network, so density and the
+          other figures describe those taking part and cannot be compared between ranges with
+          different participants.
+        </p>
+      } @else {
+        <p class="mat-body-2 secondary-text window-note" i18n>
+          Every figure, the drawing and the exports count only posts saved in this range. A reply in
+          it can answer a post from before it. Every team or student of the whole discussion stays
+          in the network; one that neither posted nor was replied to in the range has zero posts,
+          replies and ties.
+        </p>
+      }
+    }
+    @if (recordedAuthorsOnly()) {
+      <p class="mat-body-2 secondary-text recorded-only-note" i18n>
+        Posts saved before students chose their authors are credited to no student, instead of to
+        the only member of their team today. Compare with this unchecked to see how much the student
+        network rests on that inference; the team network does not change.
+      </p>
+    }
+    @if (sameNetwork()) {
+      <p class="mat-body-2 secondary-text same-network" i18n>
+        In this data the team and student networks are the same, so only one is shown.
+      </p>
+      @if (studentAuthorship()?.studentsWithInferredPosts > 0) {
+        <p class="mat-body-2 secondary-text" i18n>
+          For {{ studentAuthorship().studentsWithInferredPosts }} of these students, some posts are
+          credited to them only because they are the one member of their team today, not because the
+          post recorded who wrote it.
+        </p>
+      }
+    }
+    @if (!directed()) {
+      @if (network().unit === 'team') {
+        <p class="mat-body-2 secondary-text undirected-lines" i18n>
+          Each line joins two teams that replied to each other in either direction, and its number
+          is their replies both ways. Drawn from {{ network().coverage.counted }} of
+          {{ network().coverage.replies }} replies.
+        </p>
+      } @else {
+        <p class="mat-body-2 secondary-text undirected-lines" i18n>
+          Each line joins two students when either wrote a reply to a post the other wrote, and its
+          number is their replies both ways. A reply with several authors on either side shares its
+          weight of 1 among its lines. Drawn from {{ network().coverage.counted }} of
+          {{ network().coverage.replies }} replies.
+        </p>
+      }
+      <p class="mat-body-2 secondary-text undirected-note" i18n>
+        With direction ignored, reciprocity, hub and authority scores and the out-degree figures do
+        not apply, and every other figure on screen is computed on the undirected network. The
+        exports still keep the direction of every reply.
+      </p>
+    }
+    @if (network().unit === 'team') {
+      @if (directed()) {
+        <p class="mat-body-2 secondary-text" i18n>
+          Arrows point from the team that replied to the team it answered. Drawn from
+          {{ network().coverage.counted }} of {{ network().coverage.replies }} replies.
+        </p>
+      }
+    } @else {
+      @if (directed()) {
+        <p class="mat-body-2 secondary-text" i18n>
+          Arrows point from each student who wrote a reply to each student, other than themselves,
+          who wrote the post it answered. A reply with several authors on either side shares its
+          weight of 1 among its arrows. Drawn from {{ network().coverage.counted }} of
+          {{ network().coverage.replies }} replies.
+        </p>
+      }
+      @if (recordedAuthorsOnly()) {
+        <p class="mat-body-2 secondary-text authorship" i18n>
+          Who wrote the posts shown: {{ network().authorship.postSources.recorded }} chosen by the
+          students when posting, {{ network().authorship.postSources.inferred }} saved before then
+          and credited to no student, and
+          {{ network().authorship.postSources.invalid + network().authorship.postSources.unknown }}
+          not known.
+        </p>
+      } @else {
+        <p class="mat-body-2 secondary-text authorship" i18n>
+          Who wrote the posts shown: {{ network().authorship.postSources.recorded }} chosen by the
+          students when posting, {{ network().authorship.postSources.inferred }} taken from today's
+          one-member teams, and
+          {{ network().authorship.postSources.invalid + network().authorship.postSources.unknown }}
+          not known.
+        </p>
+      }
+      @if (network().authorship.withinTeam > 0) {
+        <p class="mat-body-2 secondary-text" i18n>
+          {{ network().authorship.withinTeam }} of the drawn replies answer a post submitted by the
+          same team, which the team network leaves out.
+        </p>
+      }
+    }
+    @if (network().coverage.replies > network().coverage.withDirectTarget) {
+      <p class="mat-body-2 secondary-text untargeted" i18n>
+        {{ network().coverage.replies - network().coverage.withDirectTarget }} replies do not record
+        which post they answer, such as those posted before the platform recorded it. Each is drawn
+        as a reply to the top-level post of its thread.
+      </p>
+    }
+    @if (network().unit === 'team') {
+      @if (
+        network().coverage.selfReplies + network().coverage.unresolved + network().coverage.hidden >
+        0
+      ) {
+        <p class="mat-body-2 secondary-text" i18n>
+          Also not drawn: {{ network().coverage.selfReplies }} replies to the team's own post,
+          {{ network().coverage.unresolved }} whose answered post is missing, malformed,
+          unsubmitted, in another thread or period, or has no team, and
+          {{ network().coverage.hidden }} left out as hidden.
+        </p>
+      }
+    } @else {
+      @if (
+        network().coverage.selfReplies +
+          network().authorship.replierUnknown +
+          network().authorship.targetUnknown +
+          network().coverage.unresolved +
+          network().coverage.hidden >
+        0
+      ) {
+        <p class="mat-body-2 secondary-text not-drawn" i18n>
+          Also not drawn: {{ network().coverage.selfReplies }} replies written by one student alone
+          to a post that student alone wrote,
+          {{ network().authorship.replierUnknown + network().authorship.targetUnknown }} where who
+          wrote the reply or the answered post is not known,
+          {{ network().coverage.unresolved }} whose answered post is missing, malformed,
+          unsubmitted, in another thread or period, or has no team, and
+          {{ network().coverage.hidden }} left out as hidden.
+        </p>
+      }
+    }
+    <p class="mat-body-2 secondary-text coverage" i18n>
+      These figures rest on the {{ network().coverage.counted }} of {{ network().coverage.replies }}
+      replies drawn. A tie can be missing because a post is hidden, the post a reply answers cannot
+      be found, or its authors are not known.
+    </p>
+    @if (whole(); as whole) {
+      @if (whole.multiPeriod && whole.periodConflicts === 0) {
+        <p class="mat-body-2 secondary-text multi-period" i18n>
+          More than one period is shown. Each reply is counted within the period it was posted in,
+          and each team or student in the period of its posts, so density counts only pairs in the
+          same period, and centralization, modularity and the hub and authority scores are given
+          only for one period at a time.
+        </p>
+      }
+    }
+    <details class="export-contents">
+      <summary class="mat-body-2" i18n>What the full export holds</summary>
+      <p class="mat-body-2 secondary-text suite-note" i18n>
+        The full export holds both units, team and student, computed from the posts and filters
+        shown now: every reply as an event, each reply's share of the student edges, a table of
+        nodes for each unit, a table of whole-network figures, the E-I index and the peer groups for
+        each peer grouping activity, metadata describing every column, and the static and dynamic
+        GEXF files.
+      </p>
+    </details>
+  </details>
+</section>
