@@ -94,6 +94,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
   ngOnInit(): void {
     super.ngOnInit();
     this.renderDiscussion();
+    this.registerStudentWorkReceivedListener();
     this.subscriptions.add(
       this.annotationService.annotationReceived$.subscribe((annotation) => {
         // handle inappropriate flag annotations in real-time by re-rendering the discussion
@@ -193,7 +194,6 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
       }
     }
     this.disableComponentIfNecessary();
-    this.registerStudentWorkReceivedListener();
     this.broadcastDoneRenderingComponent();
   }
 
