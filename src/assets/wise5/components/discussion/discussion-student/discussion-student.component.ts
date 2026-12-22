@@ -8,6 +8,7 @@ import {
   ViewEncapsulation
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Observable, Subscription } from 'rxjs';
 import { applyMasonry } from '../../../common/dom/dom';
 import { generateRandomKey } from '../../../common/string/string';
 import { AnnotationService } from '../../../services/annotationService';
@@ -56,7 +57,9 @@ import { ClassResponse } from '../class-response/class-response.component';
 export class DiscussionStudent extends ComponentStudent implements AfterViewInit, OnDestroy {
   classResponses: any[] = [];
   componentStateIdReplyingTo: number;
+  private classmateResponsesRead: Subscription;
   private masonryResizeObserver: ResizeObserver;
+  private postsAddedSinceRead: any[] = [];
   @ViewChild('newPost', { read: ElementRef, static: false }) newPostRef: ElementRef<HTMLElement>;
   newResponse: string = '';
   @ViewChild('postsGrid', { static: false }) postsGridRef: ElementRef<HTMLElement>;
@@ -127,6 +130,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
 
   override ngOnDestroy(): void {
     super.ngOnDestroy();
+    this.classmateResponsesRead?.unsubscribe();
     this.masonryResizeObserver?.disconnect();
   }
 
@@ -372,7 +376,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
           (this.isWorkFromThisComponent(componentState) ||
             this.isFromConnectedComponent(componentState)) &&
           this.isWorkFromClassmate(componentState) &&
-          this.retrievedClassmateResponses
+          (this.retrievedClassmateResponses || this.isReadingClassmateResponses())
         ) {
           this.addClassResponse(componentState);
         }
@@ -387,21 +391,34 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
   getClassmateResponsesFromComponents(components: any[] = []): void {
     const runId = this.configService.getRunId();
     const periodId = this.getPeriodId();
-    this.discussionService
-      .getClassmateResponsesFromComponents(runId, periodId, components)
-      .subscribe((response: any) =>
-        this.setClassResponses(response.studentWork, response.annotations)
-      );
+    this.readClassmateResponses(
+      this.discussionService.getClassmateResponsesFromComponents(runId, periodId, components)
+    );
   }
 
   getClassmateResponses(): void {
     const runId = this.configService.getRunId();
     const periodId = this.getPeriodId();
-    this.discussionService
-      .getClassmateResponses(runId, periodId, this.nodeId, this.componentId)
-      .subscribe((response: any) =>
-        this.setClassResponses(response.studentWork, response.annotations)
-      );
+    this.readClassmateResponses(
+      this.discussionService.getClassmateResponses(runId, periodId, this.nodeId, this.componentId)
+    );
+  }
+
+  private readClassmateResponses(read: Observable<any>): void {
+    this.classmateResponsesRead?.unsubscribe();
+    this.postsAddedSinceRead = [];
+    this.classmateResponsesRead = read.subscribe((response: any) => {
+      const postsAddedSinceRead = this.postsAddedSinceRead;
+      this.setClassResponses(response.studentWork, response.annotations);
+      postsAddedSinceRead
+        .filter((post) => this.responsesMap[post.id] == null)
+        .forEach((post) => this.addClassResponse(post));
+      this.postsAddedSinceRead = [];
+    });
+  }
+
+  private isReadingClassmateResponses(): boolean {
+    return this.classmateResponsesRead != null && !this.classmateResponsesRead.closed;
   }
 
   submitButtonClicked() {
@@ -525,6 +542,9 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
 
   addClassResponse(componentState: any): void {
     if (componentState.studentData.isSubmit) {
+      if (this.isReadingClassmateResponses()) {
+        this.postsAddedSinceRead.push(componentState);
+      }
       this.discussionService.setUsernames(
         componentState,
         this.workgroupId,
