@@ -1625,7 +1625,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
           <context context-type="linenumber">1,3</context>
         </context-group>
-        <target state="needs-translation">Choose the step(s) that you want to import, then select Submit.</target>
+        <target state="translated">インポートしたいステップを選択し、「送信」を選択してください。</target>
       </trans-unit>
       <trans-unit id="6185770667065820066" datatype="html">
         <source>Selected unit: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></source>
@@ -1637,7 +1637,7 @@
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
           <context context-type="linenumber">3,4</context>
         </context-group>
-        <target state="needs-translation">Selected unit: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></target>
+        <target state="translated">選択されたユニット: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></target>
       </trans-unit>
       <trans-unit id="5797440030734460198" datatype="html">
         <source>Preview Unit</source>
@@ -3593,7 +3593,7 @@
           <context context-type="sourcefile">src/app/forgot/student/abstract-forgot-student-password.component.ts</context>
           <context context-type="linenumber">21</context>
         </context-group>
-        <target state="needs-translation">You have entered an incorrect answer too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">誤った回答が規定回数を超えて入力されました。セキュリティ上の理由により、10分間はパスワードを変更できないようにロックされます。10分が経過した後、「生徒用パスワードを忘れた場合」のページに戻って再度お試しいただくか、先生にパスワードの変更を依頼してください。</target>
       </trans-unit>
       <trans-unit id="6582573664846559511" datatype="html">
         <source>Change Password</source>
@@ -4121,7 +4121,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">108</context>
         </context-group>
-        <target state="needs-translation">You have submitted an invalid verification code too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, you can try again.</target>
+        <target state="translated">無効な認証コードが規定回数を超えて入力されました。セキュリティ上の理由により、10分間はパスワードを変更できないようにロックされます。10分経過後に、再度お試しください。</target>
       </trans-unit>
       <trans-unit id="243316711119938992" datatype="html">
         <source>The server has encountered an error and was unable to send you an email. Please try again. If the error continues to occur, please contact us.</source>
@@ -4129,7 +4129,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">111</context>
         </context-group>
-        <target state="needs-translation">The server has encountered an error and was unable to send you an email. Please try again. If the error continues to occur, please contact us.</target>
+        <target state="translated">サーバーでエラーが発生し、メールを送信できませんでした。もう一度お試しください。エラーが解消されない場合は、お問い合わせください。</target>
       </trans-unit>
       <trans-unit id="5039419845796169233" datatype="html">
         <source>Email Sent</source>
@@ -4145,7 +4145,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-username-complete/forgot-teacher-username-complete.component.html</context>
           <context context-type="linenumber">5,8</context>
         </context-group>
-        <target state="needs-translation"> Your username has been sent to your email. Once you have received your username, you can use the button below to sign in. </target>
+        <target state="translated"> ユーザー名がメールで送信されました。ユーザー名を確認したら、下のボタンからサインインしてください。 </target>
       </trans-unit>
       <trans-unit id="3524867010032834126" datatype="html">
         <source>We did not find a WISE account associated with that email. Please make sure you have typed your email address correctly.</source>
@@ -4153,7 +4153,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-username/forgot-teacher-username.component.ts</context>
           <context context-type="linenumber">87</context>
         </context-group>
-        <target state="needs-translation">We did not find a WISE account associated with that email. Please make sure you have typed your email address correctly.</target>
+        <target state="translated">そのメールアドレスに関連付けられたWISEアカウントは見つかりませんでした。メールアドレスが正しく入力されているかご確認ください。</target>
       </trans-unit>
       <trans-unit id="3305550971863645938" datatype="html">
         <source>The server has encountered an error and was unable to send an email to you. Please try again. If the error continues to occur, please contact us.</source>
