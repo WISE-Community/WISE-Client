@@ -11,6 +11,7 @@ import { StudentTeacherCommonServicesModule } from '../../../../../../app/studen
 import { VLEProjectService } from '../../../../vle/vleProjectService';
 import { of } from 'rxjs';
 import { RunInfo } from '../../../../../../app/student/run-info';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 const mockIcon = { type: 'font', fontSet: 'material-icons', fontName: 'help', color: '#000000' };
 const nodeId1 = 'node1';
@@ -135,5 +136,118 @@ describe('StepSelectComponent', () => {
   it('should format progress tooltip correctly', () => {
     const tooltip = (component as any).getProgressTooltip('group1');
     expect(tooltip).toBe('50% completed (1/2 steps)');
+  });
+});
+
+describe('StepSelectComponent when the project is parsed again', () => {
+  const project = (suffix: string) => ({
+    metadata: { title: 'p' },
+    startGroupId: 'group0',
+    startNodeId: 'node1',
+    nodes: [
+      {
+        id: 'group0',
+        type: 'group',
+        title: 'Root' + suffix,
+        startId: 'group1',
+        ids: ['group1'],
+        transitionLogic: { transitions: [] }
+      },
+      {
+        id: 'group1',
+        type: 'group',
+        title: 'Unit' + suffix,
+        startId: 'node1',
+        ids: ['node1', 'node2'],
+        transitionLogic: { transitions: [] }
+      },
+      {
+        id: 'node1',
+        type: 'node',
+        title: 'StepOne' + suffix,
+        components: [],
+        constraints: [],
+        transitionLogic: { transitions: [] }
+      },
+      {
+        id: 'node2',
+        type: 'node',
+        title: 'StepTwo' + suffix,
+        components: [],
+        constraints: [],
+        transitionLogic: { transitions: [] }
+      }
+    ],
+    inactiveNodes: [],
+    constraints: []
+  });
+  let projectService: VLEProjectService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        StepSelectComponent,
+        StudentTeacherCommonServicesModule,
+        MockComponent(NodeIconComponent)
+      ],
+      providers: [
+        MockProvider(StudentService),
+        provideHttpClient(withInterceptorsFromDi()),
+        provideNoopAnimations()
+      ]
+    });
+    projectService = TestBed.inject(VLEProjectService);
+    projectService.setProject(project('_EN'));
+    spyOn(TestBed.inject(StudentDataService), 'getCurrentNodeId').and.returnValue('node1');
+    const status = {
+      isVisible: true,
+      isVisitable: true,
+      progress: { completionPct: 0, completedItems: 0, totalItems: 2 }
+    };
+    spyOn(TestBed.inject(NodeStatusService), 'getNodeStatuses').and.returnValue({
+      group0: status,
+      group1: status,
+      node1: status,
+      node2: status
+    });
+    spyOn(TestBed.inject(NodeStatusService), 'getNodeStatusByNodeId').and.returnValue({
+      isCompleted: true
+    } as any);
+    spyOn(TestBed.inject(StudentDataService), 'getRunStatus').and.returnValue({
+      runId: '1',
+      periods: []
+    } as any);
+    spyOn(TestBed.inject(StudentService), 'getRunInfoById').and.returnValue(
+      of({ isSurvey: false } as any)
+    );
+  });
+
+  it('shows the new titles on the button and in the opened menu', async () => {
+    const fixture = TestBed.createComponent(StepSelectComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('StepOne_EN');
+    projectService.setProject(project('_ZH'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('StepOne_ZH');
+    fixture.nativeElement.querySelector('button.step-select').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const menu = document.querySelector('.step-select-menu') as HTMLElement;
+    expect(menu).not.toBeNull();
+    expect(menu.textContent).toContain('Unit_ZH');
+    expect(menu.textContent).toContain('StepTwo_ZH');
+    expect(menu.textContent).not.toContain('_EN');
+  });
+
+  it('stops following the project once the component is destroyed', () => {
+    const fixture = TestBed.createComponent(StepSelectComponent);
+    fixture.detectChanges();
+    const calculateGroups = spyOn(fixture.componentInstance as any, 'calculateGroups');
+    projectService.setProject(project('_A'));
+    expect(calculateGroups).toHaveBeenCalledTimes(1);
+    fixture.destroy();
+    projectService.setProject(project('_B'));
+    expect(calculateGroups).toHaveBeenCalledTimes(1);
   });
 });

@@ -72,6 +72,12 @@ export class StepSelectComponent implements OnInit, OnDestroy {
 
   private subscribeToChanges(): void {
     this.subscriptions.add(
+      this.projectService.projectParsed$.subscribe(() => {
+        this.calculateGroups();
+        this.updateModel();
+      })
+    );
+    this.subscriptions.add(
       this.studentDataService.currentNodeChanged$.subscribe(() => {
         this.updateModel();
         this.expandedGroups = {};
