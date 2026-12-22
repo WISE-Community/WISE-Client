@@ -16,6 +16,7 @@ import { ClassResponse } from '../class-response/class-response.component';
 import { ComponentAnnotationsComponent } from '../../../directives/componentAnnotations/component-annotations.component';
 import { StudentDataService } from '../../../services/studentDataService';
 import { DIRECT_REPLY_FIELD } from '../domain/directReply';
+import { AUTHOR_FIELD } from '../domain/authorship';
 
 let component: DiscussionStudent;
 const componentId = 'component1';
@@ -69,6 +70,7 @@ describe('DiscussionStudentComponent', () => {
   disableComponentIfNecessary();
   getClassmateResponses();
   handleSubmitButtonClicked();
+  authors();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
@@ -384,5 +386,154 @@ function configRetrieved() {
         .flush(createConfig([{ workgroupId: 12, username: 'Carol Lee (carol)', periodId: 1 }]));
       expect(lateTeamPost.usernames).toEqual('Carol Lee');
     });
+  });
+}
+
+function authors() {
+  describe('authors', () => {
+    let myUserInfo: any;
+    let submitTriggered: jasmine.Spy;
+    const team = { workgroupId: 11, userIds: [5, 6], username: 'Amy Lee (amy):Bo Chen (bo)' };
+
+    beforeEach(() => {
+      const configService = TestBed.inject(ConfigService);
+      myUserInfo = { workgroupId: 10, userIds: [5], username: 'Amy Lee (amy)' };
+      spyOn(configService, 'getMyUserInfo').and.callFake(() => myUserInfo);
+      spyOn(configService, 'getRunId').and.returnValue(804);
+      submitTriggered = spyOn(
+        TestBed.inject(StudentDataService),
+        'broadcastComponentSubmitTriggered'
+      );
+      spyOn(component as any, 'isPreviewMode').and.returnValue(false);
+      component.mode = 'student';
+      component.componentContent.isAuthorRecordingEnabled = true;
+      component['setAuthorRequirement']();
+    });
+
+    function useTeam(userInfo: any = team): void {
+      myUserInfo = userInfo;
+      component['selectedAuthors'] = [];
+      component['setAuthorRequirement']();
+    }
+
+    function postButton(): HTMLButtonElement {
+      return [...fixture.nativeElement.querySelectorAll('button')].find(
+        (button: HTMLButtonElement) => button.textContent.trim() === 'Post'
+      );
+    }
+
+    function post(text: string): Promise<any> {
+      component.newResponse = text;
+      component.handleSubmitButtonClicked();
+      return component.createComponentState('submit');
+    }
+
+    it('asks no one who wrote a post when the author did not turn recording on', () => {
+      component.componentContent.isAuthorRecordingEnabled = false;
+      useTeam();
+      expect(component['authorRequirement']).toEqual({ kind: 'omit' });
+    });
+
+    it('does not ask a student working alone', () => {
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('discussion-author-picker')).toBeNull();
+    });
+
+    it('records a student working alone without asking', waitForAsync(() => {
+      post('Hello').then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5]));
+    }));
+
+    it('names the members of a team without their logins', () => {
+      useTeam();
+      expect(component['authorMembers']).toEqual([
+        { id: 5, name: 'Amy Lee' },
+        { id: 6, name: 'Bo Chen' }
+      ]);
+    });
+
+    it('asks a team who wrote a post only after it is sent without anyone chosen', () => {
+      useTeam();
+      component.newResponse = 'Hello';
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('discussion-author-picker')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+      expect(postButton().disabled).toBeFalse();
+      postButton().click();
+      fixture.detectChanges();
+      expect(submitTriggered).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+        'Choose who wrote this'
+      );
+      expect(component.newResponse).toEqual('Hello');
+    });
+
+    it('records the members a team chose', waitForAsync(() => {
+      useTeam();
+      component['selectAuthors']([6, 5, 6]);
+      post('Hello').then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5, 6]));
+    }));
+
+    it('keeps the authors chosen when the post was sent, whatever is chosen while it saves', waitForAsync(() => {
+      useTeam();
+      component['selectAuthors']([5, 6]);
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      component['selectAuthors']([5]);
+      component
+        .createComponentState('submit')
+        .then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5, 6]));
+    }));
+
+    it('refuses an author who is not in the team', () => {
+      useTeam();
+      component.handleSubmitButtonClicked({ text: 'Hi', threadRootId: 1, authorUserIds: [99] });
+      expect(submitTriggered).not.toHaveBeenCalled();
+    });
+
+    it('starts the next visit to this Discussion from the last choice of the team', () => {
+      useTeam();
+      component['selectAuthors']([6]);
+      fixture.destroy();
+      const next = TestBed.createComponent(DiscussionStudent).componentInstance;
+      next.nodeId = nodeId;
+      next.componentId = componentId;
+      next.componentContent = { isAuthorRecordingEnabled: true };
+      next['setAuthorRequirement']();
+      expect(next['selectedAuthors']).toEqual([6]);
+    });
+
+    it('forgets the choice once the team has different members', () => {
+      useTeam();
+      component['selectAuthors']([6]);
+      useTeam({ ...team, userIds: [5, 6, 7], username: 'A (a):B (b):C (c)' });
+      expect(component['selectedAuthors']).toEqual([]);
+    });
+
+    it('blocks posting in a session that has no member list', () => {
+      useTeam({ workgroupId: 12, username: '' });
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('member list could not be loaded');
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      expect(submitTriggered).not.toHaveBeenCalled();
+    });
+
+    it('writes no author in preview, where there are no real members', waitForAsync(() => {
+      spyOn(TestBed.inject(ConfigService), 'isPreview').and.returnValue(true);
+      component['setAuthorRequirement']();
+      post('Hello').then((state: any) => {
+        expect(submitTriggered).toHaveBeenCalled();
+        expect(AUTHOR_FIELD in state.studentData).toBeFalse();
+      });
+    }));
+
+    it('writes no author on a save that follows a submit', waitForAsync(() => {
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      component['isSubmit'] = false;
+      component
+        .createComponentState('save')
+        .then((state: any) => expect(AUTHOR_FIELD in state.studentData).toBeFalse());
+    }));
   });
 }

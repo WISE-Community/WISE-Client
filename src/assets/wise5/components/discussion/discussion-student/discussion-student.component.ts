@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  inject,
   NgZone,
   OnDestroy,
   ViewChild,
@@ -34,11 +35,22 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ClassResponse } from '../class-response/class-response.component';
 import { DIRECT_REPLY_FIELD, PostId, ReplyToSend } from '../domain/directReply';
-import { getMaxReplyDepth } from '../domain/discussionSettings';
+import { getMaxReplyDepth, isAuthorRecordingEnabled } from '../domain/discussionSettings';
+import { AUTHOR_FIELD } from '../domain/authorship';
+import {
+  AuthorRequirement,
+  authorsForSubmit,
+  getAuthorRequirement,
+  getTeamMembers,
+  TeamMember
+} from '../domain/authorChoice';
+import { DiscussionAuthorChoiceService } from './discussionAuthorChoice.service';
+import { AuthorPickerComponent } from '../author-picker/author-picker.component';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
   imports: [
+    AuthorPickerComponent,
     CdkTextareaAutosize,
     ClassResponse,
     ComponentAnnotationsComponent,
@@ -56,6 +68,10 @@ import { getMaxReplyDepth } from '../domain/discussionSettings';
   templateUrl: 'discussion-student.component.html'
 })
 export class DiscussionStudent extends ComponentStudent implements AfterViewInit, OnDestroy {
+  protected activeReplyEditorId: PostId = null;
+  private authorChoiceService = inject(DiscussionAuthorChoiceService);
+  protected authorRequiredShown: boolean = false;
+  protected authorRequirement: AuthorRequirement = { kind: 'omit' };
   classResponses: any[] = [];
   componentStateIdReplyingTo: number;
   directReplyToComponentStateId: PostId;
@@ -64,6 +80,8 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
   newResponse: string = '';
   @ViewChild('postsGrid', { static: false }) postsGridRef: ElementRef<HTMLElement>;
   responsesMap: any = {};
+  protected selectedAuthors: number[] = [];
+  private submitAuthorUserIds: number[] = null;
   retrievedClassmateResponses: boolean = false;
   studentMode: boolean = true;
   studentResponse: string = '';
@@ -96,6 +114,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
 
   ngOnInit(): void {
     super.ngOnInit();
+    this.setAuthorRequirement();
     this.renderDiscussion();
     this.subscriptions.add(
       this.annotationService.annotationReceived$.subscribe((annotation) => {
@@ -226,11 +245,66 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     return getMaxReplyDepth(this.componentContent);
   }
 
+  /** With recording off no author field is written, as before the field existed. */
+  private setAuthorRequirement(): void {
+    const workgroupId = this.configService.getWorkgroupId();
+    this.authorRequirement = getAuthorRequirement(
+      this.configService.isPreview() ||
+        this.isPreviewMode() ||
+        !isAuthorRecordingEnabled(this.componentContent),
+      getTeamMembers(
+        this.configService.getUserIdsByWorkgroupId(workgroupId),
+        this.configService.getUsernamesByWorkgroupId(workgroupId).map((user) => user.name)
+      )
+    );
+    this.selectedAuthors =
+      this.authorRequirement.kind === 'choose'
+        ? this.authorChoiceService.get(this.getAuthorChoiceContext(), this.getTeamMemberIds())
+        : [];
+  }
+
+  private getAuthorChoiceContext(): string {
+    return [
+      this.configService.getRunId(),
+      this.configService.getWorkgroupId(),
+      this.nodeId,
+      this.componentId
+    ].join('/');
+  }
+
+  private getTeamMemberIds(): number[] {
+    return this.authorMembers.map((member) => member.id);
+  }
+
+  protected get authorMembers(): TeamMember[] {
+    return this.authorRequirement.kind === 'choose' ? this.authorRequirement.members : [];
+  }
+
+  protected selectAuthors(userIds: number[]): void {
+    this.selectedAuthors = userIds;
+    if (this.authorRequirement.kind === 'choose') {
+      this.authorChoiceService.set(this.getAuthorChoiceContext(), this.getTeamMemberIds(), userIds);
+    }
+  }
+
   /**
    * A new post also clears the reply fields, which are otherwise reset only when a save is
    * acknowledged, so a post sent while a reply is still saving does not become a reply.
+   *
+   * The authors are copied now, so changing the choice while the post saves cannot alter it, and a
+   * post that cannot say who wrote it is not sent.
    */
   handleSubmitButtonClicked(reply: ReplyToSend = null): void {
+    const authors = authorsForSubmit(
+      this.authorRequirement,
+      reply?.text ? reply.authorUserIds : this.selectedAuthors
+    );
+    if (!authors.ok) {
+      this.authorRequiredShown = !reply?.text;
+      return;
+    }
+    this.authorRequiredShown = false;
+    this.submitAuthorUserIds = authors.userIds ?? null;
     if (reply?.text) {
       this.studentResponse = reply.text;
       this.componentStateIdReplyingTo = reply.threadRootId as number;
@@ -444,6 +518,9 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
         studentData[DIRECT_REPLY_FIELD] = this.directReplyToComponentStateId;
       }
     }
+    if (this.isSubmit && this.submitAuthorUserIds != null) {
+      studentData[AUTHOR_FIELD] = [...this.submitAuthorUserIds];
+    }
     componentState.studentData = studentData;
     componentState.componentType = 'Discussion';
     componentState.nodeId = this.nodeId;
@@ -491,6 +568,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     this.attachments = [];
     this.componentStateIdReplyingTo = null;
     this.directReplyToComponentStateId = null;
+    this.submitAuthorUserIds = null;
   }
 
   disableComponentIfNecessary() {

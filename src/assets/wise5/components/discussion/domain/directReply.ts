@@ -18,6 +18,8 @@ export interface ReplyToSend {
   threadRootId: PostId;
   /** Absent for a reply to the top-level post. */
   directReplyToId?: PostId;
+  /** The team's author choice when the reply was sent. */
+  authorUserIds?: number[];
 }
 
 export type DirectReplyTarget =

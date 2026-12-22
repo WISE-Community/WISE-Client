@@ -92,6 +92,7 @@
                     [ngModel]="inlineReplyTexts.get(entry.reply.id)"
                     (ngModelChange)="inlineReplyTexts.set(entry.reply.id, $event)"
                     (keydown)="replyEntered($event, entry.reply)"
+                    (focus)="editorFocused.emit(entry.reply.id)"
                     [placeholder]="replyLabel(entry.reply)"
                     [attr.aria-label]="replyLabel(entry.reply)"
                     cdkTextareaAutosize
@@ -101,6 +102,11 @@
                     Cancel
                   </button>
                 </div>
+                @if (activeEditorId === entry.reply.id) {
+                  <ng-container
+                    *ngTemplateOutlet="authorChoice; context: { $implicit: entry.reply.id }"
+                  />
+                }
               }
             }
           </div>
@@ -115,6 +121,7 @@
         class="new-reply-input"
         [(ngModel)]="response.replyText"
         (keydown)="replyEntered($event)"
+        (focus)="editorFocused.emit(response.id)"
         placeholder="Add Comment"
         i18n-placeholder
         aria-label="Add Comment"
@@ -124,5 +131,25 @@
       >
       </textarea>
     </div>
+    @if (activeEditorId === response.id) {
+      <ng-container *ngTemplateOutlet="authorChoice; context: { $implicit: response.id }" />
+    }
   }
 </mat-card>
+
+<ng-template #authorChoice let-targetId>
+  @if (authorMembers.length > 1) {
+    <discussion-author-picker
+      class="author-choice block"
+      [members]="authorMembers"
+      [selected]="selectedAuthors"
+      [showRequired]="authorRequiredFor === targetId"
+      (selectedChange)="selectedAuthorsChange.emit($event)"
+    />
+  } @else if (authorRequirement.kind === 'unavailable') {
+    <div class="author-choice mat-caption text-red-700" role="alert" i18n>
+      Your team's member list could not be loaded, so posts cannot be sent. Reload the page to try
+      again.
+    </div>
+  }
+</ng-template>

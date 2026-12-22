@@ -1,4 +1,4 @@
-import { getMaxReplyDepth } from './discussionSettings';
+import { getMaxReplyDepth, isAuthorRecordingEnabled } from './discussionSettings';
 
 describe('getMaxReplyDepth', () => {
   it('is 1 for a Discussion authored before the option existed', () => {
@@ -18,5 +18,13 @@ describe('getMaxReplyDepth', () => {
     expect(depth(3)).toEqual(3);
     expect(depth(10)).toEqual(10);
     expect(depth(50)).toEqual(10);
+  });
+});
+
+describe('isAuthorRecordingEnabled', () => {
+  it('is off unless the author turned it on', () => {
+    expect(isAuthorRecordingEnabled({})).toBeFalse();
+    expect(isAuthorRecordingEnabled({ isAuthorRecordingEnabled: 'true' })).toBeFalse();
+    expect(isAuthorRecordingEnabled({ isAuthorRecordingEnabled: true })).toBeTrue();
   });
 });

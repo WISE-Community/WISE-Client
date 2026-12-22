@@ -30,6 +30,7 @@ describe('ClassResponseComponent', () => {
   replyToAReply();
   threadAsATree();
   directReplyLabel();
+  teamAuthors();
 });
 
 function createComponentState(responseText: string = '', replies: any[] = []): any {
@@ -128,7 +129,8 @@ function replyEntered() {
       expect(keydown.defaultPrevented).toBeTrue();
       expect(component.submitButtonClicked.emit).toHaveBeenCalledOnceWith({
         text: '我同意你的看法',
-        threadRootId: component.response.id
+        threadRootId: component.response.id,
+        authorUserIds: []
       });
     });
 
@@ -254,7 +256,12 @@ function replyToAReply() {
       );
       fixture.detectChanges();
       expect(sent).toEqual([
-        { text: 'Chlorophyll breaks down', threadRootId: 1, directReplyToId: 2 }
+        {
+          text: 'Chlorophyll breaks down',
+          threadRootId: 1,
+          directReplyToId: 2,
+          authorUserIds: []
+        }
       ]);
       expect(query('.inline-reply')).toBeNull();
     });
@@ -374,6 +381,61 @@ function directReplyLabel() {
     it('says without naming anyone that the reply being answered is not shown', () => {
       renderThread([threadReply(3, 'Anonymous Bear', { [DIRECT_REPLY_FIELD]: 2 })]);
       expect(labels()).toEqual(['The comment this replies to is no longer shown']);
+    });
+  });
+}
+
+function teamAuthors() {
+  describe('a team choosing who wrote a reply', () => {
+    const members = [
+      { id: 5, name: 'Amy' },
+      { id: 6, name: 'Bo' }
+    ];
+    let sent: any[];
+
+    beforeEach(() => {
+      renderThread([threadReply(2, 'Anonymous Lion')]);
+      component.authorRequirement = { kind: 'choose', members };
+      component.activeEditorId = 1;
+      component.response.replyText = 'Me too';
+      sent = emitted();
+      fixture.detectChanges();
+    });
+
+    function pressEnter(): void {
+      component['replyEntered'](new KeyboardEvent('keydown', { key: 'Enter' }));
+      fixture.detectChanges();
+    }
+
+    it('shows who will be recorded only beside the reply box in use', () => {
+      expect(fixture.nativeElement.querySelectorAll('discussion-author-picker').length).toEqual(1);
+      component.activeEditorId = 99;
+      fixture.detectChanges();
+      expect(query('discussion-author-picker')).toBeNull();
+    });
+
+    it('asks for the authors only after a reply is sent without them, and keeps the reply', () => {
+      expect(query('[role="alert"]')).toBeNull();
+      pressEnter();
+      expect(sent).toEqual([]);
+      expect(component.response.replyText).toEqual('Me too');
+      expect(query('[role="alert"]').textContent).toContain('Choose who wrote this');
+    });
+
+    it('sends the authors chosen at the moment of sending', () => {
+      component.selectedAuthors = [6];
+      pressEnter();
+      expect(sent[0].authorUserIds).toEqual([6]);
+      component.selectedAuthors.push(5);
+      expect(sent[0].authorUserIds).toEqual([6]);
+    });
+
+    it('does not show the picker to a student working alone', () => {
+      component.authorRequirement = { kind: 'single', userId: 5 };
+      fixture.detectChanges();
+      expect(query('discussion-author-picker')).toBeNull();
+      pressEnter();
+      expect(sent.length).toEqual(1);
     });
   });
 }

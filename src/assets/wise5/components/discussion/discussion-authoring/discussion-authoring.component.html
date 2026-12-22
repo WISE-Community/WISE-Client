@@ -52,6 +52,20 @@
     >
   </mat-form-field>
 }
+<mat-checkbox
+  color="primary"
+  class="author-recording-enabled"
+  [(ngModel)]="componentContent.isAuthorRecordingEnabled"
+  (ngModelChange)="componentChanged()"
+  i18n
+>
+  When a team posts, it ticks the members who wrote it
+</mat-checkbox>
+@if (componentContent.isAuthorRecordingEnabled) {
+  <div class="author-recording-hint mat-caption secondary-text ml-8 mb-2" i18n>
+    A team of two or more cannot send a post or reply until it ticks at least one member.
+  </div>
+}
 
 <mat-expansion-panel class="mt-4">
   <mat-expansion-panel-header>

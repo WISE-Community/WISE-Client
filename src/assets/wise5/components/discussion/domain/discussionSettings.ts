@@ -1,8 +1,8 @@
 /**
  * Discussion options an author sets per component.
  *
- * Replying to a comment is off when absent, so a unit authored before the option existed keeps its
- * flat discussion: replies go only to the top-level post.
+ * Both are off when absent, so a unit authored before they existed behaves as it always did:
+ * replies go only to the top-level post, and no student is asked who in the team wrote a post.
  */
 export const DEFAULT_MAX_REPLY_DEPTH = 5;
 export const MIN_MAX_REPLY_DEPTH = 2;
@@ -26,4 +26,8 @@ export function getMaxReplyDepth(componentContent: any): number {
     return DEFAULT_MAX_REPLY_DEPTH;
   }
   return Math.min(MAX_MAX_REPLY_DEPTH, Math.max(MIN_MAX_REPLY_DEPTH, value));
+}
+
+export function isAuthorRecordingEnabled(componentContent: any): boolean {
+  return componentContent?.isAuthorRecordingEnabled === true;
 }

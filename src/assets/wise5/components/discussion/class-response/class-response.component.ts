@@ -29,10 +29,13 @@ import {
   resolveDirectReplyTarget
 } from '../domain/directReply';
 import { buildReplyTree, collapsedReplyTree, ReplyTreeEntry } from '../domain/replyTree';
+import { AuthorRequirement, authorsForSubmit, TeamMember } from '../domain/authorChoice';
+import { AuthorPickerComponent } from '../author-picker/author-picker.component';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
   imports: [
+    AuthorPickerComponent,
     CdkTextareaAutosize,
     CommonModule,
     FormsModule,
@@ -50,7 +53,12 @@ import { buildReplyTree, collapsedReplyTree, ReplyTreeEntry } from '../domain/re
   templateUrl: 'class-response.component.html'
 })
 export class ClassResponse {
+  /** The reply box the student last typed in, which alone shows the author choice. */
+  @Input() activeEditorId: PostId;
+  protected authorRequiredFor: PostId = null;
+  @Input() authorRequirement: AuthorRequirement = { kind: 'omit' };
   protected directReplyLabels: Map<PostId, string> = new Map();
+  @Output() editorFocused = new EventEmitter<PostId>();
   @Output() expandChanged: EventEmitter<any> = new EventEmitter();
   protected expanded: boolean = false;
   protected inlineReplyTexts: Map<PostId, string> = new Map();
@@ -66,6 +74,8 @@ export class ClassResponse {
   protected replyEntries: ReplyTreeEntry[] = [];
   protected replyTargetId: PostId = null;
   @Input() response: any;
+  @Input() selectedAuthors: number[] = [];
+  @Output() selectedAuthorsChange = new EventEmitter<number[]>();
   @Output() submitButtonClicked: any = new EventEmitter();
   private urlMatcher: any =
     /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?)/g;
@@ -135,8 +145,15 @@ export class ClassResponse {
       event.preventDefault();
       const inline = target !== this.response;
       const text = inline ? this.inlineReplyTexts.get(target.id) : this.response.replyText;
-      if (text) {
-        const reply: ReplyToSend = { text: text, threadRootId: this.response.id };
+      if (text && !authorsForSubmit(this.authorRequirement, this.selectedAuthors).ok) {
+        this.authorRequiredFor = target.id;
+      } else if (text) {
+        this.authorRequiredFor = null;
+        const reply: ReplyToSend = {
+          text: text,
+          threadRootId: this.response.id,
+          authorUserIds: [...this.selectedAuthors]
+        };
         if (inline) {
           reply.directReplyToId = target.id;
           this.inlineReplyTexts.delete(target.id);
@@ -148,6 +165,10 @@ export class ClassResponse {
         this.submitButtonClicked.emit(reply);
       }
     }
+  }
+
+  protected get authorMembers(): TeamMember[] {
+    return this.authorRequirement.kind === 'choose' ? this.authorRequirement.members : [];
   }
 
   protected isEnterKeyEvent(event: KeyboardEvent): boolean {
