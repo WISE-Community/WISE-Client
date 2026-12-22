@@ -31,6 +31,7 @@ describe('ClassResponseComponent', () => {
   threadAsATree();
   directReplyLabel();
   teamAuthors();
+  hiddenWhileGrading();
 });
 
 function createComponentState(responseText: string = '', replies: any[] = []): any {
@@ -382,6 +383,11 @@ function directReplyLabel() {
       renderThread([threadReply(3, 'Anonymous Bear', { [DIRECT_REPLY_FIELD]: 2 })]);
       expect(labels()).toEqual(['The comment this replies to is no longer shown']);
     });
+
+    it('does not say the reply being answered is gone while grading one team', () => {
+      renderThread([threadReply(3, 'Anonymous Bear', { [DIRECT_REPLY_FIELD]: 2 })], 'grading');
+      expect(labels()).toEqual(['Replying to a comment not shown here']);
+    });
   });
 }
 
@@ -436,6 +442,62 @@ function teamAuthors() {
       expect(query('discussion-author-picker')).toBeNull();
       pressEnter();
       expect(sent.length).toEqual(1);
+    });
+  });
+}
+
+function hiddenWhileGrading() {
+  describe('a post the students do not see, shown to the teacher while grading', () => {
+    const flag = (studentWorkId: number, action: string, serverSaveTime: number) => ({
+      type: 'inappropriateFlag',
+      studentWorkId,
+      serverSaveTime,
+      data: { action }
+    });
+
+    function markers(): string[] {
+      return [...fixture.nativeElement.querySelectorAll('.hidden-post')].map((marker) =>
+        marker.textContent.trim()
+      );
+    }
+
+    it('marks a reply hidden itself and the replies hidden with their root apart', () => {
+      const hiddenReply = {
+        ...threadReply(2, 'Bob'),
+        latestInappropriateFlagAnnotation: flag(2, 'Delete', 5)
+      };
+      renderThread([hiddenReply, threadReply(3, 'Cat')], 'grading');
+      expandThread();
+      expect(markers()).toEqual(['Hidden from students']);
+
+      component.response.latestInappropriateFlagAnnotation = flag(1, 'Delete', 6);
+      fixture.detectChanges();
+      expect(markers()).toEqual([
+        'Hidden from students',
+        'Hidden from students',
+        'Hidden from students with its thread'
+      ]);
+    });
+
+    it('marks nothing once the teacher restores the post', () => {
+      renderThread([threadReply(2, 'Bob')], 'grading');
+      component.response.latestInappropriateFlagAnnotation = flag(1, 'Undo Delete', 7);
+      fixture.detectChanges();
+      expect(markers()).toEqual([]);
+    });
+
+    it('marks nothing for students, who are not sent hidden posts', () => {
+      renderThread([threadReply(2, 'Bob')], 'student');
+      component.response.latestInappropriateFlagAnnotation = flag(1, 'Delete', 6);
+      fixture.detectChanges();
+      expect(markers()).toEqual([]);
+    });
+
+    it('marks nothing in a discussion where replying to a comment is off, as before', () => {
+      renderThread([threadReply(2, 'Bob')], 'grading', 1);
+      component.response.latestInappropriateFlagAnnotation = flag(1, 'Delete', 6);
+      fixture.detectChanges();
+      expect(markers()).toEqual([]);
     });
   });
 }

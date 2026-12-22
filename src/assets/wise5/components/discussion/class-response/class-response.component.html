@@ -16,6 +16,7 @@
             tooltipPosition="after"
           />
         </div>
+        <ng-container *ngTemplateOutlet="hiddenMarker; context: { $implicit: response }" />
       </div>
     </div>
     <div class="post mt-4" [innerHTML]="response.studentData.responseTextHTML"></div>
@@ -61,6 +62,9 @@
                   [saveTime]="adjustClientSaveTime(entry.reply.serverSaveTime)"
                   [timeOnly]="true"
                   tooltipPosition="after"
+                />
+                <ng-container
+                  *ngTemplateOutlet="hiddenMarker; context: { $implicit: entry.reply }"
                 />
               </div>
             </div>
@@ -151,5 +155,16 @@
       Your team's member list could not be loaded, so posts cannot be sent. Reload the page to try
       again.
     </div>
+  }
+</ng-template>
+
+<ng-template #hiddenMarker let-post>
+  @switch (hiddenReasons.get(post)) {
+    @case ('post') {
+      <span class="hidden-post mat-caption warn" i18n>Hidden from students</span>
+    }
+    @case ('thread') {
+      <span class="hidden-post mat-caption warn" i18n>Hidden from students with its thread</span>
+    }
   }
 </ng-template>

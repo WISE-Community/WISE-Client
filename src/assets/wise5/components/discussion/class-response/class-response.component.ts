@@ -31,6 +31,7 @@ import {
 import { buildReplyTree, collapsedReplyTree, ReplyTreeEntry } from '../domain/replyTree';
 import { AuthorRequirement, authorsForSubmit, TeamMember } from '../domain/authorChoice';
 import { AuthorPickerComponent } from '../author-picker/author-picker.component';
+import { getHiddenPostIds, getHiddenReason, HiddenReason } from '../domain/visibility';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -61,6 +62,7 @@ export class ClassResponse {
   @Output() editorFocused = new EventEmitter<PostId>();
   @Output() expandChanged: EventEmitter<any> = new EventEmitter();
   protected expanded: boolean = false;
+  protected hiddenReasons: Map<any, HiddenReason> = new Map();
   protected inlineReplyTexts: Map<PostId, string> = new Map();
   @ViewChild('inlineReplyInput') private inlineReplyInput: ElementRef<HTMLTextAreaElement>;
   @Input() isDisabled: boolean;
@@ -87,6 +89,23 @@ export class ClassResponse {
     this.injectLinksIntoReplies();
     if (this.hasAnyReply()) {
       this.showLastReply();
+    }
+  }
+
+  /**
+   * While grading a discussion that nests replies, the teacher sees every post, so each says
+   * whether students see it. A flag can change on a post without the post being replaced, so this is
+   * worked out again on every check.
+   */
+  ngDoCheck(): void {
+    if (this.mode === 'grading' && this.maxReplyDepth > 1) {
+      const posts = [this.response, ...this.response.replies];
+      const hiddenPostIds = getHiddenPostIds(
+        posts.map((post) => post.latestInappropriateFlagAnnotation)
+      );
+      this.hiddenReasons = new Map(
+        posts.map((post) => [post, getHiddenReason(post, hiddenPostIds)])
+      );
     }
   }
 
@@ -254,6 +273,10 @@ export class ClassResponse {
     }
   }
 
+  protected canNameReply(reply: any): boolean {
+    return true;
+  }
+
   /**
    * The name comes from the target's own `usernames`, which the discussion has already set under
    * its display policy, so an anonymous discussion stays anonymous here too.
@@ -265,12 +288,17 @@ export class ClassResponse {
       if (target.kind === 'resolved' && isReply(target.post)) {
         this.directReplyLabels.set(
           reply.id,
-          $localize`Replying to @${target.post.usernames}:name:`
+          this.canNameReply(target.post)
+            ? $localize`Replying to @${target.post.usernames}:name:`
+            : $localize`Replying to a comment not shown here`
         );
       } else if (target.kind === 'missingTarget') {
+        // Grading one team loads only its own work, so a missing target need not have been hidden.
         this.directReplyLabels.set(
           reply.id,
-          $localize`The comment this replies to is no longer shown`
+          this.mode === 'grading'
+            ? $localize`Replying to a comment not shown here`
+            : $localize`The comment this replies to is no longer shown`
         );
       }
     }
