@@ -47,7 +47,13 @@
             [ngClass]="{ 'animate-show': !isLast }"
             [class.nested-comment]="entry.depth > 1"
             [style.--reply-depth]="entry.depth - 1"
+            [class.alert-reply]="highlightedReply?.replyId === entry.reply.id"
+            [attr.tabindex]="highlightedReply?.replyId === entry.reply.id ? -1 : null"
+            (focusout)="highlightedReply?.replyId === entry.reply.id && highlightCleared.emit()"
           >
+            @if (highlightedReply?.replyId === entry.reply.id) {
+              <span class="mat-caption font-semibold" i18n>Reply from your alert</span>
+            }
             <div class="flex flex-row items-center gap-2">
               <mat-icon
                 matListAvatar

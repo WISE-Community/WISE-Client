@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { Subscription } from 'rxjs';
+import { Subscription, take } from 'rxjs';
 import { Notification } from '../../../../app/domain/notification';
 import { NotebookService } from '../../services/notebookService';
 import { NotificationService } from '../../services/notificationService';
@@ -11,6 +11,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import {
+  DiscussionReplyNavigation,
+  DiscussionReplyTarget,
+  getNotifiedReplyId
+} from '../../components/discussion/domain/discussionReplyNotification';
 
 @Component({
   imports: [
@@ -27,6 +32,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 export class NotificationsDialogComponent implements OnInit {
   newNotifications: any;
   protected notifications: any;
+  protected unavailableDiscussionStep = false;
+  private readonly discussionReplyNavigation = inject(DiscussionReplyNavigation);
   private subscriptions: Subscription = new Subscription();
 
   constructor(
@@ -56,6 +63,12 @@ export class NotificationsDialogComponent implements OnInit {
   }
 
   dismissNotificationAggregateAndVisitNode(notificationAggregate: any): void {
+    const replyTarget = this.getReplyTarget(notificationAggregate);
+    this.unavailableDiscussionStep =
+      replyTarget != null && this.projectService.getNodeById(replyTarget.nodeId) == null;
+    if (this.unavailableDiscussionStep) {
+      return;
+    }
     if (notificationAggregate != null && notificationAggregate.notifications != null) {
       for (const notification of notificationAggregate.notifications) {
         if (notification.data == null || notification.data.dismissCode == null) {
@@ -68,7 +81,13 @@ export class NotificationsDialogComponent implements OnInit {
 
     let goToNodeId = notificationAggregate.nodeId;
     let notebookItemId = notificationAggregate.notebookItemId;
-    if (goToNodeId != null) {
+    if (replyTarget != null) {
+      this.dialogRef
+        .afterClosed()
+        .pipe(take(1))
+        .subscribe(() => this.openReply(replyTarget));
+      this.dialogRef.close();
+    } else if (goToNodeId != null) {
       this.nodeService.setCurrentNode(goToNodeId);
       this.dialogRef.close();
     } else if (notebookItemId != null) {
@@ -76,6 +95,34 @@ export class NotificationsDialogComponent implements OnInit {
       // as we don't currently support annotations on notes
       this.notebookService.broadcastShowReportAnnotations();
       this.dialogRef.close();
+    }
+  }
+
+  /**
+   * Discussion alerts are grouped by step like every other alert, so the group opens the newest
+   * reply. A group whose newest alert was saved before replies were recorded opens the step as before.
+   */
+  private getReplyTarget(notificationAggregate: any): DiscussionReplyTarget {
+    if (notificationAggregate?.type !== 'DiscussionReply') {
+      return null;
+    }
+    const newest: Notification = notificationAggregate.notifications.reduce(
+      (newest: Notification, notification: Notification) =>
+        notification.timeGenerated > newest.timeGenerated ? notification : newest
+    );
+    const replyId = getNotifiedReplyId(newest);
+    return replyId == null
+      ? null
+      : { nodeId: newest.nodeId, componentId: newest.componentId, replyId: replyId };
+  }
+
+  /** Opening the step can be refused, when it is locked, and then the reply is not opened. */
+  private openReply(target: DiscussionReplyTarget): void {
+    if (this.nodeService.getCurrentNodeId() !== target.nodeId) {
+      this.nodeService.setCurrentNode(target.nodeId);
+    }
+    if (this.nodeService.getCurrentNodeId() === target.nodeId) {
+      this.discussionReplyNavigation.open(target);
     }
   }
 

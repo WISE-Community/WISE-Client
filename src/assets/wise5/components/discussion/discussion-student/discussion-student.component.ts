@@ -34,7 +34,13 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ClassResponse } from '../class-response/class-response.component';
-import { DIRECT_REPLY_FIELD, PostId, ReplyToSend } from '../domain/directReply';
+import {
+  DIRECT_REPLY_FIELD,
+  indexPostsById,
+  PostId,
+  ReplyToSend,
+  resolveDirectReplyTarget
+} from '../domain/directReply';
 import { getMaxReplyDepth, isAuthorRecordingEnabled } from '../domain/discussionSettings';
 import { AUTHOR_FIELD } from '../domain/authorship';
 import {
@@ -46,6 +52,10 @@ import {
 } from '../domain/authorChoice';
 import { DiscussionAuthorChoiceService } from './discussionAuthorChoice.service';
 import { AuthorPickerComponent } from '../author-picker/author-picker.component';
+import {
+  DiscussionReplyNavigation,
+  DiscussionReplyTarget
+} from '../domain/discussionReplyNotification';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -69,12 +79,19 @@ import { AuthorPickerComponent } from '../author-picker/author-picker.component'
 })
 export class DiscussionStudent extends ComponentStudent implements AfterViewInit, OnDestroy {
   protected activeReplyEditorId: PostId = null;
+  private alertNavigation = inject(DiscussionReplyNavigation);
+  protected alertReplyUnavailable: boolean = false;
+  @ViewChild('alertStatus') private alertStatus: ElementRef<HTMLElement>;
+  /** An alert's reply, waiting for the classmate responses that are being read. */
+  private alertTarget: DiscussionReplyTarget = null;
   private authorChoiceService = inject(DiscussionAuthorChoiceService);
   protected authorRequiredShown: boolean = false;
   protected authorRequirement: AuthorRequirement = { kind: 'omit' };
   classResponses: any[] = [];
+  private classmateResponsesRequested: boolean = false;
   componentStateIdReplyingTo: number;
   directReplyToComponentStateId: PostId;
+  protected highlightedReply: { rootId: PostId; replyId: PostId } = null;
   private masonryResizeObserver: ResizeObserver;
   @ViewChild('newPost', { read: ElementRef, static: false }) newPostRef: ElementRef<HTMLElement>;
   newResponse: string = '';
@@ -116,6 +133,17 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     super.ngOnInit();
     this.setAuthorRequirement();
     this.renderDiscussion();
+    this.subscriptions.add(
+      this.alertNavigation.target$.subscribe((target) => {
+        if (
+          this.mode === 'student' &&
+          target?.nodeId === this.nodeId &&
+          target.componentId === this.componentId
+        ) {
+          this.openAlertTarget(target);
+        }
+      })
+    );
     this.subscriptions.add(
       this.annotationService.annotationReceived$.subscribe((annotation) => {
         // handle inappropriate flag annotations in real-time by re-rendering the discussion
@@ -342,107 +370,39 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     this.isSubmit = null;
   }
 
-  sendPostToStudentsInThread(componentState) {
-    const studentData = componentState.studentData;
-    if (studentData != null && this.responsesMap != null) {
-      const componentStateIdReplyingTo = studentData.componentStateIdReplyingTo;
-      if (componentStateIdReplyingTo != null) {
-        const fromWorkgroupId = componentState.workgroupId;
-        const notificationType = 'DiscussionReply';
-        const nodeId = componentState.nodeId;
-        const componentId = componentState.componentId;
-        const usernamesArray = this.configService.getUsernamesByWorkgroupId(fromWorkgroupId);
-        const usernames = usernamesArray
-          .map((obj) => {
-            return obj.name;
-          })
-          .join(', ');
-        const notificationMessage = $localize`${usernames} replied to a discussion you were in!`;
-        const workgroupsNotifiedSoFar = [];
-        if (this.responsesMap[componentStateIdReplyingTo] != null) {
-          this.sendPostToThreadCreator(
-            componentStateIdReplyingTo,
-            notificationType,
-            nodeId,
-            componentId,
-            fromWorkgroupId,
-            notificationMessage,
-            workgroupsNotifiedSoFar
-          );
-          this.sendPostToThreadRepliers(
-            componentStateIdReplyingTo,
-            notificationType,
-            nodeId,
-            componentId,
-            fromWorkgroupId,
-            notificationMessage,
-            workgroupsNotifiedSoFar
-          );
-        }
-      }
+  /**
+   * Alerts the other teams in the thread: its author and everyone who has replied. The text is the
+   * same whoever replied, so an alert never names a student, even in an anonymous discussion. The
+   * team whose post was answered is told so; the rest are told the thread has moved.
+   */
+  sendPostToStudentsInThread(componentState: any): void {
+    const thread = this.responsesMap?.[componentState.studentData?.componentStateIdReplyingTo];
+    if (thread == null) {
+      return;
     }
-  }
-
-  sendPostToThreadCreator(
-    componentStateIdReplyingTo,
-    notificationType,
-    nodeId,
-    componentId,
-    fromWorkgroupId,
-    notificationMessage,
-    workgroupsNotifiedSoFar
-  ) {
-    const originalPostComponentState = this.responsesMap[componentStateIdReplyingTo];
-    const toWorkgroupId = originalPostComponentState.workgroupId;
-    if (toWorkgroupId != null && toWorkgroupId !== fromWorkgroupId) {
+    const posts = [thread, ...(thread.replies ?? [])];
+    const target = resolveDirectReplyTarget(componentState, indexPostsById(posts));
+    const answeredWorkgroupId = target.kind === 'resolved' ? target.post.workgroupId : null;
+    const fromWorkgroupId = componentState.workgroupId;
+    const recipients = new Set(posts.map((post) => post.workgroupId));
+    recipients.delete(fromWorkgroupId);
+    recipients.delete(null);
+    recipients.delete(undefined);
+    for (const toWorkgroupId of recipients) {
       const notification = this.notificationService.createNewNotification(
         this.configService.getRunId(),
         this.getPeriodId(),
-        notificationType,
-        nodeId,
-        componentId,
+        'DiscussionReply',
+        componentState.nodeId,
+        componentState.componentId,
         fromWorkgroupId,
         toWorkgroupId,
-        notificationMessage
+        toWorkgroupId === answeredWorkgroupId
+          ? $localize`There is a new reply to your post.`
+          : $localize`There is new activity in a discussion you joined.`,
+        { replyId: componentState.id }
       );
       this.notificationService.saveNotificationToServer(notification);
-      workgroupsNotifiedSoFar.push(toWorkgroupId);
-    }
-  }
-
-  sendPostToThreadRepliers(
-    componentStateIdReplyingTo,
-    notificationType,
-    nodeId,
-    componentId,
-    fromWorkgroupId,
-    notificationMessage,
-    workgroupsNotifiedSoFar
-  ) {
-    if (this.responsesMap[componentStateIdReplyingTo].replies != null) {
-      const replies = this.responsesMap[componentStateIdReplyingTo].replies;
-      for (let r = 0; r < replies.length; r++) {
-        const reply = replies[r];
-        const toWorkgroupId = reply.workgroupId;
-        if (
-          toWorkgroupId != null &&
-          toWorkgroupId !== fromWorkgroupId &&
-          workgroupsNotifiedSoFar.indexOf(toWorkgroupId) === -1
-        ) {
-          const notification = this.notificationService.createNewNotification(
-            this.configService.getRunId(),
-            this.getPeriodId(),
-            notificationType,
-            nodeId,
-            componentId,
-            fromWorkgroupId,
-            toWorkgroupId,
-            notificationMessage
-          );
-          this.notificationService.saveNotificationToServer(notification);
-          workgroupsNotifiedSoFar.push(toWorkgroupId);
-        }
-      }
     }
   }
 
@@ -474,9 +434,11 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     const periodId = this.getPeriodId();
     this.discussionService
       .getClassmateResponsesFromComponents(runId, periodId, components)
-      .subscribe((response: any) =>
-        this.setClassResponses(response.studentWork, response.annotations)
-      );
+      .subscribe((response: any) => {
+        this.setClassResponses(response.studentWork, response.annotations);
+        this.showPendingAlertReply();
+      });
+    this.classmateResponsesRequested = true;
   }
 
   getClassmateResponses(): void {
@@ -484,9 +446,53 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     const periodId = this.getPeriodId();
     this.discussionService
       .getClassmateResponses(runId, periodId, this.nodeId, this.componentId)
-      .subscribe((response: any) =>
-        this.setClassResponses(response.studentWork, response.annotations)
-      );
+      .subscribe((response: any) => {
+        this.setClassResponses(response.studentWork, response.annotations);
+        this.showPendingAlertReply();
+      });
+    this.classmateResponsesRequested = true;
+  }
+
+  /**
+   * The discussion is not rendered again for an alert: rendering registers another listener for
+   * classmates' work, which would then add each new post twice. A discussion that has not read its
+   * classmates' posts, because it is gated until the student posts, simply opens.
+   */
+  private openAlertTarget(target: DiscussionReplyTarget): void {
+    this.alertNavigation.take(target);
+    this.highlightedReply = null;
+    this.alertReplyUnavailable = false;
+    this.alertTarget = null;
+    if (this.retrievedClassmateResponses) {
+      this.showAlertReply(target);
+    } else if (this.classmateResponsesRequested) {
+      this.alertTarget = target;
+    }
+  }
+
+  private showPendingAlertReply(): void {
+    const target = this.alertTarget;
+    if (target != null) {
+      this.alertTarget = null;
+      this.showAlertReply(target);
+    }
+  }
+
+  private showAlertReply(target: DiscussionReplyTarget): void {
+    const rootId = this.responsesMap[target.replyId]?.studentData?.componentStateIdReplyingTo;
+    const shown = this.topLevelResponses.all?.some(
+      (post: any) =>
+        post.id === rootId && post.replies.some((reply: any) => reply.id === target.replyId)
+    );
+    if (shown) {
+      this.highlightedReply = { rootId: rootId, replyId: target.replyId };
+    } else {
+      this.alertReplyUnavailable = true;
+      setTimeout(() => {
+        this.alertStatus?.nativeElement.focus();
+        this.alertStatus?.nativeElement.scrollIntoView?.({ block: 'nearest' });
+      });
+    }
   }
 
   submitButtonClicked() {

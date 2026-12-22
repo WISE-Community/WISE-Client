@@ -1,4 +1,9 @@
 <component-header [component]="component" />
+<div #alertStatus tabindex="-1" role="status">
+  @if (alertReplyUnavailable) {
+    <p i18n>This reply is unavailable. The discussion is shown below.</p>
+  }
+</div>
 <div class="discussion-content notice-bg-bg">
   @if (mode === 'student') {
     <component-annotations
@@ -114,6 +119,10 @@
           (selectedAuthorsChange)="selectAuthors($event)"
           [activeEditorId]="activeReplyEditorId"
           (editorFocused)="activeReplyEditorId = $event"
+          [highlightedReply]="
+            highlightedReply?.rootId === componentState.id ? highlightedReply : null
+          "
+          (highlightCleared)="highlightedReply = null"
           (expandChanged)="applyMasonry()"
           class="post"
         />

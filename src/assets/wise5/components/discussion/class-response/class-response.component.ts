@@ -63,6 +63,10 @@ export class ClassResponse {
   @Output() expandChanged: EventEmitter<any> = new EventEmitter();
   protected expanded: boolean = false;
   protected hiddenReasons: Map<any, HiddenReason> = new Map();
+  /** The reply an alert opened. A new object each time, so opening the same alert again refocuses it. */
+  @Input() highlightedReply: { replyId: PostId };
+  @Output() highlightCleared = new EventEmitter<void>();
+  private initialized: boolean = false;
   protected inlineReplyTexts: Map<PostId, string> = new Map();
   @ViewChild('inlineReplyInput') private inlineReplyInput: ElementRef<HTMLTextAreaElement>;
   @Input() isDisabled: boolean;
@@ -82,7 +86,10 @@ export class ClassResponse {
   private urlMatcher: any =
     /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?)/g;
 
-  constructor(private configService: ConfigService) {}
+  constructor(
+    private configService: ConfigService,
+    private host: ElementRef<HTMLElement>
+  ) {}
 
   ngOnInit(): void {
     this.injectLinksIntoResponse();
@@ -90,6 +97,10 @@ export class ClassResponse {
     if (this.hasAnyReply()) {
       this.showLastReply();
     }
+    if (this.highlightedReply != null) {
+      this.showHighlightedReply();
+    }
+    this.initialized = true;
   }
 
   /**
@@ -115,6 +126,22 @@ export class ClassResponse {
       this.injectLinksIntoReplies();
       this.showAllReplies();
     }
+    if (changes.highlightedReply != null && this.highlightedReply != null && this.initialized) {
+      this.showHighlightedReply();
+    }
+  }
+
+  private showHighlightedReply(): void {
+    const highlightedReply = this.highlightedReply;
+    this.expandAndShowAllReplies();
+    setTimeout(() => {
+      if (highlightedReply === this.highlightedReply) {
+        const reply = this.host.nativeElement.querySelector<HTMLElement>('.alert-reply');
+        reply?.focus();
+        reply?.scrollIntoView?.({ block: 'center' });
+        this.expandChanged.emit();
+      }
+    });
   }
 
   private injectLinksIntoResponse(): void {

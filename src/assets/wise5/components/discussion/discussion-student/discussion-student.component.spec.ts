@@ -1,6 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { Component } from '../../../common/Component';
 import { ComponentContent } from '../../../common/ComponentContent';
@@ -17,6 +17,7 @@ import { ComponentAnnotationsComponent } from '../../../directives/componentAnno
 import { StudentDataService } from '../../../services/studentDataService';
 import { DIRECT_REPLY_FIELD } from '../domain/directReply';
 import { AUTHOR_FIELD } from '../domain/authorship';
+import { DiscussionReplyNavigation } from '../domain/discussionReplyNotification';
 
 let component: DiscussionStudent;
 const componentId = 'component1';
@@ -74,8 +75,7 @@ describe('DiscussionStudentComponent', () => {
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
-  sendPostToThreadCreator();
-  sendPostToThreadRepliers();
+  replyAlert();
   setClassResponses();
   configRetrieved();
 });
@@ -221,58 +221,182 @@ function handleSubmitButtonClicked() {
 
 function sendPostToStudentsInThread() {
   describe('sendPostToStudentsInThread', () => {
-    it('should send post to students in thread', () => {
+    function sentAlerts(): any[] {
+      return saveNotificationToServerSpy.calls.allArgs().map(([notification]) => notification);
+    }
+
+    it('alerts the thread author and every replier once, but not the team that replied', () => {
+      const sameTeamAgain = createComponentStateObject(3, 11, 'Again', true, 1);
+      const sendersEarlierReply = createComponentStateObject(4, 12, 'Earlier', true, 1);
+      component.setClassResponses([
+        componentState1,
+        componentState2,
+        sameTeamAgain,
+        sendersEarlierReply
+      ]);
+      component.sendPostToStudentsInThread(createComponentStateObject(5, 12, 'OK', true, 1));
+      expect(sentAlerts().map(({ toWorkgroupId }) => toWorkgroupId)).toEqual([10, 11]);
+    });
+
+    it('tells the team whose post was answered, and only that team, that it was answered', () => {
       component.setClassResponses([componentState1, componentState2]);
-      const componentState3 = createComponentStateObject(3, 12, 'OK', true, 1);
-      const sendPostToThreadCreatorSpy = spyOn(component, 'sendPostToThreadCreator');
-      const sendPostToThreadRepliersSpy = spyOn(component, 'sendPostToThreadRepliers');
-      component.sendPostToStudentsInThread(componentState3);
-      expect(sendPostToThreadCreatorSpy).toHaveBeenCalledTimes(1);
-      expect(sendPostToThreadRepliersSpy).toHaveBeenCalledTimes(1);
+      const reply = createComponentStateObject(5, 12, 'Private reply text', true, 1);
+      reply.studentData[DIRECT_REPLY_FIELD] = 2;
+      component.sendPostToStudentsInThread(reply);
+      expect(
+        sentAlerts().map(({ toWorkgroupId, message, data }) => [toWorkgroupId, message, data])
+      ).toEqual([
+        [10, 'There is new activity in a discussion you joined.', { replyId: 5 }],
+        [11, 'There is a new reply to your post.', { replyId: 5 }]
+      ]);
+    });
+
+    it('treats a reply that records no target as an answer to the top-level post', () => {
+      component.setClassResponses([componentState1, componentState2]);
+      component.sendPostToStudentsInThread(createComponentStateObject(5, 12, 'OK', true, 1));
+      expect(sentAlerts().map(({ message }) => message)).toEqual([
+        'There is a new reply to your post.',
+        'There is new activity in a discussion you joined.'
+      ]);
+    });
+
+    it('names no student and quotes no text, whether or not the discussion is anonymous', () => {
+      spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').and.returnValue([
+        { name: 'Replier Name' }
+      ] as any);
+      for (const anonymous of [false, true]) {
+        component.componentContent.anonymizeResponses = anonymous;
+        component.setClassResponses([componentState1, componentState2]);
+        component.sendPostToStudentsInThread(
+          createComponentStateObject(5, 12, 'Private reply text', true, 1)
+        );
+      }
+      const sent = JSON.stringify(sentAlerts());
+      expect(sent).not.toContain('Replier Name');
+      expect(sent).not.toContain('Private reply text');
+    });
+
+    it('keeps the step and component the reply was saved in', () => {
+      component.setClassResponses([componentState1, componentState2]);
+      const reply = createComponentStateObject(5, 12, 'OK', true, 1);
+      reply.nodeId = 'otherStep';
+      reply.componentId = 'linkedDiscussion';
+      component.sendPostToStudentsInThread(reply);
+      expect(sentAlerts()[0]).toEqual(
+        jasmine.objectContaining({ nodeId: 'otherStep', componentId: 'linkedDiscussion' })
+      );
     });
   });
 }
 
-function sendPostToThreadCreator() {
-  describe('sendPostToThreadCreator', () => {
-    it('should send post to thread creator', () => {
-      const workgroupsNotifiedSoFar = [];
-      const componentStateIdReplyingTo = 1;
-      componentState1.workgroupId = 10;
-      component.addClassResponse(componentState1);
-      component.sendPostToThreadCreator(
-        componentStateIdReplyingTo,
-        'DiscussionReply',
-        nodeId,
-        componentId,
-        11,
-        'Student 2 replied to a discussion you were in!',
-        workgroupsNotifiedSoFar
-      );
-      expect(saveNotificationToServerSpy).toHaveBeenCalled();
-      expect(workgroupsNotifiedSoFar).toEqual([10]);
-    });
-  });
-}
+function replyAlert() {
+  describe('opening a reply from an alert', () => {
+    let read: Subject<any>;
+    const myWorkgroupId = 99;
+    const alertTarget = (replyId: number) => ({ nodeId, componentId, replyId });
 
-function sendPostToThreadRepliers() {
-  describe('sendPostToThreadRepliers', () => {
-    it('should send post to thread repliers', () => {
-      const workgroupsNotifiedSoFar = [];
-      const componentState3 = createComponentStateObject(3, 12, 'OK', true, 1);
-      component.setClassResponses([componentState1, componentState2, componentState3]);
-      const componentStateIdReplyingTo = 1;
-      component.sendPostToThreadRepliers(
-        componentStateIdReplyingTo,
-        'DiscussionReply',
+    function post(id: number, workgroupId: number, rootId: number = null): any {
+      return {
+        ...createComponentStateObject(id, workgroupId, `Post ${id}`, true, rootId),
         nodeId,
-        componentId,
-        13,
-        'Student 3 replied to a discussion you were in!',
-        workgroupsNotifiedSoFar
+        componentId
+      };
+    }
+
+    function render(gated: boolean = false): void {
+      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(myWorkgroupId);
+      fixture = TestBed.createComponent(DiscussionStudent);
+      component = fixture.componentInstance;
+      component.component = new Component(
+        { id: componentId, prompt: '', gateClassmateResponses: gated } as any,
+        nodeId
       );
-      expect(saveNotificationToServerSpy).toHaveBeenCalledTimes(2);
-      expect(workgroupsNotifiedSoFar).toEqual([11, 12]);
+      component.mode = 'student';
+      spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
+      spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
+      spyOn(component, 'isNotebookEnabled').and.returnValue(false);
+      spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
+      fixture.detectChanges();
+    }
+
+    function finishRead(posts: any[]): void {
+      read.next({ studentWork: posts, annotations: [] });
+      read.complete();
+      fixture.detectChanges();
+    }
+
+    function highlighted(): any {
+      return (component as any).highlightedReply;
+    }
+
+    function statusText(): string {
+      return fixture.nativeElement.querySelector('[role="status"]').textContent.trim();
+    }
+
+    beforeEach(() => {
+      read = new Subject<any>();
+      spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').and.returnValue(read);
+    });
+
+    it('highlights the reply once the posts being read arrive', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(3));
+      render();
+      expect(highlighted()).toBeNull();
+      finishRead([post(1, 10), post(2, 11, 1), post(3, 12, 1)]);
+      expect(highlighted()).toEqual({ rootId: 1, replyId: 3 });
+      expect(statusText()).toEqual('');
+    });
+
+    it('highlights at once in a discussion that has already read its posts', () => {
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      expect(highlighted()).toEqual({ rootId: 1, replyId: 2 });
+    });
+
+    it('adds a classmate post once, after an alert opened the discussion', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      const before = component.classResponses.length;
+      TestBed.inject(StudentDataService).broadcastStudentWorkReceived(post(7, 13));
+      expect(component.classResponses.length).toEqual(before + 1);
+      expect(TestBed.inject(DiscussionService).getClassmateResponses).toHaveBeenCalledTimes(1);
+    });
+
+    it('says the reply is unavailable when it is not among the posts shown', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(8));
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      expect(highlighted()).toBeNull();
+      expect(statusText()).toEqual('This reply is unavailable. The discussion is shown below.');
+    });
+
+    it('just opens a discussion that shows no posts until the student posts', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      render(true);
+      expect(TestBed.inject(DiscussionService).getClassmateResponses).not.toHaveBeenCalled();
+      expect(highlighted()).toBeNull();
+      expect(statusText()).toEqual('');
+    });
+
+    it('takes the alert so that the next visit to the step does not repeat it', () => {
+      const navigation = TestBed.inject(DiscussionReplyNavigation);
+      navigation.open(alertTarget(2));
+      render();
+      let pending: any;
+      navigation.target$.subscribe((target) => (pending = target));
+      expect(pending).toBeNull();
+    });
+
+    it('leaves an alert for another component untouched', () => {
+      const navigation = TestBed.inject(DiscussionReplyNavigation);
+      const other = { nodeId, componentId: 'other', replyId: 2 };
+      navigation.open(other);
+      render();
+      let pending: any;
+      navigation.target$.subscribe((target) => (pending = target));
+      expect(pending).toBe(other);
     });
   });
 }

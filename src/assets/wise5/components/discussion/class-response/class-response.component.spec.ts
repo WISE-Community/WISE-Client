@@ -32,6 +32,7 @@ describe('ClassResponseComponent', () => {
   directReplyLabel();
   teamAuthors();
   hiddenWhileGrading();
+  replyFromAlert();
 });
 
 function createComponentState(responseText: string = '', replies: any[] = []): any {
@@ -499,5 +500,50 @@ function hiddenWhileGrading() {
       fixture.detectChanges();
       expect(markers()).toEqual([]);
     });
+  });
+}
+
+function replyFromAlert() {
+  describe('a reply opened from an alert', () => {
+    function highlight(replyId: number): void {
+      fixture.componentRef.setInput('highlightedReply', { replyId });
+      fixture.detectChanges();
+    }
+
+    it('expands the thread, then focuses and labels the reply', fakeAsync(() => {
+      renderThread([threadReply(2, 'Bob'), threadReply(3, 'Cat')]);
+      expect(shownReplies()).toEqual(['reply 3@0']);
+      highlight(2);
+      tick();
+      expect(shownReplies()).toEqual(['reply 2@0', 'reply 3@0']);
+      const reply = query('.alert-reply');
+      expect(reply.textContent).toContain('Reply from your alert');
+      expect(reply.textContent).toContain('reply 2');
+      expect(document.activeElement).toBe(reply);
+    }));
+
+    it('focuses a reply highlighted as the thread is first drawn', fakeAsync(() => {
+      fixture = TestBed.createComponent(ClassResponse);
+      component = fixture.componentInstance;
+      component.response = {
+        id: 1,
+        usernames: 'Anonymous Tiger',
+        studentData: { isSubmit: true, response: 'Why?' },
+        replies: [threadReply(2, 'Bob'), threadReply(3, 'Cat')]
+      };
+      component.highlightedReply = { replyId: 2 };
+      fixture.detectChanges();
+      tick();
+      expect(document.activeElement).toBe(query('.alert-reply'));
+    }));
+
+    it('asks to clear the highlight once focus leaves the reply', fakeAsync(() => {
+      renderThread([threadReply(2, 'Bob'), threadReply(3, 'Cat')]);
+      const cleared = spyOn(component.highlightCleared, 'emit');
+      highlight(2);
+      tick();
+      query('.alert-reply').dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      expect(cleared).toHaveBeenCalledTimes(1);
+    }));
   });
 }
