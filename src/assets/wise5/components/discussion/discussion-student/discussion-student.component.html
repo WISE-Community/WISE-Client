@@ -91,9 +91,10 @@
         <class-response
           [response]="componentState"
           [numReplies]="componentState.replies.length"
-          (submitButtonClicked)="handleSubmitButtonClicked(componentState)"
+          (submitButtonClicked)="handleSubmitButtonClicked($event)"
           [mode]="mode"
           [isDisabled]="isDisabled"
+          [maxReplyDepth]="maxReplyDepth"
           (expandChanged)="applyMasonry()"
           class="post"
         />

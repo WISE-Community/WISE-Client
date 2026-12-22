@@ -35,6 +35,54 @@
     overflow-wrap: break-word;
   }
 
+  // One line per level above the reply, drawn in its indent, so consecutive replies of a branch
+  // join into continuous lines. Phones indent three levels at most and leave deeper levels to the
+  // "Replying to" label, since narrower steps could not be told apart.
+  .nested-comment {
+    --reply-indent: 16px;
+    --reply-indent-shown: var(--reply-depth);
+    padding-left: calc(var(--reply-indent-shown) * var(--reply-indent));
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.38) 0 1px,
+      transparent 1px var(--reply-indent)
+    );
+    background-size: calc(var(--reply-indent-shown) * var(--reply-indent)) 100%;
+    background-repeat: no-repeat;
+    background-position: 4px 0;
+
+    @media (max-width: 599px) {
+      --reply-indent: 12px;
+      --reply-indent-shown: min(var(--reply-depth), 3);
+    }
+  }
+
+  .direct-reply-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .direct-reply-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .reply-to-button {
+    margin-left: -12px;
+  }
+
+  .inline-reply {
+    border: 1px solid rgba(0, 0, 0, 0.38);
+    border-radius: 8px;
+    padding: 4px 4px 4px 8px;
+
+    &:focus-within {
+      outline: 2px solid currentColor;
+    }
+  }
+
   .mat-mdc-list-base .mat-mdc-list-item {
     &.mat-2-line {
       height: auto;

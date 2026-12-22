@@ -33,6 +33,8 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ClassResponse } from '../class-response/class-response.component';
+import { DIRECT_REPLY_FIELD, PostId, ReplyToSend } from '../domain/directReply';
+import { getMaxReplyDepth } from '../domain/discussionSettings';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -56,6 +58,7 @@ import { ClassResponse } from '../class-response/class-response.component';
 export class DiscussionStudent extends ComponentStudent implements AfterViewInit, OnDestroy {
   classResponses: any[] = [];
   componentStateIdReplyingTo: number;
+  directReplyToComponentStateId: PostId;
   private masonryResizeObserver: ResizeObserver;
   @ViewChild('newPost', { read: ElementRef, static: false }) newPostRef: ElementRef<HTMLElement>;
   newResponse: string = '';
@@ -219,17 +222,25 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     return false;
   }
 
-  handleSubmitButtonClicked(componentStateReplyingTo: any = null): void {
-    if (componentStateReplyingTo && componentStateReplyingTo.replyText) {
-      const componentState = componentStateReplyingTo;
-      const componentStateId = componentState.id;
-      this.studentResponse = componentState.replyText;
-      this.componentStateIdReplyingTo = componentStateId;
+  protected get maxReplyDepth(): number {
+    return getMaxReplyDepth(this.componentContent);
+  }
+
+  /**
+   * A new post also clears the reply fields, which are otherwise reset only when a save is
+   * acknowledged, so a post sent while a reply is still saving does not become a reply.
+   */
+  handleSubmitButtonClicked(reply: ReplyToSend = null): void {
+    if (reply?.text) {
+      this.studentResponse = reply.text;
+      this.componentStateIdReplyingTo = reply.threadRootId as number;
+      this.directReplyToComponentStateId = reply.directReplyToId;
       this.isSubmit = true;
       this.isDirty = true;
-      componentStateReplyingTo.replyText = null;
     } else {
       this.studentResponse = this.newResponse;
+      this.componentStateIdReplyingTo = null;
+      this.directReplyToComponentStateId = null;
       this.isSubmit = true;
     }
     this.dataService.broadcastComponentSubmitTriggered({
@@ -429,6 +440,9 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     };
     if (this.componentStateIdReplyingTo != null) {
       studentData.componentStateIdReplyingTo = this.componentStateIdReplyingTo;
+      if (this.directReplyToComponentStateId != null) {
+        studentData[DIRECT_REPLY_FIELD] = this.directReplyToComponentStateId;
+      }
     }
     componentState.studentData = studentData;
     componentState.componentType = 'Discussion';
@@ -476,6 +490,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     this.newResponse = '';
     this.attachments = [];
     this.componentStateIdReplyingTo = null;
+    this.directReplyToComponentStateId = null;
   }
 
   disableComponentIfNecessary() {

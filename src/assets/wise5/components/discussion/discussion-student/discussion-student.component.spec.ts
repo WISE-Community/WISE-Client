@@ -14,6 +14,8 @@ import { MockComponents } from 'ng-mocks';
 import { ComponentHeaderComponent } from '../../../directives/component-header/component-header.component';
 import { ClassResponse } from '../class-response/class-response.component';
 import { ComponentAnnotationsComponent } from '../../../directives/componentAnnotations/component-annotations.component';
+import { StudentDataService } from '../../../services/studentDataService';
+import { DIRECT_REPLY_FIELD } from '../domain/directReply';
 
 let component: DiscussionStudent;
 const componentId = 'component1';
@@ -66,6 +68,7 @@ describe('DiscussionStudentComponent', () => {
   createComponentState();
   disableComponentIfNecessary();
   getClassmateResponses();
+  handleSubmitButtonClicked();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
@@ -143,11 +146,13 @@ function clearComponentValues() {
       component.newResponse = 'World';
       component.attachments = ['image.png'];
       component.componentStateIdReplyingTo = 1;
+      component.directReplyToComponentStateId = 2;
       component.clearComponentValues();
       expect(component.studentResponse).toEqual('');
       expect(component.newResponse).toEqual('');
       expect(component.attachments).toEqual([]);
       expect(component.componentStateIdReplyingTo).toEqual(null);
+      expect(component.directReplyToComponentStateId).toEqual(null);
     });
   });
 }
@@ -163,6 +168,52 @@ function createComponentState() {
         expect(componentState.studentData.response).toEqual(response);
       });
     }));
+  });
+}
+
+function handleSubmitButtonClicked() {
+  describe('handleSubmitButtonClicked', () => {
+    beforeEach(() => {
+      spyOn(TestBed.inject(StudentDataService), 'broadcastComponentSubmitTriggered');
+      spyOn(component as any, 'isPreviewMode').and.returnValue(false);
+    });
+
+    it('should record the reply being answered', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1, directReplyToId: 2 });
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.componentStateIdReplyingTo).toEqual(1);
+        expect(componentState.studentData[DIRECT_REPLY_FIELD]).toEqual(2);
+      });
+    }));
+
+    it('should record no reply target for a reply to the post', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1 });
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.componentStateIdReplyingTo).toEqual(1);
+        expect(DIRECT_REPLY_FIELD in componentState.studentData).toBeFalse();
+      });
+    }));
+
+    it('should not turn a post sent while a reply is saving into a reply', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1, directReplyToId: 2 });
+      component.newResponse = 'A new question';
+      component.handleSubmitButtonClicked();
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.response).toEqual('A new question');
+        expect(componentState.studentData.componentStateIdReplyingTo).toBeUndefined();
+        expect(DIRECT_REPLY_FIELD in componentState.studentData).toBeFalse();
+      });
+    }));
+
+    it('should enable Post once something is typed', () => {
+      component.mode = 'student';
+      component.newResponse = 'Hello';
+      fixture.detectChanges();
+      const post = [...fixture.nativeElement.querySelectorAll('button')].find(
+        (button: HTMLButtonElement) => button.textContent.trim() === 'Post'
+      );
+      expect(post.disabled).toBeFalse();
+    });
   });
 }
 
