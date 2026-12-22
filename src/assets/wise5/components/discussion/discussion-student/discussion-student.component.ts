@@ -96,8 +96,12 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
     this.renderDiscussion();
     this.subscriptions.add(
       this.annotationService.annotationReceived$.subscribe((annotation) => {
-        // handle inappropriate flag annotations in real-time by re-rendering the discussion
-        if (this.isForThisComponent(annotation) && annotation.type === 'inappropriateFlag') {
+        // handle inappropriate flag annotations in real-time by re-rendering the discussion. A flag
+        // is saved under the component the post was written in, which may be a connected component.
+        if (
+          (this.isForThisComponent(annotation) || this.isFromConnectedComponent(annotation)) &&
+          annotation.type === 'inappropriateFlag'
+        ) {
           this.renderDiscussion();
         }
       })

@@ -14,6 +14,7 @@ import { MockComponents } from 'ng-mocks';
 import { ComponentHeaderComponent } from '../../../directives/component-header/component-header.component';
 import { ClassResponse } from '../class-response/class-response.component';
 import { ComponentAnnotationsComponent } from '../../../directives/componentAnnotations/component-annotations.component';
+import { AnnotationService } from '../../../services/annotationService';
 
 let component: DiscussionStudent;
 const componentId = 'component1';
@@ -66,6 +67,7 @@ describe('DiscussionStudentComponent', () => {
   createComponentState();
   disableComponentIfNecessary();
   getClassmateResponses();
+  inappropriateFlagReceived();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
@@ -263,6 +265,38 @@ function getClassmateResponses() {
       });
     }));
   });
+}
+
+function inappropriateFlagReceived() {
+  describe('inappropriate flag annotation received', () => {
+    let renderDiscussionSpy: jasmine.Spy;
+    beforeEach(() => {
+      component.componentContent.connectedComponents = [
+        { nodeId: 'node2', componentId: 'component2', type: 'showWork' }
+      ];
+      renderDiscussionSpy = spyOn(component as any, 'renderDiscussion');
+    });
+    it('should re-render for a flag on a post in this component', () => {
+      receiveFlag(nodeId, componentId);
+      expect(renderDiscussionSpy).toHaveBeenCalled();
+    });
+    it('should re-render for a flag on a post in a connected component', () => {
+      receiveFlag('node2', 'component2');
+      expect(renderDiscussionSpy).toHaveBeenCalled();
+    });
+    it('should not re-render for a flag on a post in an unrelated component', () => {
+      receiveFlag('node3', 'component3');
+      expect(renderDiscussionSpy).not.toHaveBeenCalled();
+    });
+  });
+}
+
+function receiveFlag(flagNodeId: string, flagComponentId: string): void {
+  TestBed.inject(AnnotationService).broadcastAnnotationReceived({
+    nodeId: flagNodeId,
+    componentId: flagComponentId,
+    type: 'inappropriateFlag'
+  } as any);
 }
 
 function isConnectedComponentShowWorkMode() {

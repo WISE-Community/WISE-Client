@@ -117,8 +117,7 @@ export class DiscussionShowWorkComponent extends ComponentShowWorkDirective {
     const teacherUserInfo = this.configService.getMyUserInfo();
     const fromWorkgroupId = teacherUserInfo.workgroupId;
     const runId = this.configService.getRunId();
-    const nodeId = this.nodeId;
-    const componentId = this.componentId;
+    const { nodeId, componentId } = componentState;
     const studentWorkId = componentState.id;
     const data = {
       action: action

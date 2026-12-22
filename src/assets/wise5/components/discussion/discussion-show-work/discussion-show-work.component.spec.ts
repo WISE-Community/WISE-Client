@@ -11,6 +11,7 @@ import { DiscussionShowWorkComponent } from './discussion-show-work.component';
 const post = (id: number, workgroupId: number, replyingTo: number = null) => ({
   id,
   workgroupId,
+  nodeId: 'n1',
   componentId: 'c1',
   serverSaveTime: id,
   studentData: { isSubmit: true, response: `post ${id}`, componentStateIdReplyingTo: replyingTo }
@@ -72,5 +73,41 @@ describe('DiscussionShowWorkComponent', () => {
 
   it('leaves out threads the team took no part in', () => {
     expect(threadsOf(30).map((thread) => thread.id)).toEqual([3]);
+  });
+
+  describe('hiding a post', () => {
+    let createFlag: jasmine.Spy;
+
+    beforeEach(() => {
+      const configService = TestBed.inject(ConfigService);
+      spyOn(configService, 'getUserInfoByWorkgroupId').and.returnValue({ periodId: 5 } as any);
+      spyOn(configService, 'getMyUserInfo').and.returnValue({ workgroupId: 1 } as any);
+      spyOn(configService, 'getRunId').and.returnValue(100);
+      const annotationService = TestBed.inject(AnnotationService);
+      createFlag = spyOn(annotationService, 'createInappropriateFlagAnnotation').and.returnValue(
+        {} as any
+      );
+      spyOn(annotationService, 'saveAnnotation').and.returnValue(Promise.resolve({} as any));
+    });
+
+    async function hide(componentState: any): Promise<void> {
+      const component = TestBed.createComponent(DiscussionShowWorkComponent).componentInstance;
+      component.nodeId = 'n1';
+      component.componentId = 'c1';
+      component.workgroupId = 10;
+      component.ngOnInit();
+      (component as any).hidePost(componentState);
+      await TestBed.inject(AnnotationService).saveAnnotation(null);
+    }
+
+    it('flags a post under the component it was written in', async () => {
+      await hide({ ...post(4, 40), nodeId: 'n0', componentId: 'c0' });
+      expect(createFlag.calls.mostRecent().args.slice(2, 4)).toEqual(['n0', 'c0']);
+    });
+
+    it('flags a post written in the graded component under that component', async () => {
+      await hide(post(1, 10));
+      expect(createFlag.calls.mostRecent().args.slice(2, 4)).toEqual(['n1', 'c1']);
+    });
   });
 });
