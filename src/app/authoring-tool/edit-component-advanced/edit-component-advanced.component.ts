@@ -5,12 +5,13 @@ import {
   createComponent,
   ElementRef,
   EnvironmentInjector,
+  inject,
   Input,
   ViewChild,
   ViewEncapsulation
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { Component as WISEComponent } from '../../../assets/wise5/common/Component';
 import { components } from '../../../assets/wise5/components/Components';
 
@@ -45,7 +46,11 @@ import { components } from '../../../assets/wise5/components/Components';
   template: '<div class="edit-component-advanced" #component></div>'
 })
 export class EditComponentAdvancedComponent {
-  @Input() component: WISEComponent;
+  private dialogData: { component: WISEComponent; tab?: string } = inject(MAT_DIALOG_DATA, {
+    optional: true
+  });
+  @Input() component: WISEComponent = this.dialogData?.component;
+  @Input() tab: string = this.dialogData?.tab ?? 'general';
   @ViewChild('component') private componentElementRef: ElementRef;
   private componentRef: ComponentRef<WISEComponent>;
   constructor(
@@ -60,7 +65,8 @@ export class EditComponentAdvancedComponent {
     });
     Object.assign(this.componentRef.instance, {
       nodeId: this.component.nodeId,
-      componentId: this.component.id
+      componentId: this.component.id,
+      tab: this.tab
     });
     this.applicationRef.attachView(this.componentRef.hostView);
   }
