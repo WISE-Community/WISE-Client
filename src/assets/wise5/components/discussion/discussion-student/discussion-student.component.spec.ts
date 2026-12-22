@@ -6,6 +6,7 @@ import { Component } from '../../../common/Component';
 import { ComponentContent } from '../../../common/ComponentContent';
 import { ConfigService } from '../../../services/configService';
 import { NotificationService } from '../../../services/notificationService';
+import { StudentDataService } from '../../../services/studentDataService';
 import { ProjectService } from '../../../services/projectService';
 import { DiscussionService } from '../discussionService';
 import { DiscussionStudent } from './discussion-student.component';
@@ -66,6 +67,7 @@ describe('DiscussionStudentComponent', () => {
   createComponentState();
   disableComponentIfNecessary();
   getClassmateResponses();
+  renderingAgain();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
@@ -332,6 +334,22 @@ function configRetrieved() {
         .expectOne('/api/config/studentRun/1')
         .flush(createConfig([{ workgroupId: 12, username: 'Carol Lee (carol)', periodId: 1 }]));
       expect(lateTeamPost.usernames).toEqual('Carol Lee');
+    });
+  });
+}
+
+function renderingAgain() {
+  describe('rendering the discussion again', () => {
+    it('adds a post received from a classmate once', () => {
+      spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').and.returnValue(
+        of({ studentWork: [], annotations: [] })
+      );
+      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(10);
+      (component as any).renderDiscussion();
+      (component as any).renderDiscussion();
+      const classmatePost = { ...createComponentStateObject(1, 11, 'Hello'), nodeId, componentId };
+      TestBed.inject(StudentDataService).broadcastStudentWorkReceived(classmatePost);
+      expect(component.classResponses.map((response) => response.id)).toEqual([1]);
     });
   });
 }
