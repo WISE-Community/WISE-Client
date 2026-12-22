@@ -24,12 +24,12 @@ describe('WiseLinkComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should render a mat-flat-button when type is button', () => {
+  it('should render a mat-raised-button when type is button', () => {
     component.type = 'button';
     component.linkText = 'Go to step';
     component.nodeId = nodeId1;
     fixture.detectChanges();
-    const button = fixture.nativeElement.querySelector('button[mat-flat-button]');
+    const button = fixture.nativeElement.querySelector('button[mat-raised-button]');
     expect(button).toBeTruthy();
     expect(button.textContent.trim()).toBe('Go to step');
   });

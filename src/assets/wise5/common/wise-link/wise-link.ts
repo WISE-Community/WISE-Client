@@ -173,10 +173,10 @@ function getWiseLinkType(html = ''): string {
  * @return the link text from the link text parameter in the element
  */
 function getWiseLinkLinkText(html = ''): string {
-  let linkTextRegEx = new RegExp(/link-text=["'b](.*?)["']/, 'g');
+  let linkTextRegEx = new RegExp(/link-text=(["'])(.*?)\1/, 'g');
   let linkTextRegExResult = linkTextRegEx.exec(html);
   if (linkTextRegExResult != null) {
-    return linkTextRegExResult[1];
+    return linkTextRegExResult[2];
   }
   return null;
 }
