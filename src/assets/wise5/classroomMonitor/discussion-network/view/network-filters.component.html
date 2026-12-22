@@ -1,0 +1,100 @@
+<section
+  [id]="idPrefix() + '-filters'"
+  class="sna-panel filter-panel"
+  [hidden]="!open()"
+  (keydown.escape)="close.emit()"
+>
+  <div class="flex flex-wrap items-center gap-4">
+    <mat-checkbox [checked]="excludeHidden()" (change)="excludeHidden.set($event.checked)" i18n>
+      Leave out hidden posts
+    </mat-checkbox>
+    @if (offerRecordedOnly()) {
+      <mat-checkbox
+        class="recorded-only"
+        [checked]="recordedAuthorsOnly()"
+        (change)="recordedAuthorsOnly.set($event.checked)"
+        i18n
+      >
+        Only authors the students chose
+      </mat-checkbox>
+    }
+  </div>
+  <details class="merge" (toggle)="mergeOpen.set($any($event.target).open)">
+    <summary class="mat-body-2" i18n>Combine with other discussions in this unit</summary>
+    @if (mergeOpen()) {
+      <p class="mat-body-2 secondary-text" i18n>
+        The posts of the chosen discussions are pooled into one network. A post that more than one
+        of them shows, because one discussion shows another's posts, counts once, and each reply
+        keeps the discussion it was posted in.
+      </p>
+      @for (option of discussionOptions(); track option.nodeId + '/' + option.componentId) {
+        <div>
+          <mat-checkbox
+            class="merge-option"
+            [checked]="isCombined(option)"
+            (change)="toggleCombined(option, $event.checked)"
+          >
+            {{ option.title }}
+          </mat-checkbox>
+        </div>
+      } @empty {
+        <p class="mat-body-2 secondary-text" i18n>This unit has no other discussion.</p>
+      }
+    }
+  </details>
+  <h4 class="mat-subtitle-2 panel-heading" i18n>Time range</h4>
+  <div class="flex flex-wrap items-center gap-2 time-window mat-body-2">
+    <label>
+      <ng-container i18n>Posts saved from</ng-container>
+      <input
+        type="datetime-local"
+        class="window-start"
+        [value]="draftStart()"
+        [attr.aria-invalid]="windowError()"
+        (input)="draftStart.set($any($event.target).value)"
+        (keydown.enter)="applyWindow()"
+      />
+    </label>
+    <label>
+      <ng-container i18n>until, not including,</ng-container>
+      <input
+        type="datetime-local"
+        class="window-end"
+        [value]="draftEnd()"
+        [attr.aria-invalid]="windowError()"
+        (input)="draftEnd.set($any($event.target).value)"
+        (keydown.enter)="applyWindow()"
+      />
+    </label>
+    <button
+      matButton="outlined"
+      class="apply-window"
+      [disabled]="!draftPending()"
+      [disabledInteractive]="true"
+      (click)="applyWindow()"
+      i18n
+    >
+      Apply
+    </button>
+    @if (!wholeDiscussion() || draftStart() || draftEnd()) {
+      <button matButton class="whole-discussion" (click)="clearWindow()" i18n>
+        Whole discussion
+      </button>
+    }
+  </div>
+  @if (!wholeDiscussion()) {
+    <mat-checkbox
+      class="active-only"
+      [checked]="activeOnly()"
+      (change)="activeOnly.set($event.checked)"
+      i18n
+    >
+      Count only the teams or students active in this range
+    </mat-checkbox>
+    @if (untimed() > 0) {
+      <p class="mat-body-2 secondary-text window-untimed" i18n>
+        {{ untimed() }} posts have no save time and are left out while a time range is set.
+      </p>
+    }
+  }
+</section>

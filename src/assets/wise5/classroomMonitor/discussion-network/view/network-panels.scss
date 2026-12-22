@@ -1,0 +1,66 @@
+// The panels and disclosures every part of the network view shares.
+
+.sna-panel {
+  margin: 8px 0;
+  padding: 8px 16px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #fafafa;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > p,
+  .reading-guide p {
+    max-width: 80ch;
+  }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sna-panel .panel-heading {
+  margin: 12px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+// The browser's small marker alone did not read as something to open, so each summary gets the
+// link color and a chevron that turns when its section opens.
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  color: #1565c0;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 6px 0 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 150ms;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}

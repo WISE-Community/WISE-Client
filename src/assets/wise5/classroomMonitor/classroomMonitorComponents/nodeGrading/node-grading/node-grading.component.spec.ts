@@ -2,7 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NodeGradingComponent } from './node-grading.component';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
 import { TeacherDataService } from '../../../../services/teacherDataService';
-import { MockComponents, MockProviders } from 'ng-mocks';
+import { MockComponent, MockComponents, MockProviders } from 'ng-mocks';
+import { By } from '@angular/platform-browser';
+import { DiscussionNetworkComponent } from '../../../discussion-network/view/discussion-network.component';
 import { ClassroomStatusService } from '../../../../services/classroomStatusService';
 import { Node } from '../../../../common/Node';
 import { Observable, Subject } from 'rxjs';
@@ -101,7 +103,12 @@ describe('NodeGradingComponent', () => {
         { provide: TeacherDataService, useClass: MockDataService },
         provideHttpClient()
       ]
-    }).compileComponents();
+    })
+      .overrideComponent(NodeGradingComponent, {
+        remove: { imports: [DiscussionNetworkComponent] },
+        add: { imports: [MockComponent(DiscussionNetworkComponent)] }
+      })
+      .compileComponents();
     const projectService = TestBed.inject(TeacherProjectService);
     classroomStatusService = TestBed.inject(ClassroomStatusService);
     spyOn(projectService, 'nodeHasWork').and.returnValue(false);
@@ -126,6 +133,7 @@ describe('NodeGradingComponent', () => {
   periodChanged_RecalculateNodeCompletion();
   projectSaved_RecalculateNodeCompletion();
   componentTags_importantTag();
+  socialNetworkAnalysisTab();
 });
 
 function componentTags_importantTag() {
@@ -204,6 +212,84 @@ function projectSaved_RecalculateNodeCompletion() {
       const projectService = TestBed.inject(TeacherProjectService);
       projectService.broadcastProjectSaved();
       expect(nodeCompletionSpy).toHaveBeenCalledTimes(1);
+    });
+  });
+}
+
+function socialNetworkAnalysisTab() {
+  describe('Social Network Analysis tab', () => {
+    async function render(components: any[]): Promise<string[]> {
+      const projectService = TestBed.inject(TeacherProjectService);
+      (projectService.getComponents as jasmine.Spy).and.returnValue(components);
+      component['setFields']();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      return Array.from<Element>(fixture.nativeElement.querySelectorAll('[role="tab"]')).map(
+        (tab) => tab.textContent.trim()
+      );
+    }
+
+    it('is offered on a step with a Discussion', async () => {
+      const tabs = await render([
+        { id: 'c1', type: 'MultipleChoice' },
+        { id: 'c2', type: 'Discussion' }
+      ]);
+      expect(tabs).toContain('Class Responses');
+      expect(tabs).toContain('Social Network Analysis');
+      expect(component['selectedDiscussion'].id).toEqual('c2');
+    });
+
+    it('is not offered on a step without one, and the page falls back to the responses', async () => {
+      await render([{ id: 'c2', type: 'Discussion' }]);
+      component['selectedView'] = 1;
+      const tabs = await render([{ id: 'c1', type: 'MultipleChoice' }]);
+      expect(tabs).not.toContain('Social Network Analysis');
+      expect(tabs).not.toContain('Class Responses');
+      expect(component['selectedView']).toEqual(0);
+      const headings = Array.from<Element>(fixture.nativeElement.querySelectorAll('h3')).map((h) =>
+        h.textContent.trim()
+      );
+      expect(headings).toEqual(['Question Summaries', 'Class Responses']);
+    });
+
+    it('keeps the question summaries above the switch, visible beside the network', async () => {
+      await render([
+        { id: 'c1', type: 'MultipleChoice' },
+        { id: 'c2', type: 'Discussion' }
+      ]);
+      component['selectedView'] = 1;
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const headings = Array.from<Element>(fixture.nativeElement.querySelectorAll('h3')).map((h) =>
+        h.textContent.trim()
+      );
+      expect(headings).toContain('Question Summaries');
+      const groups = fixture.nativeElement.querySelectorAll('mat-tab-group');
+      const views = groups[groups.length - 1];
+      expect(views.textContent).not.toContain('Question Summaries');
+      expect(views.textContent).toContain('Social Network Analysis');
+    });
+
+    it('gives each Discussion its own network, so none shows the posts of another', async () => {
+      await render([
+        { id: 'c1', type: 'Discussion' },
+        { id: 'c2', type: 'Discussion' }
+      ]);
+      component['selectedView'] = 1;
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const first = fixture.debugElement.query(By.directive(DiscussionNetworkComponent));
+      expect(first.componentInstance.componentId()).toEqual('c1');
+      component['selectedDiscussion'] = component['discussionComponents'][1];
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const second = fixture.debugElement.query(By.directive(DiscussionNetworkComponent));
+      expect(second.componentInstance.componentId()).toEqual('c2');
+      expect(second.componentInstance).not.toBe(first.componentInstance);
     });
   });
 }

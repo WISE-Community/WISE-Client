@@ -1,0 +1,73 @@
+@if (renderFailed()) {
+  <p class="mat-body-2 secondary-text render-failed" i18n>
+    This browser cannot draw the network. The figures below are still complete.
+  </p>
+}
+<div
+  #frame
+  class="graph-frame"
+  [class.invisible]="network() == null"
+  [class.no-drawing]="renderFailed()"
+  [class.focused]="focused() != null"
+>
+  <div #graph class="graph" [hidden]="renderFailed()"></div>
+  <ng-content />
+  <div class="graph-controls">
+    @if (!renderFailed()) {
+      <button
+        matIconButton
+        class="zoom-in"
+        aria-label="Zoom in"
+        i18n-aria-label
+        matTooltip="Zoom in"
+        i18n-matTooltip
+        (click)="zoomIn()"
+      >
+        <mat-icon>zoom_in</mat-icon>
+      </button>
+      <button
+        matIconButton
+        class="zoom-out"
+        aria-label="Zoom out"
+        i18n-aria-label
+        matTooltip="Zoom out"
+        i18n-matTooltip
+        (click)="zoomOut()"
+      >
+        <mat-icon>zoom_out</mat-icon>
+      </button>
+      <button
+        matIconButton
+        class="reset-view"
+        aria-label="Reset zoom and position"
+        i18n-aria-label
+        matTooltip="Reset zoom and position"
+        i18n-matTooltip
+        (click)="resetView()"
+      >
+        <mat-icon>center_focus_strong</mat-icon>
+      </button>
+    }
+    <ng-content select="[graphControl]" />
+    @if (fullscreenSupported && !renderFailed()) {
+      <!-- One button whose label changes, so keyboard focus survives entering full screen -->
+      <button
+        matIconButton
+        class="fullscreen"
+        [attr.aria-label]="fullscreenLabel()"
+        [matTooltip]="fullscreenLabel()"
+        (click)="toggleFullscreen()"
+      >
+        <mat-icon>{{ fullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+    }
+  </div>
+  <!-- Present while empty, so that screen readers announce the hint when it appears -->
+  <div class="wheel-status" role="status">
+    @if (wheelHint()) {
+      <p class="wheel-hint mat-body-2" i18n>
+        Hold Ctrl (Command on a Mac) and scroll to zoom the network.
+      </p>
+    }
+  </div>
+</div>

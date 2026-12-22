@@ -1,0 +1,74 @@
+:host {
+  display: block;
+}
+
+.graph-frame {
+  position: relative;
+  margin: 8px 0;
+  background: #ffffff;
+
+  &:fullscreen {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+
+    .graph {
+      flex: 1;
+      height: auto;
+    }
+  }
+}
+
+.graph {
+  height: 480px;
+  width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.graph-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+// With nothing drawn, the controls that remain sit in the page's flow instead of over a canvas.
+.graph-frame.no-drawing .graph-controls {
+  position: static;
+  flex-direction: row;
+  width: fit-content;
+  margin-inline-start: auto;
+}
+
+// Red marks the focus as a state of the view, apart from the communities' colours.
+.graph-frame.focused {
+  .graph {
+    border: 2px solid #d32f2f;
+  }
+
+  .graph-controls {
+    top: 24px;
+  }
+}
+
+.wheel-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  pointer-events: none;
+}

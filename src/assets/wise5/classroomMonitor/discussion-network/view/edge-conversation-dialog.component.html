@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>
+  @if (data.directed) {
+    <ng-container i18n>{{ data.a }} replying to {{ data.b }}</ng-container>
+  } @else {
+    <ng-container i18n>Replies between {{ data.a }} and {{ data.b }}</ng-container>
+  }
+</h2>
+<mat-dialog-content>
+  @if (shared) {
+    <p class="mat-body-2 secondary-text share-note" i18n>
+      The number on the line, {{ data.formattedWeight }}, is a weight: a reply with several authors
+      on either side shares its weight of 1 among its lines, so it can differ from the
+      {{ items.length }} replies listed here.
+    </p>
+  } @else if (items.length === 1) {
+    <p class="mat-body-2 secondary-text count-note" i18n>
+      The one reply the number on the line counts, below the post it answered.
+    </p>
+  } @else {
+    <p class="mat-body-2 secondary-text count-note" i18n>
+      The {{ items.length }} replies the number on the line counts, oldest first, each below the
+      post it answered.
+    </p>
+  }
+  @for (item of items; track item.replyId) {
+    <conversation-exchange
+      class="exchange"
+      [item]="item"
+      [labels]="data.labels"
+      [authorLabels]="data.authorLabels"
+      [showDirection]="!data.directed"
+    />
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close cdkFocusInitial i18n>Close</button>
+</mat-dialog-actions>

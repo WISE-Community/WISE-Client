@@ -1,0 +1,111 @@
+<h4 class="mat-subtitle-2" i18n>How soon replies came</h4>
+@if (latency().overall; as overall) {
+  <p class="mat-body-2 latency-overall" i18n>
+    Of the {{ overall.count }} replies with a known target and save times, half came within
+    {{ duration(overall.median) }} of the post they answer (the median), and the middle half between
+    {{ duration(overall.q1) }} and {{ duration(overall.q3) }} (the first and third quartiles).
+  </p>
+  <p class="mat-body-2 secondary-text" i18n>
+    This includes replies the network does not draw, such as a reply to a post by the same team.
+  </p>
+} @else {
+  <p class="mat-body-2 secondary-text latency-none" i18n>
+    No reply has a valid, non-negative reply latency under these filters.
+  </p>
+}
+@if (latency().missingTime + latency().negative > 0) {
+  <p class="mat-body-2 secondary-text latency-excluded" i18n>
+    Left out: {{ latency().missingTime }} with no save time, and {{ latency().negative }} saved
+    before the post they answer, which a clock difference between devices can cause.
+  </p>
+}
+@if (latencyRows().length > 0) {
+  <div class="overflow-x-auto">
+    <table class="latency mat-body-2">
+      <thead>
+        <tr>
+          @if (unit() === 'team') {
+            <th i18n>Team</th>
+          } @else {
+            <th i18n>Student</th>
+          }
+          <th i18n>Replies</th>
+          <th i18n>Median</th>
+          <th
+            i18n
+            i18n-title
+            title="First to third quartile; the interquartile range is their difference. Linear interpolation (numpy default, R type 7)"
+          >
+            Middle half
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of latencyRows(); track row.id) {
+          <tr>
+            <td>{{ row.label }}</td>
+            <td>{{ row.quartiles.count }}</td>
+            <td>{{ duration(row.quartiles.median) }}</td>
+            <td>{{ duration(row.quartiles.q1) }} - {{ duration(row.quartiles.q3) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+<h4 class="mat-subtitle-2" i18n>Threads</h4>
+@if (threads().size; as size) {
+  <p class="mat-body-2 thread-size" i18n>
+    Threads: {{ threads().threads }}. Replies per thread: median
+    {{ size.median | number: '1.0-1' }}, middle half {{ size.q1 | number: '1.0-1' }} to
+    {{ size.q3 | number: '1.0-1' }}, largest {{ size.max }}.
+  </p>
+} @else {
+  <p class="mat-body-2 secondary-text" i18n>No post to show.</p>
+}
+@if (threads().depth; as depth) {
+  <p class="mat-body-2 thread-depth" i18n>
+    Reply depth, where 1 is a reply to the top-level post: median
+    {{ depth.median | number: '1.0-1' }}, deepest {{ depth.max }}.
+  </p>
+}
+@if (threads().depthUnknown > 0) {
+  <p class="mat-body-2 secondary-text thread-unknown" i18n>
+    {{ threads().depthUnknown }} replies have no depth because their chain up to the top-level post
+    breaks: a post in it cannot be found, was not submitted, or is in another thread or period, or
+    the chain loops.
+  </p>
+}
+<h4 class="mat-subtitle-2" i18n>How the network grew</h4>
+@if (growth().points.length > 0) {
+  <highcharts-chart class="chart replies" [Highcharts]="Highcharts" [options]="replyChart()" />
+  <highcharts-chart
+    class="chart participants"
+    [Highcharts]="Highcharts"
+    [options]="participantChart()"
+  />
+  <highcharts-chart class="chart density" [Highcharts]="Highcharts" [options]="densityChart()" />
+  @if (undirected()) {
+    <p class="mat-body-2 secondary-text" i18n>
+      With direction ignored, a pair that replied either way is one tie. Density over the whole
+      class divides by every pair of the network's teams or students in the same period, so moments
+      and ranges can be compared. Density over those active so far divides only by pairs of those
+      who had posted or had a tie by then, so it starts high for that reason alone. Neither is given
+      when a team or student wrote posts in more than one period.
+    </p>
+  } @else {
+    <p class="mat-body-2 secondary-text" i18n>
+      Density over the whole class divides by every ordered pair of the network's teams or students
+      in the same period, so moments and ranges can be compared. Density over those active so far
+      divides only by pairs of those who had posted or had a tie by then, so it starts high for that
+      reason alone. Neither is given when a team or student wrote posts in more than one period.
+    </p>
+  }
+} @else {
+  <p class="mat-body-2 secondary-text" i18n>No post to show.</p>
+}
+@if (growth().untimed > 0) {
+  <p class="mat-body-2 secondary-text growth-untimed" i18n>
+    {{ growth().untimed }} posts have no save time and are not on the timeline.
+  </p>
+}

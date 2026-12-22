@@ -1,0 +1,107 @@
+<button
+  matIconButton
+  class="export-menu"
+  aria-label="Export"
+  i18n-aria-label
+  matTooltip="Export"
+  i18n-matTooltip
+  [disabled]="network() == null"
+  [matMenuTriggerFor]="exportMenu"
+>
+  <mat-icon>download</mat-icon>
+</button>
+<ng-template #gexfScope>
+  @if (network(); as network) {
+    @if (network.unit === 'student') {
+      <small class="export-scope" i18n="@@snaGexfStudentScope">
+        Student network, full filtered scope ({{ network.nodes.length }} nodes). Keeps reply
+        direction.
+      </small>
+    } @else {
+      <small class="export-scope" i18n="@@snaGexfTeamScope">
+        Team network, full filtered scope ({{ network.nodes.length }} nodes). Keeps reply direction.
+      </small>
+    }
+  }
+</ng-template>
+<mat-menu #exportMenu="matMenu" class="sna-export-menu" xPosition="before">
+  <button
+    mat-menu-item
+    class="export-gexf"
+    [disabled]="blocked()"
+    [attr.aria-describedby]="notesId()"
+    (click)="exportGexf()"
+    i18n-title
+    title="Graph Exchange XML Format (GEXF) file for Gephi: one edge per ordered pair, with its total weight"
+  >
+    <mat-icon>hub</mat-icon>
+    <span i18n>Gephi, static (GEXF)</span>
+    <ng-container [ngTemplateOutlet]="gexfScope" />
+  </button>
+  <button
+    mat-menu-item
+    class="export-gexf-dynamic"
+    [disabled]="blocked()"
+    [attr.aria-describedby]="notesId()"
+    (click)="exportGexf(true)"
+    i18n-title
+    title="Graph Exchange XML Format (GEXF) file for Gephi, with each edge's weight over time"
+  >
+    <mat-icon>timeline</mat-icon>
+    <span i18n>Gephi, over time (GEXF)</span>
+    <ng-container [ngTemplateOutlet]="gexfScope" />
+  </button>
+  <button
+    mat-menu-item
+    class="export-suite"
+    [disabled]="blocked()"
+    [attr.aria-describedby]="notesId()"
+    (click)="exportSuite()"
+  >
+    <mat-icon>folder_zip</mat-icon>
+    <span i18n>Everything for analysis (ZIP)</span>
+    @if (units(); as units) {
+      <small class="export-scope" i18n="@@snaZipScope">
+        Both units, full filtered network ({{ units.teams.nodes.length }} team nodes and
+        {{ units.students.nodes.length }} student nodes). Keeps reply direction.
+      </small>
+    }
+  </button>
+  @if (canViewStudentNames()) {
+    <mat-divider />
+    <!-- Choosing whether names go into the files keeps the menu open, so a file can be chosen next -->
+    <button
+      mat-menu-item
+      role="menuitemcheckbox"
+      class="export-identity"
+      [attr.aria-checked]="identifiedExport()"
+      (click)="$event.stopPropagation(); identifiedExport.set(!identifiedExport())"
+    >
+      <mat-icon>{{ identifiedExport() ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+      @if (network()?.unit === 'student') {
+        <span i18n>Include student names and user IDs</span>
+      } @else {
+        <span i18n>Include student names and workgroup IDs</span>
+      }
+    </button>
+  }
+  <!-- Read out with each export item through aria-describedby, since arrow keys skip plain text -->
+  <div [id]="notesId()" class="menu-notes" (click)="$event.stopPropagation()">
+    @if (blocked()) {
+      <p class="mat-body-2 secondary-text export-blocked" i18n>
+        The exports are unavailable while posts are loading or after they could not be loaded.
+      </p>
+    }
+    @if (identifiedExport() && canViewStudentNames()) {
+      <p class="mat-body-2 secondary-text identified-note" i18n>
+        With names included, the full export also holds the names and the user, workgroup and post
+        IDs of both units.
+      </p>
+    }
+    <p class="mat-body-2 secondary-text dynamic-note" i18n>
+      The dynamic file and the full export record when each reply was saved, so anyone who can see
+      this discussion can match their nodes to teams or students. Treat them as identifying even
+      with pseudonyms.
+    </p>
+  </div>
+</mat-menu>

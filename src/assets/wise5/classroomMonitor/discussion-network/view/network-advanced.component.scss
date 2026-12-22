@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+h4 {
+  margin: 12px 0 4px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.figures {
+  th {
+    font-weight: normal;
+    padding: 2px 16px 2px 0;
+    text-align: start;
+  }
+
+  td {
+    padding: 2px 0;
+    text-align: end;
+  }
+}
+
+.triads {
+  th,
+  td {
+    padding: 2px 6px;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  th {
+    font-weight: 500;
+  }
+}
+
+.grouping {
+  margin-inline-start: 8px;
+}
+
+.warn {
+  color: #b71c1c;
+}

@@ -1,0 +1,105 @@
+@if (hitsShown()) {
+  @switch (hits()) {
+    @case ('no-edges') {
+      <p class="mat-body-2 secondary-text hits" i18n>
+        Hub and authority scores need at least one tie.
+      </p>
+    }
+    @case ('not-unique') {
+      <p class="mat-body-2 secondary-text hits" i18n>
+        Hub and authority scores are not shown: for this network they are not unique, so any one set
+        of values would be arbitrary.
+      </p>
+    }
+    @case ('not-converged') {
+      <p class="mat-body-2 secondary-text hits" i18n>
+        Hub and authority scores are not shown: the calculation did not settle within its iteration
+        limit, because the two largest eigenvalues are too close.
+      </p>
+    }
+    @case ('multi-period') {
+      <p class="mat-body-2 secondary-text hits" i18n>
+        Hub and authority scores are not shown for more than one period: no reply crosses from one
+        period to another, so they would rank only the period with the strongest ties. Choose one
+        period to see them.
+      </p>
+    }
+  }
+}
+<div class="overflow-x-auto">
+  <table class="metrics mat-body-2">
+    <thead>
+      <tr>
+        @for (header of headers(); track $index) {
+          <th>
+            <span class="th-label">
+              <span>{{ header.label }}</span>
+              <button
+                type="button"
+                class="col-info"
+                [matTooltip]="header.definition"
+                [attr.aria-label]="definitionLabel(header.label)"
+                tapTooltip
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </span>
+          </th>
+        }
+        @for (column of columns(); track column.key) {
+          <th>
+            <span class="th-label">
+              <span>{{ columnLabel(column, directed()) }}</span>
+              <button
+                type="button"
+                class="col-info"
+                [matTooltip]="columnTitle(column, directed())"
+                [attr.aria-label]="definitionLabel(columnLabel(column, directed()))"
+                tapTooltip
+              >
+                <mat-icon>info_outline</mat-icon>
+              </button>
+            </span>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr [class.selected]="row.id === selected()">
+          <td>
+            <button
+              #rowActions
+              class="team"
+              [matMenuTriggerFor]="nodeMenu()"
+              [matMenuTriggerData]="{ id: row.id, opener: rowActions }"
+            >
+              {{ row.label }}
+            </button>
+          </td>
+          <td>{{ row.posts }}</td>
+          @if (directed()) {
+            <td>{{ row.outDegree }}</td>
+            <td>{{ row.inDegree }}</td>
+            <td>{{ row.weightedOutDegree | number: '1.0-2' }}</td>
+            <td>{{ row.weightedInDegree | number: '1.0-2' }}</td>
+          } @else {
+            <td>{{ row.contacts }}</td>
+            <td>{{ row.exchanged | number: '1.0-2' }}</td>
+          }
+          <td>{{ row.betweenness | number: '1.0-2' }}</td>
+          <td>{{ row.community + 1 }}</td>
+          @for (column of columns(); track column.key) {
+            <td>
+              @if (row[column.key] == null) {
+                <ng-container i18n>n/a</ng-container>
+              } @else {
+                {{ row[column.key] | number: (column.integer ? '1.0-0' : '1.3-3') }}
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

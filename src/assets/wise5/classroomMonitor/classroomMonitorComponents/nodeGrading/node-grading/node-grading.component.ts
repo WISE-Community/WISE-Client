@@ -16,15 +16,23 @@ import { FormControl } from '@angular/forms';
 import { AnnotationService } from '../../../../services/annotationService';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ComponentInfoService } from '../../../../services/componentInfoService';
+import { NgTemplateOutlet } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { DiscussionNetworkComponent } from '../../../discussion-network/view/discussion-network.component';
 
 @Component({
   imports: [
     ComponentSummaryComponent,
+    DiscussionNetworkComponent,
     FilterComponentsComponent,
     MatButtonModule,
+    MatFormFieldModule,
     MatIconModule,
+    MatSelectModule,
     MatTabsModule,
     MatTooltipModule,
+    NgTemplateOutlet,
     NodeClassResponsesComponent
   ],
   styles: [
@@ -47,6 +55,7 @@ import { ComponentInfoService } from '../../../../services/componentInfoService'
 export class NodeGradingComponent implements OnInit, OnDestroy, OnChanges {
   protected classResponsesVisible: boolean = true;
   protected components: ComponentContent[];
+  protected discussionComponents: ComponentContent[] = [];
   protected hasWork: boolean;
   protected node: Node;
   protected nodeAverageScore: number;
@@ -56,6 +65,9 @@ export class NodeGradingComponent implements OnInit, OnDestroy, OnChanges {
   protected numRubrics: number;
   protected periodId: number;
   protected selectedComponent: FormControl = new FormControl();
+  protected selectedDiscussion: ComponentContent;
+  /** 0 is Class Responses and 1 Social Network Analysis; the tabs exist only with a Discussion. */
+  protected selectedView = 0;
   private subscriptions: Subscription = new Subscription();
   protected summariesVisible: boolean = true;
   protected visibleComponents: ComponentContent[];
@@ -107,9 +119,22 @@ export class NodeGradingComponent implements OnInit, OnDestroy, OnChanges {
         return this.projectService.injectAssetPaths(component);
       });
     this.visibleComponents = [this.components[0]];
+    this.setDiscussionComponents();
     this.numRubrics = this.node.getNumRubrics();
     this.setPeriod();
     this.showImportantComponent();
+  }
+
+  private setDiscussionComponents(): void {
+    this.discussionComponents = this.components.filter(
+      (component) => component.type === 'Discussion'
+    );
+    this.selectedDiscussion =
+      this.discussionComponents.find((component) => component.id === this.selectedDiscussion?.id) ??
+      this.discussionComponents[0];
+    if (this.discussionComponents.length === 0) {
+      this.selectedView = 0;
+    }
   }
 
   private setPeriod(): void {
