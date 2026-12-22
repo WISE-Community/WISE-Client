@@ -1625,7 +1625,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
           <context context-type="linenumber">1,3</context>
         </context-group>
-        <target state="needs-translation">Choose the step(s) that you want to import, then select Submit.</target>
+        <target state="translated">インポートしたいステップを選択し、「送信」を選択してください。</target>
       </trans-unit>
       <trans-unit id="6185770667065820066" datatype="html">
         <source>Selected unit: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></source>
@@ -1637,7 +1637,7 @@
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
           <context context-type="linenumber">3,4</context>
         </context-group>
-        <target state="needs-translation">Selected unit: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></target>
+        <target state="translated">選択されたユニット: <x id="INTERPOLATION" equiv-text="{{ project?.metadata.title }}"/></target>
       </trans-unit>
       <trans-unit id="5797440030734460198" datatype="html">
         <source>Preview Unit</source>
@@ -2825,7 +2825,7 @@
           <context context-type="sourcefile">src/app/contact/contact-form/contact-form.component.ts</context>
           <context context-type="linenumber">187</context>
         </context-group>
-        <target state="needs-translation">Publish my unit to the WISE Community Built library</target>
+        <target state="translated">ユニットを「WISEコミュニティライブラリ」に公開する</target>
       </trans-unit>
       <trans-unit id="6993881133783105369" datatype="html">
         <source>Unit failed to load in the Authoring Tool</source>
@@ -3189,7 +3189,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">16,20</context>
         </context-group>
-        <target state="needs-translation"> Since 1997, WISE has served a growing community of more than 20,000 teachers, researchers, and curriculum designers, as well as over 200,000 K-12 students around the world. </target>
+        <target state="translated"> 1997年以来、WISEは、世界中の2万人を超える教師、研究者、カリキュラムデザイナーからなるコミュニティと、20万人以上のK-12（幼稚園から高校まで）の生徒たちを支援してきました。 </target>
       </trans-unit>
       <trans-unit id="3028341585224916156" datatype="html">
         <source>WISE students</source>
@@ -3205,7 +3205,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">49,51</context>
         </context-group>
-        <target state="needs-translation">WISE students collaborate to:</target>
+        <target state="translated">WISEの学生たちは、以下のような目的で協力し合います：</target>
       </trans-unit>
       <trans-unit id="6153451533427116993" datatype="html">
         <source>Explore issues of social importance</source>
@@ -3285,7 +3285,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">94,96</context>
         </context-group>
-        <target state="needs-translation">Standards-Aligned Curricula</target>
+        <target state="translated">基準に準拠したカリキュラム</target>
       </trans-unit>
       <trans-unit id="2794495246902846364" datatype="html">
         <source> WISE offers a growing collection of curriculum units that address key conceptual difficulties students encounter in science. Units are carefully crafted to supplement teachers&apos; core curricular scope and sequence and are iteratively refined through classroom-based research. </source>
@@ -3293,7 +3293,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">96,102</context>
         </context-group>
-        <target state="needs-translation"> WISE offers a growing collection of curriculum units that address key conceptual difficulties students encounter in science. Units are carefully crafted to supplement teachers' core curricular scope and sequence and are iteratively refined through classroom-based research. </target>
+        <target state="translated"> WISEは、科学学習において生徒が直面する重要な概念的困難に対処するカリキュラムユニットを、拡充しつつ提供しています。各ユニットは、教師が用いる主要なカリキュラムの構成や順序を補完できるよう丁寧に作成されており、教室での実践研究を通じて繰り返し改善が重ねられています。 </target>
       </trans-unit>
       <trans-unit id="1330520950846620349" datatype="html">
         <source>WISE units support the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org&quot; target=&quot;_blank&quot;               &gt;"/>Next Generation Science Standards (NGSS)<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>, encourage <x id="START_LINK_1" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org/three-dimensions&quot; target=&quot;_blank&quot;               &gt;"/>3-dimensional learning<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>, and can be adapted to address local standards.</source>
@@ -3301,7 +3301,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">103,109</context>
         </context-group>
-        <target state="needs-translation">WISE units support the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org&quot; target=&quot;_blank&quot;               &gt;"/>Next Generation Science Standards (NGSS)<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>, encourage <x id="START_LINK_1" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org/three-dimensions&quot; target=&quot;_blank&quot;               &gt;"/>3-dimensional learning<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>, and can be adapted to address local standards.</target>
+        <target state="translated">WISEのユニットは<x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org&quot; target=&quot;_blank&quot;               &gt;"/>次世代科学スタンダード（NGSS）<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>に対応しており、<x id="START_LINK_1" equiv-text="&lt;a href=&quot;http://www.nextgenscience.org/three-dimensions&quot; target=&quot;_blank&quot;               &gt;"/>3次元的な学習<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a             &gt;"/>を促進します。また、各地域の教育基準に合わせて調整することも可能です。</target>
       </trans-unit>
       <trans-unit id="3061759404112933589" datatype="html">
         <source>Design Process &amp; Goals</source>
@@ -3341,7 +3341,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">193,196</context>
         </context-group>
-        <target state="needs-translation">WISE cellular respiration model</target>
+        <target state="translated">WISE 細胞呼吸モデル</target>
       </trans-unit>
       <trans-unit id="8756949500963599969" datatype="html">
         <source>WISE design report</source>
@@ -3357,7 +3357,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">224,229</context>
         </context-group>
-        <target state="needs-translation">WISE thermodynamics insulator model</target>
+        <target state="translated">WISE熱力学断熱材モデル</target>
       </trans-unit>
       <trans-unit id="8888811813186765969" datatype="html">
         <source>Powerful Learning Technologies</source>
@@ -3485,7 +3485,7 @@
           <context context-type="sourcefile">src/app/features/features.component.html</context>
           <context context-type="linenumber">339,343</context>
         </context-group>
-        <target state="needs-translation"> In development: Automated insights into student NGSS understanding + suggested classroom interventions! </target>
+        <target state="translated"> 開発中：生徒のNGSS（次世代科学教育スタンダード）理解度に関する自動分析と、授業での指導介入案の提示！ </target>
       </trans-unit>
       <trans-unit id="2999839698626817915" datatype="html">
         <source>Explore what WISE has to offer!</source>
@@ -3593,7 +3593,7 @@
           <context context-type="sourcefile">src/app/forgot/student/abstract-forgot-student-password.component.ts</context>
           <context context-type="linenumber">21</context>
         </context-group>
-        <target state="needs-translation">You have entered an incorrect answer too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">誤った回答が規定回数を超えて入力されました。セキュリティ上の理由により、10分間はパスワードを変更できないようにロックされます。10分が経過した後、「生徒用パスワードを忘れた場合」のページに戻って再度お試しいただくか、先生にパスワードの変更を依頼してください。</target>
       </trans-unit>
       <trans-unit id="6582573664846559511" datatype="html">
         <source>Change Password</source>
@@ -3669,7 +3669,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-password-change/forgot-student-password-change.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">The answer to your security question was not accepted. Please go back to the Forgot Student Password page to try again, or ask your teacher to change your password.</target>
+        <target state="translated">セキュリティの質問に対する回答が受け付けられませんでした。「学生パスワードを忘れた場合」のページに戻って再度試すか、先生にパスワードの変更を依頼してください。</target>
       </trans-unit>
       <trans-unit id="5980951580505110609" datatype="html">
         <source>Answer Security Question</source>
@@ -3781,7 +3781,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">104</context>
         </context-group>
-        <target state="needs-translation">We could not find that username. Please make sure you are typing it correctly and try again. If you have forgotten your username, please use the forgot username option below.</target>
+        <target state="translated">そのユーザー名は見つかりませんでした。正しく入力されているか確認のうえ、もう一度お試しください。ユーザー名を忘れてしまった場合は、下の「ユーザー名を忘れた場合」のオプションをご利用ください。</target>
       </trans-unit>
       <trans-unit id="6028371114637047813" datatype="html">
         <source>First Name</source>
@@ -3929,7 +3929,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">81</context>
         </context-group>
-        <target state="needs-translation">We did not find any usernames that match the information you provided. Please make sure you entered your information correctly. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">ご提供いただいた情報に一致するユーザー名は見つかりませんでした。入力内容が正しいかどうかご確認ください。アカウントが見つからない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="2728844381564590456" datatype="html">
         <source>We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</source>
@@ -3937,7 +3937,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">84</context>
         </context-group>
-        <target state="needs-translation">We found a username that matches. Select it to log in. If this username is not yours, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">一致するユーザー名が見つかりました。これを選択してログインしてください。もしこのユーザー名があなたのものでない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="5966595713291556325" datatype="html">
         <source>We found multiple usernames that match. If one of these is yours, select it to log in. If you can&apos;t find your account, ask a teacher for help or contact us for assistance.</source>
@@ -3945,7 +3945,7 @@
           <context context-type="sourcefile">src/app/forgot/student/forgot-student-username/forgot-student-username.component.ts</context>
           <context context-type="linenumber">87</context>
         </context-group>
-        <target state="needs-translation">We found multiple usernames that match. If one of these is yours, select it to log in. If you can't find your account, ask a teacher for help or contact us for assistance.</target>
+        <target state="translated">一致するユーザー名が複数見つかりました。ご自身のものがあれば、それを選択してログインしてください。アカウントが見つからない場合は、先生に相談するか、私たちまでお問い合わせください。</target>
       </trans-unit>
       <trans-unit id="69465984867529300" datatype="html">
         <source>Student Forgot Username or Password</source>
@@ -4037,7 +4037,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password-verify/forgot-teacher-password-verify.component.ts</context>
           <context context-type="linenumber">83</context>
         </context-group>
-        <target state="needs-translation">The verification code has expired. Verification codes are valid for 10 minutes. Please go back to the Teacher Forgot Password page to generate a new one.</target>
+        <target state="translated">認証コードの有効期限が切れています。認証コードの有効期間は10分間です。「教師用パスワードをお忘れの方」ページに戻り、新しいコードを生成してください。</target>
       </trans-unit>
       <trans-unit id="861030852489811059" datatype="html">
         <source>The verification code is invalid. Please try again.</source>
@@ -4121,7 +4121,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">108</context>
         </context-group>
-        <target state="needs-translation">You have submitted an invalid verification code too many times. For security reasons, we will lock the ability to change your password for 10 minutes. After 10 minutes, you can try again.</target>
+        <target state="translated">無効な認証コードが規定回数を超えて入力されました。セキュリティ上の理由により、10分間はパスワードを変更できないようにロックされます。10分経過後に、再度お試しください。</target>
       </trans-unit>
       <trans-unit id="243316711119938992" datatype="html">
         <source>The server has encountered an error and was unable to send you an email. Please try again. If the error continues to occur, please contact us.</source>
@@ -4129,7 +4129,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-password/forgot-teacher-password.component.ts</context>
           <context context-type="linenumber">111</context>
         </context-group>
-        <target state="needs-translation">The server has encountered an error and was unable to send you an email. Please try again. If the error continues to occur, please contact us.</target>
+        <target state="translated">サーバーでエラーが発生し、メールを送信できませんでした。もう一度お試しください。エラーが解消されない場合は、お問い合わせください。</target>
       </trans-unit>
       <trans-unit id="5039419845796169233" datatype="html">
         <source>Email Sent</source>
@@ -4145,7 +4145,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-username-complete/forgot-teacher-username-complete.component.html</context>
           <context context-type="linenumber">5,8</context>
         </context-group>
-        <target state="needs-translation"> Your username has been sent to your email. Once you have received your username, you can use the button below to sign in. </target>
+        <target state="translated"> ユーザー名がメールで送信されました。ユーザー名を確認したら、下のボタンからサインインしてください。 </target>
       </trans-unit>
       <trans-unit id="3524867010032834126" datatype="html">
         <source>We did not find a WISE account associated with that email. Please make sure you have typed your email address correctly.</source>
@@ -4153,7 +4153,7 @@
           <context context-type="sourcefile">src/app/forgot/teacher/forgot-teacher-username/forgot-teacher-username.component.ts</context>
           <context context-type="linenumber">87</context>
         </context-group>
-        <target state="needs-translation">We did not find a WISE account associated with that email. Please make sure you have typed your email address correctly.</target>
+        <target state="translated">そのメールアドレスに関連付けられたWISEアカウントは見つかりませんでした。メールアドレスが正しく入力されているかご確認ください。</target>
       </trans-unit>
       <trans-unit id="3305550971863645938" datatype="html">
         <source>The server has encountered an error and was unable to send an email to you. Please try again. If the error continues to occur, please contact us.</source>
@@ -4761,7 +4761,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">338,341</context>
         </context-group>
-        <target state="needs-translation">You can try using a different web browser. We recommend using Chrome or Firefox.</target>
+        <target state="translated">別のウェブブラウザを試してみることもできます。ChromeまたはFirefoxの利用をおすすめします。</target>
       </trans-unit>
       <trans-unit id="7248629188504895059" datatype="html">
         <source>What if I have trouble logging in?</source>
@@ -4993,7 +4993,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">67,75</context>
         </context-group>
-        <target state="needs-translation"> WISE makes student registration simple and intuitive -- direct your students to the register page by having them go to the WISE home page and clicking the "Register" link at the upper right. They should be able to register in 10 minutes or less. However, you can also opt to pre-register all of your students and provide them with a copy of their username/password on their first day in the project run. </target>
+        <target state="translated"> WISEでは、生徒の登録手続きがシンプルかつ直感的です。生徒を登録ページへ案内するには、WISEのホームページにアクセスさせ、右上の「Register（登録）」リンクをクリックするよう伝えてください。登録作業は10分以内で完了するはずです。あるいは、あらかじめ生徒全員を登録しておき、プロジェクト開始初日に、それぞれのユーザー名とパスワードを記載したものを生徒に渡すという方法も可能です。 </target>
       </trans-unit>
       <trans-unit id="6734739881161039493" datatype="html">
         <source> Once a student has created a WISE account they should never need to create another one. </source>
