@@ -23,9 +23,11 @@ const response = 'Hello World';
 describe('OpenResponseStudent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MockComponent(DialogWithoutCloseComponent)],
       imports: [StudentTeacherCommonServicesModule, OpenResponseStudent],
       providers: [AudioRecorderService, provideHttpClient(), MockProvider(CRaterPingService)]
+    }).overrideComponent(OpenResponseStudent, {
+      remove: { imports: [DialogWithoutCloseComponent] },
+      add: { imports: [MockComponent(DialogWithoutCloseComponent)] }
     });
   });
 

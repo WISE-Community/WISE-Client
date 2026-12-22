@@ -13,12 +13,18 @@ describe('PeerGroupUnassignedWorkgroupsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        PeerGroupUnassignedWorkgroupsComponent,
-        MockComponent(PeerGroupWorkgroupComponent)
-      ],
-      imports: [DragDropModule, MatCardModule, MatDialogModule]
-    }).compileComponents();
+      imports: [
+        DragDropModule,
+        MatCardModule,
+        MatDialogModule,
+        PeerGroupUnassignedWorkgroupsComponent
+      ]
+    })
+      .overrideComponent(PeerGroupUnassignedWorkgroupsComponent, {
+        remove: { imports: [PeerGroupWorkgroupComponent] },
+        add: { imports: [MockComponent(PeerGroupWorkgroupComponent)] }
+      })
+      .compileComponents();
   });
 
   beforeEach(() => {

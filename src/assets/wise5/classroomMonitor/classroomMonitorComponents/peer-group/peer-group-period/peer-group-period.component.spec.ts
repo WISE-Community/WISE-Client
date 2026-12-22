@@ -21,13 +21,10 @@ import { TeacherDataService } from '../../../../services/teacherDataService';
 import { TeacherProjectService } from '../../../../services/teacherProjectService';
 import { TeacherWebSocketService } from '../../../../services/teacherWebSocketService';
 import { SelectPeriodComponent } from '../../select-period/select-period.component';
-import { PeerGroupAssignedWorkgroupsComponent } from '../peer-group-assigned-workgroups/peer-group-assigned-workgroups.component';
 import { PeerGroupUnassignedWorkgroupsComponent } from '../peer-group-unassigned-workgroups/peer-group-unassigned-workgroups.component';
 import { PeerGroupPeriodComponent } from './peer-group-period.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { PeerGroupGroupingComponent } from '../peer-group-grouping/peer-group-grouping.component';
-import { PeerGroupWorkgroupComponent } from '../peer-group-workgroup/peer-group-workgroup.component';
 import { provideHttpClient } from '@angular/common/http';
 import { MockComponent } from 'ng-mocks';
 
@@ -44,13 +41,6 @@ describe('PeerGroupPeriodComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        PeerGroupAssignedWorkgroupsComponent,
-        PeerGroupPeriodComponent,
-        PeerGroupGroupingComponent,
-        MockComponent(PeerGroupUnassignedWorkgroupsComponent),
-        PeerGroupWorkgroupComponent
-      ],
       imports: [
         CommonModule,
         DragDropModule,
@@ -60,6 +50,7 @@ describe('PeerGroupPeriodComponent', () => {
         MatFormFieldModule,
         MatIconModule,
         MatSelectModule,
+        PeerGroupPeriodComponent,
         ReactiveFormsModule,
         SelectPeriodComponent
       ],
@@ -81,7 +72,12 @@ describe('PeerGroupPeriodComponent', () => {
         WorkgroupService,
         provideHttpClient()
       ]
-    }).compileComponents();
+    })
+      .overrideComponent(PeerGroupPeriodComponent, {
+        remove: { imports: [PeerGroupUnassignedWorkgroupsComponent] },
+        add: { imports: [MockComponent(PeerGroupUnassignedWorkgroupsComponent)] }
+      })
+      .compileComponents();
   });
 
   beforeEach(() => {

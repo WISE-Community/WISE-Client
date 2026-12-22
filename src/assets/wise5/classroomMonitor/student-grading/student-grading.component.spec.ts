@@ -13,8 +13,12 @@ const nodeIds = ['node1', 'node2'];
 xdescribe('StudentGradingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [StudentGradingComponent],
-      imports: [ClassroomMonitorTestingModule, MatListModule, RouterTestingModule]
+      imports: [
+        ClassroomMonitorTestingModule,
+        MatListModule,
+        RouterTestingModule,
+        StudentGradingComponent
+      ]
     }).compileComponents();
   });
 

@@ -17,10 +17,14 @@ let fixture: ComponentFixture<NodeComponent>;
 describe('NodeComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockComponent(SubmitSurveyComponent)],
       imports: [NodeComponent, StudentTeacherCommonServicesModule],
       providers: [provideHttpClient(withInterceptorsFromDi())]
-    }).compileComponents();
+    })
+      .overrideComponent(NodeComponent, {
+        remove: { imports: [SubmitSurveyComponent] },
+        add: { imports: [MockComponent(SubmitSurveyComponent)] }
+      })
+      .compileComponents();
   });
 
   beforeEach(() => {
