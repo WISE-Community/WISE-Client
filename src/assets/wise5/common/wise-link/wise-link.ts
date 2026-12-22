@@ -86,12 +86,56 @@ function getWiseLinkId(html: string, regex: RegExp): string {
  * @return the modified html without <wiselink> elements
  */
 export function replaceWiseLinks(html: string): string {
-  html = replaceWiseLinksHelper(html, '<wiselink.*?/>');
-  html = replaceWiseLinksHelper(html, '<wiselink.*?>.*?</wiselink>');
+  return replaceWiseLinksWithBuilder(html, ({ nodeId, componentId, type, linkText }) => {
+    const onclickString = `document.getElementById('replace-with-unique-id').dispatchEvent(new CustomEvent('wiselinkclicked', { detail: { nodeId: '${nodeId}', componentId: '${componentId}' } })); return false;`;
+    const params = `wiselink="true" node-id="${nodeId}" component-id="${componentId}" onclick="${onclickString}"`;
+    if (type === 'button') {
+      return `<button ${params}>${linkText}</button>`;
+    } else {
+      return `<a ${params}>${linkText}</a>`;
+    }
+  });
+}
+
+/**
+ * Replace <wiselink> elements with <wise-link-element> custom elements for rendering
+ * @param html the html
+ * @return the modified html with <wise-link-element> elements
+ */
+export function replaceWiseLinksWithElements(html: string): string {
+  return replaceWiseLinksWithBuilder(html, ({ nodeId, componentId, type, linkText }) => {
+    const escapedLinkText = (linkText ?? '').replace(/"/g, '&quot;');
+    return `<wise-link-element type="${type || 'link'}" node-id="${nodeId}" component-id="${componentId}" link-text="${escapedLinkText}"></wise-link-element>`;
+  });
+}
+
+function replaceWiseLinksWithBuilder(
+  html: string,
+  buildElement: (attrs: {
+    nodeId: string;
+    componentId: string;
+    type: string;
+    linkText: string;
+  }) => string
+): string {
+  if (!html) {
+    return html;
+  }
+  html = replaceWiseLinksHelper(html, '<wiselink.*?/>', buildElement);
+  html = replaceWiseLinksHelper(html, '<wiselink.*?>.*?</wiselink>', buildElement);
   return html;
 }
 
-function replaceWiseLinksHelper(html: string, regex: string): string {
+function replaceWiseLinksHelper(
+  html: string,
+  regex: string,
+  buildElement: (attrs: {
+    nodeId: string;
+    componentId: string;
+    type: string;
+    linkText: string;
+  }) => string
+): string {
   const wiseLinkRegEx = new RegExp(regex);
   let wiseLinkRegExMatchResult = wiseLinkRegEx.exec(html);
   while (wiseLinkRegExMatchResult != null) {
@@ -100,14 +144,7 @@ function replaceWiseLinksHelper(html: string, regex: string): string {
     const componentId = getWiseLinkComponentId(wiseLinkHTML);
     const type = getWiseLinkType(wiseLinkHTML);
     const linkText = getWiseLinkLinkText(wiseLinkHTML);
-    let newElement = '';
-    const onclickString = `document.getElementById('replace-with-unique-id').dispatchEvent(new CustomEvent('wiselinkclicked', { detail: { nodeId: '${nodeId}', componentId: '${componentId}' } })); return false;`;
-    const params = `wiselink="true" node-id="${nodeId}" component-id="${componentId}" onclick="${onclickString}"`;
-    if (type === 'button') {
-      newElement = `<button ${params}>${linkText}</button>`;
-    } else {
-      newElement = `<a ${params}>${linkText}</a>`;
-    }
+    const newElement = buildElement({ nodeId, componentId, type, linkText });
     html = html.replace(wiseLinkHTML, newElement);
     wiseLinkRegExMatchResult = wiseLinkRegEx.exec(html);
   }

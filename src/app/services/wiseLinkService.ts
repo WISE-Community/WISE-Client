@@ -1,6 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
+import { createCustomElement } from '@angular/elements';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { replaceWiseLinks } from '../../assets/wise5/common/wise-link/wise-link';
+import { replaceWiseLinksWithElements } from '../../assets/wise5/common/wise-link/wise-link';
+import { WiseLinkComponent } from '../../assets/wise5/directives/wise-link/wise-link.component';
 import { NodeService } from '../../assets/wise5/services/nodeService';
 import { StudentDataService } from '../../assets/wise5/services/studentDataService';
 import { scrollToElement, temporarilyHighlightElement } from '../../assets/wise5/common/dom/dom';
@@ -8,6 +10,7 @@ import { scrollToElement, temporarilyHighlightElement } from '../../assets/wise5
 @Injectable()
 export class WiseLinkService {
   constructor(
+    private injector: Injector,
     private nodeService: NodeService,
     private sanitizer: DomSanitizer,
     private studentDataService: StudentDataService
@@ -42,9 +45,11 @@ export class WiseLinkService {
     return document.getElementById(this.wiseLinkCommunicatorId);
   }
 
-  private followLink(nodeId: string, componentId: string): void {
+  private followLink(nodeId: string, componentId: string = ''): void {
     if (nodeId === this.studentDataService.getCurrentNodeId()) {
-      this.scrollToComponentAndHighlight(componentId);
+      if (componentId !== '') {
+        this.scrollToComponentAndHighlight(componentId);
+      }
     } else {
       this.goToNode(nodeId, componentId);
     }
@@ -68,16 +73,17 @@ export class WiseLinkService {
     this.nodeService.setCurrentNode(nodeId);
   }
 
-  generateHtmlWithWiseLink(html: string): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(
-      this.replaceDivReference(replaceWiseLinks(html), this.wiseLinkCommunicatorId)
-    );
+  private registerWiseLinkElement(): void {
+    if (!customElements.get('wise-link-element')) {
+      customElements.define(
+        'wise-link-element',
+        createCustomElement(WiseLinkComponent, { injector: this.injector })
+      );
+    }
   }
 
-  private replaceDivReference(html: string, newString: string): string {
-    return html.replace(
-      /document\.getElementById\('replace-with-unique-id'\)/g,
-      `document.getElementById('${newString}')`
-    );
+  generateHtmlWithWiseLink(html: string): SafeHtml {
+    this.registerWiseLinkElement();
+    return this.sanitizer.bypassSecurityTrustHtml(replaceWiseLinksWithElements(html));
   }
 }

@@ -11,6 +11,7 @@ import { MatTooltip } from '@angular/material/tooltip';
   templateUrl: './wise-link.component.html'
 })
 export class WiseLinkComponent implements OnInit {
+  @Input() componentId: string = '';
   @Input() linkClass: string;
   @Input() linkText: string;
   @Input() nodeId: string;
@@ -23,7 +24,7 @@ export class WiseLinkComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.type === null || this.type === '') {
+    if (this.type == null || this.type === '') {
       this.type = 'link';
     }
     if (this.linkText == null || this.linkText === '') {
@@ -31,8 +32,18 @@ export class WiseLinkComponent implements OnInit {
     }
   }
 
-  protected goToStep(): void {
+  protected goToStep(event?: Event): void {
+    event?.preventDefault();
     this.dialog.closeAll();
-    this.dataService.setCurrentNodeByNodeId(this.nodeId);
+    const communicator = document.getElementById('wise-link-communicator');
+    if (communicator) {
+      communicator.dispatchEvent(
+        new CustomEvent('wiselinkclicked', {
+          detail: { nodeId: this.nodeId, componentId: this.componentId }
+        })
+      );
+    } else {
+      this.dataService.setCurrentNodeByNodeId(this.nodeId);
+    }
   }
 }
