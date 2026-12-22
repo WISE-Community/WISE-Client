@@ -7,7 +7,6 @@ import { MatDivider } from '@angular/material/divider';
 
 @Component({
   imports: [MatDivider, MatButton, RouterLink, MatProgressBar],
-  styleUrl: '../../add-content.scss',
   templateUrl: './ki-cycle-using-oer.component.html'
 })
 export class KiCycleUsingOerComponent extends ConfigureStructureComponent {

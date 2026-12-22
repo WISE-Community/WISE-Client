@@ -44,6 +44,7 @@ export const authoringRoutes: Routes = [
         children: [
           {
             path: '',
+            data: { hideWrap: true },
             loadComponent: () =>
               import(
                 '../../assets/wise5/authoringTool/project-authoring/project-authoring.component'

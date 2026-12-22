@@ -7,7 +7,6 @@ import { MatDivider } from '@angular/material/divider';
 
 @Component({
   imports: [MatDivider, MatButton, RouterLink, MatProgressBar],
-  styleUrl: '../../add-content.scss',
   templateUrl: './peer-review-and-revision.component.html'
 })
 export class PeerReviewAndRevisionComponent extends ConfigureStructureComponent {

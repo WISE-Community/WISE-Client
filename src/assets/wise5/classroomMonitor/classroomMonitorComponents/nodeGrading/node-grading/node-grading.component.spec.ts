@@ -78,13 +78,6 @@ class MockProjectService {
 describe('NodeGradingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        MockComponents(
-          ComponentSummaryComponent,
-          FilterComponentsComponent,
-          NodeClassResponsesComponent
-        )
-      ],
       imports: [NodeGradingComponent, NoopAnimationsModule],
       providers: [
         { provide: AnnotationService, useClass: MockAnnotationService },
@@ -101,7 +94,26 @@ describe('NodeGradingComponent', () => {
         { provide: TeacherDataService, useClass: MockDataService },
         provideHttpClient()
       ]
-    }).compileComponents();
+    })
+      .overrideComponent(NodeGradingComponent, {
+        remove: {
+          imports: [
+            ComponentSummaryComponent,
+            FilterComponentsComponent,
+            NodeClassResponsesComponent
+          ]
+        },
+        add: {
+          imports: [
+            MockComponents(
+              ComponentSummaryComponent,
+              FilterComponentsComponent,
+              NodeClassResponsesComponent
+            )
+          ]
+        }
+      })
+      .compileComponents();
     const projectService = TestBed.inject(TeacherProjectService);
     classroomStatusService = TestBed.inject(ClassroomStatusService);
     spyOn(projectService, 'nodeHasWork').and.returnValue(false);

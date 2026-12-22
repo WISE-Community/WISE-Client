@@ -1,13 +1,15 @@
 <div id="top" class="view-content view-content--with-sidemenu">
   <div class="l-constrained">
-    <div class="node-content md-whiteframe-1dp flex flex-wrap">
-      <div class="main-content">
-        <concurrent-authors-message
-          [projectId]="projectId"
-          class="concurrent-authors-message center app-background"
-        />
-        <router-outlet />
-      </div>
+    <div class="main-content">
+      <concurrent-authors-message
+        [projectId]="projectId"
+        class="concurrent-authors-message center app-background"
+      />
+      <mat-card [class.no-wrap]="!wrap">
+        <mat-card-content>
+          <router-outlet />
+        </mat-card-content>
+      </mat-card>
     </div>
   </div>
 </div>

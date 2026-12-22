@@ -9,7 +9,7 @@ import { ConfigureStructureComponent } from '../configure-structure.component';
 
 @Component({
   imports: [MatDivider, MatRadioModule, FormsModule, MatButton, RouterLink, MatProgressBar],
-  styleUrls: ['./jigsaw.component.scss', '../../add-content.scss'],
+  styleUrl: './jigsaw.component.scss',
   templateUrl: './jigsaw.component.html'
 })
 export class JigsawComponent extends ConfigureStructureComponent {

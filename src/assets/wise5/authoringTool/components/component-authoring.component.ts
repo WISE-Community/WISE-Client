@@ -20,6 +20,7 @@ import { Subscription } from 'rxjs';
         display: block;
         position: relative;
         cursor: pointer;
+        overflow: hidden;
       }
       preview-component:hover {
         outline: 3px dashed #aaaaaa;

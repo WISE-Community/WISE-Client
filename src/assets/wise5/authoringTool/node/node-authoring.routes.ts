@@ -9,6 +9,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
+        data: { hideWrap: true },
         component: NodeAuthoringComponent
       },
       {

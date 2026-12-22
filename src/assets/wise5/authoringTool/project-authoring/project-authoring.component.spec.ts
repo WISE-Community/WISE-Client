@@ -106,6 +106,7 @@ describe('ProjectAuthoringComponent', () => {
   moveSpecificStep();
   deleteSpecificLesson();
   moveSpecificLesson();
+  unusedStepsExpansionPanel();
 });
 
 function collapseAllButtonClicked() {
@@ -225,6 +226,19 @@ function moveSpecificLesson() {
           selectedNodeIds: ['group1']
         }
       });
+    });
+  });
+}
+
+function unusedStepsExpansionPanel() {
+  describe('unused steps expansion panel', () => {
+    it('is expanded by default and can be toggled', async () => {
+      const panel = await harness.getUnusedStepsPanel();
+      expect(await panel.isExpanded()).toBe(true);
+      await panel.collapse();
+      expect(await panel.isExpanded()).toBe(false);
+      await panel.expand();
+      expect(await panel.isExpanded()).toBe(true);
     });
   });
 }

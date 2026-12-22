@@ -1,5 +1,6 @@
 import { ComponentHarness } from '@angular/cdk/testing';
 import { MatButtonHarness } from '@angular/material/button/testing';
+import { MatExpansionPanelHarness } from '@angular/material/expansion/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 import { ProjectAuthoringLessonHarness } from '../project-authoring-lesson/project-authoring-lesson.harness';
 import { ProjectAuthoringStepHarness } from '../project-authoring-step/project-authoring-step.harness';
@@ -17,6 +18,7 @@ export class ProjectAuthoringHarness extends ComponentHarness {
   getExpandAllButton = this.locatorFor(MatButtonHarness.with({ text: '+ Expand All' }));
   getLessons = this.locatorForAll(ProjectAuthoringLessonHarness);
   getSteps = this.locatorForAll(ProjectAuthoringStepHarness);
+  getUnusedStepsPanel = this.locatorFor(MatExpansionPanelHarness.with({ title: 'Unused Steps' }));
 
   getLesson(title: string): Promise<ProjectAuthoringLessonHarness> {
     return this.locatorForOptional(ProjectAuthoringLessonHarness.with({ title: title }))();

@@ -10,9 +10,13 @@ describe('ToolBarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockComponent(SelectPeriodComponent)],
       imports: [ClassroomMonitorTestingModule, ToolBarComponent]
-    }).compileComponents();
+    })
+      .overrideComponent(ToolBarComponent, {
+        remove: { imports: [SelectPeriodComponent] },
+        add: { imports: [MockComponent(SelectPeriodComponent)] }
+      })
+      .compileComponents();
   });
 
   beforeEach(() => {

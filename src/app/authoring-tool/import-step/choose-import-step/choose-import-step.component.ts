@@ -23,7 +23,7 @@ import { AbstractImportStepComponent } from '../../../../assets/wise5/authoringT
     RouterModule
   ],
   selector: 'choose-import-step',
-  styleUrls: ['choose-import-step.component.scss', '../../add-content.scss'],
+  styleUrls: ['choose-import-step.component.scss'],
   templateUrl: 'choose-import-step.component.html'
 })
 export class ChooseImportStepComponent extends AbstractImportStepComponent {

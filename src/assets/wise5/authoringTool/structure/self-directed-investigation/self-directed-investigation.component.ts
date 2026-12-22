@@ -7,7 +7,6 @@ import { MatDivider } from '@angular/material/divider';
 
 @Component({
   imports: [MatDivider, MatButton, RouterLink, MatProgressBar],
-  styleUrl: '../../add-content.scss',
   templateUrl: './self-directed-investigation.component.html'
 })
 export class SelfDirectedInvestigationComponent extends ConfigureStructureComponent {

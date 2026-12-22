@@ -1,5 +1,5 @@
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -18,6 +18,7 @@ import { EditUnitTypeComponent } from '../edit-unit-type/edit-unit-type.componen
 import { UserService } from '../../../../app/services/user.service';
 
 @Component({
+  encapsulation: ViewEncapsulation.None,
   imports: [
     CdkTextareaAutosize,
     EditUnitTypeComponent,
@@ -32,6 +33,13 @@ import { UserService } from '../../../../app/services/user.service';
     MilestonesAuthoringComponent,
     RubricAuthoringComponent
   ],
+  styles: `
+    .advanced-project-authoring {
+      .mat-mdc-tab-header {
+        margin: -16px -16px 0;
+      }
+    }
+  `,
   templateUrl: 'advanced-project-authoring.component.html'
 })
 export class AdvancedProjectAuthoringComponent {

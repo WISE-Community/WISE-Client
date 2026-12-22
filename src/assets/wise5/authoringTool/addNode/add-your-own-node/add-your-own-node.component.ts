@@ -37,7 +37,7 @@ import { ensureDefaultIcon } from '../../../common/Node';
     ReactiveFormsModule,
     RouterModule
   ],
-  styleUrls: ['add-your-own-node.component.scss', '../../add-content.scss'],
+  styleUrl: 'add-your-own-node.component.scss',
   templateUrl: 'add-your-own-node.component.html'
 })
 export class AddYourOwnNodeComponent {

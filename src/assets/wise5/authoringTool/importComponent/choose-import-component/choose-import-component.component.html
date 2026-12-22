@@ -63,33 +63,31 @@
     }
   </div>
 }
-<div class="nav-controls">
-  <mat-divider />
-  <div class="flex justify-end items-center gap-4">
-    <button
-      mat-button
-      color="primary"
-      routerLink="../choose-unit"
-      [state]="state"
-      aria-label="Back"
-      i18n-aria-label
-      i18n
-    >
-      Back
-    </button>
-    <span class="flex-grow"></span>
-    <button mat-button color="primary" routerLink="../.." i18n>Cancel</button>
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="import()"
-      [disabled]="getSelectedComponentsToImport().length == 0 || submitting"
-      class="button--progress"
-    >
-      @if (submitting) {
-        <mat-progress-bar mode="indeterminate" />
-      }
-      <ng-container i18n>Submit</ng-container>
-    </button>
-  </div>
+<mat-divider />
+<div class="flex justify-end items-center gap-4">
+  <button
+    mat-button
+    color="primary"
+    routerLink="../choose-unit"
+    [state]="state"
+    aria-label="Back"
+    i18n-aria-label
+    i18n
+  >
+    Back
+  </button>
+  <span class="flex-grow"></span>
+  <button mat-button color="primary" routerLink="../.." i18n>Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="import()"
+    [disabled]="getSelectedComponentsToImport().length == 0 || submitting"
+    class="button--progress"
+  >
+    @if (submitting) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    <ng-container i18n>Submit</ng-container>
+  </button>
 </div>

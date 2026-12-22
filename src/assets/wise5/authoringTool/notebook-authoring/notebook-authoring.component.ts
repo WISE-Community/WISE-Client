@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { insertWiseLinks, replaceWiseLinks } from '../../common/wise-link/wise-link';
 import { ConfigService } from '../../services/configService';
 import { TeacherProjectService } from '../../services/teacherProjectService';
@@ -18,6 +18,7 @@ import { WiseAuthoringTinymceEditorComponent } from '../../directives/wise-tinym
 import { MatTabsModule } from '@angular/material/tabs';
 
 @Component({
+  encapsulation: ViewEncapsulation.None,
   imports: [
     CdkTextareaAutosize,
     FormsModule,

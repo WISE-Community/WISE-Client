@@ -12,7 +12,7 @@ import { AddStepTarget } from '../../../domain/addStepTarget';
 @Component({
   imports: [CommonModule, MatButtonModule, MatDividerModule, MatTabsModule, RouterModule],
   selector: 'choose-import-unit',
-  styleUrls: ['./choose-import-unit.component.scss', '../../add-content.scss'],
+  styleUrl: './choose-import-unit.component.scss',
   templateUrl: './choose-import-unit.component.html'
 })
 export class ChooseImportUnitComponent {

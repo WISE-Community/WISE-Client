@@ -1,10 +1,12 @@
-<div class="node-authoring-header flex flex-row flex-wrap justify-start items-start gap-4">
-  <teacher-node-icon [nodeId]="nodeId" [canEdit]="true" size="36" />
-  <edit-node-title [node]="node" />
-  <edit-node-advanced-button [nodeId]="nodeId" />
-</div>
+<mat-card class="my-4 pt-4 px-4">
+  <div class="flex flex-row flex-wrap justify-start items-start gap-4">
+    <teacher-node-icon [nodeId]="nodeId" [canEdit]="true" size="36" />
+    <edit-node-title [node]="node" />
+    <edit-node-advanced-button [nodeId]="nodeId" />
+  </div>
+</mat-card>
 @if (components.length === 0 && !isGroupNode) {
-  <p i18n>This step does not have any activities.</p>
+  <p class="pt-4" i18n>This step does not have any activities.</p>
   <add-component [node]="node" (newComponentsEvent)="highlightComponents($event)" />
 }
 <div

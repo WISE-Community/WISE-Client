@@ -35,25 +35,23 @@
     (itemSelected)="itemSelected($event)"
   />
 }
-<div class="nav-controls">
-  <mat-divider />
-  <div class="flex gap-2">
-    <button mat-button color="primary" routerLink="../../choose-template" [state]="target" i18n>
-      Back
-    </button>
-    <span class="flex grow"></span>
-    <button mat-button color="primary" routerLink="../../.." i18n>Cancel</button>
-    <button
-      mat-raised-button
-      color="primary"
-      [disabled]="selectedNode == null || submitting"
-      (click)="import([selectedNode])"
-      class="button--progress"
-    >
-      @if (submitting) {
-        <mat-progress-bar mode="indeterminate" />
-      }
-      <ng-container i18n>Submit</ng-container>
-    </button>
-  </div>
+<mat-divider />
+<div class="flex gap-2">
+  <button mat-button color="primary" routerLink="../../choose-template" [state]="target" i18n>
+    Back
+  </button>
+  <span class="flex grow"></span>
+  <button mat-button color="primary" routerLink="../../.." i18n>Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="selectedNode == null || submitting"
+    (click)="import([selectedNode])"
+    class="button--progress"
+  >
+    @if (submitting) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    <ng-container i18n>Submit</ng-container>
+  </button>
 </div>

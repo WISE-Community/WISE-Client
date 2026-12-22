@@ -21,7 +21,6 @@ describe('NodeClassResponsesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockComponent(WorkgroupSelectAutocompleteComponent)],
       imports: [NodeClassResponsesComponent],
       providers: [
         MockProviders(
@@ -36,7 +35,12 @@ describe('NodeClassResponsesComponent', () => {
           projectSaved$: of()
         })
       ]
-    }).compileComponents();
+    })
+      .overrideComponent(NodeClassResponsesComponent, {
+        remove: { imports: [WorkgroupSelectAutocompleteComponent] },
+        add: { imports: [MockComponent(WorkgroupSelectAutocompleteComponent)] }
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(NodeClassResponsesComponent);
     loader = TestbedHarnessEnvironment.loader(fixture);
