@@ -10,6 +10,7 @@ import {
 } from '../../../components/discussion/domain/authorship';
 import { buildNetworkUnits } from './networkUnits';
 import { threadStructure } from './timing';
+import { buildAnalysisSuite } from '../export/analysisSuite';
 
 /*
  * Stored records that the platform cannot produce but a database can hold: replies that name
@@ -85,6 +86,34 @@ describe('malformed stored records', () => {
       expect(answer.outcome.kind).toEqual('resolved');
       expect(units.teams.edges.map((edge) => [edge.source, edge.target])).toContain([10, 20]);
       expect(threadStructure(units.scope).depthUnknown).toEqual(3);
+    });
+
+    it('are exported as resolved, as the Discussion export reads them', () => {
+      const files = buildAnalysisSuite({
+        snapshot: { posts: loop, roster, students, annotations: [] } as any,
+        options: options as any,
+        identified: false,
+        discussions: [
+          {
+            nodeId: 'n1',
+            componentId: 'd1',
+            title: '1.1: Talk',
+            components: [{ nodeId: 'n1', componentId: 'd1' }]
+          }
+        ],
+        peerGroupings: [],
+        runId: 804,
+        periodName: () => 'Class A',
+        realLabel: (node, unit) => `${unit}-${node.id}`,
+        date: new Date(Date.UTC(2026, 10, 17))
+      });
+      const events = files.find((file) => file.name === 'reply-events.csv').content;
+      const [header, ...rows] = events.slice(1).trimEnd().split('\r\n');
+      const outcome = header.split(',').indexOf('outcome');
+      const reason = header.split(',').indexOf('outcome_reason');
+      expect(reason).toBeGreaterThan(-1);
+      expect(rows.map((row) => row.split(',')[outcome])).toEqual(['resolved', 'resolved']);
+      expect(rows.map((row) => row.split(',')[reason])).toEqual(['', '']);
     });
   });
 
