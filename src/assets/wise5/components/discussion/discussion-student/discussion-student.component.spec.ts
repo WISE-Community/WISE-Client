@@ -177,6 +177,50 @@ function sendPostToStudentsInThread() {
       expect(sendPostToThreadCreatorSpy).toHaveBeenCalledTimes(1);
       expect(sendPostToThreadRepliersSpy).toHaveBeenCalledTimes(1);
     });
+
+    describe('when the replying team has several members', () => {
+      function savedMessages(): string[] {
+        return saveNotificationToServerSpy.calls
+          .allArgs()
+          .map(([notification]) => notification.message);
+      }
+
+      function postReply(componentStateIdReplyingTo: number): void {
+        const reply = createComponentStateObject(3, 12, 'OK', true, componentStateIdReplyingTo);
+        component.sendPostToStudentsInThread(reply);
+      }
+
+      beforeEach(() => {
+        spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').and.returnValue([
+          { id: 1, name: 'Alice Adams' },
+          { id: 2, name: 'Bob Brown' }
+        ]);
+        component.setClassResponses([componentState1, componentState2]);
+      });
+
+      it('names the team in the notification when responses are not anonymous', () => {
+        postReply(1);
+        expect(savedMessages()).toEqual([
+          'Alice Adams, Bob Brown replied to a discussion you were in!',
+          'Alice Adams, Bob Brown replied to a discussion you were in!'
+        ]);
+      });
+
+      it('does not name the team in a reply to the first post when responses are anonymous', () => {
+        component.componentContent.anonymizeResponses = true;
+        postReply(1);
+        expect(savedMessages()).toEqual([
+          'A classmate replied to a discussion you were in!',
+          'A classmate replied to a discussion you were in!'
+        ]);
+      });
+
+      it('does not name the team in a reply to a reply when responses are anonymous', () => {
+        component.componentContent.anonymizeResponses = true;
+        postReply(2);
+        expect(savedMessages()).toEqual(['A classmate replied to a discussion you were in!']);
+      });
+    });
   });
 }
 
