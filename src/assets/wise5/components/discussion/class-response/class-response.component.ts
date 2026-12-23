@@ -1,9 +1,11 @@
 import {
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   Output,
   SimpleChanges,
+  ViewChild,
   ViewEncapsulation
 } from '@angular/core';
 import { ConfigService } from '../../../services/configService';
@@ -18,6 +20,15 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import {
+  followReplyChain,
+  indexPostsById,
+  isReply,
+  PostId,
+  ReplyToSend,
+  resolveDirectReplyTarget
+} from '../domain/directReply';
+import { buildReplyTree, collapsedReplyTree, ReplyTreeEntry } from '../domain/replyTree';
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -39,12 +50,21 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   templateUrl: 'class-response.component.html'
 })
 export class ClassResponse {
+  protected directReplyLabels: Map<PostId, string> = new Map();
   @Output() expandChanged: EventEmitter<any> = new EventEmitter();
   protected expanded: boolean = false;
+  protected inlineReplyTexts: Map<PostId, string> = new Map();
+  @ViewChild('inlineReplyInput') private inlineReplyInput: ElementRef<HTMLTextAreaElement>;
   @Input() isDisabled: boolean;
+  /** Levels of replies below the top-level post that students may create: 1 when flat. */
+  @Input() maxReplyDepth: number = 1;
   @Input() mode: any;
   @Input() numReplies: number;
   protected repliesToShow: any[] = [];
+  private replyButton: HTMLElement;
+  private replyDepths: Map<any, number> = new Map();
+  protected replyEntries: ReplyTreeEntry[] = [];
+  protected replyTargetId: PostId = null;
   @Input() response: any;
   @Output() submitButtonClicked: any = new EventEmitter();
   private urlMatcher: any =
@@ -106,18 +126,60 @@ export class ClassResponse {
     return this.configService.convertToClientTimestamp(time);
   }
 
-  protected replyEntered(event: KeyboardEvent): void {
+  /**
+   * The box is emptied as the reply is sent, so a second Enter while the reply is saving finds
+   * nothing to send.
+   */
+  protected replyEntered(event: KeyboardEvent, target: any = this.response): void {
     if (this.isEnterKeyEvent(event)) {
       event.preventDefault();
-      if (this.response.replyText) {
+      const inline = target !== this.response;
+      const text = inline ? this.inlineReplyTexts.get(target.id) : this.response.replyText;
+      if (text) {
+        const reply: ReplyToSend = { text: text, threadRootId: this.response.id };
+        if (inline) {
+          reply.directReplyToId = target.id;
+          this.inlineReplyTexts.delete(target.id);
+          this.closeReply();
+        } else {
+          this.response.replyText = null;
+        }
         this.expandAndShowAllReplies();
-        this.submitButtonClicked.emit(this.response);
+        this.submitButtonClicked.emit(reply);
       }
     }
   }
 
   protected isEnterKeyEvent(event: KeyboardEvent): boolean {
     return event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229;
+  }
+
+  /**
+   * A reply's depth is taken among all the thread's replies, so a collapsed thread never lets a
+   * reply go deeper than allowed. Students are not sent replies their teacher hid, so a reply whose
+   * chain breaks at a missing reply has no known depth and cannot be answered.
+   */
+  protected canReplyTo(reply: any): boolean {
+    return (
+      (this.mode === 'student' || this.mode === 'preview') &&
+      !this.isDisabled &&
+      (this.replyDepths.get(reply) ?? Infinity) < this.maxReplyDepth
+    );
+  }
+
+  protected openReply(reply: any, button: HTMLElement): void {
+    this.replyTargetId = reply.id;
+    this.replyButton = button;
+    setTimeout(() => this.inlineReplyInput?.nativeElement.focus());
+  }
+
+  protected closeReply(): void {
+    this.replyTargetId = null;
+    this.replyButton?.focus();
+  }
+
+  protected replyLabel(reply: any): string {
+    return $localize`Reply to ${reply.usernames}:name:`;
   }
 
   protected toggleExpanded(): void {
@@ -138,14 +200,58 @@ export class ClassResponse {
     if (this.response.replies.length > 0) {
       this.repliesToShow = [this.response.replies[this.response.replies.length - 1]];
     }
+    this.updateReplyEntries();
   }
 
   private showAllReplies(): void {
     this.repliesToShow = this.response.replies;
+    this.updateReplyEntries();
   }
 
   private expandAndShowAllReplies(): void {
     this.expanded = true;
     this.showAllReplies();
+  }
+
+  protected updateReplyEntries(): void {
+    const replies = this.response.replies;
+    const postsById = indexPostsById([this.response, ...replies]);
+    this.replyDepths = new Map(
+      replies.map((reply: any) => {
+        const chain = followReplyChain(reply, postsById);
+        return [reply, chain?.anchored ? chain.ancestors.length + 1 : Infinity];
+      })
+    );
+    this.setDirectReplyLabels(postsById);
+    if (this.expanded) {
+      this.replyEntries = buildReplyTree(this.repliesToShow, postsById);
+    } else {
+      this.replyEntries =
+        replies.length > 0
+          ? collapsedReplyTree(buildReplyTree(replies, postsById), replies[replies.length - 1])
+          : [];
+    }
+  }
+
+  /**
+   * The name comes from the target's own `usernames`, which the discussion has already set under
+   * its display policy, so an anonymous discussion stays anonymous here too.
+   */
+  private setDirectReplyLabels(postsById: Map<PostId, any>): void {
+    this.directReplyLabels = new Map();
+    for (const reply of this.response.replies) {
+      const target = resolveDirectReplyTarget(reply, postsById);
+      if (target.kind === 'resolved' && isReply(target.post)) {
+        this.directReplyLabels.set(
+          reply.id,
+          $localize`Replying to @${target.post.usernames}:name:`
+        );
+      } else if (target.kind === 'missingTarget') {
+        this.directReplyLabels.set(
+          reply.id,
+          $localize`The comment this replies to is no longer shown`
+        );
+      }
+    }
   }
 }
