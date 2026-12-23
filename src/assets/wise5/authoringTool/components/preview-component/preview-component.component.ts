@@ -21,6 +21,7 @@ export class PreviewComponentComponent {
   @Input() component: WISEComponent;
   @ViewChild('component') private componentElementRef: ElementRef;
   private componentRef: ComponentRef<WISEComponent>;
+  private hostElement: HTMLElement;
   @Input() disabled: boolean;
   @Input() periodId: number;
   @Output() starterStateChangedEvent: EventEmitter<any> = new EventEmitter<any>();
@@ -41,12 +42,24 @@ export class PreviewComponentComponent {
   }
 
   ngOnDestroy(): void {
-    this.componentRef.destroy();
+    this.componentRef?.destroy();
   }
 
   private renderComponent(): void {
+    try {
+      this.componentRef?.destroy();
+    } finally {
+      this.createComponentRef();
+    }
+  }
+
+  private createComponentRef(): void {
+    // Destroying a component removes its host element from the document, so each render needs its own.
+    this.hostElement?.remove();
+    this.hostElement = document.createElement('div');
+    this.componentElementRef.nativeElement.appendChild(this.hostElement);
     this.componentRef = createComponent(components[this.component.content.type].student, {
-      hostElement: this.componentElementRef.nativeElement,
+      hostElement: this.hostElement,
       environmentInjector: this.injector
     });
     Object.assign(this.componentRef.instance, {
