@@ -40,26 +40,75 @@
         }
       </div>
       <div class="comments">
-        @for (reply of repliesToShow; track reply) {
-          <div class="comment" [ngClass]="{ 'animate-show': !isLast }">
+        @for (entry of replyEntries; track entry.reply) {
+          <div
+            class="comment"
+            [ngClass]="{ 'animate-show': !isLast }"
+            [class.nested-comment]="entry.depth > 1"
+            [style.--reply-depth]="entry.depth - 1"
+          >
             <div class="flex flex-row items-center gap-2">
               <mat-icon
                 matListAvatar
                 class="mat-40"
-                style="color: {{ getAvatarColorForWorkgroupId(reply.workgroupId) }}"
+                style="color: {{ getAvatarColorForWorkgroupId(entry.reply.workgroupId) }}"
               >
                 account_circle
               </mat-icon>
               <div class="flex flex-wrap gap-2 items-center">
-                <span class="strong">{{ reply.usernames }}</span>
+                <span class="strong">{{ entry.reply.usernames }}</span>
                 <save-time-message
-                  [saveTime]="adjustClientSaveTime(reply.serverSaveTime)"
+                  [saveTime]="adjustClientSaveTime(entry.reply.serverSaveTime)"
                   [timeOnly]="true"
                   tooltipPosition="after"
                 />
               </div>
             </div>
-            <div class="pt-1" [innerHTML]="reply.studentData.responseHTML"></div>
+            @if (directReplyLabels.get(entry.reply.id); as label) {
+              <div class="direct-reply-label mat-caption secondary-text pt-1">
+                <mat-icon class="direct-reply-icon" aria-hidden="true"
+                  >subdirectory_arrow_right</mat-icon
+                >
+                {{ label }}
+              </div>
+            }
+            <div class="pt-1" [innerHTML]="entry.reply.studentData.responseHTML"></div>
+            @if (canReplyTo(entry.reply)) {
+              <button
+                #replyButton
+                mat-button
+                class="reply-to-button"
+                [attr.aria-label]="replyLabel(entry.reply)"
+                (click)="openReply(entry.reply, replyButton)"
+              >
+                <mat-icon>reply</mat-icon>
+                <span i18n>Reply</span>
+              </button>
+              @if (replyTargetId === entry.reply.id) {
+                <div class="inline-reply flex flex-row items-end gap-1">
+                  <textarea
+                    #inlineReplyInput
+                    class="new-reply-input"
+                    [ngModel]="inlineReplyTexts.get(entry.reply.id)"
+                    (ngModelChange)="inlineReplyTexts.set(entry.reply.id, $event)"
+                    (keydown)="replyEntered($event, entry.reply)"
+                    (focus)="editorFocused.emit(entry.reply.id)"
+                    [placeholder]="replyLabel(entry.reply)"
+                    [attr.aria-label]="replyLabel(entry.reply)"
+                    cdkTextareaAutosize
+                    maxlength="10000"
+                  ></textarea>
+                  <button mat-button class="cancel-reply-button" (click)="closeReply()" i18n>
+                    Cancel
+                  </button>
+                </div>
+                @if (activeEditorId === entry.reply.id) {
+                  <ng-container
+                    *ngTemplateOutlet="authorChoice; context: { $implicit: entry.reply.id }"
+                  />
+                }
+              }
+            }
           </div>
         }
       </div>
@@ -72,6 +121,7 @@
         class="new-reply-input"
         [(ngModel)]="response.replyText"
         (keydown)="replyEntered($event)"
+        (focus)="editorFocused.emit(response.id)"
         placeholder="Add Comment"
         i18n-placeholder
         aria-label="Add Comment"
@@ -81,5 +131,25 @@
       >
       </textarea>
     </div>
+    @if (activeEditorId === response.id) {
+      <ng-container *ngTemplateOutlet="authorChoice; context: { $implicit: response.id }" />
+    }
   }
 </mat-card>
+
+<ng-template #authorChoice let-targetId>
+  @if (authorMembers.length > 1) {
+    <discussion-author-picker
+      class="author-choice block"
+      [members]="authorMembers"
+      [selected]="selectedAuthors"
+      [showRequired]="authorRequiredFor === targetId"
+      (selectedChange)="selectedAuthorsChange.emit($event)"
+    />
+  } @else if (authorRequirement.kind === 'unavailable') {
+    <div class="author-choice mat-caption text-red-700" role="alert" i18n>
+      Your team's member list could not be loaded, so posts cannot be sent. Reload the page to try
+      again.
+    </div>
+  }
+</ng-template>
