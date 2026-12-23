@@ -51,7 +51,7 @@ export abstract class AbstractComponentDataExportStrategy extends AbstractDataEx
   }
 
   export(): void {
-    const components = [{ nodeId: this.nodeId, componentId: this.component.id }];
+    const components = this.getComponentsToRetrieve();
     this.dataExportService.retrieveStudentData(components, true, false, true).subscribe(() => {
       const columnNameToNumber = {};
       const headerRow = this.generateComponentHeaderRow(this.component);
@@ -67,6 +67,10 @@ export abstract class AbstractComponentDataExportStrategy extends AbstractDataEx
       );
       this.generateCSVFile(rows, fileName);
     });
+  }
+
+  protected getComponentsToRetrieve(): { nodeId: string; componentId: string }[] {
+    return [{ nodeId: this.nodeId, componentId: this.component.id }];
   }
 
   protected abstract generateComponentHeaderRow(component: any): string[];

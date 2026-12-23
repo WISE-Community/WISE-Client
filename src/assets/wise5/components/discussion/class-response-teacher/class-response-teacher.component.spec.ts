@@ -4,6 +4,7 @@ import { MockComponent, MockProvider } from 'ng-mocks';
 import { SaveTimeMessageComponent } from '../../../common/save-time-message/save-time-message.component';
 import { ConfigService } from '../../../services/configService';
 import { provideRouter } from '@angular/router';
+import { DIRECT_REPLY_FIELD } from '../domain/directReply';
 
 let fixture: ComponentFixture<ClassResponseTeacherComponent>;
 let component: ClassResponseTeacherComponent;
@@ -30,7 +31,50 @@ describe('ClassResponseTeacherComponent', () => {
   hidePost();
   showPost();
   teacherPresentationSelection();
+  presentationDirectReplyLabel();
 });
+
+function presentationDirectReplyLabel() {
+  describe('direct reply label in presentation', () => {
+    function present(selectedIds: number[]): void {
+      fixture = TestBed.createComponent(ClassResponseTeacherComponent);
+      component = fixture.componentInstance;
+      component.mode = 'presentation';
+      component.studentNamesDisplayMode = 'show' as any;
+      component.presentationSelectedIds = new Set(selectedIds);
+      const threadReply = (id: number, usernames: string, studentData: any = {}) => ({
+        ...createReply(),
+        id,
+        usernames,
+        studentData: {
+          isSubmit: true,
+          response: '',
+          componentStateIdReplyingTo: 200,
+          ...studentData
+        }
+      });
+      component.response = {
+        ...createResponse('Parent Post', [
+          threadReply(201, 'Student X'),
+          threadReply(202, 'Student Y', { [DIRECT_REPLY_FIELD]: 201 })
+        ]),
+        id: 200
+      };
+      fixture.detectChanges();
+    }
+
+    it('should name the author of a reply that is also presented', () => {
+      present([200, 201, 202]);
+      expect(queryText('.direct-reply-label')).toContain('Replying to @Student X');
+    });
+
+    it('should not name the author of a reply the teacher did not present', () => {
+      present([200, 202]);
+      expect(queryText('.direct-reply-label')).not.toContain('Student X');
+      expect(queryText('.direct-reply-label')).toContain('Replying to a comment not shown here');
+    });
+  });
+}
 
 function createResponse(text: string = '', replies: any[] = []): any {
   return {
@@ -140,6 +184,7 @@ function visibleReply() {
       reply = createReply('Reply text');
       component.response.replies = [reply];
       component['repliesToShow'] = [reply];
+      component['updateReplyEntries']();
       fixture.detectChanges();
     });
 
@@ -167,6 +212,7 @@ function hiddenReply() {
       reply.latestInappropriateFlagAnnotation = hiddenAnnotation();
       component.response.replies = [reply];
       component['repliesToShow'] = [reply];
+      component['updateReplyEntries']();
       fixture.detectChanges();
     });
 
@@ -194,6 +240,7 @@ function hiddenParentReply() {
       component.response = createResponse('Hidden post content', [reply]);
       component.response.latestInappropriateFlagAnnotation = hiddenAnnotation();
       component['repliesToShow'] = [reply];
+      component['updateReplyEntries']();
       fixture.detectChanges();
     });
 

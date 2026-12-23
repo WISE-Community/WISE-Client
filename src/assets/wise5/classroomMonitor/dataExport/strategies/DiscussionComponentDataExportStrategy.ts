@@ -1,6 +1,26 @@
 import { removeHTMLTags } from '../../../common/string/string';
 import { millisecondsToDateTime } from '../../../common/datetime/datetime';
 import { AbstractComponentDataExportStrategy } from './AbstractComponentDataExportStrategy';
+import {
+  DirectReplyTarget,
+  indexPostsById,
+  PostId,
+  resolveDirectReplyTarget
+} from '../../../components/discussion/domain/directReply';
+import { AuthorSource, resolveAuthors } from '../../../components/discussion/domain/authorship';
+
+const AUTHOR_SOURCE_LABELS: Record<AuthorSource, string> = {
+  recorded: 'Recorded (self-reported)',
+  invalid: 'Invalid record',
+  inferred: 'Inferred from current roster',
+  unknown: 'Unknown'
+};
+const NOT_SUBMITTED_LABEL = 'Not submitted';
+const DIRECT_REPLY_STATUS_LABELS: Record<DirectReplyTarget['kind'], string> = {
+  resolved: 'Resolved',
+  missingTarget: 'Target not found',
+  invalidTarget: 'Invalid target'
+};
 
 export class DiscussionComponentDataExportStrategy extends AbstractComponentDataExportStrategy {
   protected defaultColumnNames = [
@@ -30,8 +50,26 @@ export class DiscussionComponentDataExportStrategy extends AbstractComponentData
     'Thread ID',
     'Student Work ID',
     'Post Level',
-    'Post Text'
+    'Post Text',
+    'Direct Reply To Student Work ID',
+    'Direct Reply To Workgroup ID',
+    'Direct Reply Status',
+    'Author User IDs',
+    'Author Source'
   ];
+
+  /**
+   * A reply may answer a post imported from a connected component, so those components are loaded
+   * too, only to resolve whose post was answered. Rows are still written for this component alone.
+   */
+  protected getComponentsToRetrieve(): { nodeId: string; componentId: string }[] {
+    return super.getComponentsToRetrieve().concat(
+      (this.component.connectedComponents ?? []).map((connectedComponent: any) => ({
+        nodeId: connectedComponent.nodeId ?? this.nodeId,
+        componentId: connectedComponent.componentId
+      }))
+    );
+  }
 
   protected generateComponentHeaderRow(component: any): string[] {
     return [...this.defaultColumnNames];
@@ -45,6 +83,13 @@ export class DiscussionComponentDataExportStrategy extends AbstractComponentData
   ) {
     const rows = [];
     const componentStates = this.dataService.getComponentStatesByComponentId(component.id);
+    const postsById = indexPostsById(
+      (component.connectedComponents ?? [])
+        .flatMap((connectedComponent: any) =>
+          this.dataService.getComponentStatesByComponentId(connectedComponent.componentId)
+        )
+        .concat(componentStates)
+    );
     const threads = this.getThreads(componentStates);
     let rowCounter = 1;
     for (const [threadId, thread] of threads) {
@@ -61,7 +106,8 @@ export class DiscussionComponentDataExportStrategy extends AbstractComponentData
             component.id,
             rowCounter,
             post,
-            threadId
+            threadId,
+            this.isReply(post) ? resolveDirectReplyTarget(post, postsById) : null
           )
         );
         rowCounter++;
@@ -79,7 +125,8 @@ export class DiscussionComponentDataExportStrategy extends AbstractComponentData
     componentId,
     rowCounter,
     componentState,
-    threadId
+    threadId,
+    directReplyTarget: DirectReplyTarget
   ) {
     const row = new Array(columnNames.length);
     row.fill('');
@@ -146,7 +193,56 @@ export class DiscussionComponentDataExportStrategy extends AbstractComponentData
     row[columnNameToNumber['Workgroup ID']] = workgroupId;
     row[columnNameToNumber['Post Level']] = this.getPostLevel(componentState);
     row[columnNameToNumber['Post Text']] = removeHTMLTags(componentState.studentData.response);
+    this.setDirectReplyColumns(row, columnNameToNumber, directReplyTarget);
+    this.setAuthorColumns(row, columnNameToNumber, componentState);
     return row;
+  }
+
+  /**
+   * A top-level post leaves the columns blank. A reply that recorded no target answers the
+   * top-level post. A target that cannot be resolved keeps its ID, unless the value is not an ID at
+   * all, and is attributed to no workgroup.
+   */
+  private setDirectReplyColumns(
+    row: any[],
+    columnNameToNumber: any,
+    target: DirectReplyTarget
+  ): void {
+    if (target == null) {
+      return;
+    }
+    let targetId: PostId = '';
+    let targetWorkgroupId: number | string = '';
+    if (target.kind === 'resolved') {
+      targetId = target.post.id;
+      targetWorkgroupId = target.post.workgroupId;
+    } else if (target.kind === 'missingTarget' || target.reason !== 'malformedId') {
+      targetId = target.targetId;
+    }
+    row[columnNameToNumber['Direct Reply To Student Work ID']] = targetId;
+    row[columnNameToNumber['Direct Reply To Workgroup ID']] = targetWorkgroupId;
+    row[columnNameToNumber['Direct Reply Status']] = DIRECT_REPLY_STATUS_LABELS[target.kind];
+  }
+
+  /**
+   * The authors recorded when the post was sent, which can differ from the User ID columns: those
+   * list the workgroup's members today, after any change of team. A post without a record is
+   * inferred from the same members the User ID columns show.
+   *
+   * A state that was saved but never submitted is not a post, so it is labelled as such rather than
+   * counted among the posts whose author is inferred or unknown.
+   */
+  private setAuthorColumns(row: any[], columnNameToNumber: any, componentState: any): void {
+    if (componentState.studentData?.isSubmit !== true) {
+      row[columnNameToNumber['Author User IDs']] = '';
+      row[columnNameToNumber['Author Source']] = NOT_SUBMITTED_LABEL;
+      return;
+    }
+    const authors = resolveAuthors(componentState, (workgroupId) =>
+      this.configService.getUserInfoByWorkgroupId(workgroupId)?.users?.map((user: any) => user.id)
+    );
+    row[columnNameToNumber['Author User IDs']] = authors.userIds.join(';');
+    row[columnNameToNumber['Author Source']] = AUTHOR_SOURCE_LABELS[authors.source];
   }
 
   private getPostLevel(componentState) {

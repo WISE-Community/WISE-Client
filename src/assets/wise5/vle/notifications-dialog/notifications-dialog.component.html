@@ -15,6 +15,11 @@
   }
 </h2>
 <mat-dialog-content class="dialog-content-scroll notifications !p-0">
+  <div role="status">
+    @if (unavailableDiscussionStep) {
+      <p class="px-4 py-2" i18n>The step for this discussion alert is unavailable.</p>
+    }
+  </div>
   @if (!hasNewNotifications()) {
     <p class="no-notifications-message">
       <span class="mat-body-2" i18n>Hi there! You currently have no alerts.</span>
