@@ -10,7 +10,6 @@ import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-
 import { TeacherNodeService } from '../../../services/teacherNodeService';
 import { DeleteTranslationsService } from '../../../services/deleteTranslationsService';
 import { AddComponentComponent } from '../add-component/add-component.component';
-import { CopyComponentButtonComponent } from '../copy-component-button/copy-component-button.component';
 import { EditNodeTitleComponent } from '../edit-node-title/edit-node-title.component';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -21,9 +20,11 @@ import { TeacherNodeIconComponent } from '../../teacher-node-icon/teacher-node-i
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatMenuModule } from '@angular/material/menu';
+import { CopyTranslationsService } from '../../../services/copyTranslationsService';
+import { ToggleComponentTagComponent } from '../../components/toggle-component-tag/toggle-component-tag.component';
 import { CommonModule } from '@angular/common';
 import { ComponentAuthoringComponent } from '../../components/component-authoring.component';
-import { ToggleComponentTagComponent } from '../../components/toggle-component-tag/toggle-component-tag.component';
 import { VisibilityConstraintIconComponent } from '../../components/visibility-constraint-icon/visibility-constraint-icon.component';
 import { EditNodeAdvancedButtonComponent } from '../../components/edit-node-advanced-button/edit-node-advanced-button.component';
 import { ComponentInfoService } from '../../../services/componentInfoService';
@@ -33,7 +34,6 @@ import { ComponentInfoService } from '../../../services/componentInfoService';
     AddComponentComponent,
     CommonModule,
     ComponentAuthoringComponent,
-    CopyComponentButtonComponent,
     DragDropModule,
     EditNodeAdvancedButtonComponent,
     EditNodeTitleComponent,
@@ -44,6 +44,7 @@ import { ComponentInfoService } from '../../../services/componentInfoService';
     MatDividerModule,
     MatIconModule,
     MatInputModule,
+    MatMenuModule,
     MatTooltipModule,
     TeacherNodeIconComponent,
     ToggleComponentTagComponent,
@@ -63,6 +64,7 @@ export class NodeAuthoringComponent implements OnInit {
   constructor(
     private componentInfoService: ComponentInfoService,
     private componentServiceLookupService: ComponentServiceLookupService,
+    private copyTranslationsService: CopyTranslationsService,
     private nodeService: TeacherNodeService,
     private projectService: TeacherProjectService,
     private dataService: TeacherDataService,
@@ -153,6 +155,13 @@ export class NodeAuthoringComponent implements OnInit {
       this.projectService.parseProject();
     }
     return this.projectService.saveProject();
+  }
+
+  protected copyComponent(component: ComponentContent): void {
+    const newComponents = this.node.copyComponents([component.id], component.id);
+    this.projectService.saveProject();
+    this.copyTranslationsService.tryCopyComponents(this.node, newComponents);
+    this.highlightComponents(newComponents);
   }
 
   protected deleteComponent(

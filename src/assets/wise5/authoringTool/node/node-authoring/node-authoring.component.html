@@ -42,55 +42,47 @@
               <visibility-constraint-icon [componentContent]="component" [nodeId]="nodeId" />
             }
             <span class="flex grow"></span>
-            <div class="text flex justify-end items-center">
-              <copy-component-button
-                [node]="node"
-                [componentId]="component.id"
-                (newComponentEvent)="highlightComponents($event)"
-              />
-              <button
-                mat-icon-button
-                (click)="$event.stopPropagation(); deleteComponent($event, i + 1, component)"
-                (keydown)="$event.stopPropagation()"
-                matTooltip="Delete activity"
-                matTooltipPosition="above"
-                i18n-matTooltip
-              >
-                <mat-icon>delete</mat-icon>
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="activityMenu"
+              (click)="$event.stopPropagation()"
+              (keydown)="$event.stopPropagation()"
+              matTooltip="Activity options"
+              matTooltipPosition="above"
+              i18n-matTooltip
+              aria-label="Activity options"
+              i18n-aria-label
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #activityMenu="matMenu">
+              @if (i > 0) {
+                <button mat-menu-item (click)="moveComponent(i, i - 1, true)">
+                  <mat-icon>chevron_left</mat-icon>
+                  <span i18n>Move back</span>
+                </button>
+              }
+              @if (!last) {
+                <button mat-menu-item (click)="moveComponent(i, i + 1, true)">
+                  <mat-icon>chevron_right</mat-icon>
+                  <span i18n>Move forward</span>
+                </button>
+              }
+              <button mat-menu-item (click)="copyComponent(component)">
+                <mat-icon>content_copy</mat-icon>
+                <span i18n>Duplicate</span>
               </button>
-            </div>
+              <button mat-menu-item (click)="deleteComponent($event, i + 1, component)">
+                <mat-icon>delete</mat-icon>
+                <span i18n>Delete</span>
+              </button>
+            </mat-menu>
           </div>
           <mat-divider />
           <div>
             <component-authoring [nodeId]="nodeId" [componentContent]="component" />
           </div>
         </mat-card>
-        <div class="flex flex-col">
-          @if (i > 0) {
-            <button
-              mat-icon-button
-              color="primary"
-              matTooltip="Move up"
-              matTooltipPosition="after"
-              i18n-matTooltip
-              (click)="moveComponent(i, i - 1, true)"
-            >
-              <mat-icon>arrow_upward</mat-icon>
-            </button>
-          }
-          @if (!last) {
-            <button
-              mat-icon-button
-              color="primary"
-              matTooltip="Move down"
-              matTooltipPosition="after"
-              i18n-matTooltip
-              (click)="moveComponent(i, i + 1, true)"
-            >
-              <mat-icon>arrow_downward</mat-icon>
-            </button>
-          }
-        </div>
         <mat-card *cdkDragPreview>
           <mat-card-content
             >{{ i + 1 }}. {{ getComponentTypeLabel(component.type) }}</mat-card-content

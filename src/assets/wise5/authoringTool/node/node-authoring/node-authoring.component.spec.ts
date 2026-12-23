@@ -155,25 +155,20 @@ function queryByCssAndClick(css: string): void {
 }
 
 function clickComponentCopyButton(componentId: string): void {
-  queryByCssAndClickCopy(`#${componentId} button`);
-}
-
-function queryByCssAndClickCopy(css: string): void {
-  clickNativeElement(queryByCssAndInnerText(css, 'content_copy'));
+  clickActivityMenuItem(componentId, 'Duplicate');
 }
 
 function clickComponentDeleteButton(componentId: string): void {
-  queryByCssAndClickDelete(`#${componentId} button`);
+  clickActivityMenuItem(componentId, 'Delete');
 }
 
-function queryByCssAndClickDelete(css: string): void {
-  clickNativeElement(queryByCssAndInnerText(css, 'delete'));
-}
-
-function queryByCssAndInnerText(css: string, innerText: string): DebugElement {
-  return fixture.debugElement
-    .queryAll(By.css(css))
-    .find((element) => element.nativeElement.innerText === innerText);
+function clickActivityMenuItem(componentId: string, label: string): void {
+  queryByCssAndClick(`#${componentId} button[aria-label="Activity options"]`);
+  fixture.detectChanges();
+  const menuItem = Array.from(document.querySelectorAll<HTMLElement>('.mat-mdc-menu-item')).find(
+    (item) => item.textContent.trim().endsWith(label)
+  );
+  menuItem.click();
 }
 
 function clickNativeElement(element: DebugElement): void {
