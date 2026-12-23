@@ -99,8 +99,14 @@
         }
       </div>
       <div class="comments">
-        @for (reply of repliesToShow; track reply) {
-          <div class="comment" [ngClass]="{ 'animate-show': !isLast }">
+        @for (entry of replyEntries; track entry.reply) {
+          @let reply = entry.reply;
+          <div
+            class="comment"
+            [ngClass]="{ 'animate-show': !isLast }"
+            [class.nested-comment]="entry.depth > 1"
+            [style.--reply-depth]="entry.depth - 1"
+          >
             @if (!isPresentationMode && (parentHidden || isHidden(reply))) {
               <details
                 class="reply-details rounded-md notice-bg-border border-1 open:border-transparent open:pb-2"
@@ -186,5 +192,11 @@
       </button>
     }
   </div>
+  @if (showAuthorHeader && directReplyLabels.get(reply.id); as label) {
+    <div class="direct-reply-label mat-caption secondary-text pt-1">
+      <mat-icon class="direct-reply-icon" aria-hidden="true">subdirectory_arrow_right</mat-icon>
+      {{ label }}
+    </div>
+  }
   <div class="pt-1" [innerHTML]="reply.studentData.responseHTML"></div>
 </ng-template>
