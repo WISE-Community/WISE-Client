@@ -13,6 +13,7 @@
   />
   @if (studentCanRespond) {
     <chat-input
+      [autoFocus]="!isPreviewMode()"
       [submitDisabled]="isWaitingForComputerResponse"
       (submitEvent)="submitStudentResponse($event)"
     />

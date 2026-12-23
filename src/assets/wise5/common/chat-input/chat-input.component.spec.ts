@@ -27,4 +27,11 @@ describe('ChatInputComponent', () => {
   it('should not scroll the page when focusing the textarea', () => {
     expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
   });
+
+  it('should not focus the textarea when autoFocus is false', () => {
+    const other = TestBed.createComponent(ChatInputComponent);
+    other.componentRef.setInput('autoFocus', false);
+    other.detectChanges();
+    expect(document.activeElement).not.toBe(other.componentInstance.textareaRef.nativeElement);
+  });
 });

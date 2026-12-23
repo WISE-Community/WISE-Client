@@ -172,6 +172,29 @@ describe('DialogGuidanceStudentComponent', () => {
     component.ngOnDestroy();
     expect(spy).toHaveBeenCalled();
   });
+
+  describe('focus', () => {
+    function renderChatInput(mode: string): HTMLTextAreaElement {
+      const fixture = TestBed.createComponent(DialogGuidanceStudentComponent);
+      fixture.componentInstance.component = createDialogGuidanceComponent(false);
+      fixture.componentInstance.mode = mode;
+      spyOn(fixture.componentInstance, 'subscribeToSubscriptions').and.callFake(() => {});
+      spyOn(fixture.componentInstance, 'isNotebookEnabled').and.returnValue(false);
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('textarea');
+    }
+
+    it('should focus the chat input for a student', () => {
+      const textarea = renderChatInput('student');
+      expect(document.activeElement).toBe(textarea);
+    });
+
+    it('should not focus the chat input in preview mode', () => {
+      const textarea = renderChatInput('preview');
+      expect(textarea).not.toBeNull();
+      expect(document.activeElement).not.toBe(textarea);
+    });
+  });
 });
 
 function initializeComponent(isComputerAvatarEnabled: boolean): void {

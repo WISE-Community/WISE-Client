@@ -13,12 +13,15 @@ import { MatInputModule } from '@angular/material/input';
 export class ChatInputComponent {
   @Output() focusEvent = new EventEmitter<string>();
   protected response: string = '';
+  @Input() autoFocus: boolean = true;
   @Input() submitDisabled: boolean = false;
   @Output() submitEvent: EventEmitter<string> = new EventEmitter<string>();
   @ViewChild('responseTextarea') textareaRef!: ElementRef<HTMLTextAreaElement>;
 
   ngAfterViewInit(): void {
-    this.textareaRef.nativeElement.focus({ preventScroll: true });
+    if (this.autoFocus) {
+      this.textareaRef.nativeElement.focus({ preventScroll: true });
+    }
   }
 
   protected keyPressed(event: KeyboardEvent): void {
