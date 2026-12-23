@@ -106,11 +106,12 @@
           >
         </mat-card>
       </div>
-      <add-component
-        [node]="node"
-        [afterComponentId]="component.id"
-        (newComponentsEvent)="highlightComponents($event)"
-      />
     </div>
+    <add-component
+      [class]="isRowEnd(i) ? 'w-full' : 'hidden w-full @max-3xl:block'"
+      [node]="node"
+      [afterComponentId]="component.id"
+      (newComponentsEvent)="highlightComponents($event)"
+    />
   }
 </div>

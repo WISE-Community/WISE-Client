@@ -229,6 +229,22 @@ export class NodeAuthoringComponent implements OnInit {
     return this.componentInfoService.getInfo(componentType).getLabel();
   }
 
+  protected isRowEnd(index: number): boolean {
+    if (index === this.components.length - 1) {
+      return true;
+    }
+    let rowWidth = 0;
+    for (let i = 0; i <= index; i++) {
+      const width = this.getComponentWidth(i);
+      rowWidth = rowWidth + width > 100 ? width : rowWidth + width;
+    }
+    return rowWidth + this.getComponentWidth(index + 1) > 100;
+  }
+
+  private getComponentWidth(index: number): number {
+    return this.components[index].componentWidth ?? 100;
+  }
+
   protected hasVisibilityConstraint(component: ComponentContent): boolean {
     return component.constraints?.length > 0;
   }
