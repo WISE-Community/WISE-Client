@@ -78,7 +78,7 @@
               ],
               "optimization": true,
               "outputHashing": "all",
-              "sourceMap": true,
+              "sourceMap": false,
               "statsJson": false,
               "namedChunks": true,
               "aot": true,
