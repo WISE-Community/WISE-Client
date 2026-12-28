@@ -1,11 +1,12 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { Component } from '../../../common/Component';
 import { ComponentContent } from '../../../common/ComponentContent';
 import { ConfigService } from '../../../services/configService';
 import { NotificationService } from '../../../services/notificationService';
+import { StudentDataService } from '../../../services/studentDataService';
 import { ProjectService } from '../../../services/projectService';
 import { DiscussionService } from '../discussionService';
 import { DiscussionStudent } from './discussion-student.component';
@@ -66,6 +67,7 @@ describe('DiscussionStudentComponent', () => {
   createComponentState();
   disableComponentIfNecessary();
   getClassmateResponses();
+  readingClassmateResponses();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
@@ -332,6 +334,67 @@ function configRetrieved() {
         .expectOne('/api/config/studentRun/1')
         .flush(createConfig([{ workgroupId: 12, username: 'Carol Lee (carol)', periodId: 1 }]));
       expect(lateTeamPost.usernames).toEqual('Carol Lee');
+    });
+  });
+}
+
+function readingClassmateResponses() {
+  describe('reading classmate responses', () => {
+    let reads: Subject<any>[];
+
+    function read(): void {
+      component.getClassmateResponses();
+    }
+
+    function finish(index: number, studentWork: any[]): void {
+      reads[index].next({ studentWork, annotations: [] });
+      reads[index].complete();
+    }
+
+    function receive(componentState: any): void {
+      TestBed.inject(StudentDataService).broadcastStudentWorkReceived(componentState);
+    }
+
+    beforeEach(() => {
+      reads = [];
+      spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').and.callFake(() => {
+        const subject = new Subject<any>();
+        reads.push(subject);
+        return subject;
+      });
+      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(10);
+    });
+
+    function classmatePost(id: number): any {
+      return {
+        ...createComponentStateObject(id, 11, `post ${id}`),
+        nodeId,
+        componentId
+      };
+    }
+
+    it('does not let an earlier read that finishes last replace a later one', () => {
+      read();
+      read();
+      finish(1, [classmatePost(1), classmatePost(2)]);
+      finish(0, [classmatePost(1)]);
+      expect(component.classResponses.map((response) => response.id)).toEqual([1, 2]);
+    });
+
+    it('keeps a post received while a read was in progress', () => {
+      read();
+      finish(0, [classmatePost(1)]);
+      read();
+      receive(classmatePost(2));
+      finish(1, [classmatePost(1)]);
+      expect(component.classResponses.map((response) => response.id)).toEqual([1, 2]);
+    });
+
+    it('keeps a post received while the first read was in progress', () => {
+      read();
+      receive(classmatePost(2));
+      finish(0, [classmatePost(1)]);
+      expect(component.classResponses.map((response) => response.id)).toEqual([1, 2]);
     });
   });
 }
