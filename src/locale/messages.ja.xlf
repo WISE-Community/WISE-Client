@@ -640,7 +640,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-advanced-component/edit-component-default-feedback/edit-component-default-feedback.component.html</context>
           <context context-type="linenumber">23,24</context>
         </context-group>
-        <target state="needs-translation">Default Feedback on Submit <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></target>
+        <target state="translated">提出時のデフォルトのフィードバック <x id="INTERPOLATION" equiv-text="{{ i + 1 }}" /></target>
       </trans-unit>
       <trans-unit id="2479949812626659004" datatype="html">
         <source>Move Up</source>
@@ -4237,7 +4237,7 @@
           <context context-type="sourcefile">src/app/help/faq/getting-started/getting-started.component.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
-        <target state="needs-translation">Click on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/teacher&quot; target=&quot;_blank&quot;&gt;"/>Teacher<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/teacher&quot; target=&quot;_blank&quot;&gt;"/>教師<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>をクリックしてください。</target>
       </trans-unit>
       <trans-unit id="4732258376831270998" datatype="html">
         <source>Choose to sign up with your email or with your Google Account.</source>
@@ -4285,7 +4285,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">36,41</context>
         </context-group>
-        <target state="needs-translation"> If you created an account using your email, you will be given a username that you will need to remember. Your username will be your first name and your last name with no space inbetween. There may be a number added at the end of your username if someone has the same name as you. </target>
+        <target state="translated"> メールアドレスを使用してアカウントを作成した場合、ユーザー名が割り当てられます。このユーザー名は覚えておく必要があります。ユーザー名は、名と姓をスペースなしでつなげたものになります。もし同じ名前の人が他にいる場合は、ユーザー名の末尾に数字が追加されることがあります。 </target>
       </trans-unit>
       <trans-unit id="1298658105036418499" datatype="html">
         <source>Using a WISE Unit</source>
@@ -4605,7 +4605,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">20,21</context>
         </context-group>
-        <target state="needs-translation">Click on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/student&quot; target=&quot;_blank&quot;&gt;"/>Student<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/student&quot; target=&quot;_blank&quot;&gt;"/>学生<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>をクリックしてください。</target>
       </trans-unit>
       <trans-unit id="8741522397390793084" datatype="html">
         <source>I forgot my username, how can I find it?</source>
@@ -4901,7 +4901,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">383,386</context>
         </context-group>
-        <target state="needs-translation"> The <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/contact&quot; target=&quot;_blank&quot;&gt;"/>Contact WISE form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> will send an email to the WISE technology group. You can find a link to the form at the bottom of the home page. Be sure to include as much information as you can about the problem. We will respond as quickly as we can. </target>
+        <target state="translated"> <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/contact&quot; target=&quot;_blank&quot;&gt;"/>WISE問い合わせフォーム<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>から送信すると、WISEのスタッフにメールが届きます。このフォームへのリンクは、ホームページの最下部にあります。問題に関する情報をできるだけ詳しく記載してください。可能な限り迅速に対応いたします。 </target>
       </trans-unit>
       <trans-unit id="8441483499155946538" datatype="html">
         <source>Information for new users.</source>
@@ -4985,7 +4985,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">65,67</context>
         </context-group>
-        <target state="needs-translation">Should I register my students for WISE or have them do it themselves?</target>
+        <target state="translated">生徒のWISE登録は、私が代わりに行うべきでしょうか、それとも生徒自身に行わせるべきでしょうか？</target>
       </trans-unit>
       <trans-unit id="6042211565975116203" datatype="html">
         <source> WISE makes student registration simple and intuitive -- direct your students to the register page by having them go to the WISE home page and clicking the &quot;Register&quot; link at the upper right. They should be able to register in 10 minutes or less. However, you can also opt to pre-register all of your students and provide them with a copy of their username/password on their first day in the project run. </source>
@@ -5001,7 +5001,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">75,78</context>
         </context-group>
-        <target state="needs-translation"> Once a student has created a WISE account they should never need to create another one. </target>
+        <target state="translated"> 学生が一度WISEアカウントを作成すれば、改めて別のアカウントを作成する必要はなくなるはずです。 </target>
       </trans-unit>
       <trans-unit id="8753372689338244797" datatype="html">
         <source> Some teachers that pre-register prefer to give all students the same initial password, to decrease problems with students signing in. This is ok, but for security purposes, we advise that you have the students change their passwords once they log in. </source>
@@ -21719,11 +21719,19 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></target>
         </context-group>
         <target state="needs-translation"> Post </target>
       </trans-unit>
+      <trans-unit id="7833689769770962053" datatype="html">
+        <source>A classmate replied to a discussion you were in!</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
+          <context context-type="linenumber">297</context>
+        </context-group>
+        <target state="needs-translation">A classmate replied to a discussion you were in!</target>
+      </trans-unit>
       <trans-unit id="3210146777760299474" datatype="html">
         <source><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
-          <context context-type="linenumber">275</context>
+          <context context-type="linenumber">303</context>
         </context-group>
         <target state="needs-translation"><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</target>
       </trans-unit>
