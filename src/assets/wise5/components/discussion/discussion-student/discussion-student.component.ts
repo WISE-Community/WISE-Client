@@ -266,13 +266,7 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
         const notificationType = 'DiscussionReply';
         const nodeId = componentState.nodeId;
         const componentId = componentState.componentId;
-        const usernamesArray = this.configService.getUsernamesByWorkgroupId(fromWorkgroupId);
-        const usernames = usernamesArray
-          .map((obj) => {
-            return obj.name;
-          })
-          .join(', ');
-        const notificationMessage = $localize`${usernames} replied to a discussion you were in!`;
+        const notificationMessage = this.getReplyNotificationMessage(fromWorkgroupId);
         const workgroupsNotifiedSoFar = [];
         if (this.responsesMap[componentStateIdReplyingTo] != null) {
           this.sendPostToThreadCreator(
@@ -296,6 +290,17 @@ export class DiscussionStudent extends ComponentStudent implements AfterViewInit
         }
       }
     }
+  }
+
+  private getReplyNotificationMessage(fromWorkgroupId: number): string {
+    if (this.isAnonymizeResponses()) {
+      return $localize`A classmate replied to a discussion you were in!`;
+    }
+    const usernames = this.configService
+      .getUsernamesByWorkgroupId(fromWorkgroupId)
+      .map((user) => user.name)
+      .join(', ');
+    return $localize`${usernames} replied to a discussion you were in!`;
   }
 
   sendPostToThreadCreator(
