@@ -6,6 +6,7 @@ import { ProjectService } from '../../../services/projectService';
 import { ComponentShowWorkDirective } from '../../component-show-work.directive';
 import { TeacherDiscussionService } from '../teacherDiscussionService';
 import { ClassResponse } from '../class-response/class-response.component';
+import { getMaxReplyDepth } from '../domain/discussionSettings';
 
 @Component({
   imports: [ClassResponse],
@@ -25,6 +26,10 @@ export class DiscussionShowWorkComponent extends ComponentShowWorkDirective {
     protected projectService: ProjectService
   ) {
     super(nodeService, projectService);
+  }
+
+  protected get maxReplyDepth(): number {
+    return getMaxReplyDepth(this.componentContent);
   }
 
   ngOnInit(): void {

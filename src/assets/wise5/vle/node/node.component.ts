@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { ComponentState } from '../../../../app/domain/componentState';
@@ -21,6 +21,10 @@ import { StudentNodeService } from '../../services/studentNodeService';
 import { SubmitSurveyComponent } from '../submit-survey/submit-survey.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
+import {
+  DiscussionReplyNavigation,
+  DiscussionReplyTarget
+} from '../../components/discussion/domain/discussionReplyNotification';
 
 @Component({
   imports: [
@@ -53,6 +57,9 @@ export class NodeComponent implements OnInit {
   protected nodeStatus: any;
   protected showRubric: boolean;
   private subscriptions: Subscription = new Subscription();
+  private readonly discussionReplyNavigation = inject(DiscussionReplyNavigation);
+  protected unavailableDiscussionAlert = false;
+  @ViewChild('discussionAlertStatus') private discussionAlertStatus: ElementRef<HTMLElement>;
   private workComponents: string[] = [
     'Animation',
     'AudioOscillator',
@@ -156,6 +163,7 @@ export class NodeComponent implements OnInit {
 
     this.subscriptions.add(
       this.studentDataService.currentNodeChanged$.subscribe(({ currentNode }) => {
+        this.unavailableDiscussionAlert = false;
         this.node = this.projectService.getNode(currentNode.id);
         if (this.node.isEvaluateTransitionLogicOn('exitNode')) {
           this.nodeService.evaluateTransitionLogic();
@@ -166,10 +174,31 @@ export class NodeComponent implements OnInit {
     );
 
     this.subscriptions.add(
+      this.discussionReplyNavigation.target$.subscribe((target) => {
+        if (target != null && target.nodeId === this.node.id) {
+          this.checkDiscussionAlert(target);
+        }
+      })
+    );
+
+    this.subscriptions.add(
       this.studentDataService.nodeStatusesChanged$.subscribe(() => {
         this.updateComponentVisibility();
       })
     );
+  }
+
+  private checkDiscussionAlert(target: DiscussionReplyTarget): void {
+    this.unavailableDiscussionAlert = !this.components.some(
+      (component) =>
+        component.id === target.componentId &&
+        component.type === 'Discussion' &&
+        this.componentToVisible[component.id]
+    );
+    if (this.unavailableDiscussionAlert) {
+      this.discussionReplyNavigation.take(target);
+      setTimeout(() => this.discussionAlertStatus?.nativeElement.focus());
+    }
   }
 
   private initializeNode(): void {

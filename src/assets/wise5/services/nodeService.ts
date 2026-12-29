@@ -19,6 +19,10 @@ export abstract class NodeService {
     protected projectService: ProjectService
   ) {}
 
+  getCurrentNodeId(): string {
+    return this.dataService.getCurrentNodeId();
+  }
+
   setCurrentNode(nodeId: string): void {
     this.dataService.setCurrentNodeByNodeId(nodeId);
   }

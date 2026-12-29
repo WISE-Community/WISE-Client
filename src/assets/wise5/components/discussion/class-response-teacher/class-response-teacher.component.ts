@@ -90,7 +90,13 @@ export class ClassResponseTeacherComponent extends ClassResponse implements OnIn
       this.repliesToShow = (this.response?.replies || []).filter((reply: any) =>
         this.isReplySelected(reply)
       );
+      this.updateReplyEntries();
     }
+  }
+
+  /** A projected label must not name the author of a reply the teacher chose not to show. */
+  protected override canNameReply(reply: any): boolean {
+    return !this.isPresentationMode || this.isReplySelected(reply);
   }
 
   protected hidePost(componentState: any): void {

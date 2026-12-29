@@ -1,6 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { StudentTeacherCommonServicesModule } from '../../../../../app/student-teacher-common-services.module';
 import { Component } from '../../../common/Component';
 import { ComponentContent } from '../../../common/ComponentContent';
@@ -14,6 +14,10 @@ import { MockComponents } from 'ng-mocks';
 import { ComponentHeaderComponent } from '../../../directives/component-header/component-header.component';
 import { ClassResponse } from '../class-response/class-response.component';
 import { ComponentAnnotationsComponent } from '../../../directives/componentAnnotations/component-annotations.component';
+import { StudentDataService } from '../../../services/studentDataService';
+import { DIRECT_REPLY_FIELD } from '../domain/directReply';
+import { AUTHOR_FIELD } from '../domain/authorship';
+import { DiscussionReplyNavigation } from '../domain/discussionReplyNotification';
 
 let component: DiscussionStudent;
 const componentId = 'component1';
@@ -66,11 +70,12 @@ describe('DiscussionStudentComponent', () => {
   createComponentState();
   disableComponentIfNecessary();
   getClassmateResponses();
+  handleSubmitButtonClicked();
+  authors();
   isConnectedComponentImportWorkMode();
   isConnectedComponentShowWorkMode();
   sendPostToStudentsInThread();
-  sendPostToThreadCreator();
-  sendPostToThreadRepliers();
+  replyAlert();
   setClassResponses();
   configRetrieved();
 });
@@ -143,11 +148,13 @@ function clearComponentValues() {
       component.newResponse = 'World';
       component.attachments = ['image.png'];
       component.componentStateIdReplyingTo = 1;
+      component.directReplyToComponentStateId = 2;
       component.clearComponentValues();
       expect(component.studentResponse).toEqual('');
       expect(component.newResponse).toEqual('');
       expect(component.attachments).toEqual([]);
       expect(component.componentStateIdReplyingTo).toEqual(null);
+      expect(component.directReplyToComponentStateId).toEqual(null);
     });
   });
 }
@@ -166,60 +173,230 @@ function createComponentState() {
   });
 }
 
+function handleSubmitButtonClicked() {
+  describe('handleSubmitButtonClicked', () => {
+    beforeEach(() => {
+      spyOn(TestBed.inject(StudentDataService), 'broadcastComponentSubmitTriggered');
+      spyOn(component as any, 'isPreviewMode').and.returnValue(false);
+    });
+
+    it('should record the reply being answered', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1, directReplyToId: 2 });
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.componentStateIdReplyingTo).toEqual(1);
+        expect(componentState.studentData[DIRECT_REPLY_FIELD]).toEqual(2);
+      });
+    }));
+
+    it('should record no reply target for a reply to the post', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1 });
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.componentStateIdReplyingTo).toEqual(1);
+        expect(DIRECT_REPLY_FIELD in componentState.studentData).toBeFalse();
+      });
+    }));
+
+    it('should not turn a post sent while a reply is saving into a reply', waitForAsync(() => {
+      component.handleSubmitButtonClicked({ text: 'Me too', threadRootId: 1, directReplyToId: 2 });
+      component.newResponse = 'A new question';
+      component.handleSubmitButtonClicked();
+      component.createComponentState('submit').then((componentState: any) => {
+        expect(componentState.studentData.response).toEqual('A new question');
+        expect(componentState.studentData.componentStateIdReplyingTo).toBeUndefined();
+        expect(DIRECT_REPLY_FIELD in componentState.studentData).toBeFalse();
+      });
+    }));
+
+    it('should enable Post once something is typed', () => {
+      component.mode = 'student';
+      component.newResponse = 'Hello';
+      fixture.detectChanges();
+      const post = [...fixture.nativeElement.querySelectorAll('button')].find(
+        (button: HTMLButtonElement) => button.textContent.trim() === 'Post'
+      );
+      expect(post.disabled).toBeFalse();
+    });
+  });
+}
+
 function sendPostToStudentsInThread() {
   describe('sendPostToStudentsInThread', () => {
-    it('should send post to students in thread', () => {
+    function sentAlerts(): any[] {
+      return saveNotificationToServerSpy.calls.allArgs().map(([notification]) => notification);
+    }
+
+    it('alerts the thread author and every replier once, but not the team that replied', () => {
+      const sameTeamAgain = createComponentStateObject(3, 11, 'Again', true, 1);
+      const sendersEarlierReply = createComponentStateObject(4, 12, 'Earlier', true, 1);
+      component.setClassResponses([
+        componentState1,
+        componentState2,
+        sameTeamAgain,
+        sendersEarlierReply
+      ]);
+      component.sendPostToStudentsInThread(createComponentStateObject(5, 12, 'OK', true, 1));
+      expect(sentAlerts().map(({ toWorkgroupId }) => toWorkgroupId)).toEqual([10, 11]);
+    });
+
+    it('tells the team whose post was answered, and only that team, that it was answered', () => {
       component.setClassResponses([componentState1, componentState2]);
-      const componentState3 = createComponentStateObject(3, 12, 'OK', true, 1);
-      const sendPostToThreadCreatorSpy = spyOn(component, 'sendPostToThreadCreator');
-      const sendPostToThreadRepliersSpy = spyOn(component, 'sendPostToThreadRepliers');
-      component.sendPostToStudentsInThread(componentState3);
-      expect(sendPostToThreadCreatorSpy).toHaveBeenCalledTimes(1);
-      expect(sendPostToThreadRepliersSpy).toHaveBeenCalledTimes(1);
+      const reply = createComponentStateObject(5, 12, 'Private reply text', true, 1);
+      reply.studentData[DIRECT_REPLY_FIELD] = 2;
+      component.sendPostToStudentsInThread(reply);
+      expect(
+        sentAlerts().map(({ toWorkgroupId, message, data }) => [toWorkgroupId, message, data])
+      ).toEqual([
+        [10, 'There is new activity in a discussion you joined.', { replyId: 5 }],
+        [11, 'There is a new reply to your post.', { replyId: 5 }]
+      ]);
+    });
+
+    it('treats a reply that records no target as an answer to the top-level post', () => {
+      component.setClassResponses([componentState1, componentState2]);
+      component.sendPostToStudentsInThread(createComponentStateObject(5, 12, 'OK', true, 1));
+      expect(sentAlerts().map(({ message }) => message)).toEqual([
+        'There is a new reply to your post.',
+        'There is new activity in a discussion you joined.'
+      ]);
+    });
+
+    it('names no student and quotes no text, whether or not the discussion is anonymous', () => {
+      spyOn(TestBed.inject(ConfigService), 'getUsernamesByWorkgroupId').and.returnValue([
+        { name: 'Replier Name' }
+      ] as any);
+      for (const anonymous of [false, true]) {
+        component.componentContent.anonymizeResponses = anonymous;
+        component.setClassResponses([componentState1, componentState2]);
+        component.sendPostToStudentsInThread(
+          createComponentStateObject(5, 12, 'Private reply text', true, 1)
+        );
+      }
+      const sent = JSON.stringify(sentAlerts());
+      expect(sent).not.toContain('Replier Name');
+      expect(sent).not.toContain('Private reply text');
+    });
+
+    it('keeps the step and component the reply was saved in', () => {
+      component.setClassResponses([componentState1, componentState2]);
+      const reply = createComponentStateObject(5, 12, 'OK', true, 1);
+      reply.nodeId = 'otherStep';
+      reply.componentId = 'linkedDiscussion';
+      component.sendPostToStudentsInThread(reply);
+      expect(sentAlerts()[0]).toEqual(
+        jasmine.objectContaining({ nodeId: 'otherStep', componentId: 'linkedDiscussion' })
+      );
     });
   });
 }
 
-function sendPostToThreadCreator() {
-  describe('sendPostToThreadCreator', () => {
-    it('should send post to thread creator', () => {
-      const workgroupsNotifiedSoFar = [];
-      const componentStateIdReplyingTo = 1;
-      componentState1.workgroupId = 10;
-      component.addClassResponse(componentState1);
-      component.sendPostToThreadCreator(
-        componentStateIdReplyingTo,
-        'DiscussionReply',
-        nodeId,
-        componentId,
-        11,
-        'Student 2 replied to a discussion you were in!',
-        workgroupsNotifiedSoFar
-      );
-      expect(saveNotificationToServerSpy).toHaveBeenCalled();
-      expect(workgroupsNotifiedSoFar).toEqual([10]);
-    });
-  });
-}
+function replyAlert() {
+  describe('opening a reply from an alert', () => {
+    let read: Subject<any>;
+    const myWorkgroupId = 99;
+    const alertTarget = (replyId: number) => ({ nodeId, componentId, replyId });
 
-function sendPostToThreadRepliers() {
-  describe('sendPostToThreadRepliers', () => {
-    it('should send post to thread repliers', () => {
-      const workgroupsNotifiedSoFar = [];
-      const componentState3 = createComponentStateObject(3, 12, 'OK', true, 1);
-      component.setClassResponses([componentState1, componentState2, componentState3]);
-      const componentStateIdReplyingTo = 1;
-      component.sendPostToThreadRepliers(
-        componentStateIdReplyingTo,
-        'DiscussionReply',
+    function post(id: number, workgroupId: number, rootId: number = null): any {
+      return {
+        ...createComponentStateObject(id, workgroupId, `Post ${id}`, true, rootId),
         nodeId,
-        componentId,
-        13,
-        'Student 3 replied to a discussion you were in!',
-        workgroupsNotifiedSoFar
+        componentId
+      };
+    }
+
+    function render(gated: boolean = false): void {
+      spyOn(TestBed.inject(ConfigService), 'getWorkgroupId').and.returnValue(myWorkgroupId);
+      fixture = TestBed.createComponent(DiscussionStudent);
+      component = fixture.componentInstance;
+      component.component = new Component(
+        { id: componentId, prompt: '', gateClassmateResponses: gated } as any,
+        nodeId
       );
-      expect(saveNotificationToServerSpy).toHaveBeenCalledTimes(2);
-      expect(workgroupsNotifiedSoFar).toEqual([11, 12]);
+      component.mode = 'student';
+      spyOn(component, 'subscribeToSubscriptions').and.callFake(() => {});
+      spyOn(component, 'broadcastDoneRenderingComponent').and.callFake(() => {});
+      spyOn(component, 'isNotebookEnabled').and.returnValue(false);
+      spyOn(component, 'registerNotebookItemChosenListener').and.callFake(() => {});
+      fixture.detectChanges();
+    }
+
+    function finishRead(posts: any[]): void {
+      read.next({ studentWork: posts, annotations: [] });
+      read.complete();
+      fixture.detectChanges();
+    }
+
+    function highlighted(): any {
+      return (component as any).highlightedReply;
+    }
+
+    function statusText(): string {
+      return fixture.nativeElement.querySelector('[role="status"]').textContent.trim();
+    }
+
+    beforeEach(() => {
+      read = new Subject<any>();
+      spyOn(TestBed.inject(DiscussionService), 'getClassmateResponses').and.returnValue(read);
+    });
+
+    it('highlights the reply once the posts being read arrive', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(3));
+      render();
+      expect(highlighted()).toBeNull();
+      finishRead([post(1, 10), post(2, 11, 1), post(3, 12, 1)]);
+      expect(highlighted()).toEqual({ rootId: 1, replyId: 3 });
+      expect(statusText()).toEqual('');
+    });
+
+    it('highlights at once in a discussion that has already read its posts', () => {
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      expect(highlighted()).toEqual({ rootId: 1, replyId: 2 });
+    });
+
+    it('adds a classmate post once, after an alert opened the discussion', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      const before = component.classResponses.length;
+      TestBed.inject(StudentDataService).broadcastStudentWorkReceived(post(7, 13));
+      expect(component.classResponses.length).toEqual(before + 1);
+      expect(TestBed.inject(DiscussionService).getClassmateResponses).toHaveBeenCalledTimes(1);
+    });
+
+    it('says the reply is unavailable when it is not among the posts shown', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(8));
+      render();
+      finishRead([post(1, 10), post(2, 11, 1)]);
+      expect(highlighted()).toBeNull();
+      expect(statusText()).toEqual('This reply is unavailable. The discussion is shown below.');
+    });
+
+    it('just opens a discussion that shows no posts until the student posts', () => {
+      TestBed.inject(DiscussionReplyNavigation).open(alertTarget(2));
+      render(true);
+      expect(TestBed.inject(DiscussionService).getClassmateResponses).not.toHaveBeenCalled();
+      expect(highlighted()).toBeNull();
+      expect(statusText()).toEqual('');
+    });
+
+    it('takes the alert so that the next visit to the step does not repeat it', () => {
+      const navigation = TestBed.inject(DiscussionReplyNavigation);
+      navigation.open(alertTarget(2));
+      render();
+      let pending: any;
+      navigation.target$.subscribe((target) => (pending = target));
+      expect(pending).toBeNull();
+    });
+
+    it('leaves an alert for another component untouched', () => {
+      const navigation = TestBed.inject(DiscussionReplyNavigation);
+      const other = { nodeId, componentId: 'other', replyId: 2 };
+      navigation.open(other);
+      render();
+      let pending: any;
+      navigation.target$.subscribe((target) => (pending = target));
+      expect(pending).toBe(other);
     });
   });
 }
@@ -333,5 +510,154 @@ function configRetrieved() {
         .flush(createConfig([{ workgroupId: 12, username: 'Carol Lee (carol)', periodId: 1 }]));
       expect(lateTeamPost.usernames).toEqual('Carol Lee');
     });
+  });
+}
+
+function authors() {
+  describe('authors', () => {
+    let myUserInfo: any;
+    let submitTriggered: jasmine.Spy;
+    const team = { workgroupId: 11, userIds: [5, 6], username: 'Amy Lee (amy):Bo Chen (bo)' };
+
+    beforeEach(() => {
+      const configService = TestBed.inject(ConfigService);
+      myUserInfo = { workgroupId: 10, userIds: [5], username: 'Amy Lee (amy)' };
+      spyOn(configService, 'getMyUserInfo').and.callFake(() => myUserInfo);
+      spyOn(configService, 'getRunId').and.returnValue(804);
+      submitTriggered = spyOn(
+        TestBed.inject(StudentDataService),
+        'broadcastComponentSubmitTriggered'
+      );
+      spyOn(component as any, 'isPreviewMode').and.returnValue(false);
+      component.mode = 'student';
+      component.componentContent.isAuthorRecordingEnabled = true;
+      component['setAuthorRequirement']();
+    });
+
+    function useTeam(userInfo: any = team): void {
+      myUserInfo = userInfo;
+      component['selectedAuthors'] = [];
+      component['setAuthorRequirement']();
+    }
+
+    function postButton(): HTMLButtonElement {
+      return [...fixture.nativeElement.querySelectorAll('button')].find(
+        (button: HTMLButtonElement) => button.textContent.trim() === 'Post'
+      );
+    }
+
+    function post(text: string): Promise<any> {
+      component.newResponse = text;
+      component.handleSubmitButtonClicked();
+      return component.createComponentState('submit');
+    }
+
+    it('asks no one who wrote a post when the author did not turn recording on', () => {
+      component.componentContent.isAuthorRecordingEnabled = false;
+      useTeam();
+      expect(component['authorRequirement']).toEqual({ kind: 'omit' });
+    });
+
+    it('does not ask a student working alone', () => {
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('discussion-author-picker')).toBeNull();
+    });
+
+    it('records a student working alone without asking', waitForAsync(() => {
+      post('Hello').then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5]));
+    }));
+
+    it('names the members of a team without their logins', () => {
+      useTeam();
+      expect(component['authorMembers']).toEqual([
+        { id: 5, name: 'Amy Lee' },
+        { id: 6, name: 'Bo Chen' }
+      ]);
+    });
+
+    it('asks a team who wrote a post only after it is sent without anyone chosen', () => {
+      useTeam();
+      component.newResponse = 'Hello';
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('discussion-author-picker')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+      expect(postButton().disabled).toBeFalse();
+      postButton().click();
+      fixture.detectChanges();
+      expect(submitTriggered).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+        'Choose who wrote this'
+      );
+      expect(component.newResponse).toEqual('Hello');
+    });
+
+    it('records the members a team chose', waitForAsync(() => {
+      useTeam();
+      component['selectAuthors']([6, 5, 6]);
+      post('Hello').then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5, 6]));
+    }));
+
+    it('keeps the authors chosen when the post was sent, whatever is chosen while it saves', waitForAsync(() => {
+      useTeam();
+      component['selectAuthors']([5, 6]);
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      component['selectAuthors']([5]);
+      component
+        .createComponentState('submit')
+        .then((state: any) => expect(state.studentData[AUTHOR_FIELD]).toEqual([5, 6]));
+    }));
+
+    it('refuses an author who is not in the team', () => {
+      useTeam();
+      component.handleSubmitButtonClicked({ text: 'Hi', threadRootId: 1, authorUserIds: [99] });
+      expect(submitTriggered).not.toHaveBeenCalled();
+    });
+
+    it('starts the next visit to this Discussion from the last choice of the team', () => {
+      useTeam();
+      component['selectAuthors']([6]);
+      fixture.destroy();
+      const next = TestBed.createComponent(DiscussionStudent).componentInstance;
+      next.nodeId = nodeId;
+      next.componentId = componentId;
+      next.componentContent = { isAuthorRecordingEnabled: true };
+      next['setAuthorRequirement']();
+      expect(next['selectedAuthors']).toEqual([6]);
+    });
+
+    it('forgets the choice once the team has different members', () => {
+      useTeam();
+      component['selectAuthors']([6]);
+      useTeam({ ...team, userIds: [5, 6, 7], username: 'A (a):B (b):C (c)' });
+      expect(component['selectedAuthors']).toEqual([]);
+    });
+
+    it('blocks posting in a session that has no member list', () => {
+      useTeam({ workgroupId: 12, username: '' });
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('member list could not be loaded');
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      expect(submitTriggered).not.toHaveBeenCalled();
+    });
+
+    it('writes no author in preview, where there are no real members', waitForAsync(() => {
+      spyOn(TestBed.inject(ConfigService), 'isPreview').and.returnValue(true);
+      component['setAuthorRequirement']();
+      post('Hello').then((state: any) => {
+        expect(submitTriggered).toHaveBeenCalled();
+        expect(AUTHOR_FIELD in state.studentData).toBeFalse();
+      });
+    }));
+
+    it('writes no author on a save that follows a submit', waitForAsync(() => {
+      component.newResponse = 'Hello';
+      component.handleSubmitButtonClicked();
+      component['isSubmit'] = false;
+      component
+        .createComponentState('save')
+        .then((state: any) => expect(AUTHOR_FIELD in state.studentData).toBeFalse());
+    }));
   });
 }

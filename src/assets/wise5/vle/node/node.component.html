@@ -1,4 +1,9 @@
 <div class="l-constrained">
+  <div #discussionAlertStatus tabindex="-1" role="status">
+    @if (unavailableDiscussionAlert) {
+      <p class="p-2" i18n>The discussion for this alert is unavailable. The step is shown below.</p>
+    }
+  </div>
   <div class="flex flex-wrap @container">
     @if (showRubric) {
       <div class="node-content__rubric flex items-center justify-center">

@@ -26,6 +26,46 @@
 >
   Anonymize (students cannot see classmates' names)
 </mat-checkbox>
+<mat-checkbox
+  color="primary"
+  class="reply-to-comment-enabled"
+  [(ngModel)]="componentContent.isReplyToCommentEnabled"
+  (ngModelChange)="replyToCommentChanged($event)"
+  i18n
+>
+  Students can reply to classmates' comments, not only to posts
+</mat-checkbox>
+@if (componentContent.isReplyToCommentEnabled) {
+  <mat-form-field appearance="outline" class="max-reply-depth ml-8 mt-1 w-96 max-w-full">
+    <mat-label i18n>Most levels of replies (a reply to the post is level 1)</mat-label>
+    <input
+      matInput
+      type="number"
+      [min]="minMaxReplyDepth"
+      [max]="maxMaxReplyDepth"
+      [ngModel]="maxReplyDepth"
+      (change)="maxReplyDepthChanged($any($event.target))"
+    />
+    <mat-hint i18n
+      >From {{ minMaxReplyDepth }} to {{ maxMaxReplyDepth }}, default
+      {{ defaultMaxReplyDepth }}</mat-hint
+    >
+  </mat-form-field>
+}
+<mat-checkbox
+  color="primary"
+  class="author-recording-enabled"
+  [(ngModel)]="componentContent.isAuthorRecordingEnabled"
+  (ngModelChange)="componentChanged()"
+  i18n
+>
+  When a team posts, it ticks the members who wrote it
+</mat-checkbox>
+@if (componentContent.isAuthorRecordingEnabled) {
+  <div class="author-recording-hint mat-caption secondary-text ml-8 mb-2" i18n>
+    A team of two or more cannot send a post or reply until it ticks at least one member.
+  </div>
+}
 
 <mat-expansion-panel class="mt-4">
   <mat-expansion-panel-header>
