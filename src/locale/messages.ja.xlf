@@ -446,11 +446,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
-          <context context-type="linenumber">62,66</context>
+          <context context-type="linenumber">61,65</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-unit/choose-import-unit.component.html</context>
-          <context context-type="linenumber">41,44</context>
+          <context context-type="linenumber">40,42</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/chatbot/chat-history-dialog.component.html</context>
@@ -498,27 +498,27 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.html</context>
-          <context context-type="linenumber">40,43</context>
+          <context context-type="linenumber">39,41</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-configure/add-lesson-configure.component.html</context>
-          <context context-type="linenumber">30,33</context>
+          <context context-type="linenumber">29,32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/add-your-own-node/add-your-own-node.component.html</context>
-          <context context-type="linenumber">57,61</context>
+          <context context-type="linenumber">56,60</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-new-node-template/choose-new-node-template.component.html</context>
-          <context context-type="linenumber">28,31</context>
+          <context context-type="linenumber">27,29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-simulation/choose-simulation.component.html</context>
-          <context context-type="linenumber">45,49</context>
+          <context context-type="linenumber">44,48</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/configure-automated-assessment/configure-automated-assessment.component.html</context>
-          <context context-type="linenumber">39,43</context>
+          <context context-type="linenumber">36,40</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/choose-node-location/choose-copy-node-location/choose-copy-node-location.component.html</context>
@@ -542,7 +542,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
-          <context context-type="linenumber">81,85</context>
+          <context context-type="linenumber">80,84</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/peer-grouping/create-new-peer-grouping-dialog/create-new-peer-grouping-dialog.component.html</context>
@@ -554,19 +554,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/jigsaw/jigsaw.component.html</context>
-          <context context-type="linenumber">25,29</context>
+          <context context-type="linenumber">24,28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/ki-cycle-using-oer/ki-cycle-using-oer.component.html</context>
-          <context context-type="linenumber">16,20</context>
+          <context context-type="linenumber">15,19</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/peer-review-and-revision/peer-review-and-revision.component.html</context>
-          <context context-type="linenumber">14,18</context>
+          <context context-type="linenumber">13,17</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/self-directed-investigation/self-directed-investigation.component.html</context>
-          <context context-type="linenumber">15,19</context>
+          <context context-type="linenumber">14,18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/wise-link-authoring-dialog/wise-link-authoring-dialog.component.html</context>
@@ -640,7 +640,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-advanced-component/edit-component-default-feedback/edit-component-default-feedback.component.html</context>
           <context context-type="linenumber">23,24</context>
         </context-group>
-        <target state="needs-translation">Default Feedback on Submit <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></target>
+        <target state="translated">提出時のデフォルトのフィードバック <x id="INTERPOLATION" equiv-text="{{ i + 1 }}" /></target>
       </trans-unit>
       <trans-unit id="2479949812626659004" datatype="html">
         <source>Move Up</source>
@@ -766,7 +766,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">35,38</context>
+          <context context-type="linenumber">36,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/animation/animation-authoring/animation-authoring.component.html</context>
@@ -922,13 +922,13 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">63,67</context>
+          <context context-type="linenumber">68,72</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/advanced/json/node-advanced-json-authoring.component.ts</context>
           <context context-type="linenumber">18,22</context>
         </context-group>
-        <target state="needs-translation"> Editing the JSON directly is generally not recommended, as errors can break the unit. If you need assistance, please contact WISE staff. </target>
+        <target state="translated"> JSONを直接編集することは、エラーによってユニットが機能しなくなる恐れがあるため、一般的に推奨されません。サポートが必要な場合は、WISEスタッフまでご連絡ください。 </target>
       </trans-unit>
       <trans-unit id="8880132687084463323" datatype="html">
         <source>Edit Activity JSON</source>
@@ -946,7 +946,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">152,155</context>
+          <context context-type="linenumber">154,157</context>
         </context-group>
         <target state="translated">最高得点</target>
       </trans-unit>
@@ -970,11 +970,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">172,173</context>
+          <context context-type="linenumber">174,175</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">272,275</context>
+          <context context-type="linenumber">278,280</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/component-summary/component-summary.component.html</context>
@@ -1347,7 +1347,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/node-authoring/node-authoring.component.html</context>
-          <context context-type="linenumber">28,30</context>
+          <context context-type="linenumber">30,32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring-lesson/project-authoring-lesson.component.html</context>
@@ -1411,7 +1411,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/node-authoring/node-authoring.component.html</context>
-          <context context-type="linenumber">72,74</context>
+          <context context-type="linenumber">74,76</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/common/feedbackRule/edit-feedback-rules/edit-feedback-rules.component.html</context>
@@ -1447,7 +1447,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/node-authoring/node-authoring.component.html</context>
-          <context context-type="linenumber">83,86</context>
+          <context context-type="linenumber">85,88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/common/feedbackRule/edit-feedback-rules/edit-feedback-rules.component.html</context>
@@ -1513,7 +1513,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-dynamic-prompt/edit-dynamic-prompt.component.html</context>
           <context context-type="linenumber">28,30</context>
         </context-group>
-        <target state="needs-translation">Pre Prompt (Optional)</target>
+        <target state="translated">事前プロンプト（任意）</target>
       </trans-unit>
       <trans-unit id="2885682752248819402" datatype="html">
         <source>Post Prompt (Optional)</source>
@@ -1521,7 +1521,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-dynamic-prompt/edit-dynamic-prompt.component.html</context>
           <context context-type="linenumber">38,40</context>
         </context-group>
-        <target state="needs-translation">Post Prompt (Optional)</target>
+        <target state="translated">ポストプロンプト（任意）</target>
       </trans-unit>
       <trans-unit id="2626881310949777437" datatype="html">
         <source>Question Bank Rules</source>
@@ -1529,7 +1529,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-question-bank-rules/edit-question-bank-rules.component.html</context>
           <context context-type="linenumber">3,7</context>
         </context-group>
-        <target state="needs-translation">Question Bank Rules</target>
+        <target state="translated">問題箱のルール</target>
       </trans-unit>
       <trans-unit id="5320870651003627043" datatype="html">
         <source>Question</source>
@@ -1549,7 +1549,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-question-bank-rules/edit-question-bank-rules.component.html</context>
           <context context-type="linenumber">62,63</context>
         </context-group>
-        <target state="needs-translation">Question #<x id="INTERPOLATION" equiv-text="{{ questionIndex + 1 }}"/></target>
+        <target state="translated">質問<x id="INTERPOLATION" equiv-text="{{ questionIndex + 1 }}"/></target>
       </trans-unit>
       <trans-unit id="7675140366572877866" datatype="html">
         <source>Add new question</source>
@@ -1569,7 +1569,7 @@
           <context context-type="sourcefile">src/assets/wise5/components/common/feedbackRule/edit-feedback-rules/edit-feedback-rules.component.html</context>
           <context context-type="linenumber">93,94</context>
         </context-group>
-        <target state="needs-translation"><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;"/>add_circle<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
+        <target state="translated"><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;"/>add_circle<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
       </trans-unit>
       <trans-unit id="5572453036493787415" datatype="html">
         <source>Are you sure you want to delete this question rule?</source>
@@ -1585,7 +1585,7 @@
           <context context-type="sourcefile">src/app/authoring-tool/edit-question-bank-rules/edit-question-bank-rules.component.ts</context>
           <context context-type="linenumber">75</context>
         </context-group>
-        <target state="needs-translation">Question #<x id="PH" equiv-text="questionIndex + 1"/></target>
+        <target state="translated">質問<x id="PH" equiv-text="questionIndex + 1"/></target>
       </trans-unit>
       <trans-unit id="4042202784734156136" datatype="html">
         <source> Enable Question Bank </source>
@@ -1667,15 +1667,19 @@
         <source>Back</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
-          <context context-type="linenumber">56,61</context>
+          <context context-type="linenumber">55,60</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-unit/choose-import-unit.component.html</context>
-          <context context-type="linenumber">39,41</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/configure-automated-assessment/configure-automated-assessment.component.html</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
-          <context context-type="linenumber">75,80</context>
+          <context context-type="linenumber">74,79</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/dataExport/export-events/export-events.component.html</context>
@@ -1719,47 +1723,43 @@
         <source> Back </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
-          <context context-type="linenumber">59,62</context>
+          <context context-type="linenumber">58,61</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-configure/add-lesson-configure.component.html</context>
-          <context context-type="linenumber">27,30</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/add-your-own-node/add-your-own-node.component.html</context>
-          <context context-type="linenumber">54,57</context>
+          <context context-type="linenumber">53,56</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-automated-assessment/choose-automated-assessment.component.html</context>
-          <context context-type="linenumber">41,44</context>
+          <context context-type="linenumber">40,43</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-simulation/choose-simulation.component.html</context>
-          <context context-type="linenumber">42,45</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/configure-automated-assessment/configure-automated-assessment.component.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">41,44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
-          <context context-type="linenumber">78,81</context>
+          <context context-type="linenumber">77,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/jigsaw/jigsaw.component.html</context>
-          <context context-type="linenumber">22,25</context>
+          <context context-type="linenumber">21,24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/ki-cycle-using-oer/ki-cycle-using-oer.component.html</context>
-          <context context-type="linenumber">13,16</context>
+          <context context-type="linenumber">12,15</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/peer-review-and-revision/peer-review-and-revision.component.html</context>
-          <context context-type="linenumber">11,14</context>
+          <context context-type="linenumber">10,13</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/self-directed-investigation/self-directed-investigation.component.html</context>
-          <context context-type="linenumber">12,15</context>
+          <context context-type="linenumber">11,14</context>
         </context-group>
         <target state="needs-review-translation" state-qualifier="leveraged-tm"> 戻る </target>
       </trans-unit>
@@ -1767,7 +1767,7 @@
         <source>Submit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/authoring-tool/import-step/choose-import-step/choose-import-step.component.html</context>
-          <context context-type="linenumber">73,77</context>
+          <context context-type="linenumber">72,75</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/contact/contact-form/contact-form.component.html</context>
@@ -1807,19 +1807,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-configure/add-lesson-configure.component.html</context>
-          <context context-type="linenumber">41,46</context>
+          <context context-type="linenumber">40,44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/add-your-own-node/add-your-own-node.component.html</context>
-          <context context-type="linenumber">68,73</context>
+          <context context-type="linenumber">67,71</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-simulation/choose-simulation.component.html</context>
-          <context context-type="linenumber">56,60</context>
+          <context context-type="linenumber">55,58</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/configure-automated-assessment/configure-automated-assessment.component.html</context>
-          <context context-type="linenumber">50,54</context>
+          <context context-type="linenumber">47,50</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/edit-branch/edit-branch.component.html</context>
@@ -1827,23 +1827,23 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/importComponent/choose-import-component/choose-import-component.component.html</context>
-          <context context-type="linenumber">92,96</context>
+          <context context-type="linenumber">91,94</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/jigsaw/jigsaw.component.html</context>
-          <context context-type="linenumber">36,40</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/ki-cycle-using-oer/ki-cycle-using-oer.component.html</context>
-          <context context-type="linenumber">27,31</context>
+          <context context-type="linenumber">26,29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/peer-review-and-revision/peer-review-and-revision.component.html</context>
-          <context context-type="linenumber">25,29</context>
+          <context context-type="linenumber">24,27</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/self-directed-investigation/self-directed-investigation.component.html</context>
-          <context context-type="linenumber">26,30</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/draw/edit-draw-connected-components/edit-draw-connected-components.component.html</context>
@@ -1895,7 +1895,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">50,52</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
         <target state="translated">マイユニット</target>
       </trans-unit>
@@ -2229,7 +2229,7 @@
           <context context-type="sourcefile">src/assets/wise5/directives/componentAnnotations/component-annotations.component.html</context>
           <context context-type="linenumber">12,16</context>
         </context-group>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">新規</target>
+        <target state="translated">最新</target>
       </trans-unit>
       <trans-unit id="7051885382026438060" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ milestone.numberOfStudentsCompleted }}"/>/<x id="INTERPOLATION_1" equiv-text="{{ milestone.numberOfStudentsInRun }}"/> teams completed </source>
@@ -2555,7 +2555,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">190,194</context>
+          <context context-type="linenumber">191,195</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/peerChat/peerChatService.ts</context>
@@ -2623,11 +2623,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">164,166</context>
+          <context context-type="linenumber">166,168</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">262,265</context>
+          <context context-type="linenumber">268,271</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/common/feedbackRule/feedback-rule-help/feedback-rule-help.component.html</context>
@@ -3523,7 +3523,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">4,8</context>
+          <context context-type="linenumber">5,9</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/student-progress/student-progress.component.ts</context>
@@ -4237,7 +4237,7 @@
           <context context-type="sourcefile">src/app/help/faq/getting-started/getting-started.component.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
-        <target state="needs-translation">Click on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/teacher&quot; target=&quot;_blank&quot;&gt;"/>Teacher<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/teacher&quot; target=&quot;_blank&quot;&gt;"/>教師<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>をクリックしてください。</target>
       </trans-unit>
       <trans-unit id="4732258376831270998" datatype="html">
         <source>Choose to sign up with your email or with your Google Account.</source>
@@ -4285,7 +4285,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">36,41</context>
         </context-group>
-        <target state="needs-translation"> If you created an account using your email, you will be given a username that you will need to remember. Your username will be your first name and your last name with no space inbetween. There may be a number added at the end of your username if someone has the same name as you. </target>
+        <target state="translated"> メールアドレスを使用してアカウントを作成した場合、ユーザー名が割り当てられます。このユーザー名は覚えておく必要があります。ユーザー名は、名と姓をスペースなしでつなげたものになります。もし同じ名前の人が他にいる場合は、ユーザー名の末尾に数字が追加されることがあります。 </target>
       </trans-unit>
       <trans-unit id="1298658105036418499" datatype="html">
         <source>Using a WISE Unit</source>
@@ -4301,7 +4301,7 @@
           <context context-type="sourcefile">src/app/help/faq/getting-started/getting-started.component.html</context>
           <context context-type="linenumber">33,36</context>
         </context-group>
-        <target state="needs-translation"> To use a WISE unit with your class, you must first choose a unit to use and then set up a "Run" of that unit. </target>
+        <target state="translated"> クラスでWISEユニットを使用するには、まず使用するユニットを選択し、そのユニットの「実行（Run）」を設定する必要があります。 </target>
       </trans-unit>
       <trans-unit id="6686445050803758035" datatype="html">
         <source>Here are instructions on how to set up a Run.</source>
@@ -4597,7 +4597,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">31,32</context>
         </context-group>
-        <target state="needs-translation">Go to the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join&quot; target=&quot;_blank&quot;&gt;"/>Register<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> page.</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join&quot; target=&quot;_blank&quot;&gt;"/>登録<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>ページに移動します。</target>
       </trans-unit>
       <trans-unit id="1586891080270909371" datatype="html">
         <source>Click on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/student&quot; target=&quot;_blank&quot;&gt;"/>Student<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
@@ -4605,7 +4605,7 @@
           <context context-type="sourcefile">src/app/help/faq/student-faq/student-faq.component.html</context>
           <context context-type="linenumber">20,21</context>
         </context-group>
-        <target state="needs-translation">Click on <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/student&quot; target=&quot;_blank&quot;&gt;"/>Student<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/join/student&quot; target=&quot;_blank&quot;&gt;"/>学生<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>をクリックしてください。</target>
       </trans-unit>
       <trans-unit id="8741522397390793084" datatype="html">
         <source>I forgot my username, how can I find it?</source>
@@ -4901,7 +4901,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">383,386</context>
         </context-group>
-        <target state="needs-translation"> The <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/contact&quot; target=&quot;_blank&quot;&gt;"/>Contact WISE form<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> will send an email to the WISE technology group. You can find a link to the form at the bottom of the home page. Be sure to include as much information as you can about the problem. We will respond as quickly as we can. </target>
+        <target state="translated"> <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;{{ contextPath }}/contact&quot; target=&quot;_blank&quot;&gt;"/>WISE問い合わせフォーム<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>から送信すると、WISEのスタッフにメールが届きます。このフォームへのリンクは、ホームページの最下部にあります。問題に関する情報をできるだけ詳しく記載してください。可能な限り迅速に対応いたします。 </target>
       </trans-unit>
       <trans-unit id="8441483499155946538" datatype="html">
         <source>Information for new users.</source>
@@ -4985,7 +4985,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">65,67</context>
         </context-group>
-        <target state="needs-translation">Should I register my students for WISE or have them do it themselves?</target>
+        <target state="translated">生徒のWISE登録は、私が代わりに行うべきでしょうか、それとも生徒自身に行わせるべきでしょうか？</target>
       </trans-unit>
       <trans-unit id="6042211565975116203" datatype="html">
         <source> WISE makes student registration simple and intuitive -- direct your students to the register page by having them go to the WISE home page and clicking the &quot;Register&quot; link at the upper right. They should be able to register in 10 minutes or less. However, you can also opt to pre-register all of your students and provide them with a copy of their username/password on their first day in the project run. </source>
@@ -5001,7 +5001,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">75,78</context>
         </context-group>
-        <target state="needs-translation"> Once a student has created a WISE account they should never need to create another one. </target>
+        <target state="translated"> 学生が一度WISEアカウントを作成すれば、改めて別のアカウントを作成する必要はなくなるはずです。 </target>
       </trans-unit>
       <trans-unit id="8753372689338244797" datatype="html">
         <source> Some teachers that pre-register prefer to give all students the same initial password, to decrease problems with students signing in. This is ok, but for security purposes, we advise that you have the students change their passwords once they log in. </source>
@@ -5009,7 +5009,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">78,83</context>
         </context-group>
-        <target state="needs-translation"> Some teachers that pre-register prefer to give all students the same initial password, to decrease problems with students signing in. This is ok, but for security purposes, we advise that you have the students change their passwords once they log in. </target>
+        <target state="translated"> 事前登録を行う教員の中には、生徒のサインイン時のトラブルを減らすために、全員に同じ初期パスワードを割り当てる方もいます。これでも問題はありませんが、セキュリティの観点から、生徒がログインした後にパスワードを変更させることを推奨します。 </target>
       </trans-unit>
       <trans-unit id="2444891622071438705" datatype="html">
         <source>A student has forgotten his/her username or password. What should I do?</source>
@@ -5033,7 +5033,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">90,95</context>
         </context-group>
-        <target state="needs-translation"> Second, encourage the students to solve the problem themselves. Tell them to go to the WISE home page, click the Lost username/password link, and click the Student button. If the student can answer their security question (created at registration) they can change their password. </target>
+        <target state="translated"> 次に、生徒自身で問題を解決するよう促してください。WISEのホームページにアクセスし、「ユーザー名／パスワードを忘れた場合（Lost username/password）」のリンクをクリックして、「生徒（Student）」ボタンを選択するよう伝えます。登録時に設定したセキュリティの質問に正しく回答できれば、パスワードを変更することが可能です。 </target>
       </trans-unit>
       <trans-unit id="1200658909845502245" datatype="html">
         <source> Third, if the student can&apos;t solve the problem directly, you can change their password for them using the instructions below. </source>
@@ -5041,7 +5041,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">95,99</context>
         </context-group>
-        <target state="needs-translation"> Third, if the student can't solve the problem directly, you can change their password for them using the instructions below. </target>
+        <target state="translated"> 3つ目に、生徒自身で問題を解決できない場合は、以下の手順に従ってパスワードを変更してあげることができます。 </target>
       </trans-unit>
       <trans-unit id="4910961260213845185" datatype="html">
         <source>How do I change a student&apos;s password?</source>
@@ -5157,7 +5157,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">147,149</context>
         </context-group>
-        <target state="needs-translation">Click on the "Manage Students" icon on the left side bar.</target>
+        <target state="translated">左側のサイドバーにある「生徒の管理」アイコンをクリックしてください。</target>
       </trans-unit>
       <trans-unit id="7129368034460092809" datatype="html">
         <source>Find the period the student is in.</source>
@@ -5189,7 +5189,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">108,112</context>
         </context-group>
-        <target state="needs-translation"> Alternatively, you can change the password for ALL students in the current period (the new password will be applied to all the students in the period). </target>
+        <target state="translated"> あるいは、現在の期間に在籍するすべての生徒のパスワードを一括で変更することも可能です（新しいパスワードが、その期間のすべての生徒に適用されます）。 </target>
       </trans-unit>
       <trans-unit id="9154320241075303140" datatype="html">
         <source>How do I change a student team after they&apos;ve started a project run?</source>
@@ -5337,7 +5337,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">164,168</context>
         </context-group>
-        <target state="needs-translation"> I do not remember my teacher access code that students need to create their account for my new students. </target>
+        <target state="translated"> 新しい生徒がアカウントを作成する際に必要な「教師用アクセスコード」を忘れてしまいました。 </target>
       </trans-unit>
       <trans-unit id="6641477086841689962" datatype="html">
         <source>The Access Code will be displayed below the run title.</source>
@@ -5361,7 +5361,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">177,181</context>
         </context-group>
-        <target state="needs-translation"> You need to set up your project run anytime before the students can start working on the project. They will need the Access Code for the run in order to start working. </target>
+        <target state="translated"> 学生がプロジェクトに取り組み始める前に、プロジェクトの実施設定を行う必要があります。学生が作業を開始するには、その実施用のアクセスコードが必要となります。 </target>
       </trans-unit>
       <trans-unit id="7030780065023035351" datatype="html">
         <source>How long does it take to run a project?</source>
@@ -5377,7 +5377,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">184,188</context>
         </context-group>
-        <target state="needs-translation"> Project durations vary from about 3 days to 10 days. Some projects may display an estimation of the number of hours it will take for students to complete the project. </target>
+        <target state="translated"> プロジェクトの期間は、およそ3日から10日程度です。プロジェクトによっては、学生が完了するまでに要する時間の目安が示されているものもあります。 </target>
       </trans-unit>
       <trans-unit id="7307908937028409823" datatype="html">
         <source>Can I shorten a project run to 1 or 2 days?</source>
@@ -5393,7 +5393,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">191,198</context>
         </context-group>
-        <target state="needs-translation"> It is not recommended to shorten a project. Each project has been carefully designed to lead the student through an inquiry process and cutting it short will result in a less satisfactory educational student experience. Nevertheless, if you are under a time constraint and knowledgeable of the project topic, you could customize the project and shorten it to your specific needs. </target>
+        <target state="translated"> プロジェクトを短縮することは推奨されません。各プロジェクトは、生徒が探究のプロセスをたどれるよう綿密に設計されており、短縮してしまうと、生徒にとって十分な教育的体験が得られなくなる恐れがあります。とはいえ、時間的な制約があり、かつプロジェクトのトピックについて十分な知識をお持ちであれば、必要に応じてプロジェクトをカスタマイズし、短縮することも可能です。 </target>
       </trans-unit>
       <trans-unit id="7002627468327493385" datatype="html">
         <source>Where do I find out about lesson plans and standards for WISE projects?</source>
@@ -5401,7 +5401,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">198,201</context>
         </context-group>
-        <target state="needs-translation">Where do I find out about lesson plans and standards for WISE projects?</target>
+        <target state="translated">WISEプロジェクトの指導案や基準については、どこで確認できますか？</target>
       </trans-unit>
       <trans-unit id="2342418073433730762" datatype="html">
         <source>Find a project you would like to learn about.</source>
@@ -5425,7 +5425,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">204,206</context>
         </context-group>
-        <target state="needs-translation">This will display a popup that displays information about the project.</target>
+        <target state="translated">これにより、プロジェクトに関する情報を表示するポップアップが表示されます。</target>
       </trans-unit>
       <trans-unit id="7588377804084077979" datatype="html">
         <source> Note: Some projects may not have much information because it is dependent on the author to provide the lesson plan and standards. </source>
@@ -5433,7 +5433,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">206,210</context>
         </context-group>
-        <target state="needs-translation"> Note: Some projects may not have much information because it is dependent on the author to provide the lesson plan and standards. </target>
+        <target state="translated"> 注：プロジェクトによっては、学習指導案や基準に関する情報が十分に提供されていない場合があります。これは、そうした情報の提供が作成者に委ねられているためです。 </target>
       </trans-unit>
       <trans-unit id="8810133133810188073" datatype="html">
         <source>How do I fit a WISE project into my curriculum?</source>
@@ -5449,7 +5449,7 @@
           <context context-type="sourcefile">src/app/help/faq/teacher-faq/teacher-faq.component.html</context>
           <context context-type="linenumber">213,220</context>
         </context-group>
-        <target state="needs-translation"> In general students will benefit from some pre-teaching of the topic covered in the project. It is really up to the teacher to decide where it best fits to support student learning. Many teachers use a WISE project as a capstone activity while others integrate it into their curriculum at a midpoint. Some teachers elect to use WISE projects an introductory activity for a unit, or as a summation activity for a unit. </target>
+        <target state="translated"> 一般的に、プロジェクトで扱うトピックについて事前に指導を行っておくと、生徒にとって有益です。生徒の学習を支援する上で、どのタイミングで取り入れるのが最適かは、教師の判断に委ねられています。多くの教師はWISEプロジェクトを「まとめ」の活動として活用していますが、カリキュラムの途中に組み込む教師もいます。また、単元の導入活動として、あるいは単元の総括的な活動としてWISEプロジェクトを用いる教師もいます。 </target>
       </trans-unit>
       <trans-unit id="8642503632926612603" datatype="html">
         <source>How do I add a period after creating a run?</source>
@@ -6419,7 +6419,7 @@
           <context context-type="sourcefile">src/app/modules/header/header-signin/header-signin.component.html</context>
           <context context-type="linenumber">2,4</context>
         </context-group>
-        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/join&quot;&gt;"/>新規登録<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> ・ <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/login&quot;&gt;"/>サインイン<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/join&quot;&gt;"/>登録<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> ・ <x id="START_LINK_1" equiv-text="&lt;a routerLink=&quot;/login&quot;&gt;"/>サインイン<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
       </trans-unit>
       <trans-unit id="6812916296756414097" datatype="html">
         <source>WISE header logo</source>
@@ -6521,11 +6521,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">24,27</context>
+          <context context-type="linenumber">25,27</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">31,32</context>
+          <context context-type="linenumber">62,64</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/themes/default/notebook/edit-notebook-item-dialog/edit-notebook-item-dialog.component.html</context>
@@ -6871,7 +6871,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">40,41</context>
+          <context context-type="linenumber">71,73</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/dataExport/export-item/export-item.component.html</context>
@@ -8673,7 +8673,7 @@
           <context context-type="sourcefile">src/app/register/register-teacher/register-teacher.component.html</context>
           <context context-type="linenumber">31,36</context>
         </context-group>
-        <target state="translated">Microsoftで新規登録</target>
+        <target state="translated">Microsoftで登録</target>
       </trans-unit>
       <trans-unit id="1512267976725006491" datatype="html">
         <source>You should receive an email with your account details shortly.</source>
@@ -9923,7 +9923,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">23,24</context>
+          <context context-type="linenumber">54,55</context>
         </context-group>
         <target state="needs-translation">(Run ID: <x id="INTERPOLATION" equiv-text="{{ run.id }}"/>)</target>
       </trans-unit>
@@ -11055,7 +11055,7 @@
         <source>Enter a title for the new unit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">4,7</context>
+          <context context-type="linenumber">5,8</context>
         </context-group>
         <target state="translated">新しいユニットのタイトルを入力してください</target>
       </trans-unit>
@@ -11063,7 +11063,7 @@
         <source>Unit Title</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">11,14</context>
+          <context context-type="linenumber">12,15</context>
         </context-group>
         <target state="translated">ユニット名</target>
       </trans-unit>
@@ -11071,7 +11071,7 @@
         <source> Unit Title is required </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">24,27</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
         <target state="translated"> ユニット名は必須です </target>
       </trans-unit>
@@ -11079,7 +11079,7 @@
         <source>cancel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
         <target state="needs-review-translation" state-qualifier="leveraged-tm">取消</target>
       </trans-unit>
@@ -11087,7 +11087,7 @@
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">37,40</context>
+          <context context-type="linenumber">38,41</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/conceptMap/concept-map-student/concept-map-student.component.html</context>
@@ -11107,7 +11107,7 @@
         <source>create</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">45,46</context>
         </context-group>
         <target state="translated">作成</target>
       </trans-unit>
@@ -11115,7 +11115,7 @@
         <source> Create </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.html</context>
-          <context context-type="linenumber">48,53</context>
+          <context context-type="linenumber">49,53</context>
         </context-group>
         <target state="translated"> 作成 </target>
       </trans-unit>
@@ -11123,7 +11123,7 @@
         <source>Creating Unit...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">61</context>
         </context-group>
         <target state="needs-translation">Creating Unit...</target>
       </trans-unit>
@@ -11131,7 +11131,7 @@
         <source>There was an error creating this unit. Please contact WISE staff.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/add-project/add-project.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">79</context>
         </context-group>
         <target state="needs-translation">There was an error creating this unit. Please contact WISE staff.</target>
       </trans-unit>
@@ -11241,11 +11241,11 @@
         <source>Create Your Own</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">15</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-new-node-template/choose-new-node-template.component.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">16</context>
         </context-group>
         <target state="translated">自分でカスタム</target>
       </trans-unit>
@@ -11253,7 +11253,7 @@
         <source>Jigsaw</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/jigsaw/jigsaw.component.html</context>
@@ -11265,7 +11265,7 @@
         <source>Self-Directed Investigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/self-directed-investigation/self-directed-investigation.component.html</context>
@@ -11277,7 +11277,7 @@
         <source>Peer Review &amp; Revision</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">30</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/peer-review-and-revision/peer-review-and-revision.component.html</context>
@@ -11289,7 +11289,7 @@
         <source>KI Lesson with OER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addLesson/add-lesson-choose-template/add-lesson-choose-template.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">35</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/structure/ki-cycle-using-oer/ki-cycle-using-oer.component.html</context>
@@ -11377,7 +11377,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/node-authoring/node-authoring.component.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
         <target state="translated">アクティビティを削除</target>
       </trans-unit>
@@ -11397,7 +11397,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-new-node-template/choose-new-node-template.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">26</context>
         </context-group>
         <target state="translated">自動テスト</target>
       </trans-unit>
@@ -11439,7 +11439,7 @@
         <source>Import From Another Unit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-new-node-template/choose-new-node-template.component.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">21</context>
         </context-group>
         <target state="translated">別のユニットからインポート</target>
       </trans-unit>
@@ -11447,7 +11447,7 @@
         <source>Interactive Simulation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-new-node-template/choose-new-node-template.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">31</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/addNode/choose-simulation/choose-simulation.component.html</context>
@@ -11587,7 +11587,7 @@
         <source>General settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">4,7</context>
+          <context context-type="linenumber">9,12</context>
         </context-group>
         <target state="translated">基本設定</target>
       </trans-unit>
@@ -11595,7 +11595,7 @@
         <source>Navigation mode:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">8,10</context>
+          <context context-type="linenumber">13,15</context>
         </context-group>
         <target state="needs-translation">Navigation mode:</target>
       </trans-unit>
@@ -11603,7 +11603,7 @@
         <source>Default (lessons appear in drop-down list and unit plan)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
         <target state="needs-translation">Default (lessons appear in drop-down list and unit plan)</target>
       </trans-unit>
@@ -11611,7 +11611,7 @@
         <source>Tabbed (lessons appear as tabs) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">18,22</context>
+          <context context-type="linenumber">23,26</context>
         </context-group>
         <target state="needs-translation">Tabbed (lessons appear as tabs) </target>
       </trans-unit>
@@ -11619,7 +11619,7 @@
         <source>Download unit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">26,29</context>
+          <context context-type="linenumber">31,34</context>
         </context-group>
         <target state="needs-translation">Download unit</target>
       </trans-unit>
@@ -11627,7 +11627,7 @@
         <source>Submit to Public Unit Library</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">32,36</context>
+          <context context-type="linenumber">37,41</context>
         </context-group>
         <target state="needs-translation">Submit to Public Unit Library</target>
       </trans-unit>
@@ -11635,7 +11635,7 @@
         <source>Rubric</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">42,45</context>
+          <context context-type="linenumber">47,50</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/advanced/node-advanced-authoring/node-advanced-authoring.component.html</context>
@@ -11731,7 +11731,7 @@
         <source>Milestones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">51,54</context>
+          <context context-type="linenumber">56,59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/shared/authoring-tool-bar/authoring-tool-bar.component.ts</context>
@@ -11751,7 +11751,7 @@
         <source>JSON</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">58,61</context>
+          <context context-type="linenumber">63,66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/advanced/node-advanced-authoring/node-advanced-authoring.component.html</context>
@@ -11843,7 +11843,7 @@
         <source>Edit Unit JSON</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.html</context>
-          <context context-type="linenumber">68,71</context>
+          <context context-type="linenumber">73,76</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/recovery-authoring/recovery-authoring.component.html</context>
@@ -11857,7 +11857,7 @@ Click &quot;OK&quot; to revert back to the last valid JSON.
 Click &quot;Cancel&quot; to keep the invalid JSON open so you can fix it.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/advanced/advanced-project-authoring.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">90</context>
         </context-group>
         <target state="needs-translation">The JSON is invalid. Invalid JSON will not be saved.
 Click "OK" to revert back to the last valid JSON.
@@ -12011,7 +12011,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">109,111</context>
+          <context context-type="linenumber">113,115</context>
         </context-group>
         <target state="needs-translation">Unused Lessons</target>
       </trans-unit>
@@ -12039,7 +12039,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">140,142</context>
+          <context context-type="linenumber">135,138</context>
         </context-group>
         <target state="translated">未使用のステップ</target>
       </trans-unit>
@@ -12105,13 +12105,13 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/components/outsideURL/outside-url-authoring/outside-url-authoring.component.html</context>
           <context context-type="linenumber">131,137</context>
         </context-group>
-        <target state="needs-translation">No results found</target>
+        <target state="translated">結果がありません</target>
       </trans-unit>
       <trans-unit id="2771205002840550916" datatype="html">
         <source>Edit content</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/component-authoring.component.ts</context>
-          <context context-type="linenumber">46,51</context>
+          <context context-type="linenumber">47,52</context>
         </context-group>
         <target state="translated">コンテンツを編集</target>
       </trans-unit>
@@ -12129,7 +12129,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/component-info-dialog/component-info-dialog.component.html</context>
           <context context-type="linenumber">11,13</context>
         </context-group>
-        <target state="needs-translation">Description:</target>
+        <target state="translated">概要:</target>
       </trans-unit>
       <trans-unit id="4832056586737439470" datatype="html">
         <source>Example:</source>
@@ -12137,7 +12137,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/component-info-dialog/component-info-dialog.component.html</context>
           <context context-type="linenumber">14,16</context>
         </context-group>
-        <target state="needs-translation">Example:</target>
+        <target state="translated">例:</target>
       </trans-unit>
       <trans-unit id="5960096873104755868" datatype="html">
         <source>More info</source>
@@ -12145,7 +12145,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/component-type-button/component-type-button.component.html</context>
           <context context-type="linenumber">7,10</context>
         </context-group>
-        <target state="needs-translation">More info</target>
+        <target state="translated">詳細</target>
       </trans-unit>
       <trans-unit id="8652653382155946752" datatype="html">
         <source>Previous component type</source>
@@ -12229,7 +12229,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/components/toggle-component-tag/toggle-component-tag.component.ts</context>
           <context context-type="linenumber">41</context>
         </context-group>
-        <target state="needs-translation">Bookmark for teachers</target>
+        <target state="translated">先生のためのブックマーク</target>
       </trans-unit>
       <trans-unit id="7211171655777730151" datatype="html">
         <source>Project Info</source>
@@ -12449,7 +12449,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/concurrent-authors-message/concurrent-authors-message.component.ts</context>
           <context context-type="linenumber">50,52</context>
         </context-group>
-        <target state="needs-translation">Also currently editing this unit: <x id="PH" equiv-text="otherAuthors.join(               ', '             )"/>. Be careful not to overwrite each other's work!</target>
+        <target state="translated">現在、このユニットを編集している他のユーザー: <x id="PH" equiv-text="otherAuthors.join(               ', '             )"/>。お互いの作業内容を上書きしてしまわないよう、ご注意ください！</target>
       </trans-unit>
       <trans-unit id="5763042719559545946" datatype="html">
         <source>Please Choose an Action</source>
@@ -12461,7 +12461,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/constraint/node-constraint-authoring/node-constraint-authoring.component.ts</context>
           <context context-type="linenumber">30</context>
         </context-group>
-        <target state="needs-translation">Please Choose an Action</target>
+        <target state="translated">アクションを選択してください</target>
       </trans-unit>
       <trans-unit id="6246530767125926453" datatype="html">
         <source>Make This Activity Not Visible</source>
@@ -12469,7 +12469,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/constraint/component-constraint-authoring/component-constraint-authoring.component.ts</context>
           <context context-type="linenumber">31</context>
         </context-group>
-        <target state="needs-translation">Make This Activity Not Visible</target>
+        <target state="translated">このアクティビティを非表示にする</target>
       </trans-unit>
       <trans-unit id="9216117865911519658" datatype="html">
         <source>Action</source>
@@ -12485,7 +12485,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/components/table/edit-table-connected-components/edit-table-connected-components.component.html</context>
           <context context-type="linenumber">21,23</context>
         </context-group>
-        <target state="needs-translation">Action</target>
+        <target state="translated">アクション</target>
       </trans-unit>
       <trans-unit id="8689144983145717610" datatype="html">
         <source>Removal Conditional</source>
@@ -12557,7 +12557,7 @@ Click "Cancel" to keep the invalid JSON open so you can fix it.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/constraint/constraints-authoring/constraints-authoring.component.ts</context>
           <context context-type="linenumber">45</context>
         </context-group>
-        <target state="needs-translation">Are you sure you want to delete this constraint?</target>
+        <target state="translated">この制約を削除してもよろしいですか？</target>
       </trans-unit>
       <trans-unit id="2302980338222744567" datatype="html">
         <source>Removal Criteria</source>
@@ -14273,7 +14273,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>This step does not have any activities.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/node/node-authoring/node-authoring.component.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
         <target state="needs-translation">This step does not have any activities.</target>
       </trans-unit>
@@ -14293,7 +14293,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Student Notebook </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">13,16</context>
+          <context context-type="linenumber">15,18</context>
         </context-group>
         <target state="needs-translation"> Enable Student Notebook </target>
       </trans-unit>
@@ -14301,11 +14301,11 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Notebook Label</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">21,23</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">205,208</context>
+          <context context-type="linenumber">208,211</context>
         </context-group>
         <target state="needs-translation">Notebook Label</target>
       </trans-unit>
@@ -14313,7 +14313,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Note </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">36,39</context>
         </context-group>
         <target state="needs-translation"> Enable Note </target>
       </trans-unit>
@@ -14321,15 +14321,15 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Label (Singular)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">43,45</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">120,122</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">226,229</context>
+          <context context-type="linenumber">229,232</context>
         </context-group>
         <target state="needs-translation">Label (Singular)</target>
       </trans-unit>
@@ -14337,15 +14337,15 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Label (Plural)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">51,53</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">126,128</context>
+          <context context-type="linenumber">128,130</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">234,237</context>
+          <context context-type="linenumber">237,240</context>
         </context-group>
         <target state="needs-translation">Label (Plural)</target>
       </trans-unit>
@@ -14353,15 +14353,15 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Label (Link)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">61,63</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">134,136</context>
+          <context context-type="linenumber">136,138</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">242,245</context>
+          <context context-type="linenumber">245,248</context>
         </context-group>
         <target state="needs-translation">Label (Link)</target>
       </trans-unit>
@@ -14369,7 +14369,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Add Note Button </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">71,74</context>
+          <context context-type="linenumber">73,76</context>
         </context-group>
         <target state="needs-translation"> Enable Add Note Button </target>
       </trans-unit>
@@ -14377,7 +14377,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Require students to write text on every note </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">81,84</context>
+          <context context-type="linenumber">83,86</context>
         </context-group>
         <target state="needs-translation"> Require students to write text on every note </target>
       </trans-unit>
@@ -14385,7 +14385,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Clipping </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">90,93</context>
+          <context context-type="linenumber">92,95</context>
         </context-group>
         <target state="needs-translation"> Enable Clipping </target>
       </trans-unit>
@@ -14393,7 +14393,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Student Uploads </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">99,103</context>
+          <context context-type="linenumber">101,105</context>
         </context-group>
         <target state="needs-translation"> Enable Student Uploads </target>
       </trans-unit>
@@ -14401,11 +14401,11 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Report </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">110,112</context>
+          <context context-type="linenumber">112,114</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">220,222</context>
+          <context context-type="linenumber">223,225</context>
         </context-group>
         <target state="needs-translation"> Enable Report </target>
       </trans-unit>
@@ -14413,11 +14413,11 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Title</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">148,149</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">253,256</context>
+          <context context-type="linenumber">259,262</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/graph/graph-authoring/graph-authoring.component.html</context>
@@ -14437,11 +14437,11 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Starter Text</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">175,177</context>
+          <context context-type="linenumber">177,179</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">281,283</context>
+          <context context-type="linenumber">287,289</context>
         </context-group>
         <target state="needs-translation">Starter Text</target>
       </trans-unit>
@@ -14449,7 +14449,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> Enable Teacher Notebook </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/notebook-authoring/notebook-authoring.component.html</context>
-          <context context-type="linenumber">199,202</context>
+          <context context-type="linenumber">201,204</context>
         </context-group>
         <target state="needs-translation"> Enable Teacher Notebook </target>
       </trans-unit>
@@ -14707,7 +14707,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">20,23</context>
         </context-group>
-        <target state="needs-translation"> You are using <x id="INTERPOLATION" equiv-text="{{ totalFileSize | fileSize }}"/> out of <x id="INTERPOLATION_1" equiv-text="{{ projectAssetTotalSizeMax | fileSize }}"/> (<x id="INTERPOLATION_2" equiv-text="{{ projectAssetUsagePercentage.toFixed(0) }}"/>%) </target>
+        <target state="translated"> <x id="INTERPOLATION_1" equiv-text="{{ projectAssetTotalSizeMax | fileSize }}"/>のうち<x id="INTERPOLATION" equiv-text="{{ totalFileSize | fileSize }}"/>を使用しています（<x id="INTERPOLATION_2" equiv-text="{{ projectAssetUsagePercentage.toFixed(0) }}"/>%） </target>
       </trans-unit>
       <trans-unit id="3019699253148115801" datatype="html">
         <source>Sort Assets</source>
@@ -14715,7 +14715,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">48,49</context>
         </context-group>
-        <target state="needs-translation">Sort Assets</target>
+        <target state="translated">アセットを並べ替える</target>
       </trans-unit>
       <trans-unit id="3071691536002902052" datatype="html">
         <source>File Name A-&gt;Z</source>
@@ -14723,7 +14723,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">50,51</context>
         </context-group>
-        <target state="needs-translation">File Name A-&gt;Z</target>
+        <target state="translated">ファイル名 A-&gt;Z</target>
       </trans-unit>
       <trans-unit id="1991892687515549457" datatype="html">
         <source>File Name Z-&gt;A</source>
@@ -14731,7 +14731,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">51,52</context>
         </context-group>
-        <target state="needs-translation">File Name Z-&gt;A</target>
+        <target state="translated">ファイル名 Z-&gt;A</target>
       </trans-unit>
       <trans-unit id="2335920434980522487" datatype="html">
         <source>File Size Small -&gt; Large</source>
@@ -14739,7 +14739,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">52,53</context>
         </context-group>
-        <target state="needs-translation">File Size Small -&gt; Large</target>
+        <target state="translated">ファイルサイズ：小-&gt;大</target>
       </trans-unit>
       <trans-unit id="5745755474762704347" datatype="html">
         <source>File Size Large -&gt; Small</source>
@@ -14747,7 +14747,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">53,56</context>
         </context-group>
-        <target state="needs-translation">File Size Large -&gt; Small</target>
+        <target state="translated">ファイルサイズ：大-&gt;小</target>
       </trans-unit>
       <trans-unit id="5698046514233867599" datatype="html">
         <source>Choose</source>
@@ -14755,7 +14755,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.html</context>
           <context context-type="linenumber">67,69</context>
         </context-group>
-        <target state="needs-translation">Choose</target>
+        <target state="translated">選択</target>
       </trans-unit>
       <trans-unit id="2151875273086947442" datatype="html">
         <source>(Not Used)</source>
@@ -14821,7 +14821,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-asset-authoring/project-asset-authoring.component.ts</context>
           <context context-type="linenumber">245</context>
         </context-group>
-        <target state="needs-translation">Successfully uploaded:</target>
+        <target state="translated">アップロードに成功しました:</target>
       </trans-unit>
       <trans-unit id="3146021810870673369" datatype="html">
         <source>Error uploading: </source>
@@ -14961,13 +14961,13 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring-step/project-authoring-step.component.ts</context>
           <context context-type="linenumber">168</context>
         </context-group>
-        <target state="needs-translation">Are you sure you want to delete this step?</target>
+        <target state="translated">このステップを削除してもよろしいですか？</target>
       </trans-unit>
       <trans-unit id="4434932043788640245" datatype="html">
         <source>Batch edit mode</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">4,8</context>
+          <context context-type="linenumber">6,9</context>
         </context-group>
         <target state="translated">一括編集モード</target>
       </trans-unit>
@@ -14975,15 +14975,15 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Move</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">13,16</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
-        <target state="needs-translation">Move</target>
+        <target state="translated">移動</target>
       </trans-unit>
       <trans-unit id="6892794525260383900" datatype="html">
         <source> + Expand All </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">50,54</context>
+          <context context-type="linenumber">51,54</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/classroomMonitorComponents/milestones/milestone-class-responses/milestone-class-responses.component.html</context>
@@ -15003,7 +15003,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> - Collapse All </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">60,63</context>
+          <context context-type="linenumber">61,65</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/classroomMonitor/notebook-grading/notebook-grading.component.html</context>
@@ -15019,7 +15019,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>There are no lessons</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">74,75</context>
+          <context context-type="linenumber">78,79</context>
         </context-group>
         <target state="needs-translation">There are no lessons</target>
       </trans-unit>
@@ -15027,15 +15027,23 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>There are no unused lessons</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">111,114</context>
+          <context context-type="linenumber">115,118</context>
         </context-group>
         <target state="needs-translation">There are no unused lessons</target>
+      </trans-unit>
+      <trans-unit id="3773477571690541246" datatype="html">
+        <source>Expand/collapse unused steps</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
+          <context context-type="linenumber">134,135</context>
+        </context-group>
+        <target state="needs-translation">Expand/collapse unused steps</target>
       </trans-unit>
       <trans-unit id="6422560368667700251" datatype="html">
         <source>There are no unused steps</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.html</context>
-          <context context-type="linenumber">142,144</context>
+          <context context-type="linenumber">149,151</context>
         </context-group>
         <target state="needs-translation">There are no unused steps</target>
       </trans-unit>
@@ -15043,7 +15051,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Are you sure you want to delete the <x id="PH" equiv-text="selectedNodeIds.length"/> selected item(s)?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-authoring/project-authoring.component.ts</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="linenumber">120</context>
         </context-group>
         <target state="needs-translation">Are you sure you want to delete the <x id="PH" equiv-text="selectedNodeIds.length"/> selected item(s)?</target>
       </trans-unit>
@@ -15145,7 +15153,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component.html</context>
           <context context-type="linenumber">41,43</context>
         </context-group>
-        <target state="needs-translation"> This unit does not have a unit icon. Click the edit button to set one. </target>
+        <target state="translated"> このユニットにはユニットアイコンがありません。編集ボタンをクリックして設定してください。 </target>
       </trans-unit>
       <trans-unit id="8945986900727189150" datatype="html">
         <source>Choose a new Unit Icon by clicking on one below or upload your own custom icon.</source>
@@ -15153,7 +15161,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component.html</context>
           <context context-type="linenumber">52,55</context>
         </context-group>
-        <target state="needs-translation">Choose a new Unit Icon by clicking on one below or upload your own custom icon.</target>
+        <target state="translated">以下から新しいユニットアイコンを選択するか、独自のカスタムアイコンをアップロードしてください。</target>
       </trans-unit>
       <trans-unit id="4842432534148275616" datatype="html">
         <source> Upload </source>
@@ -15161,7 +15169,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component.html</context>
           <context context-type="linenumber">56,59</context>
         </context-group>
-        <target state="needs-translation"> Upload </target>
+        <target state="translated"> アップロード </target>
       </trans-unit>
       <trans-unit id="6858185877388566421" datatype="html">
         <source>Choose this project icon</source>
@@ -15169,7 +15177,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component.html</context>
           <context context-type="linenumber">68,71</context>
         </context-group>
-        <target state="needs-translation">Choose this project icon</target>
+        <target state="translated">このユニットアイコンを選択</target>
       </trans-unit>
       <trans-unit id="7103588127254721505" datatype="html">
         <source>Theme</source>
@@ -15177,7 +15185,7 @@ The branches will be removed but the steps will remain in the unit.</target>
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-info-authoring/project-info-authoring.component.html</context>
           <context context-type="linenumber">81,83</context>
         </context-group>
-        <target state="needs-translation">Theme</target>
+        <target state="translated">テーマ</target>
       </trans-unit>
       <trans-unit id="1651144065738505799" datatype="html">
         <source> Show activity titles </source>
@@ -15241,7 +15249,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>You have no units</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">52,55</context>
+          <context context-type="linenumber">16,19</context>
         </context-group>
         <target state="needs-translation">You have no units</target>
       </trans-unit>
@@ -15249,7 +15257,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Shared Units</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">64,66</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
         <target state="needs-translation">Shared Units</target>
       </trans-unit>
@@ -15257,7 +15265,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>You have no shared units</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.html</context>
-          <context context-type="linenumber">66,69</context>
+          <context context-type="linenumber">30,33</context>
         </context-group>
         <target state="translated">共有ユニットがありません</target>
       </trans-unit>
@@ -15265,7 +15273,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Copying Unit...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">66</context>
         </context-group>
         <target state="needs-translation">Copying Unit...</target>
       </trans-unit>
@@ -15273,7 +15281,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>There was an error copying this unit. Please contact WISE staff.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">73</context>
         </context-group>
         <target state="needs-translation">There was an error copying this unit. Please contact WISE staff.</target>
       </trans-unit>
@@ -15281,7 +15289,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source> (Run ID: <x id="PH" equiv-text="project.runId"/>)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">88</context>
         </context-group>
         <target state="needs-translation"> (Run ID: <x id="PH" equiv-text="project.runId"/>)</target>
       </trans-unit>
@@ -15291,7 +15299,7 @@ The branches will be removed but the steps will remain in the unit.</target>
 <x id="PH" equiv-text="projectInfo"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">90</context>
         </context-group>
         <target state="needs-translation">Are you sure you want to copy this unit?
 
@@ -15301,7 +15309,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Loading Unit...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">113</context>
         </context-group>
         <target state="translated">ユニットを読み込み中…</target>
       </trans-unit>
@@ -15309,7 +15317,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Trouble Loading Unit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <target state="needs-translation">Trouble Loading Unit</target>
       </trans-unit>
@@ -15317,7 +15325,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>The unit is taking longer than expected to load.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">138</context>
         </context-group>
         <target state="needs-translation">The unit is taking longer than expected to load.</target>
       </trans-unit>
@@ -15325,7 +15333,7 @@ The branches will be removed but the steps will remain in the unit.</target>
         <source>Click here to contact WISE staff.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/authoringTool/project-list/project-list.component.ts</context>
-          <context context-type="linenumber">137</context>
+          <context context-type="linenumber">139</context>
         </context-group>
         <target state="needs-translation">Click here to contact WISE staff.</target>
       </trans-unit>
@@ -21711,11 +21719,19 @@ Category Name: <x id="PH_1" equiv-text="categoryName"/></target>
         </context-group>
         <target state="needs-translation"> Post </target>
       </trans-unit>
+      <trans-unit id="7833689769770962053" datatype="html">
+        <source>A classmate replied to a discussion you were in!</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
+          <context context-type="linenumber">297</context>
+        </context-group>
+        <target state="needs-translation">A classmate replied to a discussion you were in!</target>
+      </trans-unit>
       <trans-unit id="3210146777760299474" datatype="html">
         <source><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/assets/wise5/components/discussion/discussion-student/discussion-student.component.ts</context>
-          <context context-type="linenumber">275</context>
+          <context context-type="linenumber">303</context>
         </context-group>
         <target state="needs-translation"><x id="PH" equiv-text="usernames"/> replied to a discussion you were in!</target>
       </trans-unit>
