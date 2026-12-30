@@ -1,4 +1,4 @@
-import { insertWiseLinks, replaceWiseLinks } from './wise-link';
+import { insertWiseLinks, replaceWiseLinks, replaceWiseLinksWithElements } from './wise-link';
 
 const componentId1: string = 'component1';
 const linkText1: string = 'Go to step';
@@ -20,6 +20,28 @@ describe('wise-link', () => {
     describe('button', () => {
       replaceWiseLinkButtonThatHasSelfClosingTag();
       replaceWiseLinkButtonThatHasStartAndEndTag();
+    });
+  });
+  describe('replaceWiseLinksWithElements', () => {
+    it('should replace self-closing wise link button with wise-link-element', () => {
+      const html = `<wiselink type='${typeButton}' link-text='${linkText1}' node-id='${nodeId1}' component-id='${componentId1}'/>`;
+      expect(replaceWiseLinksWithElements(html)).toEqual(
+        `<wise-link-element type="${typeButton}" node-id="${nodeId1}" component-id="${componentId1}" link-text="${linkText1}"></wise-link-element>`
+      );
+    });
+
+    it('should replace start/end wise link with wise-link-element', () => {
+      const html = `<wiselink type='${typeLink}' link-text='${linkText1}' node-id='${nodeId1}' component-id='${componentId1}'></wiselink>`;
+      expect(replaceWiseLinksWithElements(html)).toEqual(
+        `<wise-link-element type="${typeLink}" node-id="${nodeId1}" component-id="${componentId1}" link-text="${linkText1}"></wise-link-element>`
+      );
+    });
+
+    it('should default type to link and escape double quotes in link text', () => {
+      const html = `<wiselink link-text='Go to "Step 1"' node-id='${nodeId1}'/>`;
+      expect(replaceWiseLinksWithElements(html)).toEqual(
+        `<wise-link-element type="link" node-id="${nodeId1}" component-id="" link-text="Go to &quot;Step 1&quot;"></wise-link-element>`
+      );
     });
   });
 });

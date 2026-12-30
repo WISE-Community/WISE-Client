@@ -2,7 +2,7 @@
   <a
     href="#"
     class="{{ linkClass }}"
-    (click)="goToStep()"
+    (click)="goToStep($event)"
     matTooltip="Go to step"
     matTooltipPosition="above"
     i18n-matTooltip
@@ -14,7 +14,7 @@
     mat-raised-button
     color="primary"
     class="{{ linkClass }}"
-    (click)="goToStep()"
+    (click)="goToStep($event)"
     matTooltip="Go to step"
     matTooltipPosition="above"
     i18n-matTooltip
