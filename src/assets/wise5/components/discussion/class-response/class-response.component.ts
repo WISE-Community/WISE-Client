@@ -47,8 +47,8 @@ export class ClassResponse {
   protected repliesToShow: any[] = [];
   @Input() response: any;
   @Output() submitButtonClicked: any = new EventEmitter();
-  private urlMatcher: any =
-    /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?)/g;
+  private urlMatcher: RegExp =
+    /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/[^\s<]*)?)/g;
 
   constructor(private configService: ConfigService) {}
 
@@ -85,17 +85,47 @@ export class ClassResponse {
   private injectLinks(response: string): string {
     if (response == null) return '';
     return response.replace(this.urlMatcher, (match) => {
-      let matchUrl = match;
-      if (!match.startsWith('http')) {
+      const { url, trailing } = this.splitTrailingPunctuation(match);
+      let matchUrl = url;
+      if (!url.startsWith('http')) {
         /*
          * The url does not begin with http so we will add // to the beginning of it so that the
          * browser treats the url as an absolute link and not a relative link. The browser will also
          * use the same protocol that the current page is loaded with (http or https).
          */
-        matchUrl = '//' + match;
+        matchUrl = '//' + url;
       }
-      return `<a href="${matchUrl}" target="_blank">${match}</a>`;
+      return `<a href="${matchUrl}" target="_blank">${url}</a>${trailing}`;
     });
+  }
+
+  private splitTrailingPunctuation(match: string): { url: string; trailing: string } {
+    const closingPairs: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+    const counts = new Map<string, number>();
+    for (const char of match) {
+      if ('()[]{}'.includes(char)) {
+        counts.set(char, (counts.get(char) ?? 0) + 1);
+      }
+    }
+    let end = match.length;
+    while (end > 0) {
+      const lastChar = match[end - 1];
+      if (/[.,;:!?]/.test(lastChar)) {
+        end--;
+      } else if (lastChar in closingPairs) {
+        const openCount = counts.get(closingPairs[lastChar]) ?? 0;
+        const closeCount = counts.get(lastChar) ?? 0;
+        if (closeCount > openCount) {
+          counts.set(lastChar, closeCount - 1);
+          end--;
+        } else {
+          break;
+        }
+      } else {
+        break;
+      }
+    }
+    return { url: match.slice(0, end), trailing: match.slice(end) };
   }
 
   protected getAvatarColorForWorkgroupId(workgroupId: number): string {

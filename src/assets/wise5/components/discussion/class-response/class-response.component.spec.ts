@@ -55,6 +55,31 @@ function injectLinks() {
       const modifiedText: string = `Go to <a href="//${url}" target="_blank">${url}</a>`;
       expect(component['injectLinks'](responseText)).toEqual(modifiedText);
     });
+
+    it('should not include following text on the same line as part of the link', () => {
+      const responseText = 'See example.com/page for the data, I think it is wrong.';
+      const expected =
+        'See <a href="//example.com/page" target="_blank">example.com/page</a> for the data, I think it is wrong.';
+      expect(component['injectLinks'](responseText)).toEqual(expected);
+    });
+
+    it('should exclude trailing punctuation from links while preserving balanced parentheses', () => {
+      expect(component['injectLinks']('See (https://example.com/page).')).toEqual(
+        'See (<a href="https://example.com/page" target="_blank">https://example.com/page</a>).'
+      );
+      expect(
+        component['injectLinks']('See https://en.wikipedia.org/wiki/Water_(molecule), please.')
+      ).toEqual(
+        'See <a href="https://en.wikipedia.org/wiki/Water_(molecule)" target="_blank">https://en.wikipedia.org/wiki/Water_(molecule)</a>, please.'
+      );
+    });
+
+    it('should linkify multiple URLs on the same line separately', () => {
+      const responseText = 'Compare https://example.com/a and https://example.com/b.';
+      const expected =
+        'Compare <a href="https://example.com/a" target="_blank">https://example.com/a</a> and <a href="https://example.com/b" target="_blank">https://example.com/b</a>.';
+      expect(component['injectLinks'](responseText)).toEqual(expected);
+    });
   });
 }
 
