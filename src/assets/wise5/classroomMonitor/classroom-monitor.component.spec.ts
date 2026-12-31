@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ClassroomMonitorTestingModule } from './classroom-monitor-testing.module';
 import { ClassroomMonitorComponent } from './classroom-monitor.component';
-import { provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
+import { MatTooltip } from '@angular/material/tooltip';
+import { provideRouter, Router } from '@angular/router';
 import { NotebookService } from '../services/notebookService';
 import { TeacherProjectService } from '../services/teacherProjectService';
 import { TopBarComponent } from './classroomMonitorComponents/shared/top-bar/top-bar.component';
@@ -57,5 +59,15 @@ describe('ClassroomMonitorComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the data export button in the side nav', async () => {
+    const button = fixture.debugElement.query(By.css('side-menu button#export'));
+    expect(button).not.toBeNull();
+    expect(button.nativeElement.textContent.trim()).toBe('file_download');
+    expect(button.injector.get(MatTooltip).message).toBe('Data Export');
+    const navigateSpy = spyOn(TestBed.inject(Router), 'navigate');
+    button.nativeElement.click();
+    expect(navigateSpy.calls.mostRecent().args[0]).toEqual(['export']);
   });
 });
