@@ -141,7 +141,7 @@ export class ClassroomMonitorComponent implements OnInit {
         route: ['export'],
         name: $localize`Data Export`,
         icon: 'file_download',
-        type: 'secondary',
+        type: 'primary',
         active: true
       }
     ];
