@@ -48,7 +48,7 @@ export class ClassResponse {
   @Input() response: any;
   @Output() submitButtonClicked: any = new EventEmitter();
   private urlMatcher: RegExp =
-    /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/[^\s<]*)?)/g;
+    /((http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/[^\s<>"\u2000-\u206F\u3000-\u303F\uFF00-\uFFEF]*)?)/g;
 
   constructor(private configService: ConfigService) {}
 

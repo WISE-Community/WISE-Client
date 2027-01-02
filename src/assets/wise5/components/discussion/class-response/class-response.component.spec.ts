@@ -80,6 +80,25 @@ function injectLinks() {
         'Compare <a href="https://example.com/a" target="_blank">https://example.com/a</a> and <a href="https://example.com/b" target="_blank">https://example.com/b</a>.';
       expect(component['injectLinks'](responseText)).toEqual(expected);
     });
+
+    it('should end a link at full-width punctuation', () => {
+      expect(component['injectLinks']('資料在 https://example.com/a，我覺得有錯。')).toEqual(
+        '資料在 <a href="https://example.com/a" target="_blank">https://example.com/a</a>，我覺得有錯。'
+      );
+    });
+
+    it('should keep non-ASCII characters in the path of a link', () => {
+      const url = 'https://zh.wikipedia.org/wiki/光合作用';
+      expect(component['injectLinks'](`See ${url} for more.`)).toEqual(
+        `See <a href="${url}" target="_blank">${url}</a> for more.`
+      );
+    });
+
+    it('should end a link at a double quote', () => {
+      expect(component['injectLinks']('He said "see example.com/x" yesterday')).toEqual(
+        'He said "see <a href="//example.com/x" target="_blank">example.com/x</a>" yesterday'
+      );
+    });
   });
 }
 
